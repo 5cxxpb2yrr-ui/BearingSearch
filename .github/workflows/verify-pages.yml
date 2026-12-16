@@ -1,0 +1,35 @@
+name: Verify GitHub Pages release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-verification-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify published HTML matches approved source
+        shell: bash
+        run: |
+          set -euo pipefail
+          url='https://5cxxpb2yrr-ui.github.io/BearingSearch/'
+          version=$(sed -n 's/.*<meta name="bearingsearch-version" content="\([^"]*\)">.*/\1/p' index.html)
+          test -n "$version"
+          echo "Expected release: $version"
+          for attempt in $(seq 1 15); do
+            if curl --fail --silent --show-error --location --max-time 10 -H 'Cache-Control: no-cache' "$url?verify=$GITHUB_SHA-$attempt" -o /tmp/published.html && cmp -s index.html /tmp/published.html; then
+              echo "Live Pages HTML matches approved commit $GITHUB_SHA"
+              exit 0
+            fi
+            echo "Attempt $attempt: published content unavailable or different"
+            if [ "$attempt" -lt 15 ]; then sleep 10; fi
+          done
+          echo "::error::GitHub Pages did not serve the approved release. Check Settings > Pages and deployment status."
+          exit 1
