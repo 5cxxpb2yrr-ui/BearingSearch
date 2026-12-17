@@ -385,11 +385,19 @@ try:
         assert page.locator("#componentSources iframe").count() == 0
         assert page.eval_on_selector("#componentSources", "d => d.scrollWidth <= d.clientWidth + 1")
         assert page.locator("#componentSourceBody a").first.get_attribute("href").startswith("https://")
+        preview = page.locator("#componentSourceBody article button").first
+        preview.click()
+        assert "Offline" in page.locator("#componentSourceBody").inner_text()
+        assert page.locator("#componentSources iframe").count() == 0
+        preview.click()
+        ctx.set_offline(False)
+        page.wait_for_function("navigator.onLine")
         page.route("https://**/*", lambda route: route.fulfill(content_type="text/html", body="<p>Fixture</p>"))
         page.locator("#componentSourceBody article button").first.click()
         page.frame_locator("#componentSources iframe").locator("p").wait_for()
         assert page.locator("#componentSources iframe").get_attribute("src") == page.locator("#componentSourceBody a").first.get_attribute("href")
         page.unroute("https://**/*")
+        ctx.set_offline(True)
         page.click('[data-close-modal="componentSources"]')
         page.wait_for_selector("#componentSourceBody article",state="detached")
         assert "1.56 A" in page.locator("#referenceDetailBody").inner_text()
