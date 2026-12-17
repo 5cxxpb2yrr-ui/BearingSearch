@@ -29,7 +29,15 @@ try:
         assert page.locator("#searchView").is_visible()
         assert page.locator("#cards article").count() > 1
         page.locator("#cards button[data-picture]").first.click()
+        page.click("#openBearingSpecs")
+        assert page.locator("#bearingSpecsDialog").is_visible()
         assert page.locator("#fullSpecs .spec-line").count() == 17
+        page.click('[data-close-modal="bearingSpecsDialog"]')
+        page.click("#openBearingDrawing")
+        assert page.locator("#bearingDrawingDialog").is_visible()
+        assert page.locator("#dimensionDrawing svg").count() == 1
+        page.click('[data-close-modal="bearingDrawingDialog"]')
+        assert page.locator("#pictureDialog").is_visible()
         page.click("#detailFavorite")
         page.click("#closePicture")
         page.locator("#cards button[data-key]").nth(0).click()
@@ -45,7 +53,10 @@ try:
         assert page.locator("#savedList .library-row").count() == 1
         assert page.locator("#snapshotList .library-row").count() == 1
         assert page.locator("#navCompareCount").inner_text() == "2"
+        page.click("#open-snapshotList")
+        assert page.locator("#savedGroupDialog").is_visible()
         page.locator("#snapshotList button").first.click()
+        assert not page.locator("#savedGroupDialog").is_visible()
         assert page.locator("#compareView").is_visible()
         page.click("#homeTab")
         page.click("#scanOpen")
@@ -133,7 +144,7 @@ try:
         assert "0 of 43" in page.locator("#mountedCount").inner_text()
         page.fill("#mountedBore","25.4")
         assert "1 of 43" in page.locator("#mountedCount").inner_text()
-        page.locator("#mountedResults button",has_text="Share reference").first.click()
+        page.locator("#mountedResults button",has_text="Share").first.click()
         assert "25.4 mm" in page.locator("#sharePreview").input_value()
         page.select_option("#shareFormat","json")
         note = json.loads(page.locator("#sharePreview").input_value())
@@ -145,7 +156,7 @@ try:
             page.click("#shareDownload")
         assert download.value.suggested_filename.endswith(".json")
         page.click("#shareClose")
-        page.locator("#mountedResults button",has_text="Save reference").first.click()
+        page.locator("#mountedResults button",has_text="Save").first.click()
         assert page.evaluate("workspace.bookmarks.length") == 1
         page.click("#mountedClose")
         page.click("#technicalOpen")
@@ -186,11 +197,11 @@ try:
         page.click("#universalOpen")
         page.select_option("#universalModule","motors")
         assert "1 references" in page.locator("#universalCount").inner_text()
-        page.locator("#universalResults button",has_text="Share reference").first.click()
+        page.locator("#universalResults button",has_text="Share").first.click()
         assert "1.5 kW" in page.locator("#sharePreview").input_value()
         assert "user-imported / unverified" in page.locator("#sharePreview").input_value()
         page.click("#shareClose")
-        page.locator("#universalResults button",has_text="Save reference").first.click()
+        page.locator("#universalResults button",has_text="Save").first.click()
         assert page.evaluate("workspace.bookmarks.length") == 2
         page.click("#universalClose")
         page.click("#backupOpen")
@@ -262,7 +273,27 @@ try:
         page.click("#universalClose")
         page.click("#mountedOpen")
         assert "43 of 43" in page.locator("#mountedCount").inner_text()
+        assert page.locator("#mountedResults .compact-ref").count() == 8
+        first = page.locator("#mountedResults .compact-ref").first.inner_text()
+        page.locator("#mountedPager button",has_text="Next").click()
+        assert page.locator("#mountedResults .compact-ref").first.inner_text() != first
+        page.locator("#mountedResults button[aria-label^='View details']").first.click()
+        assert page.locator("#referenceDetailDialog").is_visible()
+        assert page.locator("#referenceDetailBody .spec-line").count() > 5
+        page.click('[data-close-modal="referenceDetailDialog"]')
+        assert page.locator("#mountedDialog").is_visible()
         page.click("#mountedClose")
+        page.click("#homeTab")
+        page.fill("#homeQuery","6205")
+        page.locator("#homeForm button").click()
+        page.click("#xrefToggle")
+        assert page.locator("#xrefDialog").is_visible()
+        assert page.locator("#xrefDialog #matchSummary").is_visible()
+        page.click('[data-close-modal="xrefDialog"]')
+        page.click("#aboutTab")
+        page.get_by_role("button",name="Catalog documentation and sources").click()
+        assert page.locator("#aboutDialog #catalogSources").is_visible()
+        page.click('[data-close-modal="aboutDialog"]')
         assert not errors, errors
         print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding, supplier reference, mounted catalog, universal schema, reviewed imports, reference sharing, bookmarks, backup review and restore, interchange and lubrication")
         browser.close()
