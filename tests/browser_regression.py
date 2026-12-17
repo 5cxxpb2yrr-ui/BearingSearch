@@ -345,7 +345,11 @@ try:
         page.locator("#referenceDetailBody button",has_text="Motor calculations").click()
         assert page.locator("#motorPowerUnit").input_value() == "kW"
         page.click("#motorCalcRun")
-        assert "1800 rpm" in page.locator("#motorCalcResult").inner_text()
+        calc = page.evaluate("motorCalc(60,4,1751,.75,'kW')")
+        assert calc["synchronous"] == 1800
+        assert abs(calc["slip"] - 2.7222222222222223) < 1e-9
+        assert abs(calc["torque"] - 750/(2*3.141592653589793*1751/60)) < 1e-9
+        assert "1,800 rpm" in page.locator("#motorCalcResult").inner_text(), page.locator("#motorCalcResult").inner_text()
         assert not page.locator("#motorCalcShare").is_disabled()
         page.click("#motorCalcShare")
         assert "Motor speed, slip and shaft torque" in page.locator("#sharePreview").input_value()
