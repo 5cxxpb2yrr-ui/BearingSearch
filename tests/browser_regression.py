@@ -116,6 +116,131 @@ try:
         assert page.locator("#engineeringContext").inner_text() != "Manual entry"
         page.click("#engineeringClose")
         page.click("#reset")
+        # V5 modular reference-first foundation
+        import json
+        assert page.evaluate("mountedCatalog.length") == 43
+        assert page.evaluate("new Set(mountedCatalog.map(r=>r.id)).size") == 43
+        assert page.evaluate("mountedCatalog.find(r=>r.part==='UCP205-100D1').bore") == 25.4
+        assert page.evaluate("Object.keys(MODULES).sort().join(',')") == "bearings,drives,gearboxes,motors,sensors,technical"
+        assert page.evaluate("builtinReferences().length") == 246
+        assert page.locator("#equipmentOpen").count() == 0
+        assert page.evaluate("'equipment' in workspace") is False
+        page.click("#homeTab")
+        page.click("#mountedOpen")
+        page.fill("#mountedQuery","UCP205-100D1")
+        assert "1 of 43" in page.locator("#mountedCount").inner_text()
+        page.fill("#mountedBore","25")
+        assert "0 of 43" in page.locator("#mountedCount").inner_text()
+        page.fill("#mountedBore","25.4")
+        assert "1 of 43" in page.locator("#mountedCount").inner_text()
+        page.locator("#mountedResults button",has_text="Share reference").first.click()
+        assert "25.4 mm" in page.locator("#sharePreview").input_value()
+        page.select_option("#shareFormat","json")
+        note = json.loads(page.locator("#sharePreview").input_value())
+        assert note["format"] == "industrial-reference.note"
+        assert note["reference"]["module"] == "bearings"
+        assert note["reference"]["provenance"] == "manufacturer-sourced dimensions"
+        assert note["reference"]["sources"][0]["url"].startswith("https://")
+        with page.expect_download() as download:
+            page.click("#shareDownload")
+        assert download.value.suggested_filename.endswith(".json")
+        page.click("#shareClose")
+        page.locator("#mountedResults button",has_text="Save reference").first.click()
+        assert page.evaluate("workspace.bookmarks.length") == 1
+        page.click("#mountedClose")
+        page.click("#technicalOpen")
+        assert "6 references" in page.locator("#universalCount").inner_text()
+        page.click("#universalClose")
+        page.click("#importOpen")
+        page.click("#importExample")
+        page.click("#importReview")
+        assert "rejected" in page.locator("#importResult").inner_text()
+        assert page.locator("#importApply").is_disabled()
+        sample = {"module":"motors","kind":"component","title":"Test motor fixture","manufacturer":"Test manufacturer","designation":"QA-MOTOR","summary":"Synthetic test reference","specs":[{"key":"power","label":"Rated power","value":1.5,"unit":"kW"}],"sources":[{"title":"Test source","url":"https://example.com/qa-motor"}]}
+        records = [sample]
+        for module in ("sensors","drives","gearboxes"):
+            records.append({**sample,"module":module,"title":"QA "+module,"designation":"QA-"+module,"sources":[{"title":"Test source","url":"https://example.com/qa-"+module}]})
+        records.append({"module":"technical","kind":"document","title":"QA Manual","manufacturer":"Test manufacturer","designation":"","summary":"Test document link","specs":[],"sources":[{"title":"Test manual","url":"https://example.com/qa-manual"}]})
+        payload = {"format":"industrial-reference.catalog","schema":1,"records":records}
+        malicious = {**sample,"sources":[{"title":"Bad URL","url":"javascript:alert(1)"}]}
+        page.fill("#importText",json.dumps({**payload,"records":[malicious]}))
+        page.click("#importReview")
+        assert "rejected" in page.locator("#importResult").inner_text()
+        assert page.locator("#importApply").is_disabled()
+        collision = {**sample,"module":"bearings","manufacturer":"NTN","designation":"UCP205-100D1"}
+        page.fill("#importText",json.dumps({**payload,"records":[collision]}))
+        page.click("#importReview")
+        assert "Duplicate or built-in" in page.locator("#importResult").inner_text()
+        page.fill("#importText",json.dumps(payload))
+        page.click("#importReview")
+        assert "5 new references" in page.locator("#importResult").inner_text()
+        assert page.evaluate("workspace.references.length") == 0
+        page.click("#importApply")
+        assert "imported locally" in page.locator("#importResult").inner_text()
+        assert page.evaluate("workspace.references.length") == 5
+        assert page.evaluate("workspace.references.every(r=>r.provenance==='user-imported / unverified')") is True
+        page.click("#importReview")
+        assert "Duplicate" in page.locator("#importResult").inner_text()
+        assert page.evaluate("data.length") == 197
+        page.click("#importClose")
+        page.click("#universalOpen")
+        page.select_option("#universalModule","motors")
+        assert "1 references" in page.locator("#universalCount").inner_text()
+        page.locator("#universalResults button",has_text="Share reference").first.click()
+        assert "1.5 kW" in page.locator("#sharePreview").input_value()
+        assert "user-imported / unverified" in page.locator("#sharePreview").input_value()
+        page.click("#shareClose")
+        page.locator("#universalResults button",has_text="Save reference").first.click()
+        assert page.evaluate("workspace.bookmarks.length") == 2
+        page.click("#universalClose")
+        page.click("#backupOpen")
+        assert page.locator("#backupApply").is_disabled()
+        with page.expect_download() as download:
+            page.click("#backupExport")
+        assert download.value.suggested_filename.endswith(".json")
+        page.locator("#backupFile").set_input_files({"name":"invalid.json","mimeType":"application/json","buffer":b'{"format":"wrong"}'})
+        page.wait_for_function("document.querySelector('#backupReview').textContent.includes('rejected')")
+        assert page.locator("#backupApply").is_disabled()
+        assert page.evaluate("workspace.references.length") == 5
+        backup = page.evaluate("backupPayload()")
+        backup["workspace"]["references"][0]["summary"] = "Restored reference summary"
+        page.locator("#backupFile").set_input_files({"name":"valid.json","mimeType":"application/json","buffer":json.dumps(backup).encode()})
+        page.wait_for_function("!document.querySelector('#backupConfirm').disabled")
+        assert page.evaluate("workspace.references[0].summary") == "Synthetic test reference"
+        assert page.locator("#backupApply").is_disabled()
+        page.check("#backupConfirm")
+        page.click("#backupApply")
+        assert "restored" in page.locator("#backupStatus").inner_text()
+        assert page.evaluate("workspace.references[0].summary") == "Restored reference summary"
+        page.click("#backupClose")
+        page.click("#interchangeOpen")
+        page.select_option("#interchangeRef","1")
+        page.select_option("#interchangeCandidate","2")
+        page.fill("#reqC","100")
+        page.click("#interchangeRun")
+        assert "manual engineering review" in page.locator("#interchangeResult").inner_text()
+        assert "Dimensions — different" in page.locator("#interchangeResult").inner_text()
+        page.click("#interchangeShare")
+        assert "Manual engineering review" in page.locator("#sharePreview").input_value()
+        page.click("#shareClose")
+        page.click("#interchangeClose")
+        page.click("#engineeringOpen")
+        page.select_option("#engineeringMode","grease")
+        page.fill("#greaseD","52")
+        page.fill("#greaseB","15")
+        page.click("#engineeringCalculate")
+        assert "Confirm side" in page.locator("#engineeringResult").inner_text()
+        page.check("#greaseConfirm")
+        page.click("#engineeringCalculate")
+        assert "3.9 g" in page.locator("#engineeringResult").inner_text()
+        page.click("#engineeringShare")
+        assert "3.9 g" in page.locator("#sharePreview").input_value()
+        page.click("#shareClose")
+        page.click("#engineeringClose")
+        page.click("#referenceOpen")
+        page.select_option("#referenceMode","damage")
+        assert page.locator("#damageCards svg").count() == 6
+        page.click("#referenceClose")
         page.wait_for_function("navigator.serviceWorker.controller !== null")
         ctx.set_offline(True)
         page.reload()
@@ -128,8 +253,18 @@ try:
         page.click("#engineeringOpen")
         assert page.evaluate("lifeEstimate(20,10,1000,3).rev") == 8000000
         page.click("#engineeringClose")
+        page.click("#homeTab")
+        page.click("#universalOpen")
+        page.select_option("#universalModule","motors")
+        assert "Restored reference summary" in page.locator("#universalResults").inner_text()
+        page.check("#universalSaved")
+        assert "1 references" in page.locator("#universalCount").inner_text()
+        page.click("#universalClose")
+        page.click("#mountedOpen")
+        assert "43 of 43" in page.locator("#mountedCount").inner_text()
+        page.click("#mountedClose")
         assert not errors, errors
-        print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding and supplier reference")
+        print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding, supplier reference, mounted catalog, universal schema, reviewed imports, reference sharing, bookmarks, backup review and restore, interchange and lubrication")
         browser.close()
 finally:
     server.shutdown()
