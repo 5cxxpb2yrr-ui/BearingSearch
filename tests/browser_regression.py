@@ -670,7 +670,10 @@ try:
         picker = page.locator(".spec-files input")
         picker.set_input_files({"name":"bad.pdf","mimeType":"application/pdf","buffer":b"invalid"})
         page.get_by_text("Choose a PDF or an HTML document (.html or .htm).",exact=True).wait_for()
-        fixture = b"%PDF-1.4\n% test data\n%%EOF"
+        pdf_page = ctx.new_page()
+        pdf_page.set_content("<h1>Offline PDF test</h1>")
+        fixture = pdf_page.pdf()
+        pdf_page.close()
         picker.set_input_files({"name":"test.pdf","mimeType":"application/pdf","buffer":fixture})
         page.get_by_text("Download saved PDF",exact=True).wait_for()
         page.click('[data-close-modal="componentSources"]')
@@ -685,6 +688,12 @@ try:
         with page.expect_download() as doc:
             page.get_by_text("Download saved PDF",exact=True).click()
         assert doc.value.path().read_bytes() == fixture
+        page.get_by_role("button",name="View attachment").click()
+        assert page.locator("#attachmentBody iframe").get_attribute("src").startswith("blob:")
+        assert page.locator("#attachmentBody a").get_attribute("href") == page.locator("#attachmentBody iframe").get_attribute("src")
+        page.click('[data-close-modal="attachmentViewer"]')
+        page.wait_for_function("attachmentURL===null")
+        assert page.locator("#componentSources").is_visible()
         page.click('[data-close-modal="componentSources"]')
         # Multi-manufacturer builder: every supported catalog row must round-trip.
         page.select_option("#orderFamily","sensor")
@@ -758,6 +767,22 @@ try:
         page.fill("#universalQuery","E2E-X2F1 2M")
         page.click("#orderSearch")
         page.click("#orderRefs")
+        assert not page.evaluate("navigator.onLine")
+        page.get_by_role("button",name="View attachment").click()
+        viewer=page.frame_locator("#attachmentBody iframe")
+        viewer.locator("h1").wait_for()
+        assert "Omron E2E-X2F1 2M" in viewer.locator("h1").inner_text()
+        assert "PNP" in viewer.locator("table").inner_text()
+        assert page.locator("#attachmentBody iframe").get_attribute("sandbox") == ""
+        assert page.eval_on_selector("#attachmentViewer","d=>d.scrollWidth<=d.clientWidth+1")
+        page.click('[data-close-modal="attachmentViewer"]')
+        page.wait_for_selector("#attachmentBody iframe",state="detached")
+        assert page.locator("#componentSources").is_visible()
+        assert page.evaluate("""()=>{
+          const doc=new DOMParser().parseFromString(offlineSheet('<h1 onclick="x()">Safe</h1><script>bad()</script><img src="https://example.com"><a href="https://example.com">text</a>'),'text/html');
+          return doc.body.textContent==='Safetext'&&!doc.querySelector('script,img,a,[onclick]');
+        }""")
+        print("PASS: offline HTML viewer, PDF blob handoff, isolation and Back navigation")
         page.click(".spec-files summary")
         with page.expect_download() as restored:
             page.get_by_text("Download saved HTML",exact=True).click()
@@ -765,6 +790,7 @@ try:
         page.once("dialog",lambda d:d.accept())
         page.get_by_text("Remove HTML",exact=True).click()
         page.get_by_text("No attachment saved.",exact=True).wait_for()
+        assert not page.get_by_role("button",name="View attachment").is_visible()
         page.get_by_text("Save current spec sheet offline",exact=True).click()
         page.get_by_text("Download saved HTML",exact=True).wait_for()
         print("PASS: Omron HTML export, attachment, offline reload, builder retrieval, removal and direct save")
