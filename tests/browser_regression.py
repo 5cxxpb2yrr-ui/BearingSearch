@@ -28,10 +28,10 @@ try:
                 page.click("#home-"+group)
             assert page.locator("#homeGroup-"+group).is_visible()
             page.click("#"+tool)
-        assert page.locator("#homeView .module-card").count() == 7
+        assert page.locator("#homeView .module-card").count() == 8
         assert page.locator("#homeView #engineeringOpen").count() == 0
         assert page.locator("#homeView #motorOpen").count() == 0
-        for module in ("bearings","motors","gearboxes","drives","sensors","library","workspace"):
+        for module in ("bearings","motors","gearboxes","drives","sensors","pneumatics","library","workspace"):
             page.click("#home-"+module)
             assert page.locator("#homeGroup-"+module).is_visible()
             page.locator("#homeGroup-"+module).get_by_role("button",name="Back",exact=True).click()
@@ -195,8 +195,8 @@ try:
         assert page.evaluate("mountedCatalog.length") == 43
         assert page.evaluate("new Set(mountedCatalog.map(r=>r.id)).size") == 43
         assert page.evaluate("mountedCatalog.find(r=>r.part==='UCP205-100D1').bore") == 25.4
-        assert page.evaluate("Object.keys(MODULES).sort().join(',')") == "bearings,drives,gearboxes,motors,sensors,technical"
-        assert page.evaluate("builtinReferences().length") == 283
+        assert page.evaluate("Object.keys(MODULES).sort().join(',')") == "bearings,drives,gearboxes,motors,pneumatics,sensors,technical"
+        assert page.evaluate("builtinReferences().length") == 341
         assert page.locator("#equipmentOpen").count() == 0
         assert page.evaluate("'equipment' in workspace") is False
         close_home_menu()
@@ -355,7 +355,7 @@ try:
           return [items.length,linked];
         }""")
         print("Reference audit [total, linked]", audit)
-        assert audit[0] > 283
+        assert audit[0] == 346
         page.check("#universalSaved")
         assert "1 references" in page.locator("#universalCount").inner_text()
         page.click("#universalClose")
@@ -495,7 +495,7 @@ try:
         assert "53068520331.html" in page.evaluate("gearService('sew','M4','KA77').sources[1].url")
 
         assert page.evaluate("gearReferences().length") == 9
-        assert page.locator("#homeView .module-card").count() == 7
+        assert page.locator("#homeView .module-card").count() == 8
         assert page.locator("#homeView #gearDecodeOpen").count() == 0
         open_home_tool("gearboxes","gearDecodeOpen")
         page.fill("#gearDecodePart","KA77 DRN100L4")
@@ -686,7 +686,59 @@ try:
             page.get_by_text("Download saved PDF",exact=True).click()
         assert doc.value.path().read_bytes() == fixture
         page.click('[data-close-modal="componentSources"]')
+        # Multi-manufacturer builder: every supported catalog row must round-trip.
+        page.select_option("#orderFamily","sensor")
+        page.select_option("#part-body","M18")
+        page.select_option("#part-output_type","PNP")
+        page.select_option("#part-operation",label="NC · Normally closed")
+        page.select_option("#part-connection","M12 connector")
+        assert page.inner_text("#orderNumber") == "E2E-X5F2-M1"
+        page.click("#orderRefs")
+        assert "Omron E2E-X5F2-M1" in page.inner_text("#componentSourceBody")
+        page.click('[data-close-modal="componentSources"]')
+        page.select_option("#orderFamily","fitting")
+        page.select_option("#part-shape","Elbow")
+        page.select_option("#part-thread","R1/4")
+        page.select_option("#part-tube","8 mm")
+        assert page.inner_text("#orderNumber") == "QSL-1/4-8"
+        assert "153049" in page.inner_text("#orderIntro")
+        page.select_option("#part-thread","R1/2")
+        assert "8 mm" not in page.locator("#part-tube option").all_text_contents()
+        assert page.eval_on_selector("#orderDialog","d=>d.scrollWidth<=d.clientWidth+1")
+        counts=page.evaluate("""()=>{
+          const counts={};
+          for(const r of builtinReferences()){
+            const key=builderFamily(r);
+            if(!key)continue;
+            chooseFamily(key,r);
+            if(orderItem.id!==r.id || $('orderNumber').textContent!==r.designation ||
+               $('orderOEM').href!==new URL(r.sources[0].url).href)throw Error(r.id);
+            counts[key]=(counts[key]||0)+1;
+          }
+          return counts;
+        }""")
+        print("Catalog builder audit", counts)
+        assert counts["mounted"]==43 and counts["motor"]==14 and counts["bearing"]>0
+        assert counts["fitting"]==34 and counts["sensor"]==24
         page.click('[data-close-modal="orderDialog"]')
+        close_home_menu()
+        open_home_tool("pneumatics","browseFittings")
+        assert "34 references" in page.inner_text("#universalCount")
+        page.fill("#universalQuery","153049")
+        page.locator("#universalResults button[aria-label^='View details']").first.click()
+        page.locator("#referenceDetailBody button",has_text="Open in part builder").click()
+        assert page.inner_text("#orderNumber")=="QSL-1/4-8"
+        page.click('[data-close-modal="orderDialog"]')
+        page.click('[data-close-modal="referenceDetailDialog"]')
+        assert page.input_value("#universalQuery")=="153049"
+        page.click("#universalClose")
+        close_home_menu()
+        open_home_tool("sensors","homeSensorAll")
+        page.fill("#universalQuery","E2E-X10E1 2M")
+        page.click("#orderSearch")
+        assert page.inner_text("#orderNumber")=="E2E-X10E1 2M"
+        page.click('[data-close-modal="orderDialog"]')
+        page.click("#universalClose")
         close_home_menu()
         assert not errors, errors
         print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding, supplier reference, mounted catalog, universal schema, reviewed imports, reference sharing, bookmarks, backup review and restore, interchange, lubrication, floating dialog geometry, nested Back navigation, SEW motor catalog and calculations, Hyponic and Mitsubishi family references, compact Home module cards and nested menu navigation, gearbox identification, mounting and lubrication, reduction calculations and gearbox note sharing, universal search and direct decoders")
