@@ -116,6 +116,80 @@ try:
         assert page.locator("#engineeringContext").inner_text() != "Manual entry"
         page.click("#engineeringClose")
         page.click("#reset")
+        # V5 industrial workspace and mounted catalog
+        assert page.evaluate("mountedCatalog.length") == 43
+        assert page.evaluate("new Set(mountedCatalog.map(r=>r.id)).size") == 43
+        assert page.evaluate("mountedCatalog.find(r=>r.part==='UCP205-100D1').bore") == 25.4
+        page.click("#homeTab")
+        page.click("#mountedOpen")
+        page.fill("#mountedQuery","UCP205-100D1")
+        assert "1 of 43" in page.locator("#mountedCount").inner_text()
+        page.fill("#mountedBore","25")
+        assert "0 of 43" in page.locator("#mountedCount").inner_text()
+        page.fill("#mountedBore","25.4")
+        assert "1 of 43" in page.locator("#mountedCount").inner_text()
+        page.locator("#mountedResults button").first.click()
+        assert page.locator("#equipmentDialog").is_visible()
+        assert page.locator("#equipPart").input_value() == "UCP205-100D1"
+        page.fill("#equipAsset","Conveyor A")
+        page.fill("#equipPosition","Drive end")
+        page.fill("#equipQty","2")
+        page.click("#equipSave")
+        assert "Position saved locally" in page.locator("#equipmentStatus").inner_text()
+        assert page.evaluate("workspace.equipment[0].link") == "NTN:UCP205-100D1"
+        page.fill("#equipAsset","Conveyor A")
+        page.fill("#equipPosition","Drive end")
+        page.fill("#equipPart","6205")
+        page.click("#equipSave")
+        assert "already exist" in page.locator("#equipmentStatus").inner_text()
+        page.locator("#equipmentList button",has_text="Edit").first.click()
+        page.fill("#equipQty","3")
+        page.click("#equipSave")
+        assert page.evaluate("workspace.equipment[0].qty") == 3
+        page.click("#equipmentClose")
+        page.click("#backupOpen")
+        assert page.locator("#backupApply").is_disabled()
+        with page.expect_download() as download:
+            page.click("#backupExport")
+        assert download.value.suggested_filename.endswith(".json")
+        page.locator("#backupFile").set_input_files({"name":"invalid.json","mimeType":"application/json","buffer":b'{"format":"wrong"}'})
+        page.wait_for_function("document.querySelector('#backupReview').textContent.includes('rejected')")
+        assert page.locator("#backupApply").is_disabled()
+        assert page.evaluate("workspace.equipment.length") == 1
+        backup = page.evaluate("backupPayload()")
+        backup["workspace"]["equipment"][0]["qty"] = 7
+        import json
+        page.locator("#backupFile").set_input_files({"name":"valid.json","mimeType":"application/json","buffer":json.dumps(backup).encode()})
+        page.wait_for_function("!document.querySelector('#backupConfirm').disabled")
+        assert page.evaluate("workspace.equipment[0].qty") == 3
+        assert page.locator("#backupApply").is_disabled()
+        page.check("#backupConfirm")
+        page.click("#backupApply")
+        assert "restored" in page.locator("#backupStatus").inner_text()
+        assert page.evaluate("workspace.equipment[0].qty") == 7
+        page.click("#backupClose")
+        page.click("#interchangeOpen")
+        page.select_option("#interchangeRef","1")
+        page.select_option("#interchangeCandidate","2")
+        page.fill("#reqC","100")
+        page.click("#interchangeRun")
+        assert "manual engineering review" in page.locator("#interchangeResult").inner_text()
+        assert "Dimensions — different" in page.locator("#interchangeResult").inner_text()
+        page.click("#interchangeClose")
+        page.click("#engineeringOpen")
+        page.select_option("#engineeringMode","grease")
+        page.fill("#greaseD","52")
+        page.fill("#greaseB","15")
+        page.click("#engineeringCalculate")
+        assert "Confirm side" in page.locator("#engineeringResult").inner_text()
+        page.check("#greaseConfirm")
+        page.click("#engineeringCalculate")
+        assert "3.9 g" in page.locator("#engineeringResult").inner_text()
+        page.click("#engineeringClose")
+        page.click("#referenceOpen")
+        page.select_option("#referenceMode","damage")
+        assert page.locator("#damageCards svg").count() == 6
+        page.click("#referenceClose")
         page.wait_for_function("navigator.serviceWorker.controller !== null")
         ctx.set_offline(True)
         page.reload()
@@ -128,8 +202,15 @@ try:
         page.click("#engineeringOpen")
         assert page.evaluate("lifeEstimate(20,10,1000,3).rev") == 8000000
         page.click("#engineeringClose")
+        page.click("#homeTab")
+        page.click("#equipmentOpen")
+        assert "Spares: 7" in page.locator("#equipmentList").inner_text()
+        page.click("#equipmentClose")
+        page.click("#mountedOpen")
+        assert "43 of 43" in page.locator("#mountedCount").inner_text()
+        page.click("#mountedClose")
         assert not errors, errors
-        print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding and supplier reference")
+        print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding, supplier reference, mounted catalog, equipment inventory, backup review and restore, interchange and lubrication")
         browser.close()
 finally:
     server.shutdown()
