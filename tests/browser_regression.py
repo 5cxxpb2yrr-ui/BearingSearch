@@ -338,6 +338,24 @@ try:
         page.select_option("#universalModule","motors")
         page.fill("#universalQuery","QA-MOTOR")
         assert "Restored reference summary" in page.locator("#universalResults").inner_text()
+        # Check source isolation across all built-ins and restored imports without a network request.
+        audit = page.evaluate("""() => {
+          const root=document.createElement('div');
+          const items=[...builtinReferences(),...workspace.references];
+          let linked=0;
+          for (const item of items) {
+            renderComponentSources(root,item);
+            const links=[...root.querySelectorAll('a')].map(a=>a.getAttribute('href'));
+            if (JSON.stringify(links)!==JSON.stringify(item.sources.map(s=>s.url)) ||
+                root.querySelector('h3').textContent!==item.title ||
+                root.querySelectorAll('.spec-line').length!==item.specs.length ||
+                root.querySelector('iframe')) throw Error(item.id);
+            if (links.length) linked++;
+          }
+          return [items.length,linked];
+        }""")
+        print("Reference audit [total, linked]", audit)
+        assert audit[0] > 283
         page.check("#universalSaved")
         assert "1 references" in page.locator("#universalCount").inner_text()
         page.click("#universalClose")
@@ -350,6 +368,12 @@ try:
         page.locator("#mountedResults button[aria-label^='View details']").first.click()
         assert page.locator("#referenceDetailDialog").is_visible()
         assert page.locator("#referenceDetailBody .spec-line").count() > 5
+        page.click("#referenceDetailBody .component-references")
+        assert page.locator("#componentSourceBody h3").inner_text() == page.locator("#referenceDetailBody h3").first.inner_text()
+        page.click("#componentSourceBody summary")
+        assert page.locator("#componentSourceBody .spec-line").first.is_visible()
+        assert "NTN family catalog" in page.locator("#componentSourceBody").inner_text()
+        page.click('[data-close-modal="componentSources"]')
         page.click('[data-close-modal="referenceDetailDialog"]')
         assert page.locator("#mountedDialog").is_visible()
         page.click("#mountedClose")
@@ -389,7 +413,7 @@ try:
         preview.click()
         assert "Offline" in page.locator("#componentSourceBody").inner_text()
         assert page.locator("#componentSources iframe").count() == 0
-        preview.click()
+        assert preview.inner_text() == "Retry preview"
         ctx.set_offline(False)
         page.wait_for_function("navigator.onLine")
         page.route("https://**/*", lambda route: route.fulfill(content_type="text/html", body="<p>Fixture</p>"))
