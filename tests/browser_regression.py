@@ -57,7 +57,65 @@ try:
         assert page.locator("#query").input_value() == "6205"
         page.click("#searchTab")
         page.click("#reset")
-        assert "185 of 185" in page.locator("#count").inner_text()
+        assert "197 of 197" in page.locator("#count").inner_text()
+        # V4.9 engineering and reference tools
+        assert page.evaluate("data.length") == 197
+        assert page.evaluate("data.filter(r=>r.verified).length") == 31
+        assert page.evaluate("new Set(data.map(r=>r.key)).size") == 197
+        assert page.evaluate("data.find(r=>r.mfg==='NTN'&&r.part==='6207').C") == 28.4
+        assert page.evaluate("data.find(r=>r.mfg==='SNR'&&r.part==='6308').speedBasis") == "Mechanical limiting speed"
+        page.click("#homeTab")
+        page.click("#engineeringOpen")
+        page.fill("#lifeC","20")
+        page.fill("#lifeP","10")
+        page.fill("#lifeRpm","1000")
+        page.click("#engineeringCalculate")
+        assert "8 million revolutions" in page.locator("#engineeringResult").inner_text()
+        assert abs(page.evaluate("lifeEstimate(20,10,1000,3).h") - 133.3333333) < 0.0001
+        assert abs(page.evaluate("lifeEstimate(20,10,1000,10/3).rev") - (2**(10/3))*1e6) < 0.01
+        page.fill("#lifeP","0")
+        page.click("#engineeringCalculate")
+        assert "positive finite" in page.locator("#engineeringResult").inner_text()
+        page.select_option("#engineeringMode","fit")
+        for field,value in (("fitHoleMin","25"),("fitHoleMax","25.02"),("fitShaftMin","25.005"),("fitShaftMax","25.015")):
+            page.fill("#"+field,value)
+        page.click("#engineeringCalculate")
+        assert "Transition" in page.locator("#engineeringResult").inner_text()
+        assert abs(page.evaluate("fitEstimate(25,25.02,25.005,25.015).min") + 15) < 0.0001
+        assert abs(page.evaluate("fitEstimate(25,25.02,25.005,25.015).max") - 15) < 0.0001
+        page.select_option("#engineeringMode","thermal")
+        page.fill("#thermalD","50")
+        page.fill("#thermalAlpha","12")
+        page.fill("#thermalDelta","80")
+        page.click("#engineeringCalculate")
+        assert "48 µm" in page.locator("#engineeringResult").inner_text()
+        assert abs(page.evaluate("thermalEstimate(50,12,-80).delta") + 0.048) < 0.0001
+        page.click("#engineeringClose")
+        page.click("#referenceOpen")
+        page.select_option("#suffixMake","SKF")
+        page.fill("#suffixPart","6205-2RSH/C3")
+        page.click("#suffixDecode")
+        assert "Contact seals on both sides" in page.locator("#suffixResult").inner_text()
+        assert "greater than Normal" in page.locator("#suffixResult").inner_text()
+        page.select_option("#suffixMake","NTN")
+        page.fill("#suffixPart","6205LLBXQ")
+        page.click("#suffixDecode")
+        assert "Non-contact seals" in page.locator("#suffixResult").inner_text()
+        assert "Unresolved: XQ" in page.locator("#suffixResult").inner_text()
+        page.select_option("#referenceMode","damage")
+        assert page.locator("#damageCards details").count() == 6
+        page.select_option("#referenceMode","supplier")
+        assert page.locator("#refSupplier a").count() == 3
+        assert page.locator("#supplierCopy").is_disabled()
+        page.click("#referenceClose")
+        page.fill("#homeQuery","6308")
+        page.locator("#homeForm button").click()
+        page.locator("#cards button[data-picture]").first.click()
+        page.click("#detailEngineering")
+        assert page.locator("#engineeringDialog").is_visible()
+        assert page.locator("#engineeringContext").inner_text() != "Manual entry"
+        page.click("#engineeringClose")
+        page.click("#reset")
         page.wait_for_function("navigator.serviceWorker.controller !== null")
         ctx.set_offline(True)
         page.reload()
@@ -65,9 +123,13 @@ try:
         page.click("#savedTab")
         assert page.locator("#savedList .library-row").count() == 1
         page.click("#searchTab")
-        assert "185 of 185" in page.locator("#count").inner_text()
+        assert "197 of 197" in page.locator("#count").inner_text()
+        page.click("#homeTab")
+        page.click("#engineeringOpen")
+        assert page.evaluate("lifeEstimate(20,10,1000,3).rev") == 8000000
+        page.click("#engineeringClose")
         assert not errors, errors
-        print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage and offline reload")
+        print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding and supplier reference")
         browser.close()
 finally:
     server.shutdown()
