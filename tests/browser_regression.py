@@ -17,6 +17,30 @@ try:
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(url)
         page.wait_for_selector("#homeView")
+        def close_home_menu():
+            for d in page.locator("dialog.home-group[open]").all():
+                d.get_by_role("button",name="Back",exact=True).click()
+        def open_home_tool(group,tool):
+            if not page.locator("#homeGroup-"+group).is_visible():
+                close_home_menu()
+                if not page.locator("#homeView").is_visible():
+                    page.click("#homeTab")
+                page.click("#home-"+group)
+            assert page.locator("#homeGroup-"+group).is_visible()
+            page.click("#"+tool)
+        assert page.locator("#homeView .module-card").count() == 7
+        assert page.locator("#homeView #engineeringOpen").count() == 0
+        assert page.locator("#homeView #motorOpen").count() == 0
+        for module in ("bearings","motors","gearboxes","drives","sensors","library","workspace"):
+            page.click("#home-"+module)
+            assert page.locator("#homeGroup-"+module).is_visible()
+            page.locator("#homeGroup-"+module).get_by_role("button",name="Back",exact=True).click()
+            assert not page.locator("dialog.home-group[open]").count()
+        open_home_tool("sensors","homeSensorAll")
+        assert page.locator("#universalModule").input_value() == "sensors"
+        page.click("#universalClose")
+        assert page.locator("#homeGroup-sensors").is_visible()
+        close_home_menu()
         assert page.locator(".tabs button").count() == 5
         for width in (320,390,430,1280):
             page.set_viewport_size({"width":width,"height":844})
@@ -24,6 +48,7 @@ try:
             assert all(b and b["x"] >= 0 and b["x"] + b["width"] <= width + 1 and b["height"] >= 44 for b in boxes), boxes
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.set_viewport_size({"width":390,"height":844})
+        close_home_menu()
         page.fill("#homeQuery","6205")
         page.locator("#homeForm button").click()
         assert page.locator("#searchView").is_visible()
@@ -73,14 +98,16 @@ try:
         page.locator("#snapshotList button").first.click()
         assert not page.locator("#savedGroupDialog").is_visible()
         assert page.locator("#compareView").is_visible()
+        close_home_menu()
         page.click("#homeTab")
-        page.click("#scanOpen")
+        open_home_tool("bearings","scanOpen")
         page.locator("#photoInput").set_input_files({"name":"sample.svg","mimeType":"image/svg+xml","buffer":b'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><text x="10" y="40">6205</text></svg>'})
         page.wait_for_selector("#photoPreview")
         page.fill("#markingText","6205")
         assert page.locator("#scanCandidates button").count() > 0
         page.locator("#scanForm button[type=submit]").click()
         assert page.locator("#query").input_value() == "6205"
+        close_home_menu()
         page.click("#searchTab")
         page.click("#reset")
         assert "197 of 197" in page.locator("#count").inner_text()
@@ -90,8 +117,9 @@ try:
         assert page.evaluate("new Set(data.map(r=>r.key)).size") == 197
         assert page.evaluate("data.find(r=>r.mfg==='NTN'&&r.part==='6207').C") == 28.4
         assert page.evaluate("data.find(r=>r.mfg==='SNR'&&r.part==='6308').speedBasis") == "Mechanical limiting speed"
+        close_home_menu()
         page.click("#homeTab")
-        page.click("#engineeringOpen")
+        open_home_tool("bearings","engineeringOpen")
         page.fill("#lifeC","20")
         page.fill("#lifeP","10")
         page.fill("#lifeRpm","1000")
@@ -117,7 +145,7 @@ try:
         assert "48 µm" in page.locator("#engineeringResult").inner_text()
         assert abs(page.evaluate("thermalEstimate(50,12,-80).delta") + 0.048) < 0.0001
         page.click("#engineeringClose")
-        page.click("#referenceOpen")
+        open_home_tool("bearings","referenceOpen")
         page.select_option("#suffixMake","SKF")
         page.fill("#suffixPart","6205-2RSH/C3")
         page.click("#suffixDecode")
@@ -134,6 +162,7 @@ try:
         assert page.locator("#refSupplier a").count() == 3
         assert page.locator("#supplierCopy").is_disabled()
         page.click("#referenceClose")
+        close_home_menu()
         page.fill("#homeQuery","6308")
         page.locator("#homeForm button").click()
         page.locator("#cards button[data-picture]").first.click()
@@ -167,8 +196,9 @@ try:
         assert page.evaluate("builtinReferences().length") == 274
         assert page.locator("#equipmentOpen").count() == 0
         assert page.evaluate("'equipment' in workspace") is False
+        close_home_menu()
         page.click("#homeTab")
-        page.click("#mountedOpen")
+        open_home_tool("bearings","mountedOpen")
         page.fill("#mountedQuery","UCP205-100D1")
         assert "1 of 43" in page.locator("#mountedCount").inner_text()
         page.fill("#mountedBore","25")
@@ -190,10 +220,10 @@ try:
         page.locator("#mountedResults button",has_text="Save").first.click()
         assert page.evaluate("workspace.bookmarks.length") == 1
         page.click("#mountedClose")
-        page.click("#technicalOpen")
+        open_home_tool("library","technicalOpen")
         assert "20 references" in page.locator("#universalCount").inner_text()
         page.click("#universalClose")
-        page.click("#importOpen")
+        open_home_tool("library","importOpen")
         page.click("#importExample")
         page.click("#importReview")
         assert "rejected" in page.locator("#importResult").inner_text()
@@ -225,7 +255,7 @@ try:
         assert "Duplicate" in page.locator("#importResult").inner_text()
         assert page.evaluate("data.length") == 197
         page.click("#importClose")
-        page.click("#universalOpen")
+        open_home_tool("library","universalOpen")
         page.select_option("#universalModule","motors")
         page.fill("#universalQuery","QA-MOTOR")
         assert "1 references" in page.locator("#universalCount").inner_text()
@@ -236,7 +266,7 @@ try:
         page.locator("#universalResults button",has_text="Save").first.click()
         assert page.evaluate("workspace.bookmarks.length") == 2
         page.click("#universalClose")
-        page.click("#backupOpen")
+        open_home_tool("workspace","backupOpen")
         assert page.locator("#backupApply").is_disabled()
         with page.expect_download() as download:
             page.click("#backupExport")
@@ -256,7 +286,7 @@ try:
         assert "restored" in page.locator("#backupStatus").inner_text()
         assert page.evaluate("workspace.references[0].summary") == "Restored reference summary"
         page.click("#backupClose")
-        page.click("#interchangeOpen")
+        open_home_tool("bearings","interchangeOpen")
         page.select_option("#interchangeRef","1")
         page.select_option("#interchangeCandidate","2")
         page.fill("#reqC","100")
@@ -267,7 +297,7 @@ try:
         assert "Manual engineering review" in page.locator("#sharePreview").input_value()
         page.click("#shareClose")
         page.click("#interchangeClose")
-        page.click("#engineeringOpen")
+        open_home_tool("bearings","engineeringOpen")
         page.select_option("#engineeringMode","grease")
         page.fill("#greaseD","52")
         page.fill("#greaseB","15")
@@ -280,7 +310,7 @@ try:
         assert "3.9 g" in page.locator("#sharePreview").input_value()
         page.click("#shareClose")
         page.click("#engineeringClose")
-        page.click("#referenceOpen")
+        open_home_tool("bearings","referenceOpen")
         page.select_option("#referenceMode","damage")
         assert page.locator("#damageCards svg").count() == 6
         page.click("#referenceClose")
@@ -290,21 +320,24 @@ try:
         page.wait_for_selector("#homeView")
         page.click("#savedTab")
         assert page.locator("#savedList .library-row").count() == 1
+        close_home_menu()
         page.click("#searchTab")
         assert "197 of 197" in page.locator("#count").inner_text()
+        close_home_menu()
         page.click("#homeTab")
-        page.click("#engineeringOpen")
+        open_home_tool("bearings","engineeringOpen")
         assert page.evaluate("lifeEstimate(20,10,1000,3).rev") == 8000000
         page.click("#engineeringClose")
+        close_home_menu()
         page.click("#homeTab")
-        page.click("#universalOpen")
+        open_home_tool("library","universalOpen")
         page.select_option("#universalModule","motors")
         page.fill("#universalQuery","QA-MOTOR")
         assert "Restored reference summary" in page.locator("#universalResults").inner_text()
         page.check("#universalSaved")
         assert "1 references" in page.locator("#universalCount").inner_text()
         page.click("#universalClose")
-        page.click("#mountedOpen")
+        open_home_tool("bearings","mountedOpen")
         assert "43 of 43" in page.locator("#mountedCount").inner_text()
         assert page.locator("#mountedResults .compact-ref").count() == 8
         first = page.locator("#mountedResults .compact-ref").first.inner_text()
@@ -316,7 +349,9 @@ try:
         page.click('[data-close-modal="referenceDetailDialog"]')
         assert page.locator("#mountedDialog").is_visible()
         page.click("#mountedClose")
+        close_home_menu()
         page.click("#homeTab")
+        close_home_menu()
         page.fill("#homeQuery","6205")
         page.locator("#homeForm button").click()
         page.click("#xrefToggle")
@@ -331,8 +366,9 @@ try:
         assert page.evaluate("motorCatalog.length") == 14
         assert page.evaluate("priorityReferences().length") == 14
         assert page.evaluate("new Set(builtinReferences().map(r=>r.id)).size === builtinReferences().length")
+        close_home_menu()
         page.click("#homeTab")
-        page.click("#motorOpen")
+        open_home_tool("motors","motorOpen")
         assert "14 of 14" in page.locator("#motorCount").inner_text()
         assert page.locator("#motorResults .compact-ref").count() == 8
         page.fill("#motorQuery","DRN80M4")
@@ -372,7 +408,7 @@ try:
         page.click("#shareClose")
         page.click('[data-close-modal="motorNameplateDialog"]')
         page.click('[data-close-modal="motorDialog"]')
-        page.click("#gearboxOpen")
+        open_home_tool("gearboxes","gearboxOpen")
         assert page.locator("#universalModule").input_value() == "gearboxes"
         page.fill("#universalQuery","Hyponic")
         assert "2 references" in page.locator("#universalCount").inner_text()
@@ -380,15 +416,16 @@ try:
         assert "5:1–1440:1" in page.locator("#referenceDetailBody").inner_text()
         page.click('[data-close-modal="referenceDetailDialog"]')
         page.click("#universalClose")
-        page.click("#driveOpen")
+        open_home_tool("drives","driveOpen")
         page.fill("#universalQuery","FR-E840")
         assert "1 references" in page.locator("#universalCount").inner_text()
         page.locator("#universalResults button[aria-label^='View details']").first.click()
         assert "400 V" in page.locator("#referenceDetailBody").inner_text()
         page.click('[data-close-modal="referenceDetailDialog"]')
         page.click("#universalClose")
+        close_home_menu()
         assert not errors, errors
-        print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding, supplier reference, mounted catalog, universal schema, reviewed imports, reference sharing, bookmarks, backup review and restore, interchange, lubrication, floating dialog geometry, nested Back navigation, SEW motor catalog and calculations, Hyponic and Mitsubishi family references")
+        print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding, supplier reference, mounted catalog, universal schema, reviewed imports, reference sharing, bookmarks, backup review and restore, interchange, lubrication, floating dialog geometry, nested Back navigation, SEW motor catalog and calculations, Hyponic and Mitsubishi family references, compact Home module cards and nested menu navigation")
         browser.close()
 finally:
     server.shutdown()
