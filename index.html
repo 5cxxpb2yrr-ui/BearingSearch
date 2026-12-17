@@ -305,12 +305,13 @@ const priorShow=show;show=function(v){returnFromXref=null;for(const id of ['xref
 
 let returnFromXref=null;
 $('xrefDialog').addEventListener('close',()=>{const restore=returnFromXref;returnFromXref=null;if(restore&&!$('pictureDialog').open){openBearingPicture(restore.key);$('pictureDialog').scrollTop=restore.scroll;}});
-const modalOrigins=new WeakMap();
+const modalOrigins=new WeakMap();let clickedModalOrigin=null;
+document.addEventListener('click',e=>{const target=e.target.closest?.('button,a,input,select,summary');if(!target)return;clickedModalOrigin=target;queueMicrotask(()=>{if(clickedModalOrigin===target)clickedModalOrigin=null;});},true);
 for(const dialog of document.querySelectorAll('dialog.bearing-dialog')){
   const header=dialog.querySelector(':scope > .row:first-child'),back=header?.querySelector('button');
   if(back){back.classList.add('modal-back');back.textContent='‹ Back';back.setAttribute('aria-label','Back');}
   const nativeOpen=dialog.showModal.bind(dialog);
-  dialog.showModal=function(){if(dialog.open)return;const origin=document.activeElement,parent=origin?.closest?.('dialog[open]')||null;modalOrigins.set(dialog,{origin,parent,view,scrollX:window.scrollX,scrollY:window.scrollY,parentScroll:parent?.scrollTop||0,label:origin?.getAttribute?.('aria-label')||'',id:origin?.id||''});nativeOpen();dialog.scrollTop=0;};
+  dialog.showModal=function(){if(dialog.open)return;const origin=clickedModalOrigin||document.activeElement,parent=origin?.closest?.('dialog[open]')||null;modalOrigins.set(dialog,{origin,parent,view,scrollX:window.scrollX,scrollY:window.scrollY,parentScroll:parent?.scrollTop||0,label:origin?.getAttribute?.('aria-label')||'',id:origin?.id||''});nativeOpen();dialog.scrollTop=0;};
   dialog.addEventListener('close',()=>{const state=modalOrigins.get(dialog);modalOrigins.delete(dialog);if(!state)return;requestAnimationFrame(()=>{if(dialog.open||view!==state.view)return;const active=[...document.querySelectorAll('dialog[open]')].at(-1);if(state.parent?.open){state.parent.scrollTop=state.parentScroll;let target=state.origin?.isConnected?state.origin:null;if(!target&&state.id)target=document.getElementById(state.id);if(!target&&state.label)target=[...state.parent.querySelectorAll('button')].find(b=>b.getAttribute('aria-label')===state.label);target?.focus?.({preventScroll:true});}else if(!active){window.scrollTo(state.scrollX,state.scrollY);const target=state.origin?.isConnected?state.origin:state.id?document.getElementById(state.id):null;target?.focus?.({preventScroll:true});}});});
 }
 
