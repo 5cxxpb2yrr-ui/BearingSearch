@@ -425,6 +425,26 @@ try:
         page.click("#universalClose")
         close_home_menu()
         # V5.2 gearbox identification and service references
+        # Audit supported design patterns against SEW edition 02/2026.
+        patterns = {
+            "R": ["RX77","RXF77","R77","R77F","RF77","RZ77","RM77"],
+            "F": ["F77","FA77B","FH77B","FV77B","FF77","FAF77","FHF77","FVF77","FA77","FH77","FT77","FV77","FZ77","FAZ77","FHZ77","FVZ77","FM77","FAM77"],
+            "K": ["K77","KA77B","KAF77B","KF77B","KH77B","KHF77B","KV77B","KF77","KAF77","KHF77","KVF77","KA77","KH77","KT77","KV77","KZ77","KAZ77","KHZ77","KVZ77","KM77","KAM77"],
+            "S": ["S77","SF77","SAF77","SHF77","SA77","SH77","ST77","SAZ77","SHZ77"],
+            "W": ["W77","WF77","WAF77","WA77","WHF77","WH77","WT77"],
+        }
+        for codes in patterns.values():
+            for code in codes:
+                result = dict(page.evaluate("(code)=>decodeGear('sew',code).entries",code))
+                assert result["Recognized design pattern"] == code, (code,result)
+        for code in ("KA771234","KA77-99","KA77X","KA77B2"):
+            result = dict(page.evaluate("(code)=>decodeGear('sew',code).entries",code))
+            assert "Recognized design pattern" not in result, (code,result)
+        assert "Fortress" in dict(page.evaluate("decodeGear('sumitomo','RN123').entries"))["Family candidates"]
+        assert "HEDCON" in dict(page.evaluate("decodeGear('sumitomo','C123').entries"))["Family candidates"]
+        assert "PARAMAX" in dict(page.evaluate("decodeGear('sumitomo','P123').entries"))["Family candidates"]
+        assert "53068520331.html" in page.evaluate("gearService('sew','M4','KA77').sources[1].url")
+
         assert page.evaluate("gearReferences().length") == 9
         assert page.locator("#homeView .module-card").count() == 7
         assert page.locator("#homeView #gearDecodeOpen").count() == 0
