@@ -195,14 +195,31 @@ function referenceButton(root,item){
 }
 function openComponentSources(item){
   const root=$('componentSourceBody');
+  renderComponentSources(root,item);
+  $('componentSources').showModal();
+}
+function renderComponentSources(root,item){
   root.replaceChildren();
   addText(root,'h3',item.title);
   if(item.summary)addText(root,'p',item.summary);
   addText(root,'p',[item.provenance,item.checked&&'Checked '+item.checked].filter(Boolean).join(' · ')).className='muted';
+  if(item.specs?.length){
+    const section=addText(root,'details','');
+    addText(section,'summary','Local specifications');
+    const list=addText(section,'div','');
+    list.className='modal-specs';
+    for(const field of item.specs){
+      const line=addText(list,'div','');
+      line.className='spec-line';
+      addText(line,'span',field.label);
+      addText(line,'strong',valueText(field));
+    }
+  }
   if(item.caution)addText(root,'p',item.caution);
   const sources=item.sources.filter(src=>safeURL(src.url));
   if(!sources.length){
-    addText(root,'p',item.localSource||'No online reference recorded for this component.');
+    if(item.localSource)addText(root,'p',item.localSource);
+    addText(root,'p','No online reference recorded for this component.');
   }
   for(const src of sources){
     const card=addText(root,'article','');
@@ -215,7 +232,12 @@ function openComponentSources(item){
       preview.setAttribute('aria-expanded',String(!open));
       preview.textContent=open?'Preview':'Hide preview';
       if(open)return;
-      if(!navigator.onLine){addText(panel,'p','Offline. Reconnect to load this source.');return;}
+      if(!navigator.onLine){
+        preview.setAttribute('aria-expanded','false');
+        preview.textContent='Retry preview';
+        addText(panel,'p','Offline. Reconnect to load this source.').setAttribute('role','status');
+        return;
+      }
       addText(panel,'p','If the publisher blocks previews, use Open original.').className='muted';
       const frame=document.createElement('iframe');
       frame.title=src.title||host;
@@ -231,7 +253,6 @@ function openComponentSources(item){
     link.rel='noopener noreferrer';
     const panel=addText(card,'div','');
   }
-  $('componentSources').showModal();
 }
 $('componentSources').addEventListener('close',()=>$('componentSourceBody').replaceChildren());
 function specDetails(r){const root=$('fullSpecs');root.replaceChildren();const entries=[['Designation',r.part],['Manufacturer',r.mfg||'Generic / unspecified'],['Architecture',r.type],['Bore (mm)',r.d],['Outside diameter (mm)',r.D],['Width / T (mm)',r.B],['Dynamic rating (kN)',r.C],['Static rating (kN)',r.C0],['Speed (rpm)',r.speed],['Speed basis',r.speedBasis],['Closure',r.closure],['Internal clearance',r.clearance],['Cage',r.cage],['Operating temperature',r.temperature],['Catalog status',r.verified?'Manufacturer-sourced':r.dimensionSource?'Dimensions referenced':'Legacy / unverified'],['Checked',r.checked],['Source',r.source.join(', ')]];for(const [label,val] of entries){const row=document.createElement('div');row.className='spec-line';addText(row,'span',label);addText(row,'strong',val==null||val===''?'Unknown':String(val));root.append(row);}updateFavorite(r.key);}
@@ -314,7 +335,7 @@ const priorityFamilies=[["sew-rfk","gearboxes","SEW-EURODRIVE","R / F / K gear u
 function priorityReferences(){return priorityFamilies.map(([id,module,manufacturer,title,summary,specs,url])=>({id:'family:'+id,module,kind:'document',title,manufacturer,designation:title,summary,provenance:'manufacturer family reference',checked:'2026-12-16',specs:specs.map(x=>fieldSpec(...x)),sources:[sourceLink('Manufacturer product documentation',url)],caution:'Family-level information, not an exact model rating. Verify complete model, configuration, revision and manufacturer manual. Internet required for linked documents.'}));}
 const gearDocs=[["sew-design-r","SEW-EURODRIVE","SEW R series design codes","Inline helical gear unit variants and mounting designs","https://download.sew-eurodrive.com/download/html/33346739/en-EN/8912558731.html"],["sew-design-f","SEW-EURODRIVE","SEW F series design codes","Parallel-shaft variants, output connections and flange options","https://download.sew-eurodrive.com/download/html/33346739/en-EN/13456163211.html"],["sew-design-k","SEW-EURODRIVE","SEW K series design codes","Helical-bevel variants and shaft configurations","https://download.sew-eurodrive.com/download/html/33346739/en-EN/15085959819.html"],["sew-design-s","SEW-EURODRIVE","SEW S series design codes","Helical-worm variants and mounting options","https://download.sew-eurodrive.com/download/html/33346739/en-EN/8912597899.html"],["sew-design-w","SEW-EURODRIVE","SEW SPIROPLAN W series design codes","Right-angle gear unit variants and output configurations","https://download.sew-eurodrive.com/download/html/33346739/en-EN/8912571787.html"],["sew-mount","SEW-EURODRIVE","SEW mounting position reference","Model-specific mounting diagrams and plug location guidance","https://download.sew-eurodrive.com/download/html/33346739/en-EN/3869225498738692256523.html"],["hyponic-om","Sumitomo","Hyponic operation and maintenance manual","Manufacturer service documentation for exact configuration","https://us.sumitomodrive.com/en-us/document/hyponic-operation-and-maintenance-manual"],["cyclo-om","Sumitomo","Cyclo 6000 operation and maintenance manual","Mounting and lubrication instructions for reducers and gearmotors","https://us.sumitomodrive.com/en-us/document/cyclo-6000-manual-speed-reducers-gearmotors-and-brakemotors"],["sumitomo-parts","Sumitomo","Sumitomo parts documentation","Construction drawings and parts lists","https://us.sumitomodrive.com/en-us/parts-list"]];
 function gearReferences(){return gearDocs.map(([id,manufacturer,title,summary,url])=>({id:'gear-doc:'+id,module:'gearboxes',kind:'document',title,manufacturer,designation:title,summary,provenance:'manufacturer reference link',checked:'2026-12-17',specs:[],sources:[sourceLink(title,url)],caution:'External document; verify exact equipment model and applicable revision.'}));}
-function builtinReferences(){return [...data.map(looseReference),...mountedCatalog.map(mountedReference),...motorCatalog.map(motorReference),...priorityReferences(),...gearReferences(),...docRows.map(([id,title,manufacturer,module,summary,url])=>({id:'doc:'+id,module,kind:'document',title,manufacturer,designation:id,summary,provenance:'manufacturer reference link',checked:null,specs:[],sources:[sourceLink(title,url)],caution:'External link requires internet. Full document is not embedded; verify current revision.'}))];}
+function builtinReferences(){return [...data.map(looseReference),...mountedCatalog.map(mountedReference),...motorCatalog.map(motorReference),...priorityReferences(),...gearReferences(),...docRows.map(([id,title,manufacturer,module,summary,url])=>({id:'doc:'+id,module,kind:'document',title,manufacturer,designation:id,summary,provenance:'manufacturer reference link',checked:null,specs:[],sources:[sourceLink(title,url)],caution:'External link requires internet. Verify the current revision before use.'}))];}
 function derivedReference(title,module,entries,caution,sources=[]){return {id:'derived:'+Date.now(),module,kind:'calculation',title,manufacturer:'',designation:'',summary:'User-generated screening result',provenance:'calculated, not certified',checked:null,specs:entries.map(([label,value],i)=>fieldSpec('result_'+i,label,value)),sources,caution};}
 function normalizeImported(r){const str=(x,max,required=false)=>{if(typeof x!=='string'||x.length>max||(required&&!x.trim()))throw Error('Invalid reference text field.');return x.trim();};if(!r||!Object.prototype.hasOwnProperty.call(MODULES,r.module)||!['component','document'].includes(r.kind))throw Error('Unsupported module or reference kind.');const allowed=['id','module','kind','title','manufacturer','designation','summary','provenance','checked','specs','sources','caution'];if(Object.keys(r).some(k=>!allowed.includes(k)))throw Error('Unsupported reference field.');const manufacturer=str(r.manufacturer??'',100,r.kind==='component'),designation=str(r.designation??'',120,r.kind==='component'),title=str(r.title,180,true);if(!Array.isArray(r.specs)||r.specs.length>40||!Array.isArray(r.sources)||!r.sources.length||r.sources.length>5)throw Error('Provide a specification array and 1–5 source links.');const specs=r.specs.map(v=>{if(!v||Object.keys(v).some(k=>!['key','label','value','unit'].includes(k))||!['string','number'].includes(typeof v.value)&&v.value!==null||typeof v.value==='number'&&!Number.isFinite(v.value)||typeof v.value==='string'&&v.value.length>400)throw Error('Invalid typed specification value.');const key=str(v.key,80,true);if(!/^[a-z][a-z0-9_]*$/.test(key))throw Error('Specification keys must use lowercase letters, numbers and underscores.');return {key,label:str(v.label,100,true),value:v.value,unit:str(v.unit??'',40)};});if(new Set(specs.map(x=>x.key)).size!==specs.length)throw Error('Duplicate specification key.');const sources=r.sources.map(v=>{if(!v||!safeURL(v.url)||v.url.length>1500)throw Error('A source must be an HTTPS URL.');return {title:str(v.title,180,true),url:v.url};});const v={module:r.module,kind:r.kind,title,manufacturer,designation,summary:str(r.summary??'',1000),provenance:'user-imported / unverified',checked:null,specs,sources,caution:str(r.caution??'',1000)};v.id='import:'+JSON.stringify(r.kind==='document'?[v.module,v.kind,title.toLowerCase(),sources[0].url]:[v.module,v.kind,manufacturer.toLowerCase(),designation.toLowerCase()]);if(v.id.length>300)throw Error('Reference identity too long.');return v;}
 function collisionKey(r){return r.kind==='document'?'document|'+r.module+'|'+r.sources[0]?.url:stableIdentity(r);}
