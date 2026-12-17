@@ -29,8 +29,23 @@ try:
         assert page.locator("#searchView").is_visible()
         assert page.locator("#cards article").count() > 1
         page.locator("#cards button[data-picture]").first.click()
+        # Floating dialog geometry and persistent Back, including narrow phones.
+        for width in (320,390,430,1280):
+            page.set_viewport_size({"width":width,"height":844})
+            box = page.locator("#pictureDialog").bounding_box()
+            assert box and box["x"] >= 8 and box["x"]+box["width"] <= width-8, box
+            assert box["y"] >= 12 and box["y"]+box["height"] <= 832, box
+            assert abs(box["y"] + box["height"]/2 - 422) < 4, box
+            assert box["height"] <= 844*.85, box
+        page.set_viewport_size({"width":390,"height":844})
+        assert page.locator("#closePicture").inner_text() == "‹ Back"
         page.click("#openBearingSpecs")
         assert page.locator("#bearingSpecsDialog").is_visible()
+        page.locator("#bearingSpecsDialog").evaluate("(d)=>{d.scrollTop=d.scrollHeight}")
+        header=page.locator('[data-close-modal="bearingSpecsDialog"]').bounding_box()
+        dialog=page.locator("#bearingSpecsDialog").bounding_box()
+        assert header and dialog and header["y"] >= dialog["y"] and header["y"]+header["height"] <= dialog["y"]+80
+        assert page.locator('[data-close-modal="bearingSpecsDialog"]').get_attribute("aria-label") == "Back"
         assert page.locator("#fullSpecs .spec-line").count() == 17
         page.click('[data-close-modal="bearingSpecsDialog"]')
         page.click("#openBearingDrawing")
@@ -126,6 +141,22 @@ try:
         assert page.locator("#engineeringDialog").is_visible()
         assert page.locator("#engineeringContext").inner_text() != "Manual entry"
         page.click("#engineeringClose")
+        assert page.locator("#pictureDialog").is_visible()
+        page.click("#detailSupplier")
+        assert page.locator("#referenceDialog").is_visible()
+        page.click("#referenceClose")
+        assert page.locator("#pictureDialog").is_visible()
+        page.click("#detailInterchange")
+        assert page.locator("#interchangeDialog").is_visible()
+        page.click("#interchangeClose")
+        assert page.locator("#pictureDialog").is_visible()
+        title=page.locator("#pictureTitle").inner_text()
+        page.click("#detailMatch")
+        assert page.locator("#xrefDialog").is_visible()
+        page.click('[data-close-modal="xrefDialog"]')
+        page.wait_for_selector("#pictureDialog[open]")
+        assert page.locator("#pictureTitle").inner_text() == title
+        page.click("#closePicture")
         page.click("#reset")
         # V5 modular reference-first foundation
         import json
@@ -295,7 +326,7 @@ try:
         assert page.locator("#aboutDialog #catalogSources").is_visible()
         page.click('[data-close-modal="aboutDialog"]')
         assert not errors, errors
-        print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding, supplier reference, mounted catalog, universal schema, reviewed imports, reference sharing, bookmarks, backup review and restore, interchange and lubrication")
+        print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding, supplier reference, mounted catalog, universal schema, reviewed imports, reference sharing, bookmarks, backup review and restore, interchange, lubrication, floating dialog geometry and nested Back navigation")
         browser.close()
 finally:
     server.shutdown()
