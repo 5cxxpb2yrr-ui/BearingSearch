@@ -596,7 +596,7 @@ try:
         page.fill("#universalQuery","6205")
         page.locator("#universalResults button[aria-label^='View details']").first.click()
         assert page.locator("#pictureDialog").is_visible()
-        page.click("#detailSource .component-references")
+        page.click("#bearingReferences")
         assert "6205" in page.locator("#componentSourceBody").inner_text()
         assert page.locator("#componentSources iframe").count() == 0
         assert page.eval_on_selector("#componentSources", "d => d.scrollWidth <= d.clientWidth + 1")
