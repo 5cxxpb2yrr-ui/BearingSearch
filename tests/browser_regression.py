@@ -650,6 +650,44 @@ try:
         assert page.locator("#universalDialog").is_visible()
         page.click("#universalClose")
         close_home_menu()
+        open_home_tool("library","orderOpen")
+        assert page.inner_text("#orderNumber") == "CDQ2B32-20DZ"
+        page.select_option("#order-bumper","C")
+        page.select_option("#order-rod","M")
+        assert page.inner_text("#orderNumber") == "CDQ2B32-20DCMZ"
+        page.select_option("#order-port","TN")
+        page.select_option("#order-stroke","100")
+        page.select_option("#order-bore","20")
+        assert page.is_disabled("#orderDownload")
+        page.select_option("#order-port","")
+        page.select_option("#order-stroke","30")
+        assert page.inner_text("#orderNumber") == "CDQ2B20-30DCMZ"
+        with page.expect_download() as sheet:
+            page.click("#orderDownload")
+        assert "CDQ2B20-30DCMZ" in sheet.value.path().read_text()
+        page.click("#orderRefs")
+        page.click(".spec-files summary")
+        picker = page.locator(".spec-files input")
+        picker.set_input_files({"name":"bad.pdf","mimeType":"application/pdf","buffer":b"invalid"})
+        page.get_by_text("Choose a PDF file.",exact=True).wait_for()
+        fixture = b"%PDF-1.4\n% test data\n%%EOF"
+        picker.set_input_files({"name":"test.pdf","mimeType":"application/pdf","buffer":fixture})
+        page.get_by_text("Download saved PDF",exact=True).wait_for()
+        page.click('[data-close-modal="componentSources"]')
+        page.select_option("#order-rod","")
+        page.click("#orderRefs")
+        page.click(".spec-files summary")
+        page.get_by_text("No PDF saved.",exact=True).wait_for()
+        page.click('[data-close-modal="componentSources"]')
+        page.select_option("#order-rod","M")
+        page.click("#orderRefs")
+        page.click(".spec-files summary")
+        with page.expect_download() as doc:
+            page.get_by_text("Download saved PDF",exact=True).click()
+        assert doc.value.path().read_bytes() == fixture
+        page.click('[data-close-modal="componentSources"]')
+        page.click('[data-close-modal="orderDialog"]')
+        close_home_menu()
         assert not errors, errors
         print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding, supplier reference, mounted catalog, universal schema, reviewed imports, reference sharing, bookmarks, backup review and restore, interchange, lubrication, floating dialog geometry, nested Back navigation, SEW motor catalog and calculations, Hyponic and Mitsubishi family references, compact Home module cards and nested menu navigation, gearbox identification, mounting and lubrication, reduction calculations and gearbox note sharing, universal search and direct decoders")
         browser.close()
