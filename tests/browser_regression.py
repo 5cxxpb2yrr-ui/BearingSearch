@@ -51,6 +51,7 @@ try:
         close_home_menu()
         page.fill("#homeQuery","6205")
         page.locator("#homeForm button").click()
+        page.click("#universalBearingTools")
         assert page.locator("#searchView").is_visible()
         assert page.locator("#cards article").count() > 1
         page.locator("#cards button[data-picture]").first.click()
@@ -109,6 +110,7 @@ try:
         assert page.locator("#query").input_value() == "6205"
         close_home_menu()
         page.click("#searchTab")
+        page.click("#universalBearingTools")
         page.click("#reset")
         assert "197 of 197" in page.locator("#count").inner_text()
         # V4.9 engineering and reference tools
@@ -165,6 +167,7 @@ try:
         close_home_menu()
         page.fill("#homeQuery","6308")
         page.locator("#homeForm button").click()
+        page.click("#universalBearingTools")
         page.locator("#cards button[data-picture]").first.click()
         page.click("#detailEngineering")
         assert page.locator("#engineeringDialog").is_visible()
@@ -322,6 +325,7 @@ try:
         assert page.locator("#savedList .library-row").count() == 1
         close_home_menu()
         page.click("#searchTab")
+        page.click("#universalBearingTools")
         assert "197 of 197" in page.locator("#count").inner_text()
         close_home_menu()
         page.click("#homeTab")
@@ -354,6 +358,7 @@ try:
         close_home_menu()
         page.fill("#homeQuery","6205")
         page.locator("#homeForm button").click()
+        page.click("#universalBearingTools")
         page.click("#xrefToggle")
         assert page.locator("#xrefDialog").is_visible()
         assert page.locator("#xrefDialog #matchSummary").is_visible()
@@ -527,8 +532,70 @@ try:
         page.click("#shareClose")
         page.click('[data-close-modal="gearNoteDialog"]')
         close_home_menu()
+        # V5.2.1 universal search from Home, bottom tab and retained history
+        page.click("#homeTab")
+        page.fill("#homeQuery","KA77 DRN100L4")
+        page.locator("#homeForm button").click()
+        assert page.locator("#universalDialog").is_visible()
+        assert page.locator("#universalModule").input_value() == ""
+        assert page.locator("#universalQuery").input_value() == "KA77 DRN100L4"
+        assert "Related designation" in page.locator("#universalResults").inner_text()
+        assert "DRN100L4" in page.locator("#universalResults").inner_text()
+        page.click("#universalSuggestedDecode")
+        assert page.locator("#gearDecodeDialog").is_visible()
+        assert page.locator("#gearDecodePart").input_value() == "KA77 DRN100L4"
+        assert "Helical-bevel" in page.locator("#gearDecodeResult").inner_text()
+        page.click('[data-close-modal="gearDecodeDialog"]')
+        assert page.locator("#universalDialog").is_visible()
+        assert page.locator("#universalQuery").input_value() == "KA77 DRN100L4"
+        page.fill("#universalQuery","RNYM 1-1520YC-F1-60")
+        page.click("#universalSuggestedDecode")
+        assert page.locator("#gearDecodeMake").input_value() == "sumitomo"
+        assert "Fortress" in page.locator("#gearDecodeResult").inner_text()
+        page.click('[data-close-modal="gearDecodeDialog"]')
+        page.fill("#universalQuery","SKF 6205-2RSH/C3")
+        page.click("#universalSuggestedDecode")
+        assert page.locator("#referenceDialog").is_visible()
+        assert page.locator("#suffixMake").input_value() == "SKF"
+        assert "Contact seals on both sides" in page.locator("#suffixResult").inner_text()
+        page.click("#referenceClose")
+        page.fill("#universalQuery","FR E840-TEST")
+        assert "Family candidate" in page.locator("#universalResults").inner_text()
+        assert "FR-E840" in page.locator("#universalResults").inner_text()
+        assert not page.locator("#universalSuggestedDecode").is_visible()
+        page.fill("#universalQuery","DRN100L4")
+        assert "Exact designation" in page.locator("#universalResults").inner_text()
+        page.fill("#universalQuery","UCP205D1")
+        assert "UCP205D1" in page.locator("#universalResults").inner_text()
+        page.fill("#universalQuery","6205")
+        page.locator("#universalResults button[aria-label^='View details']").first.click()
+        assert page.locator("#pictureDialog").is_visible()
+        page.click("#closePicture")
+        assert page.locator("#universalDialog").is_visible()
+        page.fill("#universalQuery","UNKNOWN-XYZ-908765")
+        assert "No matching local reference" in page.locator("#universalResults").inner_text()
+        assert not page.locator("#universalDecodeOpen").is_disabled()
+        page.click("#universalDecodeOpen")
+        assert page.locator("#universalDecodePart").input_value() == "UNKNOWN-XYZ-908765"
+        page.locator('[data-close-modal="universalDecodeDialog"]').click()
+        page.click("#universalClose")
+        page.click("#searchTab")
+        assert page.locator("#universalDialog").is_visible()
+        assert page.locator("#universalModule").input_value() == ""
+        page.fill("#universalQuery","QA-MOTOR")
+        assert "Test motor fixture" in page.locator("#universalResults").inner_text()
+        page.select_option("#universalModule","sensors")
+        assert "0 references" in page.locator("#universalCount").inner_text()
+        page.click("#universalClose")
+        page.click("#homeTab")
+        page.click("#home-workspace")
+        page.locator("#recentHome button",has_text="QA-MOTOR").click()
+        assert page.locator("#universalQuery").input_value() == "QA-MOTOR"
+        assert page.locator("#universalDialog").is_visible()
+        page.click("#universalClose")
+        close_home_menu()
         assert not errors, errors
-        print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding, supplier reference, mounted catalog, universal schema, reviewed imports, reference sharing, bookmarks, backup review and restore, interchange, lubrication, floating dialog geometry, nested Back navigation, SEW motor catalog and calculations, Hyponic and Mitsubishi family references, compact Home module cards and nested menu navigation, gearbox identification, mounting and lubrication, reduction calculations and gearbox note sharing")
+        print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding, supplier reference, mounted catalog, universal schema, reviewed imports, reference sharing, bookmarks, backup review and restore, interchange, lubrication, floating dialog geometry, nested Back navigation, SEW motor catalog and calculations, Hyponic and Mitsubishi family references, compact Home module cards and nested menu navigation, gearbox identification, mounting and lubrication, reduction calculations and gearbox note sharing, universal search and direct decoders")
         browser.close()
 finally:
     server.shutdown()
