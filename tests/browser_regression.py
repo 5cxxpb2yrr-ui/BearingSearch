@@ -669,7 +669,7 @@ try:
         page.click(".spec-files summary")
         picker = page.locator(".spec-files input")
         picker.set_input_files({"name":"bad.pdf","mimeType":"application/pdf","buffer":b"invalid"})
-        page.get_by_text("Choose a PDF file.",exact=True).wait_for()
+        page.get_by_text("Choose a PDF or an HTML document (.html or .htm).",exact=True).wait_for()
         fixture = b"%PDF-1.4\n% test data\n%%EOF"
         picker.set_input_files({"name":"test.pdf","mimeType":"application/pdf","buffer":fixture})
         page.get_by_text("Download saved PDF",exact=True).wait_for()
@@ -677,7 +677,7 @@ try:
         page.select_option("#order-rod","")
         page.click("#orderRefs")
         page.click(".spec-files summary")
-        page.get_by_text("No PDF saved.",exact=True).wait_for()
+        page.get_by_text("No attachment saved.",exact=True).wait_for()
         page.click('[data-close-modal="componentSources"]')
         page.select_option("#order-rod","M")
         page.click("#orderRefs")
@@ -737,6 +737,38 @@ try:
         page.fill("#universalQuery","E2E-X10E1 2M")
         page.click("#orderSearch")
         assert page.inner_text("#orderNumber")=="E2E-X10E1 2M"
+        page.click('[data-close-modal="orderDialog"]')
+        # Download the exact Omron sheet, attach it, and recover it after an offline reload.
+        page.fill("#universalQuery","E2E-X2F1 2M")
+        page.locator("#universalResults button[aria-label^='View details']").first.click()
+        page.click("#referenceDetailBody .component-references")
+        with page.expect_download() as exported:
+            page.get_by_role("button",name="Download spec sheet",exact=True).click()
+        name=exported.value.suggested_filename
+        body=exported.value.path().read_bytes()
+        assert name.endswith(".html") and b"Omron E2E-X2F1 2M" in body
+        page.click(".spec-files summary")
+        picker=page.locator(".spec-files input")
+        assert ".html" in picker.get_attribute("accept")
+        picker.set_input_files({"name":name,"mimeType":"text/html","buffer":body})
+        page.get_by_text("Download saved HTML",exact=True).wait_for()
+        page.reload()
+        page.wait_for_selector("#homeView")
+        open_home_tool("sensors","homeSensorAll")
+        page.fill("#universalQuery","E2E-X2F1 2M")
+        page.click("#orderSearch")
+        page.click("#orderRefs")
+        page.click(".spec-files summary")
+        with page.expect_download() as restored:
+            page.get_by_text("Download saved HTML",exact=True).click()
+        assert restored.value.suggested_filename==name and restored.value.path().read_bytes()==body
+        page.once("dialog",lambda d:d.accept())
+        page.get_by_text("Remove HTML",exact=True).click()
+        page.get_by_text("No attachment saved.",exact=True).wait_for()
+        page.get_by_text("Save current spec sheet offline",exact=True).click()
+        page.get_by_text("Download saved HTML",exact=True).wait_for()
+        print("PASS: Omron HTML export, attachment, offline reload, builder retrieval, removal and direct save")
+        page.click('[data-close-modal="componentSources"]')
         page.click('[data-close-modal="orderDialog"]')
         page.click("#universalClose")
         close_home_menu()
