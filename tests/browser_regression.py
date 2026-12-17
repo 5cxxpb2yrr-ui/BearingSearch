@@ -164,7 +164,7 @@ try:
         assert page.evaluate("new Set(mountedCatalog.map(r=>r.id)).size") == 43
         assert page.evaluate("mountedCatalog.find(r=>r.part==='UCP205-100D1').bore") == 25.4
         assert page.evaluate("Object.keys(MODULES).sort().join(',')") == "bearings,drives,gearboxes,motors,sensors,technical"
-        assert page.evaluate("builtinReferences().length") == 246
+        assert page.evaluate("builtinReferences().length") == 274
         assert page.locator("#equipmentOpen").count() == 0
         assert page.evaluate("'equipment' in workspace") is False
         page.click("#homeTab")
@@ -191,7 +191,7 @@ try:
         assert page.evaluate("workspace.bookmarks.length") == 1
         page.click("#mountedClose")
         page.click("#technicalOpen")
-        assert "6 references" in page.locator("#universalCount").inner_text()
+        assert "20 references" in page.locator("#universalCount").inner_text()
         page.click("#universalClose")
         page.click("#importOpen")
         page.click("#importExample")
@@ -227,6 +227,7 @@ try:
         page.click("#importClose")
         page.click("#universalOpen")
         page.select_option("#universalModule","motors")
+        page.fill("#universalQuery","QA-MOTOR")
         assert "1 references" in page.locator("#universalCount").inner_text()
         page.locator("#universalResults button",has_text="Share").first.click()
         assert "1.5 kW" in page.locator("#sharePreview").input_value()
@@ -298,6 +299,7 @@ try:
         page.click("#homeTab")
         page.click("#universalOpen")
         page.select_option("#universalModule","motors")
+        page.fill("#universalQuery","QA-MOTOR")
         assert "Restored reference summary" in page.locator("#universalResults").inner_text()
         page.check("#universalSaved")
         assert "1 references" in page.locator("#universalCount").inner_text()
@@ -325,8 +327,68 @@ try:
         page.get_by_role("button",name="Catalog documentation and sources").click()
         assert page.locator("#aboutDialog #catalogSources").is_visible()
         page.click('[data-close-modal="aboutDialog"]')
+        # V5.1 priority manufacturer references
+        assert page.evaluate("motorCatalog.length") == 14
+        assert page.evaluate("priorityReferences().length") == 14
+        assert page.evaluate("new Set(builtinReferences().map(r=>r.id)).size === builtinReferences().length")
+        page.click("#homeTab")
+        page.click("#motorOpen")
+        assert "14 of 14" in page.locator("#motorCount").inner_text()
+        assert page.locator("#motorResults .compact-ref").count() == 8
+        page.fill("#motorQuery","DRN80M4")
+        assert "1 of 14" in page.locator("#motorCount").inner_text()
+        page.locator("#motorResults button[aria-label^='View details']").first.click()
+        assert page.locator("#referenceDetailDialog").is_visible()
+        assert "1.56 A" in page.locator("#referenceDetailBody").inner_text()
+        assert "1751 rpm" in page.locator("#referenceDetailBody").inner_text()
+        assert "Unknown" in page.locator("#referenceDetailBody").inner_text()
+        page.locator("#referenceDetailBody button",has_text="Motor calculations").click()
+        assert page.locator("#motorPowerUnit").input_value() == "kW"
+        page.click("#motorCalcRun")
+        calc = page.evaluate("motorCalc(60,4,1751,.75,'kW')")
+        assert calc["synchronous"] == 1800
+        assert abs(calc["slip"] - 2.7222222222222223) < 1e-9
+        assert abs(calc["torque"] - 750/(2*3.141592653589793*1751/60)) < 1e-9
+        assert "1,800 rpm" in page.locator("#motorCalcResult").inner_text(), page.locator("#motorCalcResult").inner_text()
+        assert not page.locator("#motorCalcShare").is_disabled()
+        page.click("#motorCalcShare")
+        assert "Motor speed, slip and shaft torque" in page.locator("#sharePreview").input_value()
+        page.click("#shareClose")
+        page.click('[data-close-modal="motorToolsDialog"]')
+        assert page.locator("#referenceDetailDialog").is_visible()
+        page.locator("#referenceDetailBody button",has_text="Compare motors").click()
+        page.click("#motorCompareRun")
+        assert "Different" in page.locator("#motorComparison").inner_text()
+        assert not page.locator("#motorCompareShare").is_disabled()
+        page.click('[data-close-modal="motorCompareDialog"]')
+        page.click('[data-close-modal="referenceDetailDialog"]')
+        assert page.locator("#motorDialog").is_visible()
+        page.click("#motorNameplateOpen")
+        page.fill("#motorNoteMake","SEW-EURODRIVE")
+        page.fill("#motorNotePart","TEST-ONLY")
+        page.fill("#motorNoteVoltage","460")
+        page.click("#motorNoteShare")
+        assert "user-entered / unverified" in page.locator("#sharePreview").input_value()
+        page.click("#shareClose")
+        page.click('[data-close-modal="motorNameplateDialog"]')
+        page.click('[data-close-modal="motorDialog"]')
+        page.click("#gearboxOpen")
+        assert page.locator("#universalModule").input_value() == "gearboxes"
+        page.fill("#universalQuery","Hyponic")
+        assert "2 references" in page.locator("#universalCount").inner_text()
+        page.locator("#universalResults button[aria-label^='View details']").first.click()
+        assert "5:1–1440:1" in page.locator("#referenceDetailBody").inner_text()
+        page.click('[data-close-modal="referenceDetailDialog"]')
+        page.click("#universalClose")
+        page.click("#driveOpen")
+        page.fill("#universalQuery","FR-E840")
+        assert "1 references" in page.locator("#universalCount").inner_text()
+        page.locator("#universalResults button[aria-label^='View details']").first.click()
+        assert "400 V" in page.locator("#referenceDetailBody").inner_text()
+        page.click('[data-close-modal="referenceDetailDialog"]')
+        page.click("#universalClose")
         assert not errors, errors
-        print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding, supplier reference, mounted catalog, universal schema, reviewed imports, reference sharing, bookmarks, backup review and restore, interchange, lubrication, floating dialog geometry and nested Back navigation")
+        print("PASS: navigation, details, favorites, comparisons, history, photo confirmation, persistent storage, offline reload, engineering calculations, suffix decoding, supplier reference, mounted catalog, universal schema, reviewed imports, reference sharing, bookmarks, backup review and restore, interchange, lubrication, floating dialog geometry, nested Back navigation, SEW motor catalog and calculations, Hyponic and Mitsubishi family references")
         browser.close()
 finally:
     server.shutdown()
