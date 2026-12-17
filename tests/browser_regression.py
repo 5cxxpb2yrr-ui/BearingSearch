@@ -338,6 +338,24 @@ try:
         page.select_option("#universalModule","motors")
         page.fill("#universalQuery","QA-MOTOR")
         assert "Restored reference summary" in page.locator("#universalResults").inner_text()
+        # Check source isolation across all built-ins and restored imports without a network request.
+        audit = page.evaluate("""() => {
+          const root=document.createElement('div');
+          const items=[...builtinReferences(),...workspace.references];
+          let linked=0;
+          for (const item of items) {
+            renderComponentSources(root,item);
+            const links=[...root.querySelectorAll('a')].map(a=>a.getAttribute('href'));
+            if (JSON.stringify(links)!==JSON.stringify(item.sources.map(s=>s.url)) ||
+                root.querySelector('h3').textContent!==item.title ||
+                root.querySelectorAll('.spec-line').length!==item.specs.length ||
+                root.querySelector('iframe')) throw Error(item.id);
+            if (links.length) linked++;
+          }
+          return [items.length,linked];
+        }""")
+        print("Reference audit [total, linked]", audit)
+        assert audit[0] > 283
         page.check("#universalSaved")
         assert "1 references" in page.locator("#universalCount").inner_text()
         page.click("#universalClose")
@@ -350,6 +368,12 @@ try:
         page.locator("#mountedResults button[aria-label^='View details']").first.click()
         assert page.locator("#referenceDetailDialog").is_visible()
         assert page.locator("#referenceDetailBody .spec-line").count() > 5
+        page.click("#referenceDetailBody .component-references")
+        assert page.locator("#componentSourceBody h3").inner_text() == page.locator("#referenceDetailBody h3").first.inner_text()
+        page.click("#componentSourceBody summary")
+        assert page.locator("#componentSourceBody .spec-line").first.is_visible()
+        assert "NTN family catalog" in page.locator("#componentSourceBody").inner_text()
+        page.click('[data-close-modal="componentSources"]')
         page.click('[data-close-modal="referenceDetailDialog"]')
         assert page.locator("#mountedDialog").is_visible()
         page.click("#mountedClose")
@@ -380,6 +404,26 @@ try:
         assert "1 of 14" in page.locator("#motorCount").inner_text()
         page.locator("#motorResults button[aria-label^='View details']").first.click()
         assert page.locator("#referenceDetailDialog").is_visible()
+        page.click("#referenceDetailBody .component-references")
+        assert "DRN80M4" in page.locator("#componentSourceBody").inner_text()
+        assert page.locator("#componentSources iframe").count() == 0
+        assert page.eval_on_selector("#componentSources", "d => d.scrollWidth <= d.clientWidth + 1")
+        assert page.locator("#componentSourceBody a").first.get_attribute("href").startswith("https://")
+        preview = page.locator("#componentSourceBody article button").first
+        preview.click()
+        assert "Offline" in page.locator("#componentSourceBody").inner_text()
+        assert page.locator("#componentSources iframe").count() == 0
+        assert preview.inner_text() == "Retry preview"
+        ctx.set_offline(False)
+        page.wait_for_function("navigator.onLine")
+        page.route("https://**/*", lambda route: route.fulfill(content_type="text/html", body="<p>Fixture</p>"))
+        page.locator("#componentSourceBody article button").first.click()
+        page.frame_locator("#componentSources iframe").locator("p").wait_for()
+        assert page.locator("#componentSources iframe").get_attribute("src") == page.locator("#componentSourceBody a").first.get_attribute("href")
+        page.unroute("https://**/*")
+        ctx.set_offline(True)
+        page.click('[data-close-modal="componentSources"]')
+        page.wait_for_selector("#componentSourceBody article",state="detached")
         assert "1.56 A" in page.locator("#referenceDetailBody").inner_text()
         assert "1751 rpm" in page.locator("#referenceDetailBody").inner_text()
         assert "Unknown" in page.locator("#referenceDetailBody").inner_text()
@@ -490,6 +534,12 @@ try:
         assert "6060–6125" in page.locator("#gearServiceResult").inner_text()
         page.select_option("#gearServiceFamily","sew")
         page.select_option("#gearMount","M4")
+        page.click("#gearServiceResult .component-references")
+        assert "M4" in page.locator("#componentSourceBody").inner_text()
+        assert page.locator("#componentSources iframe").count() == 0
+        assert page.eval_on_selector("#componentSources", "d => d.scrollWidth <= d.clientWidth + 1")
+        page.click('[data-close-modal="componentSources"]')
+        page.wait_for_selector("#componentSourceBody article",state="detached")
         assert "M4" in page.locator("#gearServiceResult").inner_text()
         assert "Not established" in page.locator("#gearServiceResult").inner_text()
         page.click("#gearServiceShare")
@@ -570,6 +620,12 @@ try:
         page.fill("#universalQuery","6205")
         page.locator("#universalResults button[aria-label^='View details']").first.click()
         assert page.locator("#pictureDialog").is_visible()
+        page.click("#bearingReferences")
+        assert "6205" in page.locator("#componentSourceBody").inner_text()
+        assert page.locator("#componentSources iframe").count() == 0
+        assert page.eval_on_selector("#componentSources", "d => d.scrollWidth <= d.clientWidth + 1")
+        page.click('[data-close-modal="componentSources"]')
+        page.wait_for_selector("#componentSourceBody article",state="detached")
         page.click("#closePicture")
         assert page.locator("#universalDialog").is_visible()
         page.fill("#universalQuery","UNKNOWN-XYZ-908765")
