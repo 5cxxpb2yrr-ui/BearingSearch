@@ -26,6 +26,8 @@ jobs:
         run: python tests/document_library.py
       - name: Run manufacturer catalog import regression
         run: python tests/catalog_import.py
+      - name: Run manufacturer designation decoder regression
+        run: python tests/decoder_regression.py
   webkit:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -46,3 +48,7 @@ jobs:
         env:
           DOCUMENT_TEST_BROWSER: webkit
         run: python tests/catalog_import.py
+      - name: Run mobile WebKit manufacturer designation decoder regression
+        env:
+          DOCUMENT_TEST_BROWSER: webkit
+        run: python tests/decoder_regression.py
