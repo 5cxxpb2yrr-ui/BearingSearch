@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V5.5.2</title><meta name="bearingsearch-version" content="5.5.2">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V5.6.0</title><meta name="bearingsearch-version" content="5.6.0">
 <style>
 :root{color-scheme:dark;--bg:#091322;--panel:#111f31;--line:#30435b;--text:#edf4ff;--muted:#a8b9cf;--accent:#60a5fa;--amber:#f8c46b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,sans-serif}main{max-width:1160px;margin:auto;padding:24px 20px 100px}header{display:flex;align-items:center;gap:14px;margin-bottom:20px}h1{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:4px 0}h2{font-size:19px;margin:0 0 12px}p{margin:6px 0}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:750;color:var(--accent)}.muted,small{color:var(--muted)}.offline{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}.icon{width:50px;height:50px;flex:none;color:var(--accent)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 5px 16px #0002}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.dimensions{grid-template-columns:repeat(3,minmax(0,1fr))}.label,label{font-size:12px;font-weight:650;color:var(--muted);display:block}input,select,button{font:inherit;min-height:44px;border-radius:8px}input,select{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--line);background:#0b1727;color:var(--text);font-size:16px}input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button{cursor:pointer;padding:9px 15px;border:1px solid var(--line);background:#172b43;color:var(--text);font-weight:650}button.primary{background:#2374d4;border-color:#438ee9;color:white}button[aria-pressed=true],button.active{background:#244c79;border-color:#78b7ff;color:white}button:disabled{opacity:.45;cursor:default}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.search{margin-bottom:16px}.search input{border-color:#508bd4;font-size:18px}.unit{display:flex;gap:4px}.unit button{min-width:70px}.sectionhead{margin-bottom:10px}.sectionhead h2{margin:0}.advanced{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--accent);font-weight:650}summary::before{content:'＋';margin-right:8px}details[open] summary::before{content:'−'}.notice{font-size:12px;color:var(--amber);margin:12px 0 0}.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{flex:1}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#172b43;font-size:12px;color:var(--muted)}tr:last-child td{border-bottom:0}td strong{font-size:16px;color:#a7d1ff}td small{display:block}tbody tr:hover{background:#172940}.cards{display:none}.resultcard{padding:14px;border:1px solid var(--line);border-radius:10px;background:#0e1b2c;margin-bottom:10px}.resultcard h3{margin:0;font-size:20px;color:#a7d1ff}.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.specs div{background:#17283e;border-radius:8px;padding:8px;text-align:center}.specs b{display:block;font-size:17px}.specs span{color:var(--muted);font-size:11px}.loads{display:flex;gap:15px;flex-wrap:wrap;margin-bottom:10px;font-size:13px}.empty{text-align:center;padding:28px;color:var(--muted)}.count{font-size:21px;font-weight:750}.comparebar{position:fixed;bottom:0;left:0;right:0;padding:12px max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom));background:#111f31f5;border-top:1px solid var(--line);z-index:2;backdrop-filter:blur(12px)}.comparebar>div{max-width:1120px;margin:auto}.comparetable th:first-child{position:sticky;left:0;background:#172b43}.comparetable td:first-child{position:sticky;left:0;background:#142338;color:var(--muted);font-weight:650}.hidden,[hidden]{display:none!important}.part{font-family:ui-monospace,monospace}.mini{font-size:12px;min-height:44px}.status{min-height:18px;font-size:12px;color:var(--amber)}@media(max-width:700px){main{padding:16px 12px 105px}.panel{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dimensions{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.dimensions input{padding:9px 7px}.desktop-results{display:none}.cards{display:block}.offline{display:none}.icon{width:40px;height:40px}.row.actions button{flex:1}.comparebar button{min-width:120px}}@media print{body{color:black;background:white}main{padding:0}.panel{background:white;color:black;box-shadow:none;border:0;padding:0}.controls,.tabs,.comparebar,button,.offline,.cards{display:none!important}.desktop-results{display:block!important}th,td{color:black;background:white;border-color:#ccc}td strong,.muted,small,.notice{color:#333}table{font-size:11px}th,td{padding:5px;white-space:normal}.tablewrap{overflow:visible;border:0}}
 
@@ -48,10 +48,13 @@ dialog.bearing-dialog>.row:first-child p{margin:3px 0 0}
 #attachmentViewer h2{overflow-wrap:anywhere;font-size:16px;min-width:0}
 #attachmentBody a{display:inline-flex;align-items:center;min-height:44px}
 #attachmentBody iframe{display:block;background:white;border:0;width:100%;height:54vh;height:54dvh;border-radius:8px}
+#attachmentViewer.full-document[open]{width:calc(100vw - 12px);max-width:none;max-height:calc(100dvh - 12px);height:calc(100dvh - 12px)}
+#attachmentViewer.full-document #attachmentBody iframe{height:70dvh}
+.doc-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-block:8px}.doc-toolbar button{min-height:44px}.doc-scroll{overflow:auto;width:100%;max-height:72dvh}.doc-content{min-width:0}.doc-content img{display:block;width:100%;height:auto}.document-row label{display:block}.document-row input,.document-row select,.spec-files select{width:100%;min-width:0}.document-row{overflow-wrap:anywhere}
 #componentSources iframe{display:block;width:100%;height:50dvh;border:0;background:white;border-radius:8px}
 .component-references{margin-block:8px;min-height:44px}
 </style></head><body><main>
-<header><svg class="icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="30" cy="30" r="27"/><circle cx="30" cy="30" r="13"/><g fill="currentColor" stroke="none"><circle cx="30" cy="10" r="4"/><circle cx="44.1" cy="15.9" r="4"/><circle cx="50" cy="30" r="4"/><circle cx="44.1" cy="44.1" r="4"/><circle cx="30" cy="50" r="4"/><circle cx="15.9" cy="44.1" r="4"/><circle cx="10" cy="30" r="4"/><circle cx="15.9" cy="15.9" r="4"/></g></svg><div><div class="eyebrow">Industrial reference · <span id="releaseVersion">V5.5.2</span></div><h1>BearingSearch</h1><p class="muted" id="subtitle"></p></div><span class="offline">● Offline ready</span></header>
+<header><svg class="icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="30" cy="30" r="27"/><circle cx="30" cy="30" r="13"/><g fill="currentColor" stroke="none"><circle cx="30" cy="10" r="4"/><circle cx="44.1" cy="15.9" r="4"/><circle cx="50" cy="30" r="4"/><circle cx="44.1" cy="44.1" r="4"/><circle cx="30" cy="50" r="4"/><circle cx="15.9" cy="44.1" r="4"/><circle cx="10" cy="30" r="4"/><circle cx="15.9" cy="15.9" r="4"/></g></svg><div><div class="eyebrow">Industrial reference · <span id="releaseVersion">V5.6.0</span></div><h1>BearingSearch</h1><p class="muted" id="subtitle"></p></div><span class="offline">● Offline ready</span></header>
 <nav class="tabs" aria-label="Views"><button type="button" id="homeTab" class="active" aria-pressed="true"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H5V10m5 10v-6h4v6"/></svg><span>Home</span></button><button type="button" id="searchTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></button><button type="button" id="compareTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4M20 7l-4 4M4 17l4-4"/></svg><span>Compare</span><span class="nav-count" id="navCompareCount" hidden>0</span></button><button type="button" id="savedTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved</span></button><button type="button" id="aboutTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>About</span></button></nav>
 <section id="homeView" class="compact-home"><div class="panel dashboard module-dashboard"><div class="eyebrow">Identify · Compare · Verify</div><h2>Industrial reference</h2><form id="homeForm"><label for="homeQuery">UNIVERSAL SEARCH</label><div class="home-search"><input id="homeQuery" type="search" placeholder="Model, part number, manufacturer…" autocomplete="off"><button class="primary" type="submit">Search</button></div></form><div class="module-grid"><button class="module-card" id="home-bearings" type="button" data-home-module="bearings"><span class="module-symbol" aria-hidden="true">◎</span><span class="module-text"><b>Bearings</b><small>240 component records</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-motors" type="button" data-home-module="motors"><span class="module-symbol" aria-hidden="true">◉</span><span class="module-text"><b>Motors</b><small>SEW DRN · nameplates</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-gearboxes" type="button" data-home-module="gearboxes"><span class="module-symbol" aria-hidden="true">⚙</span><span class="module-text"><b>Gearboxes</b><small>SEW · Sumitomo · Hyponic</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-drives" type="button" data-home-module="drives"><span class="module-symbol" aria-hidden="true">∿</span><span class="module-text"><b>Drives</b><small>Mitsubishi FREQROL</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-sensors" type="button" data-home-module="sensors"><span class="module-symbol" aria-hidden="true">⌁</span><span class="module-text"><b>Sensors</b><small>Omron E2E · 24 models</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-pneumatics" type="button" data-home-module="pneumatics"><span class="module-symbol" aria-hidden="true">⇆</span><span class="module-text"><b>Pneumatics</b><small>SMC · Festo</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-library" type="button" data-home-module="library"><span class="module-symbol" aria-hidden="true">▤</span><span class="module-text"><b>Technical library</b><small>All references · documents</small></span><span class="module-chevron" aria-hidden="true">›</span></button></div><div class="module-utility"><button class="module-card" id="home-workspace" type="button" data-home-module="workspace"><span class="module-symbol" aria-hidden="true">▣</span><span class="module-text"><b>Workspace</b><small>History · backup</small></span><span class="module-chevron" aria-hidden="true">›</span></button></div><div class="row workspace-actions"><button id="installApp" hidden>Install app</button><button id="applyUpdate" hidden>Apply update</button></div><p id="homeCount" class="muted"></p><p class="notice">Reference data only · verify exact application.</p></div></section><section id="searchView" hidden><p class="image-note">Tap an illustration for dimensions, specifications and sources. Images are schematic.</p><div class="panel controls"><div class="search"><label for="query">SEARCH PART NUMBER OR TYPE</label><input id="query" type="search" placeholder="6205, NU 205 E, R8…" autocomplete="off" spellcheck="false"></div><div id="decoder" class="decode" hidden></div><div class="quick-series" aria-label="Popular bearing series"><span>QUICK SERIES</span><div class="series-scroll"><button data-series="60">6000</button><button data-series="62">6200</button><button data-series="63">6300</button><button data-series="68">6800</button><button data-series="69">6900</button><button data-series="NU">NU roller</button></div></div><div class="source-controls"><label><input id="verifiedOnly" type="checkbox"> Manufacturer-sourced only</label></div><div class="row between sectionhead"><h2>Dimensions</h2><div class="unit" aria-label="Dimension units"><button id="mm" aria-pressed="true">mm</button><button id="inch" aria-pressed="false">inch</button></div></div><div class="grid dimensions"><label>Bore (d)<input id="bore" type="number" min="0" step="any" placeholder="Any"></label><label>Outer (D)<input id="od" type="number" min="0" step="any" placeholder="Any"></label><label>Width (B/T)<input id="width" type="number" min="0" step="any" placeholder="Any"></label></div><div class="filter-entry"><button id="openFilters" class="primary" type="button">Filters</button><div id="filterChips" class="filter-chips" aria-label="Active filters"></div></div><div class="row actions" style="margin-top:12px"><button id="reset">Clear filters</button></div></div>
 <section id="xrefPanel" class="panel xref" hidden><div class="row between"><div><div class="eyebrow">Automatic cross-reference</div><h2>Related bearings</h2></div><button id="xrefToggle" aria-expanded="true" aria-controls="xrefBody">Collapse</button></div><div id="xrefSummary" class="xref-total" aria-live="polite"></div><div id="matchSummary" class="match-summary" aria-label="Filter cross-reference groups"></div><div id="xrefBody"><div class="xref-controls controls"><label>Reference bearing<select id="xrefReference"></select></label><label>Near-size tolerance (± mm)<select id="xrefTolerance"><option value="0">Exact only</option><option value="0.25">0.25 mm</option><option value="0.5">0.5 mm</option><option value="1" selected>1 mm</option><option value="2">2 mm</option><option value="5">5 mm</option></select></label></div><div id="xrefAnchor" class="xref-ref"></div><p class="notice">Dimensional candidates only — not verified substitutes. Different architectures, clearances, seals, suffixes and load directions may make even exact-size bearings unsuitable. Near-size results require a fit review.</p><p class="muted" style="font-size:12px">Cross-references search the entire embedded catalog, independently of the main search filters. Missing ratings are not inferred.</p><div class="match-filters"><label><input id="sameBore" type="checkbox" checked> Keep same bore</label><label><input id="sameType" type="checkbox"> Same architecture only</label><label><input id="xrefVerified" type="checkbox"> Manufacturer-sourced only</label></div><details class="mfg-filter"><summary>Candidate manufacturers <span id="candidateSummary">All</span></summary><div id="candidateMfg" class="mfg-options" role="group" aria-label="Candidate manufacturers"></div><button id="clearCandidates">Clear selections</button></details><label class="screen-toggle"><input id="documentedMatch" type="checkbox"> Require documented matching closure and clearance</label><p class="muted" id="matchHint"></p><div id="xrefGroups"></div><div class="row xref-actions"><button id="xrefCompare">Compare reference</button><button id="xrefExport">Export all filtered matches</button></div></div></section><div class="panel"><div class="row between sectionhead"><div><div class="count" id="count" aria-live="polite"></div><small>Nominal catalog dimensions</small></div><div class="row actions"><button id="export" class="primary">Export CSV</button><button id="print">Print</button></div></div><div class="results-toolbar"><div class="row" aria-label="Result layout"><button id="cardMode" aria-pressed="true">▦ Cards</button><button id="tableMode" aria-pressed="false">☰ Table</button></div><small id="pageInfo"></small></div><div id="tableResults" class="desktop-results tablewrap" hidden><table><thead><tr><th>Designation / make</th><th>Architecture</th><th id="headBore">Bore d (mm)</th><th id="headOuter">Outer D (mm)</th><th id="headWidth">Width B/T (mm)</th><th>Dynamic kN</th><th>Static kN</th><th>Speed rpm</th><th>Compare</th></tr></thead><tbody id="rows"></tbody></table></div><div class="cards" id="cards"></div><div class="pager" id="pager"><button id="prevPage">Previous</button><small id="pageNum"></small><button id="nextPage">Next</button></div><p id="empty" class="empty" hidden>No bearings match. Try clearing a filter or broadening the tolerance.</p><p class="notice">Catalog includes supplied, manufacturer-sourced, and dimension-only references. Check the source and ratings before use. Matching dimensions alone do not establish interchangeability.</p></div></section>
@@ -67,12 +70,12 @@ dialog.bearing-dialog>.row:first-child p{margin:3px 0 0}
 <section id="refSuffix"><div class="grid"><label>Manufacturer<select id="suffixMake"><option>SKF</option><option>NTN</option><option>SNR</option></select></label><label>Deep groove designation<input id="suffixPart" type="text" placeholder="6205-2RSH/C3"></label></div><button id="suffixDecode">Decode supported suffixes</button><div id="suffixResult" role="status"></div><p class="notice">Limited to supported deep groove ball bearing codes. Unrecognized text must be confirmed; absence of a code is not proof of a specification.</p><p><a href="https://evolution.skf.com/us/added-versatility-as-use-of-rsh-heavy-duty-seals-is-extended/" target="_blank" rel="noopener noreferrer">SKF seal reference</a> · <a href="https://ntnamericas.com/technical-resources/faqs/" target="_blank" rel="noopener noreferrer">NTN technical FAQ</a> · <a href="https://eshop.ntn-snr.com/en/product/6210ZZ-SNR/6210ZZ" target="_blank" rel="noopener noreferrer">SNR product example</a></p></section>
 <section id="refDamage" hidden><p>Isolate equipment under site lockout/tagout procedures before inspecting. Preserve orientation, lubricant samples and damage photographs. These clues are not a definitive diagnosis.</p><div id="damageCards"></div><p><a href="https://evolution.skf.com/us/bearing-damage-analysis-iso-15243-is-here-to-help-you/" target="_blank" rel="noopener noreferrer">SKF ISO 15243 damage reference</a></p></section>
 <section id="refSupplier" hidden><p id="supplierContext" class="muted"></p><div id="supplierProduct"></div><p><a href="https://ntnamericas.com/distributor-locator/" target="_blank" rel="noopener noreferrer">NTN authorized distributor locator</a></p><p><a href="https://www.skf.com/group/organisation/for-distributors" target="_blank" rel="noopener noreferrer">SKF distributor resources</a></p><p><a href="https://eshop.ntn-snr.com/en/" target="_blank" rel="noopener noreferrer">NTN-SNR catalog and purchasing portal</a></p><p>Confirm exact suffix, cage, clearance, stock, quote and authorized seller before purchase. Links require internet; no live pricing or inventory is claimed.</p><button id="supplierCopy">Copy RFQ description</button><p id="supplierStatus" role="status"></p></section></dialog><dialog id="mountedDialog" class="bearing-dialog" aria-labelledby="mountedTitle"><div class="row between"><h2 id="mountedTitle">Mounted units · NTN</h2><button id="mountedClose">Close</button></div><p class="notice">Separate assembly dimensions. Never substitute a loose bearing on these values. Verify housing, insert, locking, bolt size, ratings and drawing.</p><div class="grid"><label>Part or family<input id="mountedQuery" type="search"></label><label>Housing<select id="mountedKind"><option value="">All</option><option>Pillow block</option><option>Two-bolt flange</option><option>Four-bolt flange</option></select></label><label>Shaft bore (mm)<input id="mountedBore" type="number" step="any" inputmode="decimal"></label><label>Mounting centers J (mm)<input id="mountedPitch" type="number" step="any" inputmode="decimal"></label></div><p class="muted">Dimensions matched within ±0.01 mm; do not round inch shaft sizes to metric equivalents.</p><p id="mountedCount" role="status"></p><div id="mountedResults"></div></dialog>
-<dialog id="backupDialog" class="bearing-dialog" aria-labelledby="backupTitle"><div class="row between"><h2 id="backupTitle">Backup &amp; recovery</h2><button id="backupClose">Close</button></div><p>Export favorites, history, comparisons, saved references and imported technical records as a local JSON file. Built-in catalogs stay embedded in the app. No cloud upload.</p><button id="backupExport" class="primary">Download workspace backup</button><h3>Review restore</h3><label>Choose BearingSearch backup<input id="backupFile" type="file" accept=".json,application/json"></label><div id="backupReview" role="status">No backup selected.</div><label><input id="backupConfirm" type="checkbox" disabled> Replace this device's saved workspace with the reviewed backup</label><button id="backupApply" disabled>Apply reviewed restore</button><p id="backupStatus" role="status"></p></dialog>
+<dialog id="backupDialog" class="bearing-dialog" aria-labelledby="backupTitle"><div class="row between"><h2 id="backupTitle">Backup &amp; recovery</h2><button id="backupClose">Close</button></div><p>Export favorites, history, comparisons, saved references, imported technical records and offline documents as a local JSON file. Built-in catalogs stay embedded in the app. No cloud upload.</p><button id="backupExport" class="primary">Download workspace backup</button><details><summary>Manage offline document storage</summary><div id="documentStorage"></div></details><h3>Review restore</h3><label>Choose BearingSearch backup<input id="backupFile" type="file" accept=".json,application/json"></label><div id="backupReview" role="status">No backup selected.</div><label><input id="backupConfirm" type="checkbox" disabled> Replace this device's saved workspace with the reviewed backup</label><button id="backupApply" disabled>Apply reviewed restore</button><p id="backupStatus" role="status"></p></dialog>
 <dialog id="interchangeDialog" class="bearing-dialog" aria-labelledby="interchangeTitle"><div class="row between"><h2 id="interchangeTitle">Interchange review</h2><button id="interchangeClose">Close</button></div><p class="notice">Screening only. Never a manufacturer-approved replacement. Missing or incompatible specifications require manual review.</p><div class="grid"><label>Reference<select id="interchangeRef"></select></label><label>Candidate<select id="interchangeCandidate"></select></label><label>Required dynamic rating (kN), optional<input id="reqC" type="number" step="any"></label><label>Required static rating (kN), optional<input id="reqC0" type="number" step="any"></label><label>Operating speed (rpm), optional<input id="reqSpeed" type="number" step="any"></label></div><button id="interchangeRun" class="primary">Review specifications</button><button id="interchangeShare" type="button" disabled>Share review</button><div id="interchangeResult" role="status"></div><p class="muted">Confirm load calculation, speed basis/lubrication, shaft and housing fit, contact angle, precision, mounting and operating conditions against OEM documentation.</p></dialog><dialog id="universalDialog" class="bearing-dialog" aria-labelledby="universalTitle"><div class="row between"><h2 id="universalTitle">Industrial reference library</h2><button id="universalClose">Close</button></div><p class="muted">Search offline across all modules, manufacturer documents and reviewed local imports. Catalog coverage varies by module.</p><div class="grid"><label>Module<select id="universalModule"><option value="">All modules</option><option value="bearings">Bearings</option><option value="motors">Motors</option><option value="sensors">Sensors</option><option value="drives">Drives</option><option value="gearboxes">Gearboxes</option><option value="pneumatics">Pneumatics</option><option value="technical">Technical library</option></select></label><label>Search designation, maker or topic<input id="universalQuery" type="search"></label></div><label><input id="universalSaved" type="checkbox"> Saved references only</label><div class="row" id="universalActions"><button id="universalSuggestedDecode" class="primary" hidden>Decode candidate</button><button id="universalDecodeOpen" disabled>Choose decoder</button><button id="universalBearingTools">Bearing search &amp; dimensions</button></div><p id="universalDecodeHint" class="muted"></p><p id="universalCount" role="status"></p><button id="orderSearch" hidden>How to order · SMC CQ2</button><div id="universalResults"></div><button id="universalMore" hidden>Show more</button></dialog>
 <dialog id="importDialog" class="bearing-dialog" aria-labelledby="importTitle"><div class="row between"><h2 id="importTitle">Import catalog references</h2><button id="importClose">Close</button></div><p class="notice">Local JSON import. Review values and source links before accepting. Imported data is never marked manufacturer-verified and never overwrites the built-in catalog. Imports do not enter the bearing engineering selector.</p><button id="importExample" type="button">Insert schema example</button><label>Choose JSON file<input id="importFile" type="file" accept=".json,application/json"></label><label>Or paste structured JSON<textarea id="importText" rows="8" spellcheck="false"></textarea></label><button id="importReview" class="primary">Validate and review</button><div id="importResult" role="status"></div><button id="importApply" disabled>Accept reviewed references</button></dialog>
 <dialog class="bearing-dialog" id="attachmentViewer" aria-labelledby="attachmentTitle">
 <div class="row between"><h2 id="attachmentTitle"></h2><button type="button" data-close-modal="attachmentViewer">Back</button></div>
-<div id="attachmentBody"></div>
+<div class="doc-toolbar"><button id="attachmentPrev">Previous</button><span id="attachmentPosition"></span><button id="attachmentNext">Next</button><button id="attachmentZoomOut" aria-label="Zoom out">−</button><button id="attachmentZoom">100%</button><button id="attachmentZoomIn" aria-label="Zoom in">+</button><button id="attachmentFull">Full screen</button></div><div id="attachmentBody"></div>
 </dialog>
 <dialog class="bearing-dialog" id="componentSources" aria-labelledby="sourcesHeading">
 <div class="row between"><h2 id="sourcesHeading">References</h2><button type="button" data-close-modal="componentSources">Back</button></div>
@@ -200,7 +203,7 @@ for(const o of $('type').options){const v=o.value,r=data.find(r=>r.type===v);if(
 for(const v of mfgChoices){const label=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=v;label.append(i,document.createTextNode(v==='generic'?'Generic / unspecified':v));$('candidateMfg').append(label)}
 const clearCandidateFilters=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;$('documentedMatch').checked=false};const previousReset=$('reset').onclick;$('reset').onclick=()=>{clearCandidateFilters();previousReset()};$('modalReset').onclick=()=>$('reset').click();$('openFilters').onclick=()=>$('filterDialog').showModal();$('closeFilters').onclick=$('applyFilters').onclick=()=>$('filterDialog').close();$('allTypes').onclick=()=>{$('type').value='';render()};$('candidateMfg').onchange=$('documentedMatch').onchange=()=>{matchGroup=-1;render()};$('clearCandidates').onclick=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;matchGroup=-1;render()};$('homeCount').textContent=data.length+' records · '+data.filter(r=>r.verified).length+' manufacturer-sourced · Offline ready';$('homeForm').onsubmit=e=>{e.preventDefault();$('reset').click();$('query').value=$('homeQuery').value;show('search');render()};document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{$('reset').click();show('search');const action=b.dataset.home;if(action==='types')$('filterDialog').showModal();else if(action==='dimensions')$('bore').focus();else if(action==='catalog'){$('verifiedOnly').checked=true;render()}else $('query').focus()});render();show('home');
 /* V4.7 local workspace and photo identification */
-const RELEASE='5.5.2', STORE='bearingsearch.workspace.v1';
+const RELEASE='5.6.0', STORE='bearingsearch.workspace.v1';
 const record=k=>data.find(r=>r.key===Number(k));
 const mountedCatalog=[{"id":"NTN:UCP205-013D1","part":"UCP205-013D1","mfg":"NTN","kind":"Pillow block","bore":20.638,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205-014D1","part":"UCP205-014D1","mfg":"NTN","kind":"Pillow block","bore":22.225,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205-015D1","part":"UCP205-015D1","mfg":"NTN","kind":"Pillow block","bore":23.813,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205-100D1","part":"UCP205-100D1","mfg":"NTN","kind":"Pillow block","bore":25.4,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205D1","part":"UCP205D1","mfg":"NTN","kind":"Pillow block","bore":25,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206","part":"UCP206","mfg":"NTN","kind":"Pillow block","bore":30,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-101D1","part":"UCP206-101D1","mfg":"NTN","kind":"Pillow block","bore":26.988,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-102D1","part":"UCP206-102D1","mfg":"NTN","kind":"Pillow block","bore":28.575,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-103D1","part":"UCP206-103D1","mfg":"NTN","kind":"Pillow block","bore":30.163,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-104D1","part":"UCP206-104D1","mfg":"NTN","kind":"Pillow block","bore":31.75,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206D1","part":"UCP206D1","mfg":"NTN","kind":"Pillow block","bore":30,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207","part":"UCP207","mfg":"NTN","kind":"Pillow block","bore":35,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-104D1","part":"UCP207-104D1","mfg":"NTN","kind":"Pillow block","bore":31.75,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-105D1","part":"UCP207-105D1","mfg":"NTN","kind":"Pillow block","bore":33.338,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-106D1","part":"UCP207-106D1","mfg":"NTN","kind":"Pillow block","bore":34.925,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-107D1","part":"UCP207-107D1","mfg":"NTN","kind":"Pillow block","bore":36.513,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207D1","part":"UCP207D1","mfg":"NTN","kind":"Pillow block","bore":35,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCFL202D1","part":"UCFL202D1","mfg":"NTN","kind":"Two-bolt flange","bore":15,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL203","part":"UCFL203","mfg":"NTN","kind":"Two-bolt flange","bore":17,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL203D1","part":"UCFL203D1","mfg":"NTN","kind":"Two-bolt flange","bore":17,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL204","part":"UCFL204","mfg":"NTN","kind":"Two-bolt flange","bore":20,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL204-012D1","part":"UCFL204-012D1","mfg":"NTN","kind":"Two-bolt flange","bore":19.05,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL204D1","part":"UCFL204D1","mfg":"NTN","kind":"Two-bolt flange","bore":20,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205","part":"UCFL205","mfg":"NTN","kind":"Two-bolt flange","bore":25,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-013D1","part":"UCFL205-013D1","mfg":"NTN","kind":"Two-bolt flange","bore":20.638,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-014D1","part":"UCFL205-014D1","mfg":"NTN","kind":"Two-bolt flange","bore":22.225,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-015D1","part":"UCFL205-015D1","mfg":"NTN","kind":"Two-bolt flange","bore":23.813,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-100D1","part":"UCFL205-100D1","mfg":"NTN","kind":"Two-bolt flange","bore":25.4,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205D1","part":"UCFL205D1","mfg":"NTN","kind":"Two-bolt flange","bore":25,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL206","part":"UCFL206","mfg":"NTN","kind":"Two-bolt flange","bore":30,"pitch":117,"length":148,"flangeWidth":80,"flangeDepth":31,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL206-101D1","part":"UCFL206-101D1","mfg":"NTN","kind":"Two-bolt flange","bore":26.988,"pitch":117,"length":148,"flangeWidth":80,"flangeDepth":31,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL206-102D1","part":"UCFL206-102D1","mfg":"NTN","kind":"Two-bolt flange","bore":28.575,"pitch":117,"length":148,"flangeWidth":80,"flangeDepth":31,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCF201-008D1","part":"UCF201-008D1","mfg":"NTN","kind":"Four-bolt flange","bore":12.7,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF201D1","part":"UCF201D1","mfg":"NTN","kind":"Four-bolt flange","bore":12,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF202-009D1","part":"UCF202-009D1","mfg":"NTN","kind":"Four-bolt flange","bore":14.288,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF202-010D1","part":"UCF202-010D1","mfg":"NTN","kind":"Four-bolt flange","bore":15.875,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF202D1","part":"UCF202D1","mfg":"NTN","kind":"Four-bolt flange","bore":15,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF203-011D1","part":"UCF203-011D1","mfg":"NTN","kind":"Four-bolt flange","bore":17.463,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF204D1","part":"UCF204D1","mfg":"NTN","kind":"Four-bolt flange","bore":20,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205","part":"UCF205","mfg":"NTN","kind":"Four-bolt flange","bore":25,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205-013D1","part":"UCF205-013D1","mfg":"NTN","kind":"Four-bolt flange","bore":20.638,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205-015D1","part":"UCF205-015D1","mfg":"NTN","kind":"Four-bolt flange","bore":23.813,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205-100D1","part":"UCF205-100D1","mfg":"NTN","kind":"Four-bolt flange","bore":25.4,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"}];
 let workspace={favorites:[],history:[],comparison:[],snapshots:[],references:[],bookmarks:[]};
@@ -234,23 +237,67 @@ function downloadSpecSheet(item){
   const {blob,name}=buildSpecSheet(item);
   downloadText(blob,name,blob.type);
 }
-// Retain the original IndexedDB store so existing PDFs stay available.
-function attachmentStore(key,op,value){
+// V2 migrates the old single-file records in the same IndexedDB upgrade
+// transaction. A document owns its bytes once and has explicit component links.
+const DOC_LIMIT=25000000, LIBRARY_LIMIT=75000000;
+const docCategories=['Specifications','Drawing','Wiring','Manual','Catalog','Other'];
+function componentFileKey(item){return JSON.stringify([item.id||'gear',item.title,item.manufacturer,item.designation,item.sources.map(s=>s.url)]);}
+function componentLabel(key){try{return JSON.parse(key)[1]||key;}catch{return key;}}
+function documentID(){return crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('');}
+function openDocumentDB(){
   return new Promise((resolve,reject)=>{
-    const request=indexedDB.open('bearingsearch.componentFiles',1);
-    request.onupgradeneeded=()=>request.result.createObjectStore('pdfs');
-    request.onerror=()=>reject(request.error);
-    request.onsuccess=()=>{
-      const db=request.result;
-      const tx=db.transaction('pdfs',op==='get'?'readonly':'readwrite');
-      const store=tx.objectStore('pdfs');
-      const result=op==='put'?store.put(value,key):op==='delete'?store.delete(key):store.get(key);
-      tx.oncomplete=()=>resolve(result.result);
-      tx.onabort=()=>reject(tx.error);
-      db.close();
+    const req=indexedDB.open('bearingsearch.componentFiles',2);
+    req.onupgradeneeded=()=>{
+      const db=req.result,store=db.createObjectStore('documents',{keyPath:'id'});
+      if(db.objectStoreNames.contains('pdfs')){
+        const old=req.transaction.objectStore('pdfs');
+        old.openCursor().onsuccess=e=>{
+          const cursor=e.target.result;
+          if(!cursor)return;
+          const file=cursor.value;
+          // Retain invalid legacy records rather than silently dropping them.
+          if(!(file?.blob instanceof Blob)||typeof file.name!=='string'){req.transaction.abort();return;}
+          store.add({id:documentID(),name:file.name,blob:file.blob,category:'Specifications',createdAt:0,links:[String(cursor.key)]});
+          cursor.delete();cursor.continue();
+        };
+      }
     };
+    req.onerror=()=>reject(req.error);
+    req.onblocked=()=>reject(Error('Close other BearingSearch tabs and retry.'));
+    req.onsuccess=()=>{req.result.onversionchange=()=>req.result.close();resolve(req.result);};
   });
 }
+async function documentTransaction(change){
+  const db=await openDocumentDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction('documents',change?'readwrite':'readonly'),store=tx.objectStore('documents'),req=store.getAll();
+    let result,problem;
+    req.onsuccess=()=>{
+      try{const docs=req.result.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)||a.id.localeCompare(b.id));result=change?change(docs,store):docs;}
+      catch(e){problem=e;tx.abort();}
+    };
+    tx.oncomplete=()=>{db.close();resolve(result);};
+    tx.onabort=()=>{db.close();reject(problem||tx.error||Error('Document transaction aborted.'));};
+  });
+}
+function documentBytes(docs){return docs.reduce((total,d)=>total+d.blob.size,0);}
+function assertCapacity(docs,delta){if(delta>0&&documentBytes(docs)+delta>LIBRARY_LIMIT)throw Error('75 MB library limit. Export a backup and remove unused documents first.');}
+async function checkedDocument(blob,name){
+  if(!blob.size||blob.size>DOC_LIMIT)throw Error('Choose a nonempty file up to 25 MB.');
+  const bytes=new Uint8Array(await blob.slice(0,4096).arrayBuffer());
+  const header=new TextDecoder().decode(bytes);
+  const sig=(...seq)=>seq.every((v,i)=>bytes[i]===v);
+  const ext=name.split('.').pop().toLowerCase();
+  let type;
+  if(ext==='pdf'&&header.startsWith('%PDF-'))type='application/pdf';
+  else if(['html','htm'].includes(ext)&&/^\s*(?:<!doctype\s+html\b|<html[\s>])/i.test(header))type='text/html';
+  else if(['jpeg','jpg'].includes(ext)&&sig(255,216,255))type='image/jpeg';
+  else if(ext==='png'&&sig(137,80,78,71,13,10,26,10))type='image/png';
+  else if(ext==='webp'&&String.fromCharCode(...bytes.slice(0,4))==='RIFF'&&String.fromCharCode(...bytes.slice(8,12))==='WEBP')type='image/webp';
+  if(!type)throw Error('Choose a PDF, HTML, JPG, PNG or WebP document.');
+  return blob.slice(0,blob.size,type);
+}
+function docFormat(file){return ({'application/pdf':'PDF','text/html':'HTML','image/jpeg':'JPG','image/png':'PNG','image/webp':'WebP'})[file.blob.type.split(';')[0]]||'Document';}
 // Read inert markup and rebuild only text and document structure. Do not
 // inherit scripts, event handlers, external resources or navigation.
 function offlineSheet(html){
@@ -275,105 +322,156 @@ function offlineSheet(html){
   return '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">'+
     '<style>body{color:#102744;background:white;font:16px/1.45 system-ui;margin:14px;overflow-wrap:anywhere}small{color:#52647a}h1{font-size:21px;line-height:1.2}table{border-collapse:collapse;width:100%}td,th{padding:8px 4px;border-bottom:1px solid #ccd6df;text-align:left}th{width:48%}pre{white-space:pre-wrap}</style>'+sheet.innerHTML;
 }
-let attachmentURL=null;
+let attachmentURL=null,viewerGeneration=0,viewerFiles=[],viewerIndex=0,viewerZoom=100;
 function clearAttachmentView(){
+  viewerGeneration++;
   $('attachmentBody').replaceChildren();
   if(attachmentURL)URL.revokeObjectURL(attachmentURL);
   attachmentURL=null;
 }
-$('attachmentViewer').addEventListener('close',clearAttachmentView);
-async function viewAttachment(file){
-  clearAttachmentView();
-  const dialog=$('attachmentViewer'),root=$('attachmentBody');
-  $('attachmentTitle').textContent=file.name;
-  const frame=document.createElement('iframe');
-  frame.title=file.name;
-  dialog.showModal();
-  if(file.blob.type.startsWith('text/html')){
-    frame.setAttribute('sandbox','');
-    root.append(frame);
-    try{frame.srcdoc=offlineSheet(await file.blob.text());}
-    catch{if(frame.isConnected)root.replaceChildren('No readable text. Download the original from References.');}
-  }else{
-    attachmentURL=URL.createObjectURL(file.blob);
-    const link=addText(root,'a','Open PDF in new tab ↗');
-    link.href=attachmentURL;
-    link.target='_blank';
-    link.rel='noopener noreferrer';
-    frame.src=attachmentURL;
-    root.append(frame);
+$('attachmentViewer').addEventListener('close',()=>{
+  if($('attachmentViewer').open)return;
+  clearAttachmentView();viewerFiles=[];$('attachmentViewer').classList.remove('full-document');
+  $('attachmentFull').textContent='Full screen';
+});
+function setDocumentZoom(n){
+  viewerZoom=Math.max(75,Math.min(250,n));
+  $('attachmentZoom').textContent=viewerZoom+'%';
+  const content=$('attachmentBody').querySelector('.doc-content');
+  if(content)content.style.width=viewerZoom+'%';
+  const frame=content?.querySelector('iframe');
+  if(frame&&viewerFiles[viewerIndex]?.blob.type.startsWith('text/html')){
+    frame.style.zoom=viewerZoom/100;frame.style.width=10000/viewerZoom+'%';
   }
 }
-async function componentFiles(root,item){
-  const key=JSON.stringify([item.id||'gear',item.title,item.manufacturer,item.designation,item.sources.map(s=>s.url)]);
-  const view=action(root,'View attachment',()=>viewAttachment(saved));
-  view.hidden=true;
-  view.className='primary';
-  const box=addText(root,'details','');
-  addText(box,'summary','Offline attachment');
-  addText(box,'p','One PDF or HTML file per component, up to 25 MB. Stored in this browser only. Keep the original separately. Workspace backups exclude attachments.').className='muted';
-  const status=addText(box,'p','');
-  status.setAttribute('role','status');
-  const controls=addText(box,'div','');
-  const picker=addText(box,'input','');
-  picker.type='file';picker.accept='application/pdf,.pdf,text/html,.html,.htm';picker.hidden=true;
-  let saved;
-  function draw(){
-    view.hidden=!saved;
-    const format=saved?.blob.type.startsWith('text/html')?'HTML':'PDF';
-    box.querySelector('summary').textContent=saved?'Offline attachment · '+format:'Offline attachment';
-    controls.replaceChildren();
-    status.textContent=saved?saved.name+' · '+Math.ceil(saved.blob.size/1024)+' KB':'No attachment saved.';
-    if(saved){
-      action(controls,'Download saved '+format,()=>{
-        downloadText(saved.blob,saved.name,saved.blob.type||'application/pdf');
-      });
-      action(controls,'Remove '+format,async()=>{
-        if(!confirm('Remove this attachment for '+item.title+'?'))return;
-        try{await attachmentStore(key,'delete');saved=null;draw();}
-        catch{status.textContent='Could not remove the attachment.';}
-      });
+$('attachmentZoomOut').onclick=()=>setDocumentZoom(viewerZoom-25);
+$('attachmentZoomIn').onclick=()=>setDocumentZoom(viewerZoom+25);
+$('attachmentZoom').onclick=()=>setDocumentZoom(100);
+$('attachmentFull').onclick=()=>{
+  const full=$('attachmentViewer').classList.toggle('full-document');
+  $('attachmentFull').textContent=full?'Exit full screen':'Full screen';
+};
+$('attachmentPrev').onclick=()=>showDocument(viewerIndex-1);
+$('attachmentNext').onclick=()=>showDocument(viewerIndex+1);
+function viewAttachment(file,files=[file]){
+  viewerFiles=files;viewerIndex=Math.max(0,files.findIndex(d=>d.id===file.id));
+  if(!$('attachmentViewer').open)$('attachmentViewer').showModal();
+  showDocument(viewerIndex);
+}
+async function showDocument(index){
+  if(index<0||index>=viewerFiles.length)return;
+  clearAttachmentView();viewerIndex=index;
+  const generation=viewerGeneration,file=viewerFiles[index],root=$('attachmentBody');
+  $('attachmentTitle').textContent=file.name;
+  $('attachmentPosition').textContent=(index+1)+' / '+viewerFiles.length;
+  $('attachmentPrev').disabled=index===0;
+  $('attachmentNext').disabled=index===viewerFiles.length-1;
+  const format=docFormat(file),pdf=format==='PDF';
+  for(const id of ['attachmentZoomOut','attachmentZoom','attachmentZoomIn'])$(id).disabled=pdf;
+  if(pdf)addText(root,'p','Use your browser PDF viewer for page navigation and zoom.').className='muted';
+  const wrap=addText(root,'div','');wrap.className='doc-scroll';
+  const content=addText(wrap,'div','');content.className='doc-content';
+  if(format==='HTML'){
+    const frame=document.createElement('iframe');frame.title=file.name;frame.setAttribute('sandbox','');content.append(frame);
+    try{const html=offlineSheet(await file.blob.text());if(generation===viewerGeneration)frame.srcdoc=html;}
+    catch{if(generation===viewerGeneration)content.textContent='No readable text. Download the original from References.';}
+  }else{
+    attachmentURL=URL.createObjectURL(file.blob);
+    if(pdf){
+      const link=addText(root,'a','Open PDF in new tab ↗');link.href=attachmentURL;link.target='_blank';link.rel='noopener noreferrer';
+      const frame=document.createElement('iframe');frame.title=file.name;frame.src=attachmentURL;content.append(frame);
+    }else{
+      const image=addText(content,'img','');image.alt=file.name;image.src=attachmentURL;
+      image.onerror=()=>{if(generation===viewerGeneration)content.textContent='Image could not be displayed. Download the original from References.';};
     }
-    action(controls,saved?'Replace attachment':'Attach PDF or HTML',()=>picker.click());
-    action(controls,'Save current spec sheet offline',()=>{
-      const {blob,name}=buildSpecSheet(item);
-      save(blob,name);
-    });
+  }
+  setDocumentZoom(100);
+}
+async function componentFiles(root,item){
+  const key=componentFileKey(item);
+  const view=action(root,'View attachment',()=>viewAttachment(saved[0],saved));view.hidden=true;view.className='primary';
+  const box=addText(root,'details','');
+  addText(box,'summary','Offline attachments');
+  addText(box,'p','PDF, HTML, JPG, PNG and WebP · up to 25 MB each. Saved locally; export a backup to keep your documents.').className='muted';
+  const status=addText(box,'p','');status.setAttribute('role','status');
+  const controls=addText(box,'div','');
+  const picker=addText(box,'input','');picker.type='file';picker.accept='.pdf,.html,.htm,.jpg,.jpeg,.png,.webp';picker.multiple=true;picker.hidden=true;
+  let saved=[],replaceID=null,all=[];
+  async function refresh(){
+    all=await documentTransaction();saved=all.filter(d=>d.links.includes(key));if(box.isConnected)draw();
+  }
+  async function perform(fn){try{await fn();await refresh();}catch(e){status.textContent=e.message||'Document action failed.';}}
+  function draw(){
+    view.hidden=!saved.length;
+    view.textContent=saved.length>1?'View attachments':'View attachment';
+    box.querySelector('summary').textContent='Offline attachments'+(saved.length?' · '+saved.length:'');
+    controls.replaceChildren();
+    status.textContent=saved.length?saved.length+' saved · '+(documentBytes(all)/1000000).toFixed(2)+' MB used (75 MB library limit)':'No attachment saved.';
+    for(const file of saved){
+      const row=addText(controls,'article','');row.className='document-row';
+      addText(row,'strong',file.name);
+      addText(row,'small',docFormat(file)+' · '+file.category+' · '+Math.ceil(file.blob.size/1024)+' KB'+(file.links.length>1?' · Shared across '+file.links.length+' components':''));
+      if(saved.length>1)action(row,'View '+file.name,()=>viewAttachment(file,saved));
+      action(row,'Download saved '+docFormat(file),()=>downloadText(file.blob,file.name,file.blob.type));
+      const edit=addText(row,'details','');addText(edit,'summary','Manage document');
+      const label=addText(edit,'label','Document name'),name=addText(label,'input','');name.value=file.name;name.maxLength=240;
+      const categoryLabel=addText(edit,'label','Category'),category=addText(categoryLabel,'select','');
+      for(const type of docCategories)addText(category,'option',type).value=type;category.value=file.category;
+      action(edit,'Save details',()=>perform(()=>documentTransaction((docs,store)=>{
+        const d=docs.find(d=>d.id===file.id);if(!d||!d.links.includes(key))throw Error('Document changed. Reopen References.');
+        const filename=name.value.trim();
+        if(!filename||filename.length>240||filename.split('.').pop().toLowerCase()!==d.name.split('.').pop().toLowerCase())throw Error('Keep the original file extension.');
+        store.put({...d,name:filename,category:category.value});
+      })));
+      action(edit,'Replace file',()=>{if(file.links.length>1&&!confirm('Replace this document for all '+file.links.length+' linked components?'))return;replaceID=file.id;picker.multiple=false;picker.click();});
+      action(row,'Remove '+docFormat(file),()=>{if(!confirm(file.links.length>1?'Unlink this component? Other components keep the document.':'Remove this attachment for '+item.title+'?'))return;perform(()=>documentTransaction((docs,store)=>{
+        const d=docs.find(d=>d.id===file.id);if(!d)return;
+        const links=d.links.filter(k=>k!==key);
+        if(links.length)store.put({...d,links});else store.delete(d.id);
+      }));});
+    }
+    action(controls,'Add reference documents',()=>{replaceID=null;picker.multiple=true;picker.click();});
+    action(controls,'Save current spec sheet offline',()=>{const {blob,name}=buildSpecSheet(item);perform(()=>saveFiles([{blob,name}],null));});
+    const available=all.filter(d=>!d.links.includes(key));
+    if(available.length){
+      const label=addText(controls,'label','Link an existing library document');
+      const select=addText(label,'select','');addText(select,'option','Choose document…').value='';
+      for(const d of available)addText(select,'option',d.name+' · '+componentLabel(d.links[0])).value=d.id;
+      const link=action(controls,'Link selected document',()=>perform(()=>documentTransaction((docs,store)=>{
+        const d=docs.find(d=>d.id===select.value);if(!d)throw Error('Select an existing document.');
+        if(!d.links.includes(key)){if(d.links.length>=500)throw Error('Maximum 500 links per document.');store.put({...d,links:[...d.links,key]});}
+      })));link.disabled=true;select.onchange=()=>link.disabled=!select.value;
+    }
     for(const src of item.sources.filter(s=>safeURL(s.url)&&/\.pdf$/i.test(new URL(s.url).pathname))){
       action(controls,'Save PDF from '+new URL(src.url).hostname,async()=>{
         if(!navigator.onLine){status.textContent='Reconnect or attach a PDF from your device.';return;}
-        controls.inert=true;
-        status.textContent='Fetching PDF…';
+        controls.inert=true;status.textContent='Fetching PDF…';
         const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),30000);
         try{
           const response=await fetch(src.url,{credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal});
-          if(!response.ok)throw Error();
-          if(Number(response.headers.get('content-length'))>25000000){status.textContent='PDF exceeds 25 MB.';return;}
-          await save(await response.blob(),specName(item.title)+'.pdf');
-        }catch{status.textContent='Could not fetch this PDF. Use Open PDF, save it to your device, then attach it here.';}
+          if(!response.ok||Number(response.headers.get('content-length'))>DOC_LIMIT)throw Error();
+          await saveFiles([{blob:await response.blob(),name:specName(item.title)+'.pdf'}],null);await refresh();
+        }catch{status.textContent='Could not save this PDF. Use Open PDF, save it to your device, then attach it here.';}
         finally{clearTimeout(timer);controls.inert=false;}
       });
     }
   }
-  async function save(blob,name){
-    if(blob.size>25000000){status.textContent='File exceeds 25 MB.';return;}
-    const header=await blob.slice(0,4096).text();
-    const html=/\.html?$/i.test(name);
-    const valid=html ? /^\s*(?:<!doctype\s+html\b|<html[\s>])/i.test(header) : header.startsWith('%PDF-');
-    if(!valid){
-      status.textContent='Choose a PDF or an HTML document (.html or .htm).';
-      return;
-    }
-    if(!box.isConnected||saved&&!confirm('Replace '+saved.name+' for '+item.title+'?'))return;
-    // Never insert an uploaded document into the app DOM.
-    const file={name:html?name:name.replace(/\.pdf$/i,'')+'.pdf',
-      blob:blob.slice(0,blob.size,html?'text/html':'application/pdf')};
-    try{await attachmentStore(key,'put',file);saved=file;draw();}
-    catch{status.textContent='Save failed. Check available browser storage.';}
+  async function saveFiles(files,replacing){
+    const validated=[];
+    for(const f of files){if(f.name.length>240)throw Error('File name exceeds 240 characters.');validated.push({name:f.name,blob:await checkedDocument(f.blob,f.name)});}
+    await documentTransaction((docs,store)=>{
+      const old=replacing?docs.find(d=>d.id===replacing&&d.links.includes(key)):null;
+      if(replacing&&!old)throw Error('Document changed. Reopen References.');
+      assertCapacity(docs,validated.reduce((n,d)=>n+d.blob.size,0)-(old?.blob.size||0));
+      for(const [i,f] of validated.entries())store.put(old?{...old,...f}:{...f,id:documentID(),createdAt:Date.now()+i,category:'Other',links:[key]});
+    });
   }
-  picker.onchange=async()=>{const file=picker.files[0];picker.value='';if(file)try{await save(file,file.name);}catch{status.textContent='Could not read that file.';}};
-  try{saved=await attachmentStore(key,'get');draw();}
-  catch{status.textContent='Offline attachment storage unavailable in this browser.';}
+  picker.onchange=()=>{
+    const files=Array.from(picker.files,f=>({blob:f,name:f.name})),replacing=replaceID;
+    picker.value='';replaceID=null;
+    if(files.length)perform(()=>saveFiles(files,replacing));
+  };
+  await perform(async()=>{});
 }
 const orderChoices={
   magnet:['Magnet',[['CDQ2','Built-in magnet'],['CQ2','No magnet']]],
@@ -579,7 +677,7 @@ function renderComponentSources(root,item){
     const panel=addText(card,'div','');
   }
 }
-$('componentSources').addEventListener('close',()=>$('componentSourceBody').replaceChildren());
+$('componentSources').addEventListener('close',()=>{if(!$('componentSources').open)$('componentSourceBody').replaceChildren();});
 function specDetails(r){const root=$('fullSpecs');root.replaceChildren();const entries=[['Designation',r.part],['Manufacturer',r.mfg||'Generic / unspecified'],['Architecture',r.type],['Bore (mm)',r.d],['Outside diameter (mm)',r.D],['Width / T (mm)',r.B],['Dynamic rating (kN)',r.C],['Static rating (kN)',r.C0],['Speed (rpm)',r.speed],['Speed basis',r.speedBasis],['Closure',r.closure],['Internal clearance',r.clearance],['Cage',r.cage],['Operating temperature',r.temperature],['Catalog status',r.verified?'Manufacturer-sourced':r.dimensionSource?'Dimensions referenced':'Legacy / unverified'],['Checked',r.checked],['Source',r.source.join(', ')]];for(const [label,val] of entries){const row=document.createElement('div');row.className='spec-line';addText(row,'span',label);addText(row,'strong',val==null||val===''?'Unknown':String(val));root.append(row);}updateFavorite(r.key);}
 loadWorkspace();for(const k of workspace.comparison)chosen.add(Number(k));
 const originalPicture=openBearingPicture;openBearingPicture=function(k){originalPicture(k);const r=record(k);if(r){specDetails(r);$('bearingBuild').hidden=!r.verified;$('bearingBuild').onclick=()=>openBuilder('bearing',looseReference(r));$('bearingReferences').onclick=()=>openComponentSources({...looseReference(r),localSource:r.source.join(', ')});}};
@@ -630,14 +728,92 @@ function renderMounted(){const q=$('mountedQuery').value.trim().toUpperCase(),k=
 $('mountedOpen').onclick=()=>{mountedPage=0;renderMounted();$('mountedDialog').showModal();};$('mountedClose').onclick=()=>$('mountedDialog').close();for(const id of ['mountedQuery','mountedKind','mountedBore','mountedPitch'])$(id).addEventListener('input',()=>{mountedPage=0;renderMounted();});
 const cleanString=(x,max)=>typeof x==='string'&&x.length<=max;
 function backupPayload(){return {format:'BearingSearch.workspace',schema:1,release:RELEASE,exportedAt:new Date().toISOString(),workspace:JSON.parse(JSON.stringify(workspace))};}
-function validateBackup(v){if(!v||v.format!=='BearingSearch.workspace'||v.schema!==1||!v.workspace||typeof v.workspace!=='object')throw Error('Unrecognized backup format or schema.');const w=v.workspace,keys=['favorites','history','comparison','snapshots','references','bookmarks'];if(Object.keys(w).some(k=>!keys.includes(k)))throw Error('Unsupported workspace fields; restore not applied.');const ids=ls=>Array.isArray(ls)&&ls.length<=data.length&&ls.every(x=>Number.isInteger(x)&&!!record(x))&&new Set(ls).size===ls.length;if(!ids(w.favorites)||!ids(w.comparison)||!Array.isArray(w.history)||w.history.length>20||!w.history.every(x=>cleanString(x,120))||!Array.isArray(w.snapshots)||w.snapshots.length>12||!w.snapshots.every(x=>x&&cleanString(x.name,140)&&ids(x.keys)))throw Error('Invalid saved bearing workspace. Nothing was changed.');const refs=validateImportedList(w.references??[],(w.references??[]).length),marks=w.bookmarks??[];if(!Array.isArray(marks)||marks.length>500||!marks.every(x=>cleanString(x,300))||new Set(marks).size!==marks.length)throw Error('Invalid bookmarks.');const known=new Set([...builtinReferences(),...refs].map(x=>x.id));if(marks.some(x=>!known.has(x)))throw Error('Unknown reference bookmark.');return {favorites:[...w.favorites],history:[...w.history],comparison:[...w.comparison],snapshots:w.snapshots.map(x=>({name:x.name,keys:[...x.keys]})),references:refs,bookmarks:[...marks]};}
-let reviewedBackup=null,backupReadGeneration=0;
+function validateBackup(v){if(!v||v.format!=='BearingSearch.workspace'||![1,2].includes(v.schema)||!v.workspace||typeof v.workspace!=='object')throw Error('Unrecognized backup format or schema.');const w=v.workspace,keys=['favorites','history','comparison','snapshots','references','bookmarks'];if(Object.keys(w).some(k=>!keys.includes(k)))throw Error('Unsupported workspace fields; restore not applied.');const ids=ls=>Array.isArray(ls)&&ls.length<=data.length&&ls.every(x=>Number.isInteger(x)&&!!record(x))&&new Set(ls).size===ls.length;if(!ids(w.favorites)||!ids(w.comparison)||!Array.isArray(w.history)||w.history.length>20||!w.history.every(x=>cleanString(x,120))||!Array.isArray(w.snapshots)||w.snapshots.length>12||!w.snapshots.every(x=>x&&cleanString(x.name,140)&&ids(x.keys)))throw Error('Invalid saved bearing workspace. Nothing was changed.');const refs=validateImportedList(w.references??[],(w.references??[]).length),marks=w.bookmarks??[];if(!Array.isArray(marks)||marks.length>500||!marks.every(x=>cleanString(x,300))||new Set(marks).size!==marks.length)throw Error('Invalid bookmarks.');const known=new Set([...builtinReferences(),...refs].map(x=>x.id));if(marks.some(x=>!known.has(x)))throw Error('Unknown reference bookmark.');return {favorites:[...w.favorites],history:[...w.history],comparison:[...w.comparison],snapshots:w.snapshots.map(x=>({name:x.name,keys:[...x.keys]})),references:refs,bookmarks:[...marks]};}
+function blobBase64(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(reader.error);reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.readAsDataURL(blob);});}
+async function fullBackupPayload(){
+  const docs=await documentTransaction();
+  if(documentBytes(docs)>LIBRARY_LIMIT)throw Error('Existing library exceeds 75 MB. Download original documents before removing files or creating a combined backup.');
+  return {...backupPayload(),schema:2,documents:await Promise.all(docs.map(async d=>({id:d.id,name:d.name,category:d.category,createdAt:d.createdAt||0,links:d.links,data:await blobBase64(d.blob)})))};
+}
+async function validateDocumentBackup(v){
+  if(v.schema===1)return null;
+  if(!Array.isArray(v.documents)||v.documents.length>10000)throw Error('Invalid document library.');
+  let total=0;const ids=new Set(),docs=[];
+  for(const d of v.documents){
+    if(!d||!cleanString(d.id,100)||!d.id||ids.has(d.id)||!cleanString(d.name,240)||!d.name||
+      !docCategories.includes(d.category)||!Array.isArray(d.links)||!d.links.length||d.links.length>500||
+      new Set(d.links).size!==d.links.length||!d.links.every(k=>cleanString(k,12000)&&k.length>0)||
+      !cleanString(d.data,Math.ceil(DOC_LIMIT/3)*4)||!d.data)throw Error('Invalid document entry.');
+    for(const key of d.links){let parsed;try{parsed=JSON.parse(key);}catch{throw Error('Invalid component link.');}if(!Array.isArray(parsed)||parsed.length!==5||typeof parsed[1]!=='string'||!Array.isArray(parsed[4]))throw Error('Invalid component link.');}
+    const raw=atob(d.data);
+    total+=raw.length;if(total>LIBRARY_LIMIT)throw Error('Backup exceeds 75 MB document limit.');
+    const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0)),blob=await checkedDocument(new Blob([bytes]),d.name);
+    ids.add(d.id);docs.push({id:d.id,name:d.name,category:d.category,createdAt:Number.isFinite(d.createdAt)?d.createdAt:0,links:[...d.links],blob});
+  }
+  return docs;
+}
+let reviewedBackup=null,backupReadGeneration=0,backupBusy=false;
 function clearBackupReview(){backupReadGeneration++;reviewedBackup=null;$('backupFile').value='';$('backupReview').textContent='No backup selected.';$('backupConfirm').checked=false;$('backupConfirm').disabled=true;$('backupApply').disabled=true;$('backupStatus').textContent='';}
-$('backupOpen').onclick=()=>{clearBackupReview();$('backupDialog').showModal();};$('backupClose').onclick=()=>$('backupDialog').close();$('backupDialog').addEventListener('close',clearBackupReview);
-$('backupExport').onclick=()=>{const blob=new Blob([JSON.stringify(backupPayload(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BearingSearch-workspace-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);};
-$('backupFile').onchange=async()=>{const n=++backupReadGeneration;reviewedBackup=null;$('backupConfirm').checked=false;$('backupConfirm').disabled=true;$('backupApply').disabled=true;$('backupStatus').textContent='';const f=$('backupFile').files[0];if(!f)return;try{if(f.size>5*1024*1024)throw Error('Backup exceeds 5 MB limit.');const v=validateBackup(JSON.parse(await f.text()));if(n!==backupReadGeneration)return;reviewedBackup=v;const root=$('backupReview');root.replaceChildren();addText(root,'strong','Review replacement (current → backup)');for(const k of ['favorites','history','comparison','snapshots','references','bookmarks'])addText(root,'p',k+': '+workspace[k].length+' → '+v[k].length);addText(root,'p','Download a current backup first. Existing workspace will be replaced.');$('backupConfirm').disabled=false;}catch(e){if(n===backupReadGeneration)$('backupReview').textContent='Restore rejected: '+e.message;}};
+async function renderDocumentStorage(){
+  const root=$('documentStorage');root.replaceChildren();
+  try{
+    const docs=await documentTransaction();
+    addText(root,'p',docs.length+' documents · '+(documentBytes(docs)/1000000).toFixed(2)+' MB used / 75 MB');
+    for(const d of docs){
+      const row=addText(root,'article','');addText(row,'strong',d.name);addText(row,'small',d.category+' · '+d.links.map(componentLabel).join(', '));
+      action(row,'Download original',()=>downloadText(d.blob,d.name,d.blob.type));
+      action(row,'Delete everywhere',async()=>{
+        if(!confirm('Permanently delete '+d.name+' and all '+d.links.length+' component links? Export a backup first.'))return;
+        try{await documentTransaction((docs,store)=>store.delete(d.id));await renderDocumentStorage();}
+        catch(e){$('backupStatus').textContent=e.message||'Could not delete document.';}
+      });
+    }
+  }catch(e){root.textContent=e.message||'Document storage unavailable.';}
+}
+$('backupOpen').onclick=()=>{clearBackupReview();$('backupDialog').showModal();renderDocumentStorage();};
+$('backupClose').onclick=()=>{if(!backupBusy)$('backupDialog').close();};
+$('backupDialog').addEventListener('cancel',e=>{if(backupBusy)e.preventDefault();});
+$('backupDialog').addEventListener('close',clearBackupReview);
+$('backupExport').onclick=async()=>{
+  const button=$('backupExport');button.disabled=true;$('backupStatus').textContent='Preparing workspace and documents…';
+  try{downloadText(JSON.stringify(await fullBackupPayload()),'BearingSearch-workspace-'+new Date().toISOString().slice(0,10)+'.json','application/json');$('backupStatus').textContent='Backup prepared for download.';}
+  catch(e){$('backupStatus').textContent='Export failed: '+e.message;}
+  finally{button.disabled=false;}
+};
+$('backupFile').onchange=async()=>{
+  const n=++backupReadGeneration;reviewedBackup=null;$('backupConfirm').checked=false;$('backupConfirm').disabled=true;$('backupApply').disabled=true;$('backupStatus').textContent='';
+  const f=$('backupFile').files[0];if(!f)return;
+  try{
+    if(f.size>110*1024*1024)throw Error('Backup exceeds 110 MB limit.');
+    const parsed=JSON.parse(await f.text()),v=validateBackup(parsed),docs=await validateDocumentBackup(parsed);
+    const current=docs===null?null:await documentTransaction();
+    if(n!==backupReadGeneration)return;
+    reviewedBackup={workspace:v,documents:docs};const root=$('backupReview');root.replaceChildren();
+    addText(root,'strong','Review replacement (current → backup)');
+    for(const k of ['favorites','history','comparison','snapshots','references','bookmarks'])addText(root,'p',k+': '+workspace[k].length+' → '+v[k].length);
+    addText(root,'p',docs===null?'Legacy backup: existing offline documents will be retained.':'Offline documents: '+current.length+' → '+docs.length+' ('+(documentBytes(docs)/1000000).toFixed(2)+' MB). All current document links will be replaced.');
+    addText(root,'p','Download a current backup first. Existing workspace will be replaced.');$('backupConfirm').disabled=false;
+  }catch(e){if(n===backupReadGeneration)$('backupReview').textContent='Restore rejected: '+e.message;}
+};
 $('backupConfirm').onchange=()=>{$('backupApply').disabled=!reviewedBackup||!$('backupConfirm').checked;};
-$('backupApply').onclick=()=>{if(!reviewedBackup||!$('backupConfirm').checked)return;const v=reviewedBackup;try{localStorage.setItem(STORE,JSON.stringify(v));}catch{$('backupStatus').textContent='Storage write failed; current workspace retained.';return;}workspace=v;chosen.clear();for(const k of v.comparison)chosen.add(k);renderLibrary();render();clearBackupReview();$('backupStatus').textContent='Reviewed backup restored.';};
+$('backupApply').onclick=async()=>{
+  if(!reviewedBackup||!$('backupConfirm').checked||backupBusy)return;
+  const {workspace:v,documents:docs}=reviewedBackup,previous=localStorage.getItem(STORE);
+  backupBusy=true;for(const id of ['backupClose','backupApply','backupFile','backupConfirm','backupExport'])$(id).disabled=true;
+  $('documentStorage').inert=true;
+  let workspaceWritten=false;
+  try{
+    localStorage.setItem(STORE,JSON.stringify(v));workspaceWritten=true;
+    if(docs!==null)await documentTransaction((_,store)=>{store.clear();for(const d of docs)store.add(d);});
+  }catch(e){
+    let rollbackFailed=false;
+    if(workspaceWritten)try{if(previous===null)localStorage.removeItem(STORE);else localStorage.setItem(STORE,previous);}catch{rollbackFailed=true;}
+    $('backupStatus').textContent=rollbackFailed?'Restore failed and workspace rollback could not be verified. Reload and review your backup.':'Restore failed; previous data retained.';
+    $('backupApply').disabled=false;$('backupConfirm').disabled=false;
+    return;
+  }finally{backupBusy=false;for(const id of ['backupClose','backupFile','backupExport'])$(id).disabled=false;$('documentStorage').inert=false;}
+  workspace=v;chosen.clear();for(const k of v.comparison)chosen.add(k);renderLibrary();render();clearBackupReview();$('backupStatus').textContent='Reviewed backup restored.';renderDocumentStorage();
+};
 function openInterchange(r){lastReview=null;$('interchangeShare').disabled=true;for(const id of ['interchangeRef','interchangeCandidate']){const sel=$(id);sel.replaceChildren();for(const v of data){const o=addText(sel,'option',(v.mfg||'Generic')+' '+v.part+' · '+v.type);o.value=String(v.key);}}if(r)$('interchangeRef').value=String(r.key);$('interchangeCandidate').selectedIndex=$('interchangeRef').selectedIndex===0?1:0;for(const id of ['reqC','reqC0','reqSpeed'])$(id).value='';$('interchangeResult').replaceChildren();$('interchangeDialog').showModal();}
 $('interchangeOpen').onclick=()=>openInterchange(null);$('interchangeClose').onclick=()=>$('interchangeDialog').close();$('detailInterchange').onclick=()=>{const r=record(detailKey);openInterchange(r);};
 $('interchangeDialog').addEventListener('input',()=>{$('interchangeResult').textContent='Inputs changed. Review again.';lastReview=null;$('interchangeShare').disabled=true;});
