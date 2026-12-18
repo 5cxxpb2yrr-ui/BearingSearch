@@ -45,3 +45,8 @@ The dark slate token system is self-contained and uses system fonts. Existing na
 ## Offline document discovery (V5.11.0)
 
 Universal Search → Search saved files carries the current query into the Offline Reference Center. Metadata matching remains available for every file. Use Search saved HTML text to explicitly scan readable HTML in the selected category: literal case-insensitive phrase matches appear alongside metadata results, with highlighted excerpts. Open a content match to find the first 50 matched excerpts in the document, or use Find text in saved HTML in any HTML viewer. Excerpt navigation is separate from native PDF page navigation. PDF and image files are searched by metadata only; use the browser PDF viewer’s Find feature if supported. Searches are local, temporary and read-only, using the same inert HTML sanitization as the viewer. The scan is limited to 2 MiB raw HTML and 250,000 readable characters per file and 32 MiB raw bytes per library search; partial, unreadable and skipped files are reported. No OCR, PDF text extraction, network lookup, or backup-schema changes.
+
+
+## Technical library (V5.12.0)
+
+Saved documents support format, manufacturer and category filters, revision/edition labels, explicit multi-component linking, and an on-demand SHA-256 identical-file review. Duplicate review never deletes or merges records automatically. Revision labels are optional in schema-2 backups; older backups remain valid. Replacing a file clears its revision label. PDF text remains available through the browser's native viewer where supported; cross-library content search is limited to safely readable HTML. All saved files remain local, and no runtime libraries have been added.
