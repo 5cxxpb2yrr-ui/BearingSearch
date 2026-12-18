@@ -38,6 +38,25 @@ try:
             else:r.fulfill(status=403,headers=headers,body="blocked")
         ctx.route("https://example.org/**",route)
         page.goto(url)
+        # WebKit's intercepted cross-origin HTTPS responses are not reliably
+        # exposed as CORS responses by Playwright. Use in-page Fetch Response
+        # fixtures on that engine; Chromium still exercises network routing.
+        if engine=="webkit":
+            page.evaluate("""({pdf,html})=>{
+              window.qaFetches=[];const real=window.fetch.bind(window);
+              window.fetch=async (input,options)=>{
+                const u=String(input);
+                if(!u.startsWith("https://example.org/"))return real(input,options);
+                if(options.credentials!=="omit"||options.referrerPolicy!=="no-referrer"||options.mode!=="cors")throw Error("Incorrect fetch options");
+                window.qaFetches.push(u);
+                if(u.includes("/shared.pdf"))return new Response(pdf,{headers:{"Content-Type":"application/pdf"}});
+                if(u.includes("/guide"))return new Response(html,{headers:{"Content-Type":"text/html"}});
+                if(u.includes("/large.pdf"))return new Response(pdf,{headers:{"Content-Length":"25000001"}});
+                return new Response("blocked",{status:403});
+              };
+            }""",{"pdf":pdf.decode(),"html":html.decode()})
+        def requested():
+            return requests+(page.evaluate("window.qaFetches || []") if engine=="webkit" else [])
         page.evaluate("""rows=>{
             workspace.references=rows.map(([make,part,url,title])=>normalizeImported({module:"sensors",kind:"component",manufacturer:make,designation:part,title:make+" "+part,summary:"QA",specs:[],sources:[{title,url}]}));
             saveWorkspace();
@@ -50,14 +69,14 @@ try:
         row=page.locator("#offlineCenterResults article")
         expect(row).to_have_count(1)
         expect(row).to_contain_text("2 listed references")
-        assert not requests,requests
+        assert not requested(),requested()
         row.get_by_label("Select QA shared catalog").check()
-        assert not requests,requests
+        assert not requested(),requested()
         page.once("dialog",lambda d:d.accept())
         page.click("#offlineBatch")
         expect(page.locator("#offlineBatchResults")).to_contain_text("Saved:")
         expect(row).to_contain_text("2/2 linked")
-        assert len([x for x in requests if "/shared.pdf" in x])==1
+        assert len([x for x in requested() if "/shared.pdf" in x])==1
         def docs():
             return page.evaluate("async()=> (await documentTransaction()).map(({id,name,links,source})=>({id,name,links,source}))")
         first=docs()[0]
