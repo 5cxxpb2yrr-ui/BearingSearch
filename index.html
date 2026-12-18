@@ -1658,7 +1658,7 @@ $('offlineSavedTab').onclick=()=>centerModeChange('saved');
 $('offlineSourcesTab').onclick=()=>centerModeChange('sources');
 for(const id of ['offlineCenterQuery','offlineCenterFilter'])$(id).addEventListener('input',()=>{centerPage=0;centerSelected.clear();centerMessage('');drawOfflineCenter();});
 $('offlineCenter').addEventListener('cancel',e=>{if(centerBusy)e.preventDefault();});
-$('offlineCenter').addEventListener('close',()=>{centerGeneration++;centerAttach=null;});
+$('offlineCenter').addEventListener('close',()=>{if($('offlineCenter').open)return;centerGeneration++;centerAttach=null;centerDocs=[];centerGroups=[];centerSelected.clear();$('offlineCenterResults').replaceChildren();$('offlineCenterPager').replaceChildren();});
 $('offlineClearSelection').onclick=()=>{centerSelected.clear();drawOfflineCenter();};
 $('offlineStop').onclick=()=>{centerAbort?.abort();centerMessage('Stopping batch…');};
 $('offlineBatch').onclick=async()=>{
