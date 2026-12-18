@@ -24,6 +24,8 @@ jobs:
         run: python tests/browser_regression.py
       - name: Run offline document library regression
         run: python tests/document_library.py
+      - name: Run manufacturer catalog import regression
+        run: python tests/catalog_import.py
   webkit:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -40,3 +42,7 @@ jobs:
         env:
           DOCUMENT_TEST_BROWSER: webkit
         run: python tests/document_library.py
+      - name: Run mobile WebKit manufacturer catalog import regression
+        env:
+          DOCUMENT_TEST_BROWSER: webkit
+        run: python tests/catalog_import.py
