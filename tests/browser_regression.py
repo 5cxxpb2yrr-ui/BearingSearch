@@ -286,7 +286,7 @@ try:
         assert page.locator("#backupApply").is_disabled()
         page.check("#backupConfirm")
         page.click("#backupApply")
-        assert "restored" in page.locator("#backupStatus").inner_text()
+        page.wait_for_function("document.querySelector('#backupStatus').textContent.includes('restored')")
         assert page.evaluate("workspace.references[0].summary") == "Restored reference summary"
         page.click("#backupClose")
         open_home_tool("bearings","interchangeOpen")
@@ -666,10 +666,10 @@ try:
             page.click("#orderDownload")
         assert "CDQ2B20-30DCMZ" in sheet.value.path().read_text()
         page.click("#orderRefs")
-        page.click(".spec-files summary")
-        picker = page.locator(".spec-files input")
+        page.click(".spec-files > details > summary")
+        picker = page.locator(".spec-files input[type=file]")
         picker.set_input_files({"name":"bad.pdf","mimeType":"application/pdf","buffer":b"invalid"})
-        page.get_by_text("Choose a PDF or an HTML document (.html or .htm).",exact=True).wait_for()
+        page.get_by_text("Choose a PDF, HTML, JPG, PNG or WebP document.",exact=True).wait_for()
         pdf_page = ctx.new_page()
         pdf_page.set_content("<h1>Offline PDF test</h1>")
         fixture = pdf_page.pdf()
@@ -679,12 +679,12 @@ try:
         page.click('[data-close-modal="componentSources"]')
         page.select_option("#order-rod","")
         page.click("#orderRefs")
-        page.click(".spec-files summary")
+        page.click(".spec-files > details > summary")
         page.get_by_text("No attachment saved.",exact=True).wait_for()
         page.click('[data-close-modal="componentSources"]')
         page.select_option("#order-rod","M")
         page.click("#orderRefs")
-        page.click(".spec-files summary")
+        page.click(".spec-files > details > summary")
         with page.expect_download() as doc:
             page.get_by_text("Download saved PDF",exact=True).click()
         assert doc.value.path().read_bytes() == fixture
@@ -756,8 +756,8 @@ try:
         name=exported.value.suggested_filename
         body=exported.value.path().read_bytes()
         assert name.endswith(".html") and b"Omron E2E-X2F1 2M" in body
-        page.click(".spec-files summary")
-        picker=page.locator(".spec-files input")
+        page.click(".spec-files > details > summary")
+        picker=page.locator(".spec-files input[type=file]")
         assert ".html" in picker.get_attribute("accept")
         picker.set_input_files({"name":name,"mimeType":"text/html","buffer":body})
         page.get_by_text("Download saved HTML",exact=True).wait_for()
@@ -783,7 +783,7 @@ try:
           return doc.body.textContent==='Safetext'&&!doc.querySelector('script,img,a,[onclick]');
         }""")
         print("PASS: offline HTML viewer, PDF blob handoff, isolation and Back navigation")
-        page.click(".spec-files summary")
+        page.click(".spec-files > details > summary")
         with page.expect_download() as restored:
             page.get_by_text("Download saved HTML",exact=True).click()
         assert restored.value.suggested_filename==name and restored.value.path().read_bytes()==body
