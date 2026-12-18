@@ -28,6 +28,8 @@ jobs:
         run: python tests/catalog_import.py
       - name: Run manufacturer designation decoder regression
         run: python tests/decoder_regression.py
+      - name: Run offline reference center regression
+        run: python tests/reference_center.py
   webkit:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -52,3 +54,7 @@ jobs:
         env:
           DOCUMENT_TEST_BROWSER: webkit
         run: python tests/decoder_regression.py
+      - name: Run mobile WebKit offline reference center regression
+        env:
+          DOCUMENT_TEST_BROWSER: webkit
+        run: python tests/reference_center.py
