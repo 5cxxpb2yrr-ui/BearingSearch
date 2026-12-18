@@ -32,6 +32,8 @@ jobs:
         run: python tests/reference_center.py
       - name: Verify responsive industrial UI
         run: python tests/ui_polish.py
+      - name: Run offline document text search regression
+        run: python tests/document_search.py
   webkit:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -64,3 +66,7 @@ jobs:
         env:
           DOCUMENT_TEST_BROWSER: webkit
         run: python tests/ui_polish.py
+      - name: Run offline document text search regression on WebKit
+        env:
+          DOCUMENT_TEST_BROWSER: webkit
+        run: python tests/document_search.py
