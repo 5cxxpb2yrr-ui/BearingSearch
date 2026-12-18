@@ -286,7 +286,7 @@ function openDocumentDB(){
           const file=cursor.value;
           // Retain invalid legacy records rather than silently dropping them.
           if(!(file?.blob instanceof Blob)||typeof file.name!=='string'){req.transaction.abort();return;}
-          store.add({id:documentID(),name:file.name,blob:file.blob,category:'Specifications',createdAt:0,links:[String(cursor.key)]});
+          store.add({id:documentID(),byteRevision:documentID(),name:file.name,blob:file.blob,category:'Specifications',createdAt:0,links:[String(cursor.key)]});
           cursor.delete();cursor.continue();
         };
       }
@@ -307,6 +307,23 @@ async function documentTransaction(change){
     };
     tx.oncomplete=()=>{db.close();resolve(result);};
     tx.onabort=()=>{db.close();reject(problem||tx.error||Error('Document transaction aborted.'));};
+  });
+}
+// WebKit can invalidate an IndexedDB-backed Blob when the same record is
+// rewritten. Materialize a fresh Blob before any metadata-only update.
+async function modifyStoredDocument(id,mutate){
+  const snapshot=(await documentTransaction()).find(d=>d.id===id);
+  if(!snapshot)throw Error('Document changed. Refresh the library.');
+  const blob=new Blob([await snapshot.blob.arrayBuffer()],{type:snapshot.blob.type});
+  return documentTransaction((docs,store)=>{
+    const current=docs.find(d=>d.id===id);
+    if(!current||current.byteRevision!==snapshot.byteRevision||current.createdAt!==snapshot.createdAt||
+       current.blob.size!==snapshot.blob.size||current.blob.type!==snapshot.blob.type)throw Error('Document bytes changed. Review and retry.');
+    const next=mutate(current);
+    if(next===null){store.delete(id);return null;}
+    if(next===current)return current;
+    const updated={...next,blob,byteRevision:current.byteRevision||documentID()};
+    store.put(updated);return updated;
   });
 }
 function documentBytes(docs){return docs.reduce((total,d)=>total+d.blob.size,0);}
@@ -446,18 +463,18 @@ async function componentFiles(root,item){
       const label=addText(edit,'label','Document name'),name=addText(label,'input','');name.value=file.name;name.maxLength=240;
       const categoryLabel=addText(edit,'label','Category'),category=addText(categoryLabel,'select','');
       for(const type of docCategories)addText(category,'option',type).value=type;category.value=file.category;
-      action(edit,'Save details',()=>perform(()=>documentTransaction((docs,store)=>{
-        const d=docs.find(d=>d.id===file.id);if(!d||!d.links.includes(key))throw Error('Document changed. Reopen References.');
+      action(edit,'Save details',()=>perform(()=>modifyStoredDocument(file.id,d=>{
+        if(!d.links.includes(key))throw Error('Document changed. Reopen References.');
         const filename=name.value.trim();
         if(!filename||filename.length>240||filename.split('.').pop().toLowerCase()!==d.name.split('.').pop().toLowerCase())throw Error('Keep the original file extension.');
-        store.put({...d,name:filename,category:category.value});
+        return {...d,name:filename,category:category.value};
       })));
       action(edit,'Replace file',()=>{if(file.links.length>1&&!confirm('Replace this document for all '+file.links.length+' linked components?'))return;replaceID=file.id;attachSource=null;picker.multiple=false;picker.click();});
-      action(row,'Remove '+docFormat(file),()=>{if(!confirm(file.links.length>1?'Unlink this component? Other components keep the document.':'Remove this attachment for '+item.title+'?'))return;perform(()=>documentTransaction((docs,store)=>{
-        const d=docs.find(d=>d.id===file.id);if(!d)return;
+      action(row,'Remove '+docFormat(file),()=>{if(!confirm(file.links.length>1?'Unlink this component? Other components keep the document.':'Remove this attachment for '+item.title+'?'))return;perform(()=>modifyStoredDocument(file.id,d=>{
         const links=d.links.filter(k=>k!==key);
-        if(links.length)store.put({...d,links});else store.delete(d.id);
+        return links.length?{...d,links}:null;
       }));});
+
     }
     action(controls,'Add reference documents',()=>{replaceID=null;attachSource=null;picker.multiple=true;picker.click();});
     action(controls,'Save current spec sheet offline',()=>{const {blob,name}=buildSpecSheet(item);perform(()=>saveFiles([{blob,name}],null));});
@@ -466,9 +483,9 @@ async function componentFiles(root,item){
       const label=addText(controls,'label','Link an existing library document');
       const select=addText(label,'select','');addText(select,'option','Choose document…').value='';
       for(const d of available)addText(select,'option',d.name+' · '+componentLabel(d.links[0])).value=d.id;
-      const link=action(controls,'Link selected document',()=>perform(()=>documentTransaction((docs,store)=>{
-        const d=docs.find(d=>d.id===select.value);if(!d)throw Error('Select an existing document.');
-        if(!d.links.includes(key)){if(d.links.length>=500)throw Error('Maximum 500 links per document.');store.put({...d,links:[...d.links,key]});}
+      const link=action(controls,'Link selected document',()=>perform(()=>modifyStoredDocument(select.value,d=>{
+        if(d.links.includes(key))return d;
+        return {...d,links:mergeSourceLinks(d,[key])};
       })));link.disabled=true;select.onchange=()=>link.disabled=!select.value;
     }
     for(const src of item.sources.filter(s=>safeURL(s.url)&&s.url.length<=1500)){
@@ -490,7 +507,7 @@ async function componentFiles(root,item){
       const old=replacing?docs.find(d=>d.id===replacing&&d.links.includes(key)):null;
       if(replacing&&!old)throw Error('Document changed. Reopen References.');
       assertCapacity(docs,validated.reduce((n,d)=>n+d.blob.size,0)-(old?.blob.size||0));
-      for(const [i,f] of validated.entries())store.put(old?{...old,...f,source:undefined}:{...f,id:documentID(),createdAt:Date.now()+i,category:'Other',links:[key]});
+      for(const [i,f] of validated.entries())store.put(old?{...old,...f,source:undefined,byteRevision:documentID()}:{...f,id:documentID(),byteRevision:documentID(),createdAt:Date.now()+i,category:'Other',links:[key]});
     });
   }
   picker.onchange=()=>{
@@ -780,7 +797,7 @@ async function validateDocumentBackup(v){
     const raw=atob(d.data);
     total+=raw.length;if(total>LIBRARY_LIMIT)throw Error('Backup exceeds 75 MB document limit.');
     const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0)),blob=await checkedDocument(new Blob([bytes]),d.name);
-    ids.add(d.id);docs.push({id:d.id,name:d.name,category:d.category,createdAt:Number.isFinite(d.createdAt)?d.createdAt:0,links:[...d.links],source:validateDocumentSource(d.source),blob});
+    ids.add(d.id);docs.push({id:d.id,byteRevision:documentID(),name:d.name,category:d.category,createdAt:Number.isFinite(d.createdAt)?d.createdAt:0,links:[...d.links],source:validateDocumentSource(d.source),blob});
   }
   return docs;
 }
@@ -1525,26 +1542,26 @@ async function saveReferenceSource(src,keys,{file=null,signal=null}={}){
   if(!links.length||links.length>500)throw Error('Select 1–500 references.');
   if(signal?.aborted)throw Error('Cancelled.');
   const initial=await documentTransaction(),existing=sourceCopies(initial,src)[0];
-  let candidate=null;
+  if(existing){
+    if(file)throw Error('A source copy is already saved. Link the existing document instead.');
+    const updated=await modifyStoredDocument(existing.id,d=>{
+      if(d.source?.url!==sourceIdentity(src.url))throw Error('Source copy changed. Review and retry.');
+      if(signal?.aborted)throw Error('Cancelled.');
+      const next=mergeSourceLinks(d,links);
+      return next.length===d.links.length?d:{...d,links:next};
+    });
+    return {name:updated.name,links:updated.links.length,reused:true};
+  }
+  let candidate;
   if(file){
-    if(existing)throw Error('A source copy is already saved. Link the existing document instead.');
     if(file.name.length>240)throw Error('File name exceeds 240 characters.');
     candidate={name:file.name,blob:await checkedDocument(file,file.name),source:sourceMetadata(src,'attached')};
-  }else if(!existing){
-    candidate={...await fetchReferenceDocument(src,signal),source:sourceMetadata(src,'downloaded')};
-  }
+  }else candidate={...await fetchReferenceDocument(src,signal),source:sourceMetadata(src,'downloaded')};
   if(signal?.aborted)throw Error('Cancelled.');
   return documentTransaction((docs,store)=>{
-    const match=sourceCopies(docs,src)[0];
-    if(match){
-      if(file)throw Error('A source copy was just saved. Link the existing document instead.');
-      const next=mergeSourceLinks(match,links);
-      if(next.length!==match.links.length)store.put({...match,links:next});
-      return {name:match.name,links:next.length,reused:true};
-    }
-    if(!candidate)throw Error('Saved copy changed. Retry.');
+    if(sourceCopies(docs,src).length)throw Error('A source copy was just saved. Retry to link the existing document.');
     assertCapacity(docs,candidate.blob.size);
-    store.add({...candidate,id:documentID(),createdAt:Date.now(),category:'Other',links});
+    store.add({...candidate,id:documentID(),byteRevision:documentID(),createdAt:Date.now(),category:'Other',links});
     return {name:candidate.name,links:links.length,reused:false};
   });
 }
@@ -1623,10 +1640,10 @@ function drawOfflineCenter(){
       const detail=addText(row,'details','');addText(detail,'summary','Manage document & links');
       const name=addText(addText(detail,'label','Document name'),'input','');name.value=d.name;name.maxLength=240;
       const category=addText(addText(detail,'label','Category'),'select','');for(const c of docCategories)addText(category,'option',c).value=c;category.value=d.category;
-      action(detail,'Save details',async()=>{try{const n=name.value.trim();if(!n||n.length>240||n.split('.').pop().toLowerCase()!==d.name.split('.').pop().toLowerCase())throw Error('Keep the original file extension.');await documentTransaction((docs,store)=>{const current=docs.find(x=>x.id===d.id);if(!current)throw Error('Document changed. Refresh the library.');store.put({...current,name:n,category:category.value});});centerMessage('Document details saved.');await refreshOfflineCenter();}catch(e){centerMessage(e.message);}});
+      action(detail,'Save details',async()=>{try{const n=name.value.trim();if(!n||n.length>240||n.split('.').pop().toLowerCase()!==d.name.split('.').pop().toLowerCase())throw Error('Keep the original file extension.');await modifyStoredDocument(d.id,current=>({...current,name:n,category:category.value}));centerMessage('Document details saved.');await refreshOfflineCenter();}catch(e){centerMessage(e.message);}});
       for(const key of d.links){
         const line=addText(detail,'div','');addText(line,'small',componentLabel(key));
-        action(line,'Unlink '+componentLabel(key),async()=>{if(!confirm(d.links.length===1?'Remove the last link and delete this file?':'Unlink this reference only?'))return;try{await documentTransaction((docs,store)=>{const current=docs.find(x=>x.id===d.id);if(!current)return;const links=current.links.filter(k=>k!==key);if(links.length)store.put({...current,links});else store.delete(current.id);});centerMessage('Link removed.');await refreshOfflineCenter();}catch(e){centerMessage(e.message);}});
+        action(line,'Unlink '+componentLabel(key),async()=>{if(!confirm(d.links.length===1?'Remove the last link and delete this file?':'Unlink this reference only?'))return;try{await modifyStoredDocument(d.id,current=>{const links=current.links.filter(k=>k!==key);return links.length?{...current,links}:null;});centerMessage('Link removed.');await refreshOfflineCenter();}catch(e){centerMessage(e.message);}});
       }
       action(detail,'Delete everywhere',async()=>{if(!confirm('Permanently delete '+d.name+' and all linked references? Export a backup first.'))return;try{await documentTransaction((_,store)=>store.delete(d.id));centerMessage('Document deleted.');await refreshOfflineCenter();}catch(e){centerMessage(e.message);}});
     }

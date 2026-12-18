@@ -136,6 +136,7 @@ try:
         page.click("#offlineBatch")
         expect(page.locator("#offlineBatchResults")).to_contain_text("Linked saved copy")
         assert len(docs())==3 and len(docs()[0]["links"])==2
+        assert page.evaluate("async()=>await (await documentTransaction()).find(d=>d.name==='QA-shared-catalog.pdf').blob.text()")==pdf.decode()
         # Source metadata included in schema 2 and validated on restore, including HTTPS checks.
         backup=page.evaluate("fullBackupPayload()")
         assert backup["schema"]==2 and all(d.get("source") for d in backup["documents"])
