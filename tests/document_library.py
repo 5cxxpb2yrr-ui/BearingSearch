@@ -2,6 +2,7 @@
 import base64
 import json
 import os
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
@@ -18,11 +19,10 @@ old_html = b"<!doctype html><html><h1>Legacy specification</h1><script>throw Err
 png = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC")
 pdf = b"%PDF-1.4\n%%EOF\n"  # signature fixture, not a renderable PDF; real PDF path covered in Chromium regression
 try:
-    with sync_playwright() as p:
+    with sync_playwright() as p, TemporaryDirectory() as profile:
         engine = os.getenv("DOCUMENT_TEST_BROWSER", "chromium")
-        browser = getattr(p, engine).launch()
-        ctx = browser.new_context(viewport={"width":390,"height":844}, is_mobile=True, has_touch=True)
-        page = ctx.new_page()
+        ctx = getattr(p, engine).launch_persistent_context(profile, viewport={"width":390,"height":844}, is_mobile=True, has_touch=True)
+        page = ctx.pages[0] if ctx.pages else ctx.new_page()
         page.set_default_timeout(15000)
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
@@ -42,9 +42,10 @@ try:
         }""", {"item":a,"html":old_html.decode()})
         def show(item):
             page.evaluate("item=>openComponentSources(item)", item)
-            page.locator(".spec-files summary").first.click()
+            page.locator(".spec-files > details > summary").click()
         def close():
             page.click('[data-close-modal="componentSources"]')
+            expect(page.locator("#componentSourceBody")).to_be_empty()
         def count(n):
             page.wait_for_function("async n=>(await documentTransaction()).length===n", arg=n)
         show(a)
@@ -121,6 +122,6 @@ try:
         assert page.evaluate("async()=> (await documentTransaction()).find(d=>d.name==='shared.pdf').links.length") == 2
         assert not errors, errors
         print("PASS:",engine,"legacy migration, multi-upload, safe HTML, image viewer, shared catalog, offline reload, unlink, validated backup restore")
-        browser.close()
+        ctx.close()
 finally:
     server.shutdown()

@@ -330,6 +330,7 @@ function clearAttachmentView(){
   attachmentURL=null;
 }
 $('attachmentViewer').addEventListener('close',()=>{
+  if($('attachmentViewer').open)return;
   clearAttachmentView();viewerFiles=[];$('attachmentViewer').classList.remove('full-document');
   $('attachmentFull').textContent='Full screen';
 });
@@ -676,7 +677,7 @@ function renderComponentSources(root,item){
     const panel=addText(card,'div','');
   }
 }
-$('componentSources').addEventListener('close',()=>$('componentSourceBody').replaceChildren());
+$('componentSources').addEventListener('close',()=>{if(!$('componentSources').open)$('componentSourceBody').replaceChildren();});
 function specDetails(r){const root=$('fullSpecs');root.replaceChildren();const entries=[['Designation',r.part],['Manufacturer',r.mfg||'Generic / unspecified'],['Architecture',r.type],['Bore (mm)',r.d],['Outside diameter (mm)',r.D],['Width / T (mm)',r.B],['Dynamic rating (kN)',r.C],['Static rating (kN)',r.C0],['Speed (rpm)',r.speed],['Speed basis',r.speedBasis],['Closure',r.closure],['Internal clearance',r.clearance],['Cage',r.cage],['Operating temperature',r.temperature],['Catalog status',r.verified?'Manufacturer-sourced':r.dimensionSource?'Dimensions referenced':'Legacy / unverified'],['Checked',r.checked],['Source',r.source.join(', ')]];for(const [label,val] of entries){const row=document.createElement('div');row.className='spec-line';addText(row,'span',label);addText(row,'strong',val==null||val===''?'Unknown':String(val));root.append(row);}updateFavorite(r.key);}
 loadWorkspace();for(const k of workspace.comparison)chosen.add(Number(k));
 const originalPicture=openBearingPicture;openBearingPicture=function(k){originalPicture(k);const r=record(k);if(r){specDetails(r);$('bearingBuild').hidden=!r.verified;$('bearingBuild').onclick=()=>openBuilder('bearing',looseReference(r));$('bearingReferences').onclick=()=>openComponentSources({...looseReference(r),localSource:r.source.join(', ')});}};
