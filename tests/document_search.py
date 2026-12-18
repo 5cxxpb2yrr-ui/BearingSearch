@@ -76,6 +76,38 @@ try:
         page.click("#offlineSourcesTab")
         expect(page.locator("#offlineTextTools")).to_be_hidden()
         assert snapshot()==before
+        # V5.12: filter saved documents, identify identical bytes without deletion,
+        # link another component and retain revision metadata through backup.
+        await_marker = page.evaluate("""async()=>{
+          const docs=await documentTransaction(), original=docs.find(d=>d.name==='manual.html');
+          const bytes=await original.blob.arrayBuffer();
+          await documentTransaction((_,store)=>store.add({...original,id:documentID(),name:'manual copy.html',byteRevision:documentID(),blob:new Blob([bytes],{type:original.blob.type})}));
+          return builtinReferences().find(r=>r.kind!=='document'&&componentFileKey(r)!==original.links[0]).designation;
+        }""")
+        page.click("#offlineSavedTab")
+        page.evaluate("refreshOfflineCenter()")
+        expect(page.locator("#offlineCenterCount")).to_have_text("4 saved documents")
+        page.locator("#offlineLibraryFilters summary").click()
+        page.select_option("#offlineFormat","PDF")
+        expect(page.locator("#offlineCenterCount")).to_have_text("1 saved documents")
+        page.select_option("#offlineFormat","HTML")
+        expect(page.locator("#offlineCenterCount")).to_have_text("3 saved documents")
+        page.click("#offlineDuplicates")
+        expect(page.locator("#offlineDuplicateStatus")).to_contain_text("1 identical-byte groups")
+        expect(page.locator("#offlineCenterCount")).to_have_text("3 saved documents")
+        row=page.locator("#offlineCenterResults article").filter(has=page.locator("strong",has_text="manual copy.html"))
+        row.locator("summary").first.click()
+        row.get_by_label("Document revision / edition").fill("2026-A")
+        row.get_by_role("button",name="Save details").click()
+        expect(row).to_contain_text("Rev 2026-A")
+        row.locator("summary").first.click()
+        row.get_by_text("Link more components",exact=True).click()
+        row.get_by_label("Find component by manufacturer or part number").fill(await_marker)
+        row.locator("input[type=checkbox]").first.check()
+        row.get_by_role("button",name="Link 1 selected components").click()
+        expect(row).to_contain_text("2 linked references")
+        result=page.evaluate("""async()=>{const b=await fullBackupPayload();const docs=await validateDocumentBackup(b);const d=docs.find(d=>d.name==='manual copy.html');return [d.revision,d.links.length]}""")
+        assert result==["2026-A",2],result
         assert not external, external
         assert not errors,errors
         ctx.close()
