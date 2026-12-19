@@ -34,6 +34,8 @@ jobs:
         run: python tests/ui_polish.py
       - name: Run offline document text search regression
         run: python tests/document_search.py
+      - name: Run installation update PDF import motor and modal navigation regression
+        run: python tests/pwa_pdf_navigation.py
   webkit:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -70,3 +72,7 @@ jobs:
         env:
           DOCUMENT_TEST_BROWSER: webkit
         run: python tests/document_search.py
+      - name: Run mobile WebKit installation update PDF and navigation regression
+        env:
+          DOCUMENT_TEST_BROWSER: webkit
+        run: python tests/pwa_pdf_navigation.py
