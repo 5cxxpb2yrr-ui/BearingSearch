@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
-      - name: Verify published HTML matches approved source
+      - name: Verify published HTML and offline resources match approved source
         shell: bash
         run: |
           set -euo pipefail
@@ -25,8 +25,18 @@ jobs:
           echo "Expected release: $version"
           for attempt in $(seq 1 15); do
             if curl --fail --silent --show-error --location --max-time 10 -H 'Cache-Control: no-cache' "$url?verify=$GITHUB_SHA-$attempt" -o /tmp/published.html && cmp -s index.html /tmp/published.html; then
-              echo "Live Pages HTML matches approved commit $GITHUB_SHA"
-              exit 0
+              ok=1
+              for asset in sw.js manifest.webmanifest icon-180.png icon-192.png icon-512.png vendor/pdfjs-5.6.205/pdf.min.mjs vendor/pdfjs-5.6.205/pdf.worker.min.mjs vendor/pdfjs-5.6.205/LICENSE; do
+                if ! curl --fail --silent --show-error --location --max-time 10 -H 'Cache-Control: no-cache' "${url}${asset}?verify=$GITHUB_SHA-$attempt" -o /tmp/published-asset || ! cmp -s "$asset" /tmp/published-asset; then
+                  echo "Asset not yet verified: $asset"
+                  ok=0
+                  break
+                fi
+              done
+              if [ "$ok" = 1 ]; then
+                echo "Live Pages HTML and offline resources match approved commit $GITHUB_SHA"
+                exit 0
+              fi
             fi
             echo "Attempt $attempt: published content unavailable or different"
             if [ "$attempt" -lt 15 ]; then sleep 10; fi
