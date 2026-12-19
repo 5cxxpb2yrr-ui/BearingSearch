@@ -30,7 +30,7 @@ try:
         page.click("#configuratorOpen-library")
         hub = page.locator("#configuratorDialog")
         expect(hub).to_be_visible()
-        expect(page.locator("#configuratorCount")).to_have_text("24 tools · 19 manufacturers")
+        expect(page.locator("#configuratorCount")).to_have_text("36 tools · 20 manufacturers")
         assert page.evaluate("configuratorTools.every(t=>safeURL(t.url)) && new Set(configuratorTools.map(t=>t.id)).size===configuratorTools.length")
         for brand, key in [("TPC","tpc"), ("Siemens","siemens-tia"), ("SMC","smc"), ("Omron","omron"), ("Keyence","keyence")]:
             page.fill("#configuratorQuery",brand)
@@ -38,7 +38,39 @@ try:
             expect(card).to_be_visible()
             expect(card.locator("a")).to_have_attribute("target","_blank")
             expect(card.locator("a")).to_have_attribute("rel","noopener noreferrer")
-        page.fill("#configuratorQuery","no matching company")
+        for brand, key in [("Mitsubishi Electric","mitsubishi-servo"),("Allen-Bradley","rockwell-lifecycle"),("Schneider Electric","schneider-xref"),("Balluff","balluff-rfid"),("Banner Engineering","banner-catalog"),("Yaskawa","yaskawa-servo"),("SKF","skf-mount"),("NTN","ntn-calc"),("Timken","timken")]:
+            page.select_option("#configuratorPriority", "Rockwell / Allen-Bradley" if brand == "Allen-Bradley" else brand)
+            expect(page.locator(f'[data-tool="{key}"]')).to_be_visible()
+        page.fill("#configuratorQuery","AB")
+        expect(page.locator('[data-tool="rockwell-lifecycle"]')).to_be_visible()
+        expect(page.locator('[data-tool="balluff"]')).to_have_count(0)
+        page.select_option("#configuratorPurpose","replacement")
+        expect(page.locator('[data-tool="rockwell-lifecycle"]')).to_be_visible()
+        expect(page.locator('[data-tool="rockwell-pcdc"]')).to_have_count(0)
+        page.select_option("#configuratorPurpose","")
+        page.fill("#configuratorQuery","Banner")
+        page.locator('[data-tool="banner"]').get_by_role("button",name="Offline listed sensor models").click()
+        expect(page.locator("#part-manufacturer")).to_have_value("Banner")
+        assert page.locator("#part-manufacturer option").count() == 1
+        page.locator('#orderDialog [data-close-modal]').click()
+        page.fill("#configuratorQuery","Timken")
+        card = page.locator('[data-tool="timken"]')
+        card.get_by_role("button",name="Offline listed ball bearings").click()
+        expect(page.locator("#part-manufacturer")).to_have_value("Timken")
+        assert page.locator("#part-manufacturer option").count() == 1
+        page.locator('#orderDialog [data-close-modal]').click()
+        assert page.evaluate("configBuilderRows(configuratorTools.find(t=>t.id==='timken')).length") == 3
+        assert page.evaluate("data.find(r=>r.part==='6205-2RS-C3'&&r.mfg==='Timken').speed") == 8900
+        assert page.evaluate("data.find(r=>r.part==='6205-2RZ-C3'&&r.mfg==='Timken').speed") == 13000
+        assert page.evaluate("configuratorBrand('Allen Bradley 25B-D4P0N104')") == "Rockwell / Allen-Bradley"
+        assert page.evaluate("configuratorBrand('TIMKEN 6205-2RS-C3')") == "Timken"
+        assert page.evaluate("configuratorBrand('25B-D4P0N104')") == "Rockwell / Allen-Bradley"
+        assert page.evaluate("configLocalRefs(configuratorTools.find(t=>t.id==='banner')).every(r=>configSameBrand(r.manufacturer,'Banner Engineering'))")
+        query = page.locator("#configuratorQuery")
+        query.click()
+        query.fill("no matching company")
+        expect(query).to_have_value("no matching company")
+        query.press("Tab")
         expect(page.locator("#configuratorResults")).to_contain_text("No matching tool")
         page.fill("#configuratorQuery","")
         page.select_option("#configuratorCategory","pneumatics")
