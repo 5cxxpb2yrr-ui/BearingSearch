@@ -74,6 +74,39 @@ try:
         page.click("#universalDecodeOpen")
         page.get_by_role("button",name="Festo QS / QSL fitting").click()
         expect(result).to_contain_text("Exact offline catalog match")
+        # V5.13: selected OEM-listed models, aliases, restricted selectors and review.
+        assert page.evaluate("industrialParts.length")==20
+        assert page.evaluate("new Set(industrialParts.map(r=>r.id)).size")==20
+        assert page.evaluate("new Set(industrialParts.map(r=>r.manufacturer)).size")==7
+        decode("ifm","IFM IFS204","Exact offline catalog match","PNP","4 mm")
+        decode("ifm","IFB3004BBPKG/US-104","Exact offline catalog match","M12")
+        decode("balluff","BES00EA","Exact offline catalog match","Normally closed","2 mm")
+        result.get_by_role("button",name="Open in part builder").click()
+        expect(page.locator("#orderNumber")).to_have_text("BES M12ME-POC20B-S04G-003")
+        page.locator('#orderDialog [data-close-modal]').click()
+        decode("keyence","EV 112M","Exact offline catalog match","2.5 mm","DC two-wire")
+        decode("banner","QS18VP6DQ","Exact offline catalog match","450 mm","M8")
+        decode("schneider","ATV320U15N4B","Exact offline catalog match","1.5 kW","4.1 A")
+        decode("rockwell","Allen-Bradley 25B-D6P0N114","Exact offline catalog match","6 A","Filter")
+        result.get_by_role("button",name="Open in part builder").click()
+        expect(page.locator("#orderNumber")).to_have_text("25B-D6P0N114")
+        page.locator('#orderDialog [data-close-modal]').click()
+        decode("siemens","6SL32101KE158AF2","Exact offline catalog match","PROFINET","Low overload")
+        result.get_by_role("button",name="Compare listed specifications").click()
+        expect(page.locator("#industrialCompareReference")).to_contain_text("6SL3210-1KE15-8AF2")
+        expect(page.locator("#industrialCompareResult")).to_contain_text("Unknown / review")
+        expect(page.locator("#industrialCompareResult")).to_contain_text("Different / review")
+        page.locator('#industrialCompare [data-close-modal]').click()
+        decode("siemens","6SL3210-1KE15-8AF2-ZZZ","Partial identification","verify full designation")
+        expect(result.get_by_role("button",name="Open in part builder")).to_have_count(0)
+        page.locator('#componentDecodeDialog [data-close-modal]').click()
+        # Returning from the manual decoder leaves its chooser open. Close it
+        # before interacting with the underlying universal search on Chromium.
+        page.locator('#universalDecodeDialog [data-close-modal]').click()
+        expect(page.locator("#universalDecodeDialog")).not_to_be_visible()
+        page.fill("#universalQuery","BES00EA")
+        expect(page.locator("#universalSuggestedDecode")).to_contain_text("Balluff")
+        assert page.evaluate("searchRank(industrialParts.find(r=>r.manufacturer==='Balluff'),'BES00EA')")==100
         assert not errors,errors
         print(f"{engine}: offline manufacturer decoder regression passed")
         ctx.close()

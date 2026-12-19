@@ -196,7 +196,7 @@ try:
         assert page.evaluate("new Set(mountedCatalog.map(r=>r.id)).size") == 43
         assert page.evaluate("mountedCatalog.find(r=>r.part==='UCP205-100D1').bore") == 25.4
         assert page.evaluate("Object.keys(MODULES).sort().join(',')") == "bearings,drives,gearboxes,motors,pneumatics,sensors,technical"
-        assert page.evaluate("builtinReferences().length") == 341
+        assert page.evaluate("builtinReferences().length") == 361
         assert page.locator("#equipmentOpen").count() == 0
         assert page.evaluate("'equipment' in workspace") is False
         close_home_menu()
@@ -355,7 +355,7 @@ try:
           return [items.length,linked];
         }""")
         print("Reference audit [total, linked]", audit)
-        assert audit[0] == 346
+        assert audit[0] == 366
         page.check("#universalSaved")
         assert "1 references" in page.locator("#universalCount").inner_text()
         page.click("#universalClose")
@@ -729,6 +729,7 @@ try:
         print("Catalog builder audit", counts)
         assert counts["mounted"]==43 and counts["motor"]==14 and counts["bearing"]>0
         assert counts["fitting"]==34 and counts["sensor"]==24
+        assert counts["industrialSensor"]==13 and counts["industrialDrive"]==7
         page.click('[data-close-modal="orderDialog"]')
         close_home_menu()
         open_home_tool("pneumatics","browseFittings")

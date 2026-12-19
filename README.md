@@ -50,3 +50,8 @@ Universal Search → Search saved files carries the current query into the Offli
 ## Technical library (V5.12.0)
 
 Saved documents support format, manufacturer and category filters, revision/edition labels, explicit multi-component linking, and an on-demand SHA-256 identical-file review. Duplicate review never deletes or merges records automatically. Revision labels are optional in schema-2 backups; older backups remain valid. Replacing a file clears its revision label. PDF text remains available through the browser's native viewer where supported; cross-library content search is limited to safely readable HTML. All saved files remain local, and no runtime libraries have been added.
+
+
+## Industrial identification (V5.13.0)
+
+Twenty additional selected OEM catalog records cover ifm IFC/IFS, Balluff BES, Keyence EV, Banner QS18, Schneider ATV320, Allen-Bradley PowerFlex 525 and Siemens SINAMICS G120C. Original manufacturer product/specification URLs and available article aliases accompany records. Search and identification normalize whitespace and dashes; unlisted markings are partial, not decoded ratings. The new catalog selectors expose only listed models, not generated combinations. Compare listed specifications side by side, including explicit differences and unknowns; never treat equal fields as an approved replacement. Duty bases, electrical/mechanical interface, wiring, compliance and installation must be verified with the OEM. Existing data, attachments, backups and single-file/offline runtime are retained.
