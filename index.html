@@ -819,6 +819,7 @@ const families={
   fitting:['Festo · QS / QSL fittings',['shape','thread','tube']],
   mounted:['NTN · Mounted bearings',['housing','bore','mounting_centers']],
   motor:['SEW · DRN motor ratings',['power','speed']],
+  sumitomoMotor:['Sumitomo · IE5 HPS C-face',['power','frame']],
   bearing:['Ball bearings · Multiple brands',['manufacturer','bore','closure','clearance']],
   industrialSensor:['Industrial sensors · Listed models',['manufacturer','sensing_method','body','output_type','operation','connection']],
   industrialDrive:['Industrial AC drives · Listed models',['manufacturer','rated_power','input_voltage','network','filter']]
@@ -830,6 +831,7 @@ function builderFamily(r){
   if(r.id.startsWith('catalog:Omron:'))return 'sensor';
   if(r.id.startsWith('catalog:Festo:'))return 'fitting';
   if(r.id.startsWith('mounted:'))return 'mounted';
+  if(r.id.startsWith('motor:Sumitomo:'))return 'sumitomoMotor';
   if(r.id.startsWith('motor:'))return 'motor';
   if(r.id.startsWith('bearing:')&&r.provenance==='manufacturer-sourced')return 'bearing';
   return '';

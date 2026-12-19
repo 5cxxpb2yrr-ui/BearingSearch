@@ -73,6 +73,10 @@ with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as prof
             expect(page.locator("#referenceDetailBody")).to_contain_text("VFD required")
             expect(page.locator("#referenceDetailBody")).to_contain_text("0.75 kW")
             expect(page.locator("#referenceDetailBody").get_by_role("button",name="Motor calculations")).to_have_count(0)
+            page.locator("#referenceDetailBody").get_by_role("button",name="Open in part builder").click()
+            expect(page.locator("#orderFamily")).to_have_value("sumitomoMotor")
+            expect(page.locator("#orderNumber")).to_have_text("AEPY6188-07P2")
+            page.locator('[data-close-modal="orderDialog"]').click()
             page.locator("#referenceDetailBody .component-references").click()
             for width in (320,390,1280):
                 page.set_viewport_size({"width":width,"height":844})
