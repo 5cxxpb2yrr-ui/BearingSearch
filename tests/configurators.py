@@ -270,6 +270,7 @@ try:
         expect(page.locator("#ucField-bore")).to_have_value("32")
         expect(page.locator("#ucField-stroke")).to_have_value("150")
         page.click("#ucNext")
+        expect(page.locator("#ucPick option[value='compat-cylinder:IMI Norgren:PDA/802032/M/150']")).to_contain_text("Known conflict")
         page.select_option("#ucPick","compat-cylinder:IMI Norgren:PDA/802032/M/150")
         page.click("#ucLoad")
         page.click("#ucNext")
@@ -316,10 +317,57 @@ try:
           const koyo=ucAllRecords('bearings').find(r=>r.marking==='HK2020');
           return Math.abs(ucNumeric('12 bar','MPa')-1.2)<1e-10 && ref.values.raceway_diameter==='20' && !ref.values.bore && ucCompare('bearings',ref,koyo).coreMatches && ucCanonicalValue(ucBearingFields.find(x=>x.key==='bore'),'20 mm','in')==='' && ucAllRecords('bearings').some(r=>r.marking==='51105');
         }""")
+        # OEM-backed import fixture: exact markings, dimensions and construction; not installation advice.
+        # See source URLs retained in the imported records. The same envelope does not imply a substitute.
+        original_source = "https://bearingfinder.ntnamericas.com/item/deep-groove-ball-bearings/single-row-radial-ball-bearings/6205llb"
+        shielded_source = "https://eshop.ntn-snr.com/en/product/6205ZZC3-SNR/6205ZZC3"
+        inch_source = "https://bearingfinder.ntnamericas.com/item/deep-groove-ball-bearings/single-row-radial-ball-bearings/6205llu-25-4c3-em"
+        batch = "\n".join([
+            "Manufacturer,Part number,Source URL,Architecture,Bore,Outside diameter (mm),Width (mm),Closure,Clearance",
+            f"NTN,6205LLB,{original_source},Deep Groove Ball,25 mm,52,15,Non-contact rubber seals,CN",
+            f"SNR,6205ZZC3,{shielded_source},Deep Groove Ball,25 mm,52,15,Two shields,C3",
+            f"NTN,6205LLU/25.4C3/EM,{inch_source},Deep Groove Ball,1 in,52,15,Contact rubber seals,C3",
+        ])
+        page.click("#ucImport")
+        page.select_option("#importFormat","csv")
+        page.fill("#importText",batch)
+        page.click("#importPrepare")
+        page.click("#importReview")
+        expect(page.locator("#importResult")).to_contain_text("3 new references selected")
+        page.click("#importApply")
+        expect(page.locator("#importResult")).to_contain_text("3 references imported locally")
+        page.click("#importClose")
+        page.reload()
+        page.click("#home-bearings")
+        page.click("#ucBearingOpen")
+        page.fill("#ucQuery","NTN 6205LLB")
+        page.locator("#ucPick").select_option(label="NTN 6205LLB · user-imported / unverified")
+        page.click("#ucLoad")
+        expect(page.locator("#ucSource")).to_have_value(original_source)
+        page.click("#ucNext")
+        page.fill("#ucQuery","6205")
+        snr = page.locator("#ucPick option").filter(has_text="SNR 6205ZZC3")
+        expect(snr).to_contain_text("Known conflict (core matches) · 2 conflicts")
+        inch = page.locator("#ucPick option").filter(has_text="NTN 6205LLU/25.4C3/EM")
+        expect(inch).to_have_count(0)
+        page.select_option("#ucFilter","all")
+        expect(inch).to_contain_text("Known conflict")
+        page.select_option("#ucPick",snr.get_attribute("value"))
+        page.click("#ucLoad")
+        expect(page.locator("#ucSource")).to_have_value(shielded_source)
+        page.click("#ucNext")
+        expect(page.locator("#ucDecision")).to_contain_text("Known differences or lower capability")
+        expect(page.locator("#ucEvidence")).to_contain_text("Non-contact rubber seals")
+        expect(page.locator("#ucEvidence")).to_contain_text("Two shields")
+        with page.expect_download() as report:
+            page.click("#ucDownload")
+        exported = report.value.path().read_text(encoding="utf-8")
+        assert original_source in exported and shielded_source in exported
+        assert "6205LLB" in exported and "6205ZZC3" in exported
         page.click("#universalCompatibilityDialog-home")
         assert not page.locator("dialog[open]").count()
         assert not errors, errors
-        print(f"PASS {engine}: offline OEM registry, filters, mobile layout, local builders, SEW round-trip, no inferred nameplate, sample filter, sharing, unresolved code preservation and SMC/TPC offline compatibility")
+        print(f"PASS {engine}: offline OEM registry, filters, mobile layout, local builders, SEW round-trip, no inferred nameplate, sample filter, sharing, unresolved code preservation and manufacturer-sourced offline compatibility import")
         ctx.close()
 finally:
     server.shutdown()

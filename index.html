@@ -3431,7 +3431,7 @@ function ucCompare(kind,ref,cand){
  return {rows,coreMatches,conflicts,unknown,diff,matches,tier:conflicts?'conflict':coreMatches?'shortlist':'review'};
 }
 function ucRank(kind,ref,records){
- return records.filter(r=>r.id!==ref.id).map(r=>({r,...ucCompare(kind,ref,r)})).sort((a,b)=>Number(b.coreMatches)-Number(a.coreMatches)||({shortlist:0,review:1,conflict:2}[a.tier]-{shortlist:0,review:1,conflict:2}[b.tier])||a.conflicts-b.conflicts||b.matches-a.matches||a.unknown-b.unknown||a.r.marking.localeCompare(b.r.marking));
+ return records.filter(r=>r.id!==ref.id).map(r=>({r,...ucCompare(kind,ref,r)})).sort((a,b)=>({shortlist:0,review:1,conflict:2}[a.tier]-{shortlist:0,review:1,conflict:2}[b.tier])||Number(b.coreMatches)-Number(a.coreMatches)||a.conflicts-b.conflicts||b.matches-a.matches||a.unknown-b.unknown||a.r.marking.localeCompare(b.r.marking));
 }
 // Family-level suggestions, explicitly separate from exact model candidates.
 const ucFamilies=[
@@ -3469,7 +3469,7 @@ function ucCatalogSearch(){
   const matches=all.filter(match);total=matches.length;items=matches.map(r=>[r.id,(r.manufacturer||'Generic')+' '+r.marking+' · '+r.provenance]);
  }else{
   const ranked=ucRank(ucKind,ucRecords.original,all),mode=$('ucFilter').value;const filtered=ranked.filter(c=>match(c.r)&&(mode==='all'||(mode==='shortlist'?c.coreMatches:c.tier==='review')));
-  total=filtered.length;items=filtered.map(c=>[c.r.id,(c.r.manufacturer||'Generic')+' '+c.r.marking+' · '+(c.coreMatches?'Core match':c.tier==='conflict'?'Known difference':'Incomplete')+' · '+c.conflicts+' conflicts / '+c.unknown+' unknown']);
+  total=filtered.length;items=filtered.map(c=>[c.r.id,(c.r.manufacturer||'Generic')+' '+c.r.marking+' · '+(c.tier==='conflict'?'Known conflict'+(c.coreMatches?' (core matches)':''):c.coreMatches?'Core match · review required':'Incomplete data')+' · '+c.conflicts+' conflicts / '+c.unknown+' unknown']);
  }
  const old=$('ucPick').value;configOptions('ucPick',items.slice(0,100),'Choose a record');
  if(old&&items.slice(0,100).some(i=>i[0]===old))$('ucPick').value=old;
