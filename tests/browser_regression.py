@@ -112,11 +112,11 @@ try:
         page.click("#searchTab")
         page.click("#universalBearingTools")
         page.click("#reset")
-        assert "199 of 199" in page.locator("#count").inner_text()
+        assert "209 of 209" in page.locator("#count").inner_text()
         # V4.9 engineering and reference tools
-        assert page.evaluate("data.length") == 199
-        assert page.evaluate("data.filter(r=>r.verified).length") == 33
-        assert page.evaluate("new Set(data.map(r=>r.key)).size") == 199
+        assert page.evaluate("data.length") == 209
+        assert page.evaluate("data.filter(r=>r.verified).length") == 44
+        assert page.evaluate("new Set(data.map(r=>r.key)).size") == 209
         assert page.evaluate("data.find(r=>r.mfg==='NTN'&&r.part==='6207').C") == 28.4
         assert page.evaluate("data.find(r=>r.mfg==='SNR'&&r.part==='6308').speedBasis") == "Mechanical limiting speed"
         close_home_menu()
@@ -257,7 +257,7 @@ try:
         assert page.evaluate("workspace.references.every(r=>r.provenance==='user-imported / unverified')") is True
         page.click("#importReview")
         assert "Duplicate" in page.locator("#importResult").inner_text()
-        assert page.evaluate("data.length") == 199
+        assert page.evaluate("data.length") == 209
         page.click("#importClose")
         open_home_tool("library","universalOpen")
         page.select_option("#universalModule","motors")
@@ -327,7 +327,7 @@ try:
         close_home_menu()
         page.click("#searchTab")
         page.click("#universalBearingTools")
-        assert "199 of 199" in page.locator("#count").inner_text()
+        assert "209 of 209" in page.locator("#count").inner_text()
         close_home_menu()
         page.click("#homeTab")
         open_home_tool("bearings","engineeringOpen")
