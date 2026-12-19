@@ -66,7 +66,11 @@ try:
         assert page.evaluate("configuratorBrand('TIMKEN 6205-2RS-C3')") == "Timken"
         assert page.evaluate("configuratorBrand('25B-D4P0N104')") == "Rockwell / Allen-Bradley"
         assert page.evaluate("configLocalRefs(configuratorTools.find(t=>t.id==='banner')).every(r=>configSameBrand(r.manufacturer,'Banner Engineering'))")
-        page.fill("#configuratorQuery","no matching company")
+        query = page.locator("#configuratorQuery")
+        query.click()
+        query.fill("no matching company")
+        expect(query).to_have_value("no matching company")
+        query.press("Tab")
         expect(page.locator("#configuratorResults")).to_contain_text("No matching tool")
         page.fill("#configuratorQuery","")
         page.select_option("#configuratorCategory","pneumatics")

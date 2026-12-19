@@ -2791,7 +2791,10 @@ function configCopy(value,statusId,field){
 }
 function configManualCopy(statusId,field){if(field){field.focus();field.select?.();}$(statusId).textContent='Automatic copy unavailable. Select and copy the text manually.';}
 function configLink(root,tool){const a=addText(root,'a','Open '+tool.name+' ↗');a.className='config-oem-link';a.href=tool.url;a.target='_blank';a.rel='noopener noreferrer';return a;}
+let configLastFilters='';
+function configFilterSignature(){return JSON.stringify(['configuratorQuery','configuratorCategory','configuratorPurpose'].map(id=>$(id).value));}
 function renderConfigurators(){
+ configLastFilters=configFilterSignature();
  const q=$('configuratorQuery').value.trim(),category=$('configuratorCategory').value,purpose=$('configuratorPurpose').value,root=$('configuratorResults');
  const normalized=configNorm(q),aliases=configuratorTools.find(t=>configBrandNames(t.brand).some(a=>configNorm(a)===normalized))?.brand;
  const records=builtinReferences(),allRecords=[...records,...workspace.references];
@@ -2828,7 +2831,15 @@ function openConfigurators(category='',marking=''){
 for(const brand of configPriority)addText($('configuratorPriority'),'option',brand).value=brand;
 $('configuratorPriority').onchange=()=>{$('configuratorQuery').value=$('configuratorPriority').value;$('configuratorCategory').value='';$('configuratorPurpose').value='';renderConfigurators();};
 $('configuratorQuery').addEventListener('input',()=>{$('configuratorPriority').value=configPriority.includes(configBrandMatch($('configuratorQuery').value))?configBrandMatch($('configuratorQuery').value):'';});
-for(const id of ['configuratorQuery','configuratorCategory','configuratorPurpose'])$(id).addEventListener('input',renderConfigurators);
+// Safari search fields may commit with change/search after modal focus restoration.
+function refreshConfigurators(){
+ if(configLastFilters!==configFilterSignature())renderConfigurators();
+}
+for(const id of ['configuratorQuery','configuratorCategory','configuratorPurpose']){
+ $(id).addEventListener('input',refreshConfigurators);
+ $(id).addEventListener('change',refreshConfigurators);
+}
+$('configuratorQuery').addEventListener('search',refreshConfigurators);
 $('configuratorCopy').onclick=()=>configCopy($('configuratorMarking').value,'configuratorCopyStatus',$('configuratorMarking'));
 $('configuratorImport').onclick=()=>{$('importOpen').onclick();};
 for(const group of ['bearings','gearboxes','motors','drives','sensors','pneumatics','library']){
