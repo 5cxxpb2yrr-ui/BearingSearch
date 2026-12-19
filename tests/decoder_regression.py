@@ -64,7 +64,8 @@ try:
         decode("smc","CDQ2B20-30DCMZ-M9B","Partial identification","-M9B")
         decode("sewMotor","SEW DRN100L4/TF","Recognized model pattern","Temperature sensor","Related base catalog record")
         expect(result.get_by_role("button",name="Open in part builder")).to_have_count(0)
-        decode("sewMotor","DRN100L4/BE03/ZZZ","Partial identification","/BE03/ZZZ")
+        decode("sewMotor","DRN100L4/BE03/ZZZ","Partial identification","Spring-applied BE brake","Unresolved: /ZZZ")
+        decode("sewMotor","drn80m4/be1hr/acb1/tf","Recognized model pattern","Spring-applied BE brake","Spring-return release","Han 10E","Three PTC sensors","Related base catalog record")
         decode("mitsubishi","FR-E840-0120-4-60","Partial identification","400 V class","0120","-4-60")
         decode("mitsubishi","FR-E820S-0.4K","Recognized model pattern","single-phase input","0.4K")
         decode("omron","NOT-A-SENSOR","Unsupported marking","NOT-A-SENSOR")
@@ -107,8 +108,105 @@ try:
         page.fill("#universalQuery","BES00EA")
         expect(page.locator("#universalSuggestedDecode")).to_contain_text("Balluff")
         assert page.evaluate("searchRank(industrialParts.find(r=>r.manufacturer==='Balluff'),'BES00EA')")==100
+        # V5.18: the actual shelf motor and independently interpreted option segments.
+        shelf="kf47 drn80m4/be1hr/acb1/tf"
+        def gear(marking):
+            return page.evaluate("(v)=>decodeGear('sew',v)",marking)
+        expected=["BE1","HR","ACB1","TF"]
+        d=gear(shelf)
+        assert d["motor"]["base"]=="DRN80M4"
+        assert [v["code"] for v in d["motor"]["options"]]==expected
+        assert not d["unresolved"]
+        assert d["status"]=="Recognized designation segments — configuration not verified"
+        entries=dict(d["entries"])
+        assert entries["Recognized design pattern"]=="KF47"
+        assert entries["Design mounting"]=="B5 flange" and entries["Output connection"]=="Keyed solid output"
+        assert "pinout require" in entries["Unit-specific verification"]
+        assert not any(k in entries for k in ("Rated voltage","Brake voltage","Gear ratio","Pin assignment"))
+        assert d["motor"]["candidate"]["designation"]=="DRN80M4"
+        assert any("36001556875.html" in src["url"] for src in d["sources"])
+        assert any("harting.com" in src["url"] for src in d["sources"])
+        spaced=gear("SEW-EURODRIVE KF47 DRN80M4 / BE1 HR / ACB1 / TF")
+        assert [v["code"] for v in spaced["motor"]["options"]]==expected and not spaced["unresolved"]
+        for marking,unknown,recognized in [
+            ("KF47 DRN80M4/BE1HR/XYZ/TF","/XYZ",["BE1","HR","TF"]),
+            ("KF47 DRN80M4/BE1HR/ACB9/TF","/ACB9",["BE1","HR","TF"]),
+            ("KF47 DRN80M4/BE1HRX/ACB1/TF","/BE1HRX",["ACB1","TF"]),
+            ("KF47 DRN80M4/TF/","Empty option segment",["TF"]),
+            ("KF47 DRN80M4/HR/TF","without a recognized brake",["HR","TF"]),
+            ("KF47 DRN80M4/BE1HR/BE2HF","Multiple brake",["BE1","HR","BE2","HF"]),
+            ("KF47/ZZ DRN80M4/TF","/ZZ",["TF"]),
+            ("KF47X DRN80M4/TF","X",["TF"]),
+        ]:
+            d=gear(marking)
+            assert unknown in d["unresolved"],(marking,d)
+            assert d["status"]=="partial designation interpretation"
+            assert [o["code"] for o in d["motor"]["options"]]==recognized
+        d=gear("KAF77B DRN100L4/BE2HF/ASB1/PK/V/ES7R")
+        assert [v["code"] for v in d["motor"]["options"]]==["BE2","HF","ASB1","PK","V","ES7R"] and not d["unresolved"]
+        assert dict(d["entries"])["Design mounting"]=="Foot and B5 flange"
+        d=gear("DRN80M4/2/TF")
+        assert d["motor"]["base"]=="DRN80M4/2" and not d["unresolved"]
+        assert page.evaluate("decodeSewMotor('DRN80M4/TF//').status")=="partial"
+        assert page.evaluate("decodeSewMotor('DRN999X4/TF').status")=="partial"
+        assert page.evaluate("decodeSewMotor('DRN80M4/BE1HR/ACB1/TF').item") is None
+        # Universal search immediately shows readable decode, with related base
+        # catalog entry (not exact rating/part match).
+        page.locator("#universalDialog-home").click()
+        page.fill("#homeQuery",shelf)
+        page.locator("#homeForm button").click()
+        preview=page.locator("#universalSewPreview")
+        expect(preview).to_be_visible()
+        for value in ("KF47","DRN80M4","BE1","HR","ACB1","Han 10E","TF","configuration not verified"): expect(preview).to_contain_text(value)
+        expect(page.locator("#universalResults")).to_contain_text("Related designation")
+        expect(page.locator("#universalSuggestedDecode")).to_contain_text("SEW gearmotor")
+        page.click("#universalSuggestedDecode")
+        gear_result=page.locator("#gearDecodeResult")
+        expect(gear_result).to_contain_text("Recognized designation segments")
+        expect(gear_result).not_to_contain_text("Unresolved")
+        expect(gear_result).to_contain_text("Related base catalog data only")
+        for width in (320,390,1280):
+            page.set_viewport_size({"width":width,"height":844})
+            assert page.locator("#gearDecodeDialog").evaluate("el=>el.scrollWidth<=el.clientWidth+1"),width
+            assert page.locator("#gearDecodeDialog-home").bounding_box()["height"]>=44
+        page.set_viewport_size({"width":390,"height":844})
+        gear_result.get_by_role("button",name="References",exact=True).click()
+        expect(page.locator("#componentSourceBody")).to_contain_text("HARTING")
+        expect(page.locator("#componentSourceBody")).to_contain_text("Mounted plug connectors")
+        page.locator("#componentSources [data-close-modal]").click()
+        page.click("#gearDecodeShare")
+        page.select_option("#shareFormat","json")
+        import json
+        shared=json.loads(page.locator("#sharePreview").input_value())
+        assert shared["reference"]["designation"]==shelf
+        assert shared["reference"]["manufacturer"]=="SEW-EURODRIVE"
+        assert "ACB1" in shared["body"] and "connector pinout" in shared["body"]
+        page.click("#shareClose")
+        page.fill("#gearDecodePart","KF47 DRN80M4/BE1HR/ZZZ/TF")
+        assert page.locator("#gearDecodeShare").is_disabled()
+        page.click("#gearDecodeRun")
+        expect(gear_result).to_contain_text("/ZZZ")
+        expect(gear_result).to_contain_text("Three PTC sensors")
+        expect(gear_result).not_to_contain_text("Recognized designation segments")
+        page.click("#gearDecodeShare")
+        page.select_option("#shareFormat","json")
+        assert "/ZZZ" in page.locator("#sharePreview").input_value()
+        page.click("#shareClose")
+        page.click("#gearDecodeDialog-home")
+        expect(page.locator("#homeView")).to_be_visible()
+        assert page.locator("dialog[open]").count()==0
+        # Motors menu launches the same shared decoder, with motor-only support.
+        page.click("#home-motors")
+        page.click("#homeSewDecode")
+        page.fill("#gearDecodePart","DRN80M4/BE1HR/ACB1/TF")
+        page.click("#gearDecodeRun")
+        expect(gear_result).to_contain_text("Recognized designation segments")
+        expect(gear_result).to_contain_text("Han 10E")
+        expect(gear_result).to_contain_text("Three PTC sensors")
+        page.click("#gearDecodeDialog-home")
+        expect(page.locator("#homeView")).to_be_visible()
         assert not errors,errors
-        print(f"{engine}: offline manufacturer decoder regression passed")
+        print(f"{engine}: offline manufacturer decoder regression passed (including SEW full gearmotor designations)")
         ctx.close()
 finally:
     server.shutdown()

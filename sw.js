@@ -1,4 +1,4 @@
-const CACHE='bearingsearch-5.17.0';
+const CACHE='bearingsearch-5.18.0';
 const scope=new URL(self.registration.scope),index=new URL('index.html',scope).href;
 const paths=['index.html','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png','vendor/pdfjs-5.6.205/pdf.min.mjs','vendor/pdfjs-5.6.205/pdf.worker.min.mjs','vendor/pdfjs-5.6.205/LICENSE'];
 const files=paths.map(v=>new URL(v,scope).href);
