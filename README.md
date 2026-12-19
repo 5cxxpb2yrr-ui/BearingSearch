@@ -60,3 +60,8 @@ Twenty additional selected OEM catalog records cover ifm IFC/IFS, Balluff BES, K
 ## Searchable selection modals (V5.14.0)
 
 Every single-value dropdown is presented through the same offline searchable option dialog, including runtime-generated catalog builders, import mapping, document metadata and reference selectors. The existing select remains the source of option values and constraints, with a focusable accessible trigger replacing the visible native dropdown. Choosing an enabled option updates it immediately; Back or Escape preserves the previous value. Hidden multi-selection architecture controls retain their dedicated existing UI. Disabled combinations remain disabled. No new storage, data schema, network services or runtime dependencies.
+
+
+## Universal component comparison (V5.15.0)
+
+Universal Search → Compare components opens the same searchable comparison picker used from component details (including bearings, mounted bearings, motor records, pneumatics, sensors, drives and user-imported components). Choose a reference and another component in the same module. Documents and family-only guides are not selectable. The comparison aligns explicit field keys and preserves both labels, units, provenance and source references; missing/blank/unknown data and mismatched field labels or units require review. No unit conversion, inferred rating, suitability ranking or compatibility verdict is provided. Use Differences & unknowns only to focus review and Share full comparison to export every listed field and both sources, including unverified imports. Existing dedicated engineering screens and bearing cross-reference tools are unchanged; comparison is temporary and does not modify local workspace data.

@@ -86,6 +86,60 @@ try:
         page.locator('#optionPicker [data-close-modal]').click()
         page.locator('#orderDialog [data-close-modal]').click()
         page.locator('#homeGroup-pneumatics [data-close-modal]').click()
+        # V5.15 universal comparison: real searchable selection, same-module scope,
+        # imported provenance, missing and mismatched basis, focus filter and full share.
+        page.locator("#searchTab").click()
+        page.locator("#universalCompareOpen").click()
+        expect(page.locator("#industrialCompareShare")).to_be_disabled()
+        page.locator("#industrialCompareBase-picker").click()
+        page.locator("#optionPickerQuery").fill("DRN80M4")
+        page.locator("#optionPickerList button").filter(has_text="DRN80M4").click()
+        expect(page.locator("#industrialCompareReference")).to_contain_text("DRN80M4")
+        page.locator("#industrialCompareCandidate-picker").click()
+        page.locator("#optionPickerQuery").fill("Omron")
+        expect(page.locator("#optionPickerList")).to_contain_text("No matching options")
+        page.locator("#optionPickerQuery").fill("DRN90S4")
+        page.locator("#optionPickerList button").filter(has_text="DRN90S4").click()
+        cmp = page.locator("#industrialCompareResult")
+        expect(cmp).to_contain_text("Different / review")
+        expect(cmp).to_contain_text("Unknown / review")
+        expect(cmp).to_contain_text("Equal listed value")
+        page.locator("#industrialCompareReview").check()
+        expect(cmp.locator(".comparison-spec").get_by_text("Equal listed value",exact=True)).to_have_count(0)
+        page.locator("#industrialCompareShare").click()
+        expect(page.locator("#sharePreview")).to_have_value(__import__("re").compile("Equal listed value"))
+        expect(page.locator("#sharePreview")).to_have_value(__import__("re").compile("Reference: SEW DRN"))
+        page.locator("#shareClose").click()
+        page.locator('#industrialCompare [data-close-modal]').click()
+        # Inject normalized, unverified import fixture into the temporary profile.
+        # The importer itself is independently exercised by catalog_import.py.
+        page.evaluate("""() => {
+          workspace.references.push(normalizeImported({module:'motors',kind:'component',title:'Fixture QA comparison',
+            manufacturer:'Fixture',designation:'QA-COMPARE',summary:'QA only',
+            specs:[{key:'power',label:'Rated output',value:750,unit:'W'},
+                   {key:'voltage',label:'Rated voltage',value:'Unknown',unit:'V'},
+                   {key:'speed',label:'Different duty speed',value:1751,unit:'rpm'}],
+            sources:[{title:'Fixture source',url:'https://example.org/fixture'}]}));
+        }""")
+        page.locator("#universalQuery").fill("DRN80M4")
+        page.locator("#universalResults button[aria-label^='View details:']").first.click()
+        page.get_by_role("button",name="Compare listed specifications").click()
+        page.locator("#industrialCompareCandidate-picker").click()
+        page.locator("#optionPickerQuery").fill("QA comparison")
+        expect(page.locator("#optionPickerList")).to_contain_text("imported / unverified")
+        page.locator("#optionPickerList button").filter(has_text="QA comparison").click()
+        expect(cmp).to_contain_text("user-imported / unverified")
+        expect(cmp.locator('[data-field="power"]')).to_contain_text("Unit or field basis differs / review")
+        expect(cmp.locator('[data-field="voltage"]')).to_contain_text("Unknown / review")
+        expect(cmp.locator('[data-field="speed"]')).to_contain_text("Unit or field basis differs / review")
+        for width in (320,390,1280):
+            page.set_viewport_size({"width":width,"height":844})
+            assert page.locator("#industrialCompare").evaluate("el=>el.scrollWidth<=el.clientWidth+1"),width
+        page.set_viewport_size({"width":390,"height":844})
+        page.locator('#industrialCompare [data-close-modal]').click()
+        page.locator('#referenceDetailDialog [data-close-modal]').click()
+        page.locator("#universalClose").click()
+        page.evaluate("workspace.references=[]")
         page.locator("#home-workspace").click()
         expect(page.locator("#workspaceStorageMeter")).to_be_visible()
         expect(page.locator("#workspaceStorageMeter")).to_have_attribute("aria-valuenow","0")
