@@ -55,3 +55,8 @@ Saved documents support format, manufacturer and category filters, revision/edit
 ## Industrial identification (V5.13.0)
 
 Twenty additional selected OEM catalog records cover ifm IFC/IFS, Balluff BES, Keyence EV, Banner QS18, Schneider ATV320, Allen-Bradley PowerFlex 525 and Siemens SINAMICS G120C. Original manufacturer product/specification URLs and available article aliases accompany records. Search and identification normalize whitespace and dashes; unlisted markings are partial, not decoded ratings. The new catalog selectors expose only listed models, not generated combinations. Compare listed specifications side by side, including explicit differences and unknowns; never treat equal fields as an approved replacement. Duty bases, electrical/mechanical interface, wiring, compliance and installation must be verified with the OEM. Existing data, attachments, backups and single-file/offline runtime are retained.
+
+
+## Searchable selection modals (V5.14.0)
+
+Every single-value dropdown is presented through the same offline searchable option dialog, including runtime-generated catalog builders, import mapping, document metadata and reference selectors. The existing select remains the source of option values and constraints, with a focusable accessible trigger replacing the visible native dropdown. Choosing an enabled option updates it immediately; Back or Escape preserves the previous value. Hidden multi-selection architecture controls retain their dedicated existing UI. Disabled combinations remain disabled. No new storage, data schema, network services or runtime dependencies.
