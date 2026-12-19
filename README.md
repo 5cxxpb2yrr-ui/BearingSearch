@@ -104,3 +104,13 @@ The configurator directory now has 36 tool entries across 20 manufacturers. The 
 Browse locally available manufacturer references (including user-imported records, with provenance), or open a listed-model builder scoped to the selected OEM when supported. The app does not synthesize replacement approvals, scrape live manufacturer databases or claim that all OEM catalogs are available offline. Imported records remain unverified.
 
 Added two OEM-sourced Timken 6205 variants with C3 clearance: 6205-2RS-C3 (contact seals, 8,900 rpm grease limit) and 6205-2RZ-C3 (non-contact seals, 13,000 rpm grease limit). Both have 25 × 52 × 15 mm boundary dimensions, 14 kN C1 and 7.9 kN C0. C1 is based on one million revolutions, not C90. Confirm lubrication and application conditions with the individual catalog sources.
+
+### V5.21.0 — SMC → TPC compatibility workbench
+
+Home → Pneumatics → SMC → TPC compatibility; also accessible from SMC/TPC manufacturer tools, pneumatic/recognized-marking Universal Search, and the SMC CQ2 part builder. Enter or paste the complete SMC marking. The local catalog rules and review report operate without internet. Manufacturer catalog links require internet.
+
+- Standard double-acting single-rod SMC CQ2/CDQ2 cylinders, 12–100 mm bore, map to a bounded AQ2/ADQ2 ordering draft (through-hole / both-ends tapped, common standard strokes, default port thread). The TPC catalog documents XC16 as standard for 12–40 mm. Legacy markings, switch/special codes, other mount types, alternate threads and nonstandard strokes require review; unsupported options never silently disappear into an ordering draft.
+- Standard female-rod through-hole drawings for 12–50 mm compare selected lengths, mounting pitch, hole diameter, rod threads and ratings. Small magnetic cylinders have different published hole patterns/pitch; a catalog draft is **not** a mounting match. No automatic approval is issued.
+- Selected SMC SY body-ported DC valve markings screen related TPC DV1000/3000/4000-R families using port type, nominal voltage, valve function. No full valve SKU is generated; base/manifold, special options and unknown ports need manual review. Flow, connector, pilot, wiring and mounting must be checked against exact models.
+- The application checklist records user-entered checks and notes; copying/downloading the report retains the original marking, catalog rows, review statuses and sources. It is not an approved-substitute record.
+- Sources: SMC CQ2/CDQ2-Z standard series, TPC AQ2/ADQ2 catalog pp. 286–290 and TPC CAD selector; SMC SY ordering catalog and TPC DV-R 2025 ordering catalog (linked within the workbench). No OEM cross-reference matrix or installation certification was assumed.
