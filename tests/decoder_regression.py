@@ -100,6 +100,10 @@ try:
         decode("siemens","6SL3210-1KE15-8AF2-ZZZ","Partial identification","verify full designation")
         expect(result.get_by_role("button",name="Open in part builder")).to_have_count(0)
         page.locator('#componentDecodeDialog [data-close-modal]').click()
+        # Returning from the manual decoder leaves its chooser open. Close it
+        # before interacting with the underlying universal search on Chromium.
+        page.locator('#universalDecodeDialog [data-close-modal]').click()
+        expect(page.locator("#universalDecodeDialog")).not_to_be_visible()
         page.fill("#universalQuery","BES00EA")
         expect(page.locator("#universalSuggestedDecode")).to_contain_text("Balluff")
         assert page.evaluate("searchRank(industrialParts.find(r=>r.manufacturer==='Balluff'),'BES00EA')")==100
