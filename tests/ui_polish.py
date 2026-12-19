@@ -1,5 +1,6 @@
 """Mobile/desktop visual contract for the industrial UI; no external services."""
 import os
+import json
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
@@ -136,10 +137,69 @@ try:
             page.set_viewport_size({"width":width,"height":844})
             assert page.locator("#industrialCompare").evaluate("el=>el.scrollWidth<=el.clientWidth+1"),width
         page.set_viewport_size({"width":390,"height":844})
+        # Saved reports preserve full evidence, including the filtered-out rows.
+        page.locator("#industrialCompareReview").check()
+        page.locator("#industrialCompareSave").click()
+        page.locator('#componentReportSaveDialog [data-close-modal]').click()
+        assert page.evaluate("workspace.componentReports.length") == 0
+        page.locator("#industrialCompareSave").click()
+        page.locator("#componentReportName").fill("QA motor comparison")
+        page.locator("#componentReportNotes").fill("Verify nameplate and duty before use.")
+        page.locator("#componentReportCommit").click()
+        expect(page.locator("#industrialCompareSaveStatus")).to_contain_text("Report saved on this device")
+        assert page.evaluate("workspace.componentReports.length") == 1
         page.locator('#industrialCompare [data-close-modal]').click()
         page.locator('#referenceDetailDialog [data-close-modal]').click()
         page.locator("#universalClose").click()
-        page.evaluate("workspace.references=[]")
+        # Simulate deletion of the now-unneeded imported fixture, then verify persisted
+        # evidence survives reload without claiming the local source is still live.
+        page.evaluate("workspace.references=[];saveWorkspace()")
+        page.reload()
+        page.locator("#home-workspace").click()
+        expect(page.locator("#componentReportsCount")).to_contain_text("1 / 30")
+        page.locator("#componentReportsOpen").click()
+        page.locator("#componentReportsQuery").fill("not found")
+        expect(page.locator("#componentReportsList")).to_contain_text("No matching reports")
+        page.locator("#componentReportsQuery").fill("duty")
+        page.get_by_role("button",name="Open report: QA motor comparison").click()
+        expect(page.locator("#componentReportHeader")).to_contain_text("Verify nameplate and duty before use.")
+        evidence = page.locator("#componentReportEvidence")
+        expect(evidence).to_contain_text("user-imported / unverified")
+        expect(evidence.locator('[data-field="power"]')).to_contain_text("750 W")
+        expect(evidence.locator('[data-field="power"]')).to_contain_text("Unit or field basis differs / review")
+        expect(evidence.get_by_role("link",name="Fixture source")).to_have_attribute("href","https://example.org/fixture")
+        # Backup validates both snapshots, rejects non-HTTPS sources and duplicate IDs,
+        # and accepts older backups without the optional report list.
+        report_backup = page.evaluate("backupPayload()")
+        assert len(report_backup["workspace"]["componentReports"]) == 1
+        assert len(report_backup["workspace"]["references"]) == 0
+        legacy = json.loads(json.dumps(report_backup))
+        del legacy["workspace"]["componentReports"]
+        assert page.evaluate("b=>validateBackup(b).componentReports.length",legacy)==0
+        bad = json.loads(json.dumps(report_backup))
+        bad["workspace"]["componentReports"][0]["candidate"]["sources"][0]["url"]="javascript:alert(1)"
+        assert page.evaluate("b=>{try{validateBackup(b);return false}catch{return true}}",bad)
+        bad = json.loads(json.dumps(report_backup))
+        bad["workspace"]["componentReports"].append(bad["workspace"]["componentReports"][0])
+        assert page.evaluate("b=>{try{validateBackup(b);return false}catch{return true}}",bad)
+        page.locator("#componentReportReviewOnly").check()
+        page.locator("#componentReportShare").click()
+        expect(page.locator("#sharePreview")).to_have_value(__import__("re").compile("Verify nameplate and duty before use"))
+        expect(page.locator("#sharePreview")).to_have_value(__import__("re").compile("Reference source checked"))
+        page.locator("#shareClose").click()
+        page.once("dialog",lambda d:d.accept())
+        page.locator("#componentReportDelete").click()
+        expect(page.locator("#componentReportsSummary")).to_contain_text("0 of 0")
+        page.locator('#componentReportsDialog [data-close-modal]').click()
+        page.locator("#backupOpen").click()
+        page.locator("#backupFile").set_input_files({"name":"report-backup.json","mimeType":"application/json","buffer":json.dumps(report_backup).encode()})
+        expect(page.locator("#backupReview")).to_contain_text("Saved component reports: 0 → 1")
+        page.locator("#backupConfirm").check()
+        page.locator("#backupApply").click()
+        expect(page.locator("#backupStatus")).to_contain_text("Reviewed backup restored")
+        page.locator("#backupClose").click()
+        expect(page.locator("#componentReportsCount")).to_contain_text("1 / 30")
+        page.locator('#homeGroup-workspace [data-close-modal]').click()
         page.locator("#home-workspace").click()
         expect(page.locator("#workspaceStorageMeter")).to_be_visible()
         expect(page.locator("#workspaceStorageMeter")).to_have_attribute("aria-valuenow","0")
