@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V5.33.1</title><meta name="bearingsearch-version" content="5.33.1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V5.34.0</title><meta name="bearingsearch-version" content="5.34.0">
 <style>
 .report-source-link{display:block;margin-top:8px;overflow-wrap:anywhere}
 .report-notes{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -196,6 +196,19 @@ body{font-size:15px}main{max-width:1240px;padding:18px 20px 100px}header{gap:11p
 .config-variant{gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 @media(max-width:360px){#sewConfigDialog .grid{grid-template-columns:minmax(0,1fr)}}
 .oem-position-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.oem-position-grid .document-row{min-width:0;text-align:center}.oem-installed{border:2px solid var(--amber,#f5b64e)!important;background:#283049}.oem-value{width:100%;text-align:left;color:var(--accent,#9ed5ff);white-space:normal;overflow-wrap:anywhere}#npFields [data-oem-field]{width:100%;margin-top:3px}#oemFieldBody .note-body{white-space:pre-wrap;overflow-wrap:anywhere}
+
+#ucCandidateResults{margin-bottom:12px}#ucResultCards{display:grid;gap:8px}#ucResultCards button{width:100%;text-align:left;display:block;white-space:normal;overflow-wrap:anywhere}#ucResultCards button small{display:block;font-weight:normal;margin-top:4px}#ucOriginalSummary{overflow-wrap:anywhere}#ucMoreCandidates{margin-top:8px}
+
+.product-image-preview{flex:none;max-width:78px;min-width:60px;padding:4px!important;text-align:center!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere}
+.product-image-preview img{width:64px;height:58px;display:block;object-fit:contain;background:#eef1f4;border-radius:5px;margin:auto}
+.product-image-preview small{display:block;font-size:10px!important;margin:3px 0 0!important}
+.visual-candidate{display:flex;gap:8px;align-items:center;min-width:0}.visual-candidate>button:first-child{flex:1;min-width:0}
+#ucResultCards .product-image-preview{width:auto;flex:none}
+.product-visual-main{max-width:100%;max-height:65vh;object-fit:contain;display:block;margin:8px auto;background:#eef1f4;border-radius:6px}
+.product-visual-source{overflow-wrap:anywhere}
+#ucOriginalVisual,#ucCompareVisuals{margin:8px 0}
+#ucCompareVisuals .product-image-preview{max-width:100%;width:100%;padding:6px!important}
+#ucCompareVisuals .product-image-preview img{width:100%;height:110px}
 </style><style>.mfg-filter{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:0 12px 8px;background:#0b1727}.mfg-filter summary{gap:8px;flex-wrap:wrap;padding:4px 0}.mfg-filter summary span{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600}.mfg-filter:not([open]){padding-bottom:0}.mfg-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:6px 0 10px}.mfg-options label{display:flex;align-items:center;gap:9px;min-height:48px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#172b43;color:var(--text);cursor:pointer;font-size:14px}.mfg-options label:has(input:checked){border-color:var(--accent);background:#244c79}.mfg-options input[type=checkbox]{display:block;flex:0 0 20px;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:#60a5fa}.mfg-help{font-size:12px}#mfgAll{width:100%}@media(max-width:380px){.mfg-options{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><style>.home-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.home-search input{margin:0}.dashboard h2{font-size:25px;margin:8px 0}.dashboard form{margin:22px 0}.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-actions button{text-align:left;min-height:98px;padding:12px;background:#142c46;border-color:#3b5877}.home-actions b,.home-actions small{display:block}.home-actions b{font-size:16px;margin-bottom:5px}.filter-entry{display:flex;gap:8px;align-items:flex-start;margin-top:12px}.filter-chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}.filter-chips button{font-size:12px;padding:5px 9px;min-height:44px;white-space:normal}.filter-dialog{max-width:650px}.architecture-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.architecture-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:112px;padding:6px;font-size:12px;line-height:1.3;overflow-wrap:anywhere}.architecture-grid svg{width:75px;max-width:100%;height:64px}.filter-footer{display:flex;gap:8px;position:sticky;bottom:0;padding:10px 0;background:#111f31;z-index:1}.filter-footer button{flex:1}.screen-toggle{display:flex;align-items:center;gap:8px;margin:12px 0;min-height:44px}.screen-toggle input{width:20px;height:20px;min-height:0;margin:0;accent-color:#60a5fa}.screen-card{grid-column:1/-1;background:#13243a;padding:8px;border:1px solid #344a64;border-radius:9px;font-size:12px}.screen-card summary{min-height:44px;font-size:12px;line-height:1.4}.screen-line{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #30435b}.screen-match{color:#86b6e9}.screen-different,.screen-lower{color:#f8c46b}.screen-unknown{color:#a8b9cf}#homeTab::before{content:"⌂"}@media(max-width:400px){.architecture-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media print{.filter-entry,.home-actions,.screen-card{display:none!important}}</style><style>/* V5.2.1 navigation */.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.tabs button{position:relative;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}.tabs button::before{display:none!important;content:none!important}.nav-icon{width:22px;height:22px;flex:none}.nav-count{font-size:10px;font-weight:750;min-width:18px;line-height:18px;text-align:center;border-radius:10px;background:#89baff;color:#08111f;padding:0 4px}#releaseVersion{white-space:nowrap;color:var(--accent)}@media(max-width:700px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr));width:100%;padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}.tabs button{flex-direction:column;gap:3px;padding:4px 2px;font-size:11px}.nav-count{position:absolute;top:3px;left:calc(50% + 7px);max-width:32px;overflow:hidden;text-overflow:ellipsis}.nav-icon{width:22px;height:22px}}@media print{.tabs{display:none!important}}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0f14"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.svg"><style>.tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}.tabs button{min-width:0}.library-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}.library-row>div,.library-row>strong{flex:1;min-width:100px;overflow-wrap:anywhere}.library-row small{display:block}.spec-line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.spec-line strong{text-align:right;overflow-wrap:anywhere;max-width:60%}.history-buttons{display:flex;flex-wrap:wrap;gap:6px}.photo-scroll{overflow:auto;max-height:42vh;background:#08111f}.photo-scroll img{display:block;width:100%;max-width:none}.photo-zoom{width:100%}.scan-form{display:grid;gap:10px}.scan-form input{width:100%}@media(max-width:350px){.tabs button{font-size:10px}.nav-icon{width:20px;height:20px}}@media print{#savedView,#scanDialog,.workspace-actions{display:none!important}}</style><style>.industrial-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;overflow-wrap:anywhere}.industrial-card p{margin:6px 0}.industrial-card svg{width:100%;max-width:240px;height:auto;color:var(--accent)}#importText,#sharePreview{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px}#interchangeDialog select{min-width:0;max-width:100%}#backupConfirm,#greaseConfirm{width:auto}</style><style>
 .bearing-dialog>.row:first-child{position:sticky;top:-12px;z-index:3;background:var(--panel);padding:9px 0;border-bottom:1px solid var(--line);margin-bottom:10px}.bearing-dialog>.row:first-child h2{margin:0}.bearing-dialog>.row:first-child button{flex:none;min-height:44px}.compact-ref{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}.compact-ref>button:first-child{flex:1;min-width:0;text-align:left;background:transparent;border:0;padding:7px 0;min-height:48px;overflow-wrap:anywhere}.compact-ref small{display:block;color:var(--muted);margin-top:4px;font-weight:400}.compact-ref .quick-action{flex:none;min-height:44px;padding:6px 10px}.summary-launch{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;width:100%;min-height:58px;margin-top:8px}.summary-launch small{display:block;color:var(--muted)}.compact-modal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.compact-modal-nav button{min-height:44px}.modal-specs{margin:10px 0}.modal-specs .spec-line{font-size:14px}.compact-home .home-actions button{min-height:56px;padding:8px}.compact-home .home-actions small{font-size:11px}.compact-home .home-actions{gap:7px}.compact-home .home-actions button b{font-size:14px}.compact-home #pwaStatus{font-size:12px}.compact-home #recentHome{max-height:88px;overflow:auto}.compact-home .dashboard>h3{margin:10px 0 4px}#pictureDialog .large-bearing{max-height:105px}#pictureDialog .large-bearing svg{max-height:100px}#pictureDialog .detail-actions{margin-top:10px}#pictureDialog .detail-actions button{min-height:44px}#referenceDetailDialog .industrial-card{padding:8px}.compact-ref .quick-action{font-size:12px}@media(max-width:380px){.compact-ref{gap:6px}.compact-ref .quick-action{padding:5px 7px}}@media print{#xrefDialog,#savedGroupDialog,#referenceDetailDialog,#bearingSpecsDialog,#bearingDrawingDialog,#aboutDialog{display:none!important}}
 </style><style>
@@ -387,7 +400,10 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
 <div id="importResult" role="status"></div>
 <button id="importApply" disabled>Accept reviewed references</button>
 </dialog>
-<dialog class="bearing-dialog" id="offlineCenter" aria-label="Technical library"><div class="row between"><h2>Technical library</h2><button id="offlineCenterBack" type="button" data-close-modal="offlineCenter">Back</button></div><p id="offlineCenterUsage" class="quota-label muted"></p><div id="offlineStorageMeter" class="quota-meter" role="progressbar" aria-label="Offline attachment storage in MB" aria-valuemin="0" aria-valuemax="75" aria-valuenow="0"><span aria-hidden="true"></span></div><p id="offlineImportMeterText" class="quota-label muted"></p><div id="offlineImportMeter" class="quota-meter" role="progressbar" aria-label="Imported catalog records" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0"><span aria-hidden="true"></span></div><div class="row"><button id="offlineSavedTab" aria-pressed="true">Saved documents</button><button id="offlineSourcesTab" aria-pressed="false">Sources</button></div><label>Search<input id="offlineCenterQuery" maxlength="180" autocomplete="off"></label><label>Category / source status<select id="offlineCenterFilter"></select></label><details id="offlineLibraryFilters"><summary>Document filters &amp; duplicate review</summary><div class="grid"><label>File format<select id="offlineFormat"><option value="">All formats</option><option>PDF</option><option>HTML</option><option>Images</option></select></label><label>Manufacturer<select id="offlineMaker"><option value="">All manufacturers</option></select></label></div><button id="offlineDuplicates" type="button">Check for identical files</button><p id="offlineDuplicateStatus" role="status"></p></details><div id="offlineTextTools"><div class="row"><button type="button" id="offlineTextSearch" disabled>Search saved HTML text</button><button type="button" id="offlineTextStop" hidden>Stop text search</button></div><p id="offlineTextStatus" class="muted" role="status"></p></div><div id="offlineSourceActions" hidden><p class="muted">Select sources to save or reuse one copy across all listed references citing that URL. Open and attach manually if a download is blocked. HTML saves readable text; dynamic pages may be incomplete. Not exact-model certification.</p><p id="offlineSelected"></p><button id="offlineBatch" class="primary" disabled>Save selected sources offline</button><button id="offlineClearSelection" disabled>Clear selection</button></div><button id="offlineStop" hidden>Stop batch</button><p id="offlineCenterStatus" role="status"></p><div id="offlineBatchResults"></div><p id="offlineCenterCount" class="muted"></p><div id="offlineCenterResults"></div><div id="offlineCenterPager" class="compact-modal-nav"></div><input id="offlineSourcePicker" type="file" accept=".pdf,.html,.htm,.jpg,.jpeg,.png,.webp" hidden></dialog><dialog class="bearing-dialog" id="attachmentViewer" aria-labelledby="attachmentTitle">
+<dialog class="bearing-dialog" id="offlineCenter" aria-label="Technical library"><div class="row between"><h2>Technical library</h2><button id="offlineCenterBack" type="button" data-close-modal="offlineCenter">Back</button></div><p id="offlineCenterUsage" class="quota-label muted"></p><div id="offlineStorageMeter" class="quota-meter" role="progressbar" aria-label="Offline attachment storage in MB" aria-valuemin="0" aria-valuemax="75" aria-valuenow="0"><span aria-hidden="true"></span></div><p id="offlineImportMeterText" class="quota-label muted"></p><div id="offlineImportMeter" class="quota-meter" role="progressbar" aria-label="Imported catalog records" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0"><span aria-hidden="true"></span></div><div class="row"><button id="offlineSavedTab" aria-pressed="true">Saved documents</button><button id="offlineSourcesTab" aria-pressed="false">Sources</button></div><label>Search<input id="offlineCenterQuery" maxlength="180" autocomplete="off"></label><label>Category / source status<select id="offlineCenterFilter"></select></label><details id="offlineLibraryFilters"><summary>Document filters &amp; duplicate review</summary><div class="grid"><label>File format<select id="offlineFormat"><option value="">All formats</option><option>PDF</option><option>HTML</option><option>Images</option></select></label><label>Manufacturer<select id="offlineMaker"><option value="">All manufacturers</option></select></label></div><button id="offlineDuplicates" type="button">Check for identical files</button><p id="offlineDuplicateStatus" role="status"></p></details><div id="offlineTextTools"><div class="row"><button type="button" id="offlineTextSearch" disabled>Search saved HTML text</button><button type="button" id="offlineTextStop" hidden>Stop text search</button></div><p id="offlineTextStatus" class="muted" role="status"></p></div><div id="offlineSourceActions" hidden><p class="muted">Select sources to save or reuse one copy across all listed references citing that URL. Open and attach manually if a download is blocked. HTML saves readable text; dynamic pages may be incomplete. Not exact-model certification.</p><p id="offlineSelected"></p><button id="offlineBatch" class="primary" disabled>Save selected sources offline</button><button id="offlineClearSelection" disabled>Clear selection</button></div><button id="offlineStop" hidden>Stop batch</button><p id="offlineCenterStatus" role="status"></p><div id="offlineBatchResults"></div><p id="offlineCenterCount" class="muted"></p><div id="offlineCenterResults"></div><div id="offlineCenterPager" class="compact-modal-nav"></div><input id="offlineSourcePicker" type="file" accept=".pdf,.html,.htm,.jpg,.jpeg,.png,.webp" hidden></dialog><dialog class="bearing-dialog" id="productVisualDialog" aria-labelledby="productVisualTitle">
+<div class="row between"><h2 id="productVisualTitle">Component images</h2><button type="button" data-close-modal="productVisualDialog">Back</button></div>
+<div id="productVisualBody"></div>
+</dialog><dialog class="bearing-dialog" id="attachmentViewer" aria-labelledby="attachmentTitle">
 <div class="row between"><h2 id="attachmentTitle"></h2><button type="button" data-close-modal="attachmentViewer">Back</button></div>
 <div class="doc-toolbar"><button id="attachmentPrev">Previous</button><span id="attachmentPosition"></span><button id="attachmentNext">Next</button><button id="attachmentZoomOut" aria-label="Zoom out">−</button><button id="attachmentZoom">100%</button><button id="attachmentZoomIn" aria-label="Zoom in">+</button><button id="attachmentFull">Full screen</button></div><details id="attachmentFindPanel" hidden><summary>Find text in saved HTML</summary><form id="attachmentFindForm"><label>Find phrase<input type="search" id="attachmentFindQuery" maxlength="180" autocomplete="off"></label><button type="submit">Find</button></form><p id="attachmentFindStatus" role="status"></p><div id="attachmentFindResult"></div><div class="compact-modal-nav" id="attachmentFindNav" hidden><button id="attachmentFindPrev" type="button">Previous match</button><span id="attachmentFindPosition"></span><button id="attachmentFindNext" type="button">Next match</button></div></details><div id="attachmentBody"></div>
 </dialog>
@@ -429,6 +445,8 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
  <div class="row"><button type="button" id="ucOriginalTab" class="primary" aria-pressed="true">1 · Original</button><button type="button" id="ucCandidateTab" aria-pressed="false">2 · Candidate</button><button type="button" id="ucReviewTab" aria-pressed="false">3 · Compare</button></div>
  <section id="ucEditor" class="panel config-section">
   <h3 id="ucEditorTitle">Original part</h3>
+  <section id="ucCandidateResults" hidden aria-label="Ranked replacement candidates"><p id="ucOriginalSummary"></p><div id="ucOriginalVisual"></div><p id="ucResultCount" role="status" class="muted"></p><div id="ucResultCards"></div><button type="button" id="ucMoreCandidates" hidden>Show more candidates</button></section>
+  <details id="ucAdvanced" open><summary id="ucAdvancedTitle">Catalog search and manual entry</summary>
   <label>Catalog search<input id="ucQuery" type="search" maxlength="120" placeholder="Manufacturer, marking or article number"></label>
   <label>Catalog manufacturer<select id="ucBrandFilter"><option value="">All manufacturers</option></select></label>
   <label id="ucTechnologyLabel" hidden>Power / technology<select id="ucTechnologyFilter"><option value="">All technologies</option><option>Pneumatic</option><option>Hydraulic</option><option>Electric</option><option>Other</option><option value="unknown">Unspecified</option></select></label>
@@ -446,10 +464,11 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
   <p id="ucEditorStatus" role="status"></p>
   <details id="ucSourceDirectory"><summary>Manufacturer catalog / standards lookup</summary><div id="ucFamilyLinks"></div><div id="ucOEMLinks"></div></details>
   <details id="ucUnmappedSection" hidden><summary>Other source specifications (not compared)</summary><div id="ucUnmapped"></div></details>
+ </details>
  </section>
  <section id="ucReview" class="panel config-section" hidden>
   <h3>Comparison review</h3><p id="ucDecision" class="notice" role="status"></p>
-  <p id="ucPair"></p><p id="ucEvidenceSummary" class="muted"></p>
+  <p id="ucPair"></p><div id="ucCompareVisuals" class="comparison-meta"></div><p id="ucEvidenceSummary" class="muted"></p>
   <label><input type="checkbox" id="ucOnlyReview"> Show unresolved / differences only</label>
   <div id="ucEvidence"></div>
   <h3>Source evidence</h3><div id="ucSources"></div>
@@ -623,7 +642,7 @@ for(const o of $('type').options){const v=o.value,r=data.find(r=>r.type===v);if(
 for(const v of mfgChoices){const label=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=v;label.append(i,document.createTextNode(v==='generic'?'Generic / unspecified':v));$('candidateMfg').append(label)}
 const clearCandidateFilters=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;$('documentedMatch').checked=false};const previousReset=$('reset').onclick;$('reset').onclick=()=>{clearCandidateFilters();previousReset()};$('modalReset').onclick=()=>$('reset').click();$('openFilters').onclick=()=>$('filterDialog').showModal();$('closeFilters').onclick=$('applyFilters').onclick=()=>$('filterDialog').close();$('allTypes').onclick=()=>{$('type').value='';render()};$('candidateMfg').onchange=$('documentedMatch').onchange=()=>{matchGroup=-1;render()};$('clearCandidates').onclick=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;matchGroup=-1;render()};$('homeCount').textContent=data.length+' records · '+data.filter(r=>r.verified).length+' manufacturer-sourced · Offline ready';$('homeForm').onsubmit=e=>{e.preventDefault();$('reset').click();$('query').value=$('homeQuery').value;show('search');render()};document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{$('reset').click();show('search');const action=b.dataset.home;if(action==='types')$('filterDialog').showModal();else if(action==='dimensions')$('bore').focus();else if(action==='catalog'){$('verifiedOnly').checked=true;render()}else $('query').focus()});render();show('home');
 /* V4.7 local workspace and photo identification */
-const RELEASE='5.33.1', STORE='bearingsearch.workspace.v1';
+const RELEASE='5.34.0', STORE='bearingsearch.workspace.v1';
 document.title='BearingSearch V'+RELEASE;
 if($('releaseVersion'))$('releaseVersion').textContent='V'+RELEASE;
 document.querySelector('meta[name="bearingsearch-version"]')?.setAttribute('content',RELEASE);
@@ -672,6 +691,51 @@ function downloadSpecSheet(item){
 const DOC_LIMIT=25000000, LIBRARY_LIMIT=75000000;
 const docCategories=['Specifications','Drawing','Wiring','Manual','Catalog','Other'];
 function componentFileKey(item){return JSON.stringify([item.id||'gear',item.title,item.manufacturer,item.designation,item.sources.map(s=>s.url)]);}
+// Fixed, public series-level image references. Never construct a remote URL from a private marking, serial or note.
+const productVisualSources=[
+ {prefix:'tpc-aq2:',url:"https://en.tpcrobotics.com/upload/product/AQ2_ADQ2%20double%20action%280%29.png",page:'https://en.tpcrobotics.com/product/gong_list_view.asp?Bcode=01&Mcode=01&Scode=42&productNumber=522',label:'TPC AQ2/ADQ2 · manufacturer series photo',detail:'Series image, not verified as the exact bore, stroke or rod-end configuration.',fallback:{url:"https://mromeca.com/web/product/small/gudong/ADQ2.jpg",page:"https://mromeca.com/product/%EB%B0%95%ED%98%95%EC%8B%A4%EB%A6%B0%EB%8D%94-%ED%91%9C%EC%A4%80%ED%98%95-%EB%8B%A8%EB%8F%99-%ED%8E%B8%EB%A1%9C%EB%93%9C-aq2a20-15d/10947/",label:'TPC AQ2/ADQ2 · dealer series photo',detail:'Related small-bore catalog image from MROMECA; not the exact large-bore cylinder.'}},
+ {prefix:'smc-cq2-large:',url:"https://media.rs-online.com/image/upload/bo_1.5px_solid_white%2Cb_auto%2Cc_pad%2Cdpr_1.5%2Cf_auto%2Ch_399%2Cq_auto%2Cw_710/c_pad%2Ch_399%2Cw_710/Y0369272-01?pgw=1",page:'https://kr.rs-online.com/web/p/pneumatic-piston-rod-cylinders/0369272',label:'SMC CQ2-Z · RS distributor series photo',detail:'Distributor image of CDQ2B140TF-20DCZ, a related configuration; not an exact-model photograph.'}
+];
+function productVisualInfo(item){return item&&productVisualSources.find(e=>String(item.id||'').startsWith(e.prefix));}
+let productVisualDocsPromise=null;
+function visualDocuments(){
+ if(!productVisualDocsPromise)productVisualDocsPromise=documentTransaction().catch(()=>[]).finally(()=>{productVisualDocsPromise=null;});
+ return productVisualDocsPromise;
+}
+function linkedVisualDocuments(item,docs){if(!item?.id||!item.sources)return [];const key=componentFileKey(item);return docs.filter(f=>f.links.includes(key)&&f.blob?.type?.startsWith('image/'));}
+function visualImage(parent,info,file=null,large=false){
+ const img=addText(parent,'img','');img.alt=file?file.name:info.label;img.referrerPolicy='no-referrer';img.className=large?'product-visual-main':'product-visual-thumb';img.decoding='async';
+ const state=addText(parent,'small',file?'Local linked image':large?info.label:'Series photo');state.className='product-visual-source';
+ const url=file?URL.createObjectURL(file.blob):info.url;
+ img.onload=()=>{if(file)URL.revokeObjectURL(url);};let alternate=false;img.onerror=()=>{if(file)URL.revokeObjectURL(url);if(!file&&!alternate&&info.fallback){alternate=true;img.alt=info.fallback.label;state.textContent=large?info.fallback.label:'Dealer series photo';img.src=info.fallback.url;return;}img.hidden=true;state.textContent=file?'Local image could not be decoded':'Photo unavailable offline / from source';};
+ img.src=url;return img;
+}
+function productVisualButton(parent,item,always=false){
+ if(!item||item.kind!=='component')return;
+ const info=productVisualInfo(item),button=action(parent,'Images',()=>openProductVisual(item));button.className='product-image-preview';button.dataset.visualFor=item.id;button.setAttribute('aria-label','Enlarge images: '+item.title);button.hidden=!info&&!always;
+ if(info){button.replaceChildren();visualImage(button,info);}
+ // A private attachment takes precedence, including locally saved drawings. Do not send it anywhere.
+ visualDocuments().then(docs=>{if(!button.isConnected)return;const files=linkedVisualDocuments(item,docs);if(files.length){button.hidden=false;button.replaceChildren();visualImage(button,null,files[0]);}});
+ return button;
+}
+async function openProductVisual(item){
+ const dialog=$('productVisualDialog'),root=$('productVisualBody');$('productVisualTitle').textContent=item.title+' · Images';root.replaceChildren();const marker=addText(root,'div','');marker.className='product-visual-source';
+ if(!dialog.open)dialog.showModal();
+ const info=productVisualInfo(item);
+ if(info){visualImage(marker,info,null,true);addText(marker,'p',info.detail);ucLink(marker,'Image source',info.page);if(info.fallback){addText(marker,'p','Fallback: '+info.fallback.detail);ucLink(marker,'Fallback image source',info.fallback.page);}addText(marker,'small','Previously loaded catalog photos are cached on this device when supported.').className='muted';}
+ else if(!item.id) addText(marker,'p','Identify a catalog record to associate images.');
+ const local=addText(root,'div','');const status=addText(root,'p','');status.setAttribute('role','status');
+ const docs=await visualDocuments();if(!dialog.open||!marker.isConnected)return;
+ const images=linkedVisualDocuments(item,docs),linked=docs.filter(f=>f.links.includes(componentFileKey(item))&&f.category==='Drawing');
+ addText(local,'h3','Local images and drawings');
+ if(!images.length&&!linked.length)addText(local,'p','No local images or drawings attached.').className='muted';
+ for(const f of images){const row=addText(local,'div','');const thumb=action(row,'',()=>viewAttachment(f,images));thumb.className='product-image-preview';visualImage(thumb,null,f);addText(row,'small',f.name+' · user-supplied / unverified');}
+ for(const f of linked.filter(f=>!images.some(i=>i.id===f.id)))action(local,'View drawing: '+f.name,()=>viewAttachment(f,linked));
+ for(const src of item.sources.filter(x=>/drawing|dimension/i.test(x.title)))ucLink(local,src.title,src.url);
+ const add=action(root,'Add local photo / drawing',()=>picker.click()),picker=addText(root,'input','');picker.type='file';picker.accept='.jpg,.jpeg,.png,.webp';picker.hidden=true;
+ picker.onchange=async()=>{const file=picker.files[0];if(!file)return;add.disabled=true;try{if(file.name.length>240)throw Error('Image filename must be 240 characters or less.');const blob=await checkedDocument(file,file.name);if(!blob.type.startsWith('image/'))throw Error('Select a JPG, PNG or WebP image.');await documentTransaction((docs,store)=>{assertCapacity(docs,blob.size);store.add({id:documentID(),byteRevision:documentID(),name:file.name,blob,category:'Other',createdAt:Date.now(),links:[componentFileKey(item)]});});if(dialog.open&&marker.isConnected)openProductVisual(item);}catch(e){status.textContent='Image not saved: '+e.message;add.disabled=false;}};
+}
+function ucVisualItem(r){return r?.id&&r.visualItem?.id===r.id?r.visualItem:null;}
 function componentLabel(key){try{return JSON.parse(key)[1]||key;}catch{return key;}}
 function componentFields(key){try{const p=JSON.parse(key);return [p[1],p[2],p[3]].filter(v=>typeof v==="string");}catch{return [key];}}
 function componentMaker(key){try{return JSON.parse(key)[2]||"";}catch{return "";}}
@@ -1766,7 +1830,8 @@ function tpcAq2LargeCatalog(){
    ['port_thread','Port thread','Rc 3/8'],['rod_thread','Rod-end thread',male?'M30 × 1.5 male':'M22 × 2.5 female'],
    ['rod_diameter','Piston rod diameter',36,'mm'],['body_length','Body length (83 + stroke)',83+stroke,'mm'],
    ['overall_length','Retracted overall length (catalog drawing)',(male?141:99)+stroke,'mm'],
-   ['drawing_a','Drawing dimension A',bore===125?142:158,'mm'],['drawing_b','Drawing dimension B',bore===125?114:128,'mm']
+   ['drawing_a','Drawing dimension A',bore===125?142:158,'mm'],['drawing_b','Drawing dimension B',bore===125?114:128,'mm'],
+   ['mount_pattern','Mounting pitch, holes, pins, pattern',(bore===125?'114 mm square pitch; 12.5 mm through holes':'128 mm square pitch; 12.7 mm through holes')]
   ];
   rows.push({id:'tpc-aq2:'+part,module:'pneumatics',kind:'component',manufacturer:'TPC',designation:part,title:'TPC '+part,
    summary:'Large-diameter compact cylinder · '+bore+' mm bore × '+stroke+' mm stroke · '+(magnet?'magnetic':'non-magnetic')+' · '+(male?'male':'female')+' rod end',
@@ -1774,6 +1839,29 @@ function tpcAq2LargeCatalog(){
    specs:entries.map(([key,label,value,unit])=>fieldSpec(key,label,value,unit||'')),
    sources:[sourceLink('TPC ordering table · large diameter, p. 340',tpcAq2LargeOrder),sourceLink('TPC single-rod dimensional drawing, p. 342',tpcAq2LargeDrawing)],
    caution:'Verify current ordering availability and exact drawing with TPC. Pressure, speed, load, switch fit and replacement compatibility are not established by this ordering reference.'});
+ }
+ return rows;
+}
+// SMC CQ2-Z large bore, standard B, female rod, double acting, rubber bumper.
+function smcCq2LargeCatalog(){
+ const rows=[],url='https://content2.smcetech.com/pdf/CQ2-Z-C_EU.pdf';
+ for(const bore of [125,140])for(const stroke of [10,20,30,40,50,75,100,125,150,175,200,250,300])for(const magnet of [false,true]){
+  const part=(magnet?'CDQ2':'CQ2')+'B'+bore+'-'+stroke+'DCZ';
+  const specs=[
+   ['component_type','Component type','Cylinder'],['technology','Technology','Pneumatic'],['architecture','Architecture','Large-diameter compact cylinder'],
+   ['action','Action','Double acting'],['rod_configuration','Rod configuration','Single rod'],['bore','Bore',bore,'mm'],['stroke','Stroke',stroke,'mm'],
+   ['mounting','Mounting','Standard B (through-hole and tapped ends)'],['cushion','Cushioning','Rubber cushion'],['magnet','Built-in magnet',magnet?'Yes':'No'],
+   ['port_thread','Port thread','Rc 3/8'],['rod_thread','Rod-end thread','M22 × 2.5 female'],['rod_diameter','Piston rod diameter',36,'mm'],
+   ['body_length','Body length (83 + stroke)',83+stroke,'mm'],['overall_length','Retracted overall length (catalog drawing)',99+stroke,'mm'],
+   ['mount_pattern','Mounting pitch, holes, pins, pattern',(bore===125?'114':'128')+' mm square pitch; 12.5 mm through holes'],
+   ['maximum_pressure','Maximum operating pressure',1,'MPa'],['minimum_pressure','Minimum operating pressure',0.05,'MPa']
+  ];
+  rows.push({id:'smc-cq2-large:'+part,module:'pneumatics',kind:'component',manufacturer:'SMC',designation:part,title:'SMC '+part,
+   summary:'Large-diameter compact cylinder · '+bore+' mm bore × '+stroke+' mm stroke · '+(magnet?'magnetic':'non-magnetic')+' · female rod end',
+   provenance:'Catalog-derived ordering configuration (not an individually listed SKU)',checked:'2026-12-20',
+   specs:specs.map(([key,label,value,unit])=>fieldSpec(key,label,value,unit||'')),
+   sources:[sourceLink('SMC CQ2-Z series ordering and specifications',url+'#page=54'),sourceLink('SMC large-bore dimensional drawings',url+'#page=59')],
+   caution:'Verify current ordering availability, mounting-hole tolerances and exact drawings with both manufacturers; shared bore and stroke do not establish interchange.'});
  }
  return rows;
 }
@@ -1795,7 +1883,7 @@ function tpcAq2Decode(raw){
  return r;
 }
 
-function builtinReferences(){return [...universalCylinderCatalog(),...universalBearingCatalog(),...addedParts,...industrialParts,...data.map(looseReference),...mountedCatalog.map(mountedReference),...expandedCompatibilityCatalog(),...compatibilityCatalog525(),...compatibilityCatalog526(),...motorCatalog.map(motorReference),...sumitomoMotorReferences(),...priorityReferences(),...gearReferences(),...tpcAq2LargeCatalog(),...docRows.map(([id,title,manufacturer,module,summary,url])=>({id:'doc:'+id,module,kind:'document',title,manufacturer,designation:id,summary,provenance:'manufacturer reference link',checked:null,specs:[],sources:[sourceLink(title,url)],caution:'External link requires internet. Verify the current revision before use.'}))];}
+function builtinReferences(){return [...universalCylinderCatalog(),...universalBearingCatalog(),...addedParts,...industrialParts,...data.map(looseReference),...mountedCatalog.map(mountedReference),...expandedCompatibilityCatalog(),...compatibilityCatalog525(),...compatibilityCatalog526(),...motorCatalog.map(motorReference),...sumitomoMotorReferences(),...priorityReferences(),...gearReferences(),...tpcAq2LargeCatalog(),...smcCq2LargeCatalog(),...docRows.map(([id,title,manufacturer,module,summary,url])=>({id:'doc:'+id,module,kind:'document',title,manufacturer,designation:id,summary,provenance:'manufacturer reference link',checked:null,specs:[],sources:[sourceLink(title,url)],caution:'External link requires internet. Verify the current revision before use.'}))];}
 function derivedReference(title,module,entries,caution,sources=[]){return {id:'derived:'+Date.now(),module,kind:'calculation',title,manufacturer:'',designation:'',summary:'User-generated screening result',provenance:'calculated, not certified',checked:null,specs:entries.map(([label,value],i)=>fieldSpec('result_'+i,label,value)),sources,caution};}
 function normalizeImported(r){const str=(x,max,required=false)=>{if(typeof x!=='string'||x.length>max||(required&&!x.trim()))throw Error('Invalid reference text field.');return x.trim();};if(!r||!Object.prototype.hasOwnProperty.call(MODULES,r.module)||!['component','document'].includes(r.kind))throw Error('Unsupported module or reference kind.');const allowed=['id','module','kind','title','manufacturer','designation','summary','provenance','checked','specs','sources','caution'];if(Object.keys(r).some(k=>!allowed.includes(k)))throw Error('Unsupported reference field.');const manufacturer=str(r.manufacturer??'',100,r.kind==='component'),designation=str(r.designation??'',120,r.kind==='component'),title=str(r.title,180,true);if(!Array.isArray(r.specs)||r.specs.length>40||!Array.isArray(r.sources)||!r.sources.length||r.sources.length>5)throw Error('Provide a specification array and 1–5 source links.');const specs=r.specs.map(v=>{if(!v||Object.keys(v).some(k=>!['key','label','value','unit'].includes(k))||!['string','number'].includes(typeof v.value)&&v.value!==null||typeof v.value==='number'&&!Number.isFinite(v.value)||typeof v.value==='string'&&v.value.length>400)throw Error('Invalid typed specification value.');const key=str(v.key,80,true);if(!/^[a-z][a-z0-9_]*$/.test(key))throw Error('Specification keys must use lowercase letters, numbers and underscores.');return {key,label:str(v.label,100,true),value:v.value,unit:str(v.unit??'',40)};});if(new Set(specs.map(x=>x.key)).size!==specs.length)throw Error('Duplicate specification key.');const sources=r.sources.map(v=>{if(!v||!safeURL(v.url)||v.url.length>1500)throw Error('A source must be an HTTPS URL.');return {title:str(v.title,180,true),url:v.url};});const v={module:r.module,kind:r.kind,title,manufacturer,designation,summary:str(r.summary??'',1000),provenance:'user-imported / unverified',checked:null,specs,sources,caution:str(r.caution??'',1000)};v.id='import:'+JSON.stringify(r.kind==='document'?[v.module,v.kind,title.toLowerCase(),sources[0].url]:[v.module,v.kind,manufacturer.toLowerCase(),designation.toLowerCase()]);if(v.id.length>300)throw Error('Reference identity too long.');return v;}
 function collisionKey(r){return r.kind==='document'?'document|'+r.module+'|'+r.sources[0]?.url:stableIdentity(r);}
@@ -2298,7 +2386,7 @@ const savedPanel=document.createElement('div');savedPanel.className='panel';addT
 
 function compactReferenceRow(root,r,summary,open){const row=addText(root,'div','');row.className='compact-ref';const main=action(row,'',open);addText(main,'strong',r.title);addText(main,'small',summary);const provenance=addText(main,'small',r.provenance);
   if(/candidate|related designation|unverified/i.test(summary+' '+r.provenance))provenance.classList.add('badge','badge--caution');
-  else if(/exact designation\/title/i.test(summary)&&/manufacturer.sourced|manufacturer catalog/i.test(r.provenance))provenance.classList.add('badge','badge--verified');main.setAttribute('aria-label','View details: '+r.title);const share=action(row,'Share',()=>openShare(r));share.className='quick-action';share.setAttribute('aria-label','Share reference: '+r.title);const saved=workspace.bookmarks.includes(r.id);const b=action(row,saved?'Saved':'Save',()=>toggleCompactBookmark(r));b.className='quick-action';b.setAttribute('aria-label',saved?'Remove bookmark: '+r.title:'Save reference: '+r.title);}
+  else if(/exact designation\/title/i.test(summary)&&/manufacturer.sourced|manufacturer catalog/i.test(r.provenance))provenance.classList.add('badge','badge--verified');main.setAttribute('aria-label','View details: '+r.title);productVisualButton(row,r);const share=action(row,'Share',()=>openShare(r));share.className='quick-action';share.setAttribute('aria-label','Share reference: '+r.title);const saved=workspace.bookmarks.includes(r.id);const b=action(row,saved?'Saved':'Save',()=>toggleCompactBookmark(r));b.className='quick-action';b.setAttribute('aria-label',saved?'Remove bookmark: '+r.title:'Save reference: '+r.title);}
 function toggleCompactBookmark(r){if(workspace.bookmarks.includes(r.id)){workspace.bookmarks=workspace.bookmarks.filter(x=>x!==r.id);saveWorkspace();}else saveReference(r);if($('mountedDialog').open)renderMounted();if($('universalDialog').open)renderUniversal();}
 // Compare only explicit listed fields, without inferred units, basis or compatibility.
 const comparisonNotice='Screening only. Equal listed fields do not establish interchangeability, safe wiring, sizing, fit or approvals. Verify both OEM sources, exact configurations and operating conditions.';
@@ -2322,7 +2410,7 @@ function comparisonFieldText(f){return compareKnown(f)?valueText(f):'Unknown';}
 function renderComparisonEvidence(root,a,b,rows,reviewOnly=false,archived=false){
     const meta=addText(root,'div','');meta.className='comparison-meta';
     for(const [role,r] of [['Reference',a],['Candidate',b]]){
-      const panel=addText(meta,'div','');addText(panel,'strong',role+': '+r.title);addText(panel,'small',r.provenance+(r.checked?' · checked '+r.checked:''));
+      const panel=addText(meta,'div','');addText(panel,'strong',role+': '+r.title);addText(panel,'small',r.provenance+(r.checked?' · checked '+r.checked:''));if(!archived)productVisualButton(panel,r,true);
       if(r.caution)addText(panel,'small',r.caution);
       if(!archived)action(panel,role+' references',()=>openComponentSources(r));
       else if(r.sources.length){for(const source of r.sources){const link=addText(panel,'a',source.title);link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.className='report-source-link';}}else addText(panel,'small','No source link recorded.');
@@ -2494,7 +2582,7 @@ function openComponentReport(id){
 }
 $('componentReportViewDialog').addEventListener('close',()=>{if(!$('componentReportViewDialog').open)viewComponentReportId=null;});
 
-function openReferenceDetails(r,mounted){const root=$('referenceDetailBody');root.replaceChildren();addText(root,'h3',r.title);addText(root,'p',MODULES[r.module].name+' · '+r.provenance);if(r.summary)addText(root,'p',r.summary);if(mounted){const art=addText(root,'div','');art.className='industrial-card';art.innerHTML=unitSketch(mounted);}const specs=addText(root,'div','');specs.className='modal-specs';for(const f of r.specs){const line=addText(specs,'div','');line.className='spec-line';addText(line,'span',f.label);if(oemActionLabel(f.key)&&ucValueKnown(f.value)){const b=action(line,valueText(f),()=>openOemField(r,f.key));b.className='oem-value';b.setAttribute('aria-label',f.label+': '+valueText(f));}else addText(line,'strong',valueText(f));}if(r.checked)addText(root,'p','Checked: '+r.checked);referenceButton(root,r);if(r.kind==='component'&&(r.module==='bearings'||ucCylinderReference(r)))action(root,'Universal compatibility',()=>openUC(r.module,'',r));if(r.kind==='component'&&r.specs.length)action(root,'Compare listed specifications',()=>openIndustrialCompare(r));if(builderFamily(r))action(root,'Open in part builder',()=>openBuilder(builderFamily(r),r));if(r.caution)addText(root,'p',r.caution);action(root,'Share reference',()=>openShare(r));const save=action(root,workspace.bookmarks.includes(r.id)?'Remove bookmark':'Save reference',()=>{toggleCompactBookmark(r);save.textContent=workspace.bookmarks.includes(r.id)?'Remove bookmark':'Save reference';});if(r.id==='plate:reviewed')save.hidden=true;if(r.id.startsWith('import:'))action(root,'Remove import',()=>{if(!confirm('Remove this imported reference?'))return;workspace.references=workspace.references.filter(x=>x.id!==r.id);workspace.bookmarks=workspace.bookmarks.filter(x=>x!==r.id);saveWorkspace();$('referenceDetailDialog').close();renderUniversal();});$('referenceDetailDialog').showModal();}
+function openReferenceDetails(r,mounted){const root=$('referenceDetailBody');root.replaceChildren();addText(root,'h3',r.title);addText(root,'p',MODULES[r.module].name+' · '+r.provenance);if(r.summary)addText(root,'p',r.summary);productVisualButton(root,r,true);if(mounted){const art=addText(root,'div','');art.className='industrial-card';art.innerHTML=unitSketch(mounted);}const specs=addText(root,'div','');specs.className='modal-specs';for(const f of r.specs){const line=addText(specs,'div','');line.className='spec-line';addText(line,'span',f.label);if(oemActionLabel(f.key)&&ucValueKnown(f.value)){const b=action(line,valueText(f),()=>openOemField(r,f.key));b.className='oem-value';b.setAttribute('aria-label',f.label+': '+valueText(f));}else addText(line,'strong',valueText(f));}if(r.checked)addText(root,'p','Checked: '+r.checked);referenceButton(root,r);if(r.kind==='component'&&(r.module==='bearings'||ucCylinderReference(r)))action(root,r.module==='pneumatics'?'Find compatible cylinders':'Universal compatibility',()=>openUC(r.module,'',r,r.module==='pneumatics'));if(r.kind==='component'&&r.specs.length)action(root,'Compare listed specifications',()=>openIndustrialCompare(r));if(builderFamily(r))action(root,'Open in part builder',()=>openBuilder(builderFamily(r),r));if(r.caution)addText(root,'p',r.caution);action(root,'Share reference',()=>openShare(r));const save=action(root,workspace.bookmarks.includes(r.id)?'Remove bookmark':'Save reference',()=>{toggleCompactBookmark(r);save.textContent=workspace.bookmarks.includes(r.id)?'Remove bookmark':'Save reference';});if(r.id==='plate:reviewed')save.hidden=true;if(r.id.startsWith('import:'))action(root,'Remove import',()=>{if(!confirm('Remove this imported reference?'))return;workspace.references=workspace.references.filter(x=>x.id!==r.id);workspace.bookmarks=workspace.bookmarks.filter(x=>x!==r.id);saveWorkspace();$('referenceDetailDialog').close();renderUniversal();});$('referenceDetailDialog').showModal();}
 function buildPager(root,id,total,index,change){let nav=$(id);if(!nav){nav=addText(root.parentNode,'div','');nav.id=id;nav.className='compact-modal-nav';}nav.replaceChildren();nav.hidden=total<=8;if(total<=8)return;const prev=action(nav,'Previous',()=>change(-1));prev.disabled=index===0;addText(nav,'span',(index+1)+' / '+Math.ceil(total/8));const next=action(nav,'Next',()=>change(1));next.disabled=(index+1)*8>=total;}
 function mountedPager(total){buildPager($('mountedResults'),'mountedPager',total,mountedPage,d=>{mountedPage+=d;renderMounted();$('mountedDialog').scrollTop=0;});}
 function universalPager(total){buildPager($('universalResults'),'universalPager',total,universalPage,d=>{universalPage+=d;renderUniversal();$('universalDialog').scrollTop=0;});$('lookupPagerSlot').append($('universalPager'));}
@@ -3848,7 +3936,7 @@ function ucReference(r){
  // Additional sourced loose-bearing details from the existing catalog.
  if(raw){for(const [k,v] of Object.entries({bore_design:raw.boreDesign,arrangement:raw.arrangement,angle:raw.angle,cone_width:raw.coneWidth,cup_width:raw.cupWidth,load_center:raw.loadCenter,axial_e:raw.axialE,axial_y:raw.axialY,dynamic_basis:raw.dynamicBasis,precision:raw.precision,fillet:raw.fillet,lubrication:raw.lubrication,material:raw.material})){const f=defs.find(f=>f.key===k);if(f&&ucValueKnown(v))values[k]=String(v);}}
  if(r.id.startsWith('mounted:')&&!values.architecture){const h=r.specs.find(f=>f.key==='housing');if(h)values.architecture=String(h.value||'');}
- return {id:r.id,manufacturer:r.manufacturer||'',marking:r.designation,articles:r.specs.filter(f=>f.key==='article'&&ucValueKnown(f.value)).map(f=>String(f.value)),values,provenance:r.provenance,sources:r.sources||[],extras:r.caution||'',unmapped,modified:false};
+ return {id:r.id,visualItem:r,manufacturer:r.manufacturer||'',marking:r.designation,articles:r.specs.filter(f=>f.key==='article'&&ucValueKnown(f.value)).map(f=>String(f.value)),values,provenance:r.provenance,sources:r.sources||[],extras:r.caution||'',unmapped,modified:false};
 }
 function ucAllRecords(kind){return [...builtinReferences(),...workspace.references].filter(r=>r.kind==='component'&&r.module===kind&&(kind==='bearings'||ucCylinderReference(r))).map(ucReference);}
 function ucExact(r,q){const k=ucKey(q);return !!k&&[r.marking,r.manufacturer+' '+r.marking,...(r.articles||[]).flatMap(a=>[a,r.manufacturer+' '+a])].some(v=>ucKey(v)===k);}
@@ -3925,6 +4013,7 @@ function ucSourcePanel(){
  for(const [name,url] of ucStandards.filter(([x])=>ucKind==='bearings'?['ISO 15','ISO 355','ISO 492'].includes(x):!['ISO 15','ISO 355','ISO 492'].includes(x)))ucLink(oem,name+' · standard scope',url);
 }
 function ucCatalogSearch(reset=false){
+ if(reset)ucVisibleCandidates=4;
  const q=ucNorm($('ucQuery').value);ucSearchSession[ucSide]=$('ucQuery').value;
  const all=ucAllRecords(ucKind),brands=[...new Set(all.map(r=>r.manufacturer).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
  configOptions('ucBrandFilter',brands,'All manufacturers');$('ucBrandFilter').value=brands.includes(ucBrandSession[ucSide])?ucBrandSession[ucSide]:'';
@@ -3935,7 +4024,7 @@ function ucCatalogSearch(reset=false){
   const matches=all.filter(match).sort((a,b)=>Number(ucExact(b,q))-Number(ucExact(a,q)));total=matches.length;items=matches.map(r=>[r.id,(r.manufacturer||'Generic')+' '+r.marking+' · '+r.provenance]);
  }else{
   const mode=$('ucFilter').value,ranked=ucRank(ucKind,ucRecords.original,all.filter(match));const filtered=ranked.filter(c=>mode==='all'||(mode==='shortlist'?c.coreMatches:mode==='clean'?c.coreMatches&&!c.conflicts:c.tier==='review'));
-  total=filtered.length;items=filtered.map(c=>[c.r.id,(c.r.manufacturer||'Generic')+' '+c.r.marking+' · '+(c.conflicts?'Known difference':c.coreMatches?'Core match':'Incomplete')+' · '+c.conflicts+' conflicts / '+c.unknown+' unknown']);
+  ucRenderCandidateCards(filtered);total=filtered.length;items=filtered.map(c=>[c.r.id,(c.r.manufacturer||'Generic')+' '+c.r.marking+' · '+(c.conflicts?'Known difference':c.coreMatches?'Core match':'Incomplete')+' · '+c.conflicts+' conflicts / '+c.unknown+' unknown']);
  }
  const size=50;if(reset)ucPages[ucSide]=0;const maxPage=Math.max(0,Math.ceil(total/size)-1);ucPages[ucSide]=Math.min(maxPage,Math.max(0,ucPages[ucSide]));const offset=ucPages[ucSide]*size,shown=items.slice(offset,offset+size);
  const old=$('ucPick').value;configOptions('ucPick',shown,'Choose a record');
@@ -3944,6 +4033,27 @@ function ucCatalogSearch(reset=false){
  $('ucCatalogPager').hidden=total<=size;$('ucPrevPage').disabled=offset===0;$('ucNextPage').disabled=ucPages[ucSide]>=maxPage;
  $('ucCatalogCount').textContent=total+' of '+all.length+' local records'+(total>size?' · '+(offset+1)+'–'+Math.min(offset+size,total)+' shown':'')+(ucSide==='candidate'&&$('ucFilter').value==='shortlist'?' with matching documented core values (differences may remain).':ucSide==='candidate'&&$('ucFilter').value==='clean'?' with matching core values and no documented conflicts (unknowns remain).':'')+(total===0?' · change filters, enter another model manually or import OEM data.':'');
 }
+let ucVisibleCandidates=4,ucDirectResults=false;
+function ucRenderCandidateCards(ranked){
+ const root=$('ucResultCards'),ref=ucRecords.original;
+ root.replaceChildren();
+ const identity=(ref.manufacturer+' '+ref.marking).trim()||'Original part not identified';
+ const core=ucCoreKeys(ucKind,ref).map(k=>{const f=ucDefinitions(ucKind).find(x=>x.key===k),v=ref.values[k];return ucValueKnown(v)?v+(f?.unit?' '+f.unit:''):'Unknown '+(f?.label||k);});
+ $('ucOriginalSummary').textContent=identity+' · '+core.join(' / ');const originalVisual=$('ucOriginalVisual');originalVisual.replaceChildren();productVisualButton(originalVisual,ucVisualItem(ref));
+ $('ucResultCount').textContent=ranked.length+' candidate'+(ranked.length===1?'':'s')+' in the selected local catalog view. Screened, not approved replacements.';
+ if(!ranked.length){addText(root,'p','No candidates meet the current filter. Review original specifications, change advanced filters, or import a manufacturer drawing.');}
+ // Show alternates from other manufacturers before same-brand variants within equal evidence tiers.
+ const sorted=ranked.slice().sort((a,b)=>Number(b.coreMatches)-Number(a.coreMatches)||a.conflicts-b.conflicts||Number(a.r.manufacturer===ref.manufacturer)-Number(b.r.manufacturer===ref.manufacturer)||b.matches-a.matches||a.unknown-b.unknown);
+ for(const c of sorted.slice(0,ucVisibleCandidates)){
+  const card=addText(root,'div','');card.className='visual-candidate';const button=addText(card,'button','');button.type='button';button.dataset.candidateId=c.r.id;
+  addText(button,'strong',(c.r.manufacturer+' '+c.r.marking).trim());
+  addText(button,'small',(c.conflicts?(c.coreMatches?'Core match · known differences — review':'Known differences — review'):c.coreMatches?'Core match — review required':'Incomplete data — investigate')+' · '+c.conflicts+' conflicts / '+c.unknown+' unknowns');
+  addText(button,'small','Compare specifications ›');productVisualButton(card,ucVisualItem(c.r));
+  button.onclick=()=>{ucReadIdentity();if(ucRecords.candidate.modified&&!confirm('Replace this side’s manual edits with the selected catalog record?'))return;ucRecords.candidate=c.r;ucResetReview();ucSide='review';ucSetSide('review');};
+ }
+ $('ucMoreCandidates').hidden=ranked.length<=ucVisibleCandidates;
+}
+$('ucMoreCandidates').onclick=()=>{ucVisibleCandidates+=4;ucCatalogSearch();};
 function ucRenderCoverage(){
  const host=$('ucCoverageList');host.replaceChildren();const all=ucAllRecords(ucKind),groups=new Map();
  for(const r of all){const name=r.manufacturer||'Generic / unspecified';const g=groups.get(name)||{listed:0,imported:0,historical:0};if(r.id.startsWith('import:'))g.imported++;else if(/historical|legacy/i.test(r.provenance))g.historical++;else g.listed++;groups.set(name,g);}
@@ -3957,7 +4067,8 @@ function ucUpdateProvenance(){const r=ucRecords[ucSide];$('ucProvenance').textCo
 function ucMarkChanged(){const r=ucRecords[ucSide];r.modified=true;ucResetReview();ucUpdateProvenance();$('ucEditorStatus').textContent='';}
 function ucRenderEditor(){
  const r=ucRecords[ucSide],host=$('ucFields');host.replaceChildren();
- $('ucEditorTitle').textContent=ucSide==='original'?'Original part':'Replacement candidate';
+ $('ucEditorTitle').textContent=ucSide==='original'?'Original part':'Candidate results';
+ $('ucCandidateResults').hidden=ucSide!=='candidate';$('ucAdvanced').open=ucSide==='original'||!ucDirectResults;$('ucAdvancedTitle').textContent=ucSide==='original'?'Catalog search and manual entry':'Advanced filters, manual entry and source lookup';
  $('ucCandidateFilters').hidden=ucSide==='original';
  $('ucNext').textContent=ucSide==='original'?'Find candidates':'Compare specifications';
  $('ucQuery').value=ucSearchSession[ucSide];$('ucManufacturer').value=r.manufacturer;$('ucMarking').value=r.marking;$('ucSource').value=r.sources[0]?.url||'';$('ucExtras').value=r.extras||'';
@@ -3986,7 +4097,7 @@ function ucReadIdentity(){
 function ucRenderReview(){
  const a=ucRecords.original,b=ucRecords.candidate,d=ucCompare(ucKind,a,b);
  const identified=!!(a.manufacturer&&a.marking&&b.manufacturer&&b.marking);
- $('ucPair').textContent=(a.manufacturer+' '+a.marking).trim()+' → '+(b.manufacturer+' '+b.marking).trim();
+ $('ucPair').textContent=(a.manufacturer+' '+a.marking).trim()+' → '+(b.manufacturer+' '+b.marking).trim();const visuals=$('ucCompareVisuals');visuals.replaceChildren();for(const [role,record] of [['Original',a],['Candidate',b]]){const panel=addText(visuals,'div','');addText(panel,'strong',role);const item=ucVisualItem(record);if(item)productVisualButton(panel,item,true);else addText(panel,'small','No identified catalog image');}
  $('ucDecision').textContent=!identified?'Enter both manufacturers and complete part numbers before reviewing.':d.conflicts?'Known differences or lower capability — not a drop-in recommendation.':d.coreMatches?'Core values match — candidate for engineering review only.':'Insufficient core data — no compatibility conclusion.';
  $('ucEvidenceSummary').textContent=d.matches+' listed matches · '+d.diff+' differences · '+d.conflicts+' conflicts / lower ratings · '+d.unknown+' unknown or incomparable. '+(a.modified||b.modified||/unverified|legacy|manual|historical/i.test(a.provenance+' '+b.provenance)?'Some values are user-entered or unverified. ':'')+'No result certifies interchange.';
  const evidence=$('ucEvidence'),sr=$('ucSources');evidence.replaceChildren();sr.replaceChildren();
@@ -4010,12 +4121,13 @@ function ucSetSide(side){
  if(side==='review')ucRenderReview();else ucRenderEditor();
 }
 function ucResetReview(){for(const id of ['ucDrawingReview','ucDutyReview','ucOEMReview','ucOnlyReview'])$(id).checked=false;$('ucNotes').value='';}
-function ucReset(kind,query='',record=null){
+function ucReset(kind,query='',record=null,direct=false){
+ ucDirectResults=direct;ucVisibleCandidates=4;
  ucKind=kind;ucSide='review';ucRecords={original:ucBlank(),candidate:ucBlank()};ucSearchSession={original:query,candidate:''};ucBrandSession={original:'',candidate:''};ucTechSession={original:'',candidate:''};ucPages={original:0,candidate:0};$('ucKind').value=kind;$('ucFilter').value='shortlist';ucResetReview();
  if(record)ucRecords.original=ucReference(record);else if(query){const exact=ucAllRecords(kind).filter(r=>ucExact(r,query));if(exact.length===1)ucRecords.original=exact[0];}
- ucSetSide('original');
+ ucSetSide(direct&&ucCoreKeys(kind,ucRecords.original).every(k=>ucValueKnown(ucRecords.original.values[k]))?'candidate':'original');
 }
-function openUC(kind='bearings',query='',record=null){ucReset(kind,String(query||'').slice(0,120),record);$('universalCompatibilityDialog').showModal();}
+function openUC(kind='bearings',query='',record=null,direct=false){ucReset(kind,String(query||'').slice(0,120),record,direct);$('universalCompatibilityDialog').showModal();}
 $('ucKind').onchange=()=>{const next=$('ucKind').value;ucReadIdentity();if([ucRecords.original,ucRecords.candidate].some(r=>r.marking||Object.values(r.values).some(ucValueKnown))&&!confirm('Switch categories and clear this comparison?')){$('ucKind').value=ucKind;return;}ucReset(next);};
 $('ucOriginalTab').onclick=()=>ucSetSide('original');$('ucCandidateTab').onclick=()=>ucSetSide('candidate');$('ucReviewTab').onclick=()=>ucSetSide('review');
 $('ucNext').onclick=()=>ucSetSide(ucSide==='original'?'candidate':'review');

@@ -211,3 +211,15 @@ Home → Pneumatics → Universal cylinder compatibility or Home → Bearings �
 - Added 80 generated standard large-diameter TPC ordering configurations: 125/140 mm, ten listed strokes, with/without magnet and female/male rod-end variants. References cite the TPC large-bore ordering and single-rod drawing pages; individual current SKU availability and installation compatibility are not inferred.
 - Recognize TPC AQ2/ADQ2 model markings directly, including a conservative small-bore B/A single-rod decoder. Unsupported codes retain the full marking and show an OEM review path instead of an empty lookup or a fabricated exact configuration.
 - Existing IndexedDB and offline data formats remain unchanged. No company nameplate photos or technician data are included.
+
+### V5.34.0 — Results-first cylinder compatibility
+
+- Cylinder detail opens ranked local screening candidates directly when documented core specifications are present. The original identity and core values stay visible; each candidate opens comparison with one tap. Manual entry, catalog filters, coverage and source lookup remain available under Advanced filters. Generic comparison entry retains the original-first flow.
+- Added 52 SMC CQ2-Z large-bore standard B, female rod-end configurations (125/140 mm, 13 catalog strokes, with/without magnet), citing SMC ordering and drawing references. These are catalog-derived model configurations, not confirmed stock or drop-in replacements. Review mechanical interfaces, pressure, duty and exact drawings before choosing a replacement.
+- Existing local storage and IndexedDB schemas remain unchanged. No proprietary information is included.
+
+- The source drawings distinguish the 140 mm TPC 12.7 mm mounting hole from SMC's 12.5 mm hole; the comparison flags this as a known fit difference rather than certifying interchangeability.
+
+- Result and compatibility cards show tap-to-enlarge component images when a source or a privately linked image is available. The initial public photo registry covers the TPC AQ2/ADQ2 and SMC CQ2-Z large-bore families. TPC uses its own product image with a separately attributed MROMECA related-series fallback; the SMC image is a related large-bore model listed by RS and is not an exact-model photo. Source links and limitations appear in the viewer. Missing images are explicitly identified rather than substituted with a guessed photo.
+- Fixed public photo URLs are requested without a referrer or private lookup data and cached by the service worker after first retrieval, independently of app updates. Cold offline devices and unavailable external hosts may not display an uncached photo. Public image bytes are not republished in the repository. Local JPG/PNG/WebP attachments and drawings work across component categories using the existing private IndexedDB library and export/import routines. Existing data schemas remain unchanged.
+- Offline browser regression uses synthetic cache bytes (not copied product photos); it tests enlargement, attribution, original/candidate thumbnails and private attachment storage. Actual external image availability depends on the source host.
