@@ -139,7 +139,7 @@ try:
         page.unroute(URL)
         page.goto(URL+"?fixture=application")
         expect(page.locator("#homeQuery")).to_be_visible()
-        expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content", "5.31.0")
+        expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content", "5.32.0")
         page.wait_for_function("notesReady")
         assert page.evaluate("openDocumentDB().then(db=>{const version=db.version;db.close();return version})") == 4
         assert page.evaluate("async()=> (await privateNotesTransaction()).some(n=>n.id==='fixture-existing-note')")
@@ -406,6 +406,69 @@ try:
         expect(page.locator("#knowledgeRecoveryStatus")).to_contain_text("restored and verified")
         assert not page.evaluate("async()=> (await privateNotesTransaction()).some(n=>n.id==='fixture-post-recovery-snapshot')")
         assert page.evaluate("async()=> (await privateNotesTransaction()).some(n=>n.id==='fixture-existing-note')")
+        # Installed equipment grouping and universal notes search work after an offline restart.
+        page.evaluate("""async()=>{
+          const notes=await refreshPrivateNotes(),t=new Date().toISOString();
+          const fixture=(id,title,serial,body)=>({id,component:null,title,asset:'QA Conveyor 42',serial,body,createdAt:t,updatedAt:t});
+          await persistEquipmentNotes([...notes,
+            fixture('qa-asset-note-a','Fixture inspection A','QA-ASSET-001','Fictional lubricant observation'),
+            fixture('qa-asset-note-b','Fixture inspection B','QA-ASSET-001','Fictional vibration observation'),
+            fixture('qa-asset-note-c','Fixture other serial','QA-ASSET-002','Separate unit')
+          ]);
+        }""")
+        page.wait_for_function("navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        page.reload()
+        page.wait_for_function("notesReady")
+        page.fill("#homeQuery","QAASSET001")
+        page.locator("#homeForm").evaluate("(form)=>form.requestSubmit()")
+        expect(page.locator("#privateSearchPanel")).to_be_visible()
+        expect(page.locator("#privateSearchStatus")).to_contain_text("2 private notes")
+        expect(page.locator("#privateSearchResults")).not_to_contain_text("Fixture other serial")
+        assert not page.evaluate("workspace.history.includes('QAASSET001')")
+        page.locator("#privateSearchResults").get_by_role("button",name="Fixture inspection A",exact=True).click()
+        expect(page.locator("#equipmentNoteBody")).to_have_value("Fictional lubricant observation")
+        page.click("#equipmentNoteBack")
+        expect(page.locator("#universalDialog")).to_be_visible()
+        page.click("#privateSearchBrowse")
+        expect(page.locator("#equipmentRegisterStatus")).to_contain_text("1 recorded group")
+        page.locator("#equipmentRegisterResults").get_by_role("button",name="QA Conveyor 42",exact=True).click()
+        expect(page.locator("#equipmentGroupStatus")).to_contain_text("2 observations")
+        expect(page.locator("#equipmentGroupIdentity")).to_contain_text("QA-ASSET-001")
+        page.click("#equipmentGroupAdd")
+        expect(page.locator("#equipmentNoteAsset")).to_have_value("QA Conveyor 42")
+        expect(page.locator("#equipmentNoteSerial")).to_have_value("QA-ASSET-001")
+        page.fill("#equipmentNoteName","Fixture new observation")
+        page.fill("#equipmentNoteBody","Saved offline")
+        page.click("#equipmentNoteSave")
+        expect(page.locator("#equipmentGroupStatus")).to_contain_text("3 observations")
+        page.once("dialog",lambda dialog:dialog.accept())
+        with page.expect_download() as group_download:
+            page.click("#equipmentGroupExport")
+        group_package=json.loads(Path(group_download.value.path()).read_text())
+        assert group_package["manifest"]["categories"]==["notes"]
+        assert len(group_package["backup"]["workspace"]["notes"])==3
+        assert group_package["backup"]["documents"]==[]
+        assert all(n["serial"]=="QA-ASSET-001" for n in group_package["backup"]["workspace"]["notes"])
+        # Navigation back keeps the register available; clearing the query reveals distinct serial groups.
+        page.click("#equipmentGroupBack")
+        expect(page.locator("#equipmentRegisterDialog")).to_be_visible()
+        page.fill("#equipmentRegisterQuery","QA Conveyor 42")
+        expect(page.locator("#equipmentRegisterStatus")).to_contain_text("2 recorded groups")
+        expect(page.locator("#equipmentRegisterResults")).to_contain_text("QA-ASSET-002")
+        page.click("#equipmentRegisterDialog-home")
+        expect(page.locator("#homeQuery")).to_be_visible()
+        # Reintegrating the exact exported notes is idempotent, irrespective of transport attribution.
+        page.click("#home-workspace")
+        page.click("#knowledgeShareOpen")
+        page.click("#knowledgeImportOpen")
+        upload(page,group_package)
+        expect(page.locator("#knowledgeReview")).to_contain_text("Identical: 3")
+        page.click("#knowledgeApply")
+        expect(page.locator("#knowledgeImportStatus")).to_contain_text("Import applied")
+        page.wait_for_function("!knowledgeImportBusy")
+        assert page.evaluate("async()=> (await privateNotesTransaction()).filter(n=>n.serial==='QA-ASSET-001').length")==3
+        context.set_offline(False)
         assert not errors, errors
         context.close()
         print(f"PASS {engine}: selective local import, idempotency, conflicts, overwrite recovery, note/document retention")

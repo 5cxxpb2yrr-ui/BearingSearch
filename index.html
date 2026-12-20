@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V5.31.0</title><meta name="bearingsearch-version" content="5.31.0">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V5.32.0</title><meta name="bearingsearch-version" content="5.32.0">
 <style>
 .report-source-link{display:block;margin-top:8px;overflow-wrap:anywhere}
 .report-notes{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -253,12 +253,26 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
   <div class="row between"><h2 id="equipmentNotesTitle">Notes</h2><button type="button" data-close-modal="equipmentNotesDialog">Back</button></div>
   <p id="equipmentNotesContext" class="muted"></p>
   <div class="row"><button id="equipmentNoteNew" class="primary" type="button">Add note</button><button id="equipmentNotesAll" type="button" hidden>All notes</button></div>
+  <button type="button" id="equipmentRegisterFromNotes">Browse installed equipment</button>
   <label>Search notes<input id="equipmentNotesQuery" type="search" placeholder="Component, machine, serial, note…"></label>
   <p id="equipmentNotesCount" aria-live="polite" class="muted"></p>
   <div id="equipmentNotesList"></div>
   <div class="row"><button id="equipmentNotesExport" type="button">Export all notes</button><button id="equipmentNotesImport" type="button">Import notes</button><input id="equipmentNotesFile" type="file" accept=".json,application/json" hidden></div>
   <p id="equipmentNotesStatus" role="status" class="muted"></p>
   <p class="muted">Notes live in IndexedDB on this device; included in workspace backups. Export files contain private data: keep them in approved storage. Nothing is added to the public catalog.</p>
+</dialog>
+<dialog id="equipmentRegisterDialog" class="bearing-dialog" aria-labelledby="equipmentRegisterTitle">
+  <div class="row between"><h2 id="equipmentRegisterTitle">Installed equipment</h2><button id="equipmentRegisterBack" type="button">Back</button></div>
+  <p class="muted">Groups are derived from your existing private notes. Matching labels are not proof of equipment identity.</p>
+  <label>Search equipment or notes<input id="equipmentRegisterQuery" type="search" autocomplete="off" placeholder="Asset tag, location, serial, component…"></label>
+  <div class="row"><button type="button" id="equipmentRegisterAdd" class="primary">Add equipment note</button></div>
+  <p id="equipmentRegisterStatus" role="status"></p><div id="equipmentRegisterResults"></div>
+</dialog>
+<dialog id="equipmentGroupDialog" class="bearing-dialog" aria-labelledby="equipmentGroupTitle">
+  <div class="row between"><h2 id="equipmentGroupTitle">Equipment notes</h2><button id="equipmentGroupBack" type="button">Back</button></div>
+  <p id="equipmentGroupIdentity" class="muted"></p>
+  <div class="row"><button id="equipmentGroupAdd" type="button" class="primary">Add observation</button><button id="equipmentGroupExport" type="button">Export these notes</button></div>
+  <p id="equipmentGroupStatus" role="status"></p><div id="equipmentGroupTimeline"></div>
 </dialog>
 <dialog id="equipmentNoteDialog" class="bearing-dialog" aria-labelledby="equipmentNoteTitle">
   <div class="row between"><h2 id="equipmentNoteTitle">Add note</h2><button type="button" id="equipmentNoteBack">Back</button></div>
@@ -324,7 +338,7 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
 <section id="refDamage" hidden><p>Isolate equipment under site lockout/tagout procedures before inspecting. Preserve orientation, lubricant samples and damage photographs. These clues are not a definitive diagnosis.</p><div id="damageCards"></div><p><a href="https://evolution.skf.com/us/bearing-damage-analysis-iso-15243-is-here-to-help-you/" target="_blank" rel="noopener noreferrer">SKF ISO 15243 damage reference</a></p></section>
 <section id="refSupplier" hidden><p id="supplierContext" class="muted"></p><div id="supplierProduct"></div><p><a href="https://ntnamericas.com/distributor-locator/" target="_blank" rel="noopener noreferrer">NTN authorized distributor locator</a></p><p><a href="https://www.skf.com/group/organisation/for-distributors" target="_blank" rel="noopener noreferrer">SKF distributor resources</a></p><p><a href="https://eshop.ntn-snr.com/en/" target="_blank" rel="noopener noreferrer">NTN-SNR catalog and purchasing portal</a></p><p>Confirm exact suffix, cage, clearance, stock, quote and authorized seller before purchase. Links require internet; no live pricing or inventory is claimed.</p><button id="supplierCopy">Copy RFQ description</button><p id="supplierStatus" role="status"></p></section></dialog><dialog id="mountedDialog" class="bearing-dialog" aria-labelledby="mountedTitle"><div class="row between"><h2 id="mountedTitle">Mounted units · NTN</h2><button id="mountedClose">Close</button></div><p class="notice">Separate assembly dimensions. Never substitute a loose bearing on these values. Verify housing, insert, locking, bolt size, ratings and drawing.</p><div class="grid"><label>Part or family<input id="mountedQuery" type="search"></label><label>Housing<select id="mountedKind"><option value="">All</option><option>Pillow block</option><option>Two-bolt flange</option><option>Four-bolt flange</option></select></label><label>Shaft bore (mm)<input id="mountedBore" type="number" step="any" inputmode="decimal"></label><label>Mounting centers J (mm)<input id="mountedPitch" type="number" step="any" inputmode="decimal"></label></div><p class="muted">Dimensions matched within ±0.01 mm; do not round inch shaft sizes to metric equivalents.</p><p id="mountedCount" role="status"></p><div id="mountedResults"></div></dialog>
 <dialog id="backupDialog" class="bearing-dialog" aria-labelledby="backupTitle"><div class="row between"><h2 id="backupTitle">Backup &amp; recovery</h2><button id="backupClose">Close</button></div><p>Export favorites, notes, history, comparisons, saved references, imported technical records and offline documents as a local JSON file. Built-in catalogs stay embedded in the app. No cloud upload.</p><button id="backupExport" class="primary">Download workspace backup</button><details><summary>Manage offline document storage</summary><div id="documentStorage"></div></details><h3>Review restore</h3><label>Choose BearingSearch backup<input id="backupFile" type="file" accept=".json,application/json"></label><div id="backupReview" role="status">No backup selected.</div><label><input id="backupConfirm" type="checkbox" disabled> Replace this device's saved workspace with the reviewed backup</label><button id="backupApply" disabled>Apply reviewed restore</button><p id="backupStatus" role="status"></p></dialog>
-<dialog id="interchangeDialog" class="bearing-dialog" aria-labelledby="interchangeTitle"><div class="row between"><h2 id="interchangeTitle">Interchange review</h2><button id="interchangeClose">Close</button></div><p class="notice">Screening only. Never a manufacturer-approved replacement. Missing or incompatible specifications require manual review.</p><div class="grid"><label>Reference<select id="interchangeRef"></select></label><label>Candidate<select id="interchangeCandidate"></select></label><label>Required dynamic rating (kN), optional<input id="reqC" type="number" step="any" inputmode="decimal"></label><label>Required static rating (kN), optional<input id="reqC0" type="number" step="any" inputmode="decimal"></label><label>Operating speed (rpm), optional<input id="reqSpeed" type="number" step="any" inputmode="decimal"></label></div><button id="interchangeRun" class="primary">Review specifications</button><button id="interchangeShare" type="button" disabled>Share review</button><div id="interchangeResult" role="status"></div><p class="muted">Confirm load calculation, speed basis/lubrication, shaft and housing fit, contact angle, precision, mounting and operating conditions against OEM documentation.</p></dialog><dialog id="universalDialog" class="bearing-dialog" aria-labelledby="universalTitle"><div class="row between"><h2 id="universalTitle">Industrial reference library</h2><button id="universalClose">Close</button></div><p class="muted">Search offline across all modules, manufacturer documents and reviewed local imports. Catalog coverage varies by module.</p><div class="grid"><label>Module<select id="universalModule"><option value="">All modules</option><option value="bearings">Bearings</option><option value="motors">Motors</option><option value="sensors">Sensors</option><option value="drives">Drives</option><option value="gearboxes">Gearboxes</option><option value="pneumatics">Pneumatics</option><option value="technical">Technical library</option></select></label><label>Search designation, maker or topic<input id="universalQuery" type="search"></label></div><label><input id="universalSaved" type="checkbox"> Saved references only</label><label><input id="universalImported" type="checkbox"> Imported references only</label><div class="row" id="universalActions"><button id="universalSuggestedDecode" class="primary" hidden>Decode candidate</button><button id="universalDecodeOpen" disabled>Choose decoder</button><button type="button" id="nameplateScanSearch">Scan nameplate / label</button><button id="universalBearingTools">Bearing search &amp; dimensions</button><button id="ucUniversalOpen" type="button">Universal compatibility</button><button id="universalBearingCross" type="button" hidden>Bearing compatibility</button><button id="universalTpcOpen" type="button" hidden>SMC → TPC compatibility</button><button id="universalConfiguratorOpen" type="button">Manufacturer configurators</button><button id="universalCompareOpen" type="button">Compare components</button></div><p id="universalDecodeHint" class="muted"></p><div id="universalSewPreview" class="panel" hidden></div><button id="universalOfflineFiles" type="button">Search saved files</button><p id="universalCount" role="status"></p><button id="orderSearch" hidden>How to order · SMC CQ2</button><div id="universalResults"></div><button id="universalMore" hidden>Show more</button></dialog>
+<dialog id="interchangeDialog" class="bearing-dialog" aria-labelledby="interchangeTitle"><div class="row between"><h2 id="interchangeTitle">Interchange review</h2><button id="interchangeClose">Close</button></div><p class="notice">Screening only. Never a manufacturer-approved replacement. Missing or incompatible specifications require manual review.</p><div class="grid"><label>Reference<select id="interchangeRef"></select></label><label>Candidate<select id="interchangeCandidate"></select></label><label>Required dynamic rating (kN), optional<input id="reqC" type="number" step="any" inputmode="decimal"></label><label>Required static rating (kN), optional<input id="reqC0" type="number" step="any" inputmode="decimal"></label><label>Operating speed (rpm), optional<input id="reqSpeed" type="number" step="any" inputmode="decimal"></label></div><button id="interchangeRun" class="primary">Review specifications</button><button id="interchangeShare" type="button" disabled>Share review</button><div id="interchangeResult" role="status"></div><p class="muted">Confirm load calculation, speed basis/lubrication, shaft and housing fit, contact angle, precision, mounting and operating conditions against OEM documentation.</p></dialog><dialog id="universalDialog" class="bearing-dialog" aria-labelledby="universalTitle"><div class="row between"><h2 id="universalTitle">Industrial reference library</h2><button id="universalClose">Close</button></div><p class="muted">Search offline across all modules, manufacturer documents and reviewed local imports. Catalog coverage varies by module.</p><div class="grid"><label>Module<select id="universalModule"><option value="">All modules</option><option value="bearings">Bearings</option><option value="motors">Motors</option><option value="sensors">Sensors</option><option value="drives">Drives</option><option value="gearboxes">Gearboxes</option><option value="pneumatics">Pneumatics</option><option value="technical">Technical library</option></select></label><label>Search part, maker, serial, asset or topic<input id="universalQuery" type="search"></label></div><label><input id="universalSaved" type="checkbox"> Saved references only</label><label><input id="universalImported" type="checkbox"> Imported references only</label><section id="privateSearchPanel" class="panel" hidden aria-labelledby="privateSearchTitle"><div class="row between"><h3 id="privateSearchTitle">Private technician notes</h3><button id="privateSearchBrowse" type="button">Installed equipment</button></div><p id="privateSearchStatus" role="status" class="muted"></p><div id="privateSearchResults"></div><button type="button" id="privateSearchMore" hidden>Show all matching notes</button></section><div class="row" id="universalActions"><button id="universalSuggestedDecode" class="primary" hidden>Decode candidate</button><button id="universalDecodeOpen" disabled>Choose decoder</button><button type="button" id="nameplateScanSearch">Scan nameplate / label</button><button id="universalBearingTools">Bearing search &amp; dimensions</button><button id="ucUniversalOpen" type="button">Universal compatibility</button><button id="universalBearingCross" type="button" hidden>Bearing compatibility</button><button id="universalTpcOpen" type="button" hidden>SMC → TPC compatibility</button><button id="universalConfiguratorOpen" type="button">Manufacturer configurators</button><button id="universalCompareOpen" type="button">Compare components</button></div><p id="universalDecodeHint" class="muted"></p><div id="universalSewPreview" class="panel" hidden></div><button id="universalOfflineFiles" type="button">Search saved files</button><p id="universalCount" role="status"></p><button id="orderSearch" hidden>How to order · SMC CQ2</button><div id="universalResults"></div><button id="universalMore" hidden>Show more</button></dialog>
 <dialog id="importDialog" class="bearing-dialog" aria-labelledby="importTitle">
 <div class="row between"><h2 id="importTitle">Manufacturer catalog import</h2><button id="importClose">Close</button></div>
 <p class="notice">Import locally from a catalog export or copied table. Review all values against the manufacturer source. Imported references remain unverified and do not enter the bearing engineering selector.</p>
@@ -596,7 +610,7 @@ for(const o of $('type').options){const v=o.value,r=data.find(r=>r.type===v);if(
 for(const v of mfgChoices){const label=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=v;label.append(i,document.createTextNode(v==='generic'?'Generic / unspecified':v));$('candidateMfg').append(label)}
 const clearCandidateFilters=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;$('documentedMatch').checked=false};const previousReset=$('reset').onclick;$('reset').onclick=()=>{clearCandidateFilters();previousReset()};$('modalReset').onclick=()=>$('reset').click();$('openFilters').onclick=()=>$('filterDialog').showModal();$('closeFilters').onclick=$('applyFilters').onclick=()=>$('filterDialog').close();$('allTypes').onclick=()=>{$('type').value='';render()};$('candidateMfg').onchange=$('documentedMatch').onchange=()=>{matchGroup=-1;render()};$('clearCandidates').onclick=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;matchGroup=-1;render()};$('homeCount').textContent=data.length+' records · '+data.filter(r=>r.verified).length+' manufacturer-sourced · Offline ready';$('homeForm').onsubmit=e=>{e.preventDefault();$('reset').click();$('query').value=$('homeQuery').value;show('search');render()};document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{$('reset').click();show('search');const action=b.dataset.home;if(action==='types')$('filterDialog').showModal();else if(action==='dimensions')$('bore').focus();else if(action==='catalog'){$('verifiedOnly').checked=true;render()}else $('query').focus()});render();show('home');
 /* V4.7 local workspace and photo identification */
-const RELEASE='5.31.0', STORE='bearingsearch.workspace.v1';
+const RELEASE='5.32.0', STORE='bearingsearch.workspace.v1';
 document.title='BearingSearch V'+RELEASE;
 if($('releaseVersion'))$('releaseVersion').textContent='V'+RELEASE;
 document.querySelector('meta[name="bearingsearch-version"]')?.setAttribute('content',RELEASE);
@@ -612,7 +626,7 @@ function workspaceStorageJSON(w){
 }
 function loadWorkspace(){try{const v=JSON.parse(localStorage.getItem(STORE)||'{}');for(const k of Object.keys(workspace))if(Array.isArray(v[k]))workspace[k]=v[k];}catch{}workspace.favorites=workspace.favorites.filter(k=>record(k));workspace.comparison=workspace.comparison.filter(k=>record(k));workspace.history=workspace.history.filter(q=>typeof q==='string').slice(0,20);workspace.snapshots=workspace.snapshots.filter(v=>v&&Array.isArray(v.keys)&&typeof v.name==='string').slice(0,12);}
 function saveWorkspace(){try{localStorage.setItem(STORE,workspaceStorageJSON(workspace));$('storageNotice').textContent='Stored on this device.';}catch{$('storageNotice').textContent='Storage unavailable; changes last only for this session.';}}
-function rememberQuery(q){q=String(q||'').trim().slice(0,120);if(!q)return;workspace.history=[q,...workspace.history.filter(v=>v.toLowerCase()!==q.toLowerCase())].slice(0,20);saveWorkspace();renderLibrary();}
+function rememberQuery(q){q=String(q||'').trim().slice(0,120);if(!q||!notesReady||privateNoteMatches(q).length)return;workspace.history=[q,...workspace.history.filter(v=>v.toLowerCase()!==q.toLowerCase())].slice(0,20);saveWorkspace();renderLibrary();}
 function runQuery(q){$('reset').click();$('query').value=q;show('search');render();rememberQuery(q);}
 function addText(parent,tag,value){const e=document.createElement(tag);e.textContent=value;parent.append(e);return e;}
 function action(parent,label,fn){const b=addText(parent,'button',label);b.type='button';if(label==='Delete everywhere')b.classList.add('danger-action');b.onclick=fn;return b;}
@@ -1751,9 +1765,9 @@ function openUniversalResult(r){if(r.id.startsWith('bearing:')){const k=Number(r
 function renderUniversal(){const q=$('universalQuery').value.trim(),module=$('universalModule').value,saved=$('universalSaved').checked;$('universalBearingCross').hidden=!(module==='bearings'||/^(?:(?:SKF|NTN|NSK|FAG|KOYO|TIMKEN|SNR)\s+)?(?:[N][UJP]?\s*\d|\d{4,5})/i.test(q));$('universalTpcOpen').hidden=!(module==='pneumatics'||/^(?:SMC[\s:]+)?(?:CD?(?:Q2|J2|M2|A2)|SY[3579])/i.test(q));const matches=[...builtinReferences(),...workspace.references].filter(r=>(!module||r.module===module)&&(!universalFittingsOnly||builderFamily(r)==='fitting')&&(!documentsOnly||r.kind==='document')&&(!saved||workspace.bookmarks.includes(r.id))&&(!$("universalImported").checked||r.id.startsWith("import:"))).map(r=>({r,score:searchRank(r,q)})).filter(x=>x.score>0);if(q)matches.sort((a,b)=>b.score-a.score);const family=builderFamily(matches.find(m=>m.score>=95&&builderFamily(m.r))?.r)||(/smc|cd?q2|cylinder/i.test(q)?'cq2':/festo|fitting|^qsl?-/i.test(q)?'fitting':/omron|e2e|sensor/i.test(q)?'sensor':/drn/i.test(q)?'motor':'');
 $('orderSearch').dataset.family=family;
 $('orderSearch').hidden=saved||documentsOnly||(!family&&!/how to order|part builder|pneumatic/i.test(q));
-$('orderSearch').textContent=family?'Build · '+families[family][0]:'Open part builder';const root=$('universalResults');root.replaceChildren();universalPage=Math.min(universalPage,Math.max(0,Math.ceil(matches.length/8)-1));$('universalCount').textContent=matches.length+' references'+(matches.length>8?' · page '+(universalPage+1)+' / '+Math.ceil(matches.length/8):'');$('universalMore').hidden=true;$('universalActions').hidden=documentsOnly||saved;$('universalDecodeOpen').disabled=!q||q.length>180;const suggested=suggestDecoder(q);$('universalSuggestedDecode').hidden=!suggested||q.length>180;$('universalSuggestedDecode').textContent=suggested?decoderButtonLabel(suggested):'Decode candidate';$('universalDecodeHint').hidden=documentsOnly||saved||!q;$('universalDecodeHint').textContent=q?'No exact match needed to decode supported markings. '+decoderHint(q):'';renderSewSearchPreview(q,suggested,documentsOnly||saved||$('universalImported').checked);for(const {r,score} of matches.slice(universalPage*8,universalPage*8+8))compactReferenceRow(root,r,MODULES[r.module].name+' · '+(q?(score>=95?'Exact designation/title · ':score===20?'Related designation · ':score===25?'Family candidate · ':''):'')+(r.summary||r.designation),()=>openUniversalResult(r));if(!matches.length)addText(root,'p',q?'No matching local reference. Choose a decoder for supported models, or import manufacturer data.':'No matching references.');universalPager(matches.length);}
+$('orderSearch').textContent=family?'Build · '+families[family][0]:'Open part builder';const root=$('universalResults');root.replaceChildren();universalPage=Math.min(universalPage,Math.max(0,Math.ceil(matches.length/8)-1));$('universalCount').textContent=matches.length+' references'+(matches.length>8?' · page '+(universalPage+1)+' / '+Math.ceil(matches.length/8):'');$('universalMore').hidden=true;$('universalActions').hidden=documentsOnly||saved;$('universalDecodeOpen').disabled=!q||q.length>180;const suggested=suggestDecoder(q);$('universalSuggestedDecode').hidden=!suggested||q.length>180;$('universalSuggestedDecode').textContent=suggested?decoderButtonLabel(suggested):'Decode candidate';$('universalDecodeHint').hidden=documentsOnly||saved||!q;$('universalDecodeHint').textContent=q?'No exact match needed to decode supported markings. '+decoderHint(q):'';renderSewSearchPreview(q,suggested,documentsOnly||saved||$('universalImported').checked);for(const {r,score} of matches.slice(universalPage*8,universalPage*8+8))compactReferenceRow(root,r,MODULES[r.module].name+' · '+(q?(score>=95?'Exact designation/title · ':score===20?'Related designation · ':score===25?'Family candidate · ':''):'')+(r.summary||r.designation),()=>openUniversalResult(r));if(!matches.length)addText(root,'p',q?'No matching local reference. Choose a decoder for supported models, or import manufacturer data.':'No matching references.');universalPager(matches.length);renderPrivateSearch();}
 
-function openUniversal(documents=false,saved=false,initialQuery=''){documentsOnly=documents;universalFittingsOnly=false;universalLimit=25;universalPage=0;$('universalModule').value='';$('universalQuery').value=initialQuery;$('universalSaved').checked=saved;$('universalImported').checked=false;$('universalTitle').textContent=documents?'Technical library':saved?'Saved references':'Universal search';renderUniversal();$('universalDialog').showModal();}
+function openUniversal(documents=false,saved=false,initialQuery=''){documentsOnly=documents;universalFittingsOnly=false;universalLimit=25;universalPage=0;$('universalModule').value='';$('universalQuery').value=initialQuery;$('universalSaved').checked=saved;$('universalImported').checked=false;$('universalTitle').textContent=documents?'Technical library':saved?'Saved references':'Universal search';renderUniversal();$('universalDialog').showModal();refreshPrivateNotes().catch(e=>{if($('universalDialog').open&&!$('privateSearchPanel').hidden)$('privateSearchStatus').textContent='Private notes unavailable: '+e.message;});}
 $('universalOpen').onclick=()=>openUniversal();$('technicalOpen').onclick=()=>openUniversal(true);$('universalClose').onclick=()=>$('universalDialog').close();for(const id of ['universalQuery','universalModule','universalSaved','universalImported'])$(id).addEventListener('input',()=>{if(id==='universalModule'&&universalFittingsOnly){universalFittingsOnly=false;$('universalTitle').textContent='Universal search';}universalLimit=25;universalPage=0;renderUniversal();});$('universalMore').onclick=()=>{universalLimit+=25;renderUniversal();};
 const CATALOG_ROWS=500,CATALOG_COLUMNS=64,CATALOG_INPUT=5*1024*1024;
 let reviewedImport=null,importGeneration=0,catalogTables=[],catalogRows=null,catalogHeader=[],catalogCandidates=[];
@@ -4618,6 +4632,9 @@ function refreshNoteCounts(){
   $('savedNotesOpen').textContent=notesReady?'Notes · '+workspace.notes.length+'  ›':'Notes · '+(notesError?'Storage error':'Loading…')+'  ›';
   for(const b of document.querySelectorAll('[data-note-count]'))b.textContent='Notes ('+workspace.notes.filter(n=>n?.component?.id===b.dataset.noteCount).length+')';
   if($('equipmentNotesDialog').open)renderEquipmentNotes();
+  if($('universalDialog').open)renderPrivateSearch();
+  if($('equipmentRegisterDialog').open)renderEquipmentRegister();
+  if($('equipmentGroupDialog').open)renderEquipmentGroup();
 }
 async function openEquipmentNotes(link=null){
  activeNotesLink=link;$('equipmentNotesQuery').value='';$('equipmentNotesStatus').textContent='';renderEquipmentNotes();$('equipmentNotesDialog').showModal();
@@ -4632,8 +4649,8 @@ function renderEquipmentNotes(){
   if(!notesReady){$('equipmentNotesCount').textContent=notesError?'Notes unavailable. Existing data retained. '+notesError:'Opening private notes…';return;}
   let notes;try{notes=validateEquipmentNotes(workspace.notes);}catch(e){$('equipmentNotesCount').textContent=e.message+' Export a backup before making changes.';$('equipmentNoteNew').disabled=true;return;}
   $('equipmentNoteNew').disabled=notesBusy;
-  const tokens=$('equipmentNotesQuery').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const matched=notes.filter(n=>(!activeNotesLink||n.component?.id===activeNotesLink.id)&&tokens.every(t=>[n.title,n.asset,n.serial,n.body,n.component?.title,n.component?.readout].join(' ').toLowerCase().includes(t))).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
+  const query=$('equipmentNotesQuery').value;
+  const matched=notes.filter(n=>(!activeNotesLink||n.component?.id===activeNotesLink.id)&&(!query.trim()||privateNoteRank(n,query)>0)).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
   $('equipmentNotesCount').textContent=matched.length+' note'+(matched.length===1?'':'s');
   for(const n of matched){
     const a=addText(root,'article','');a.className='document-row note-row';addText(a,'strong',n.title);
@@ -4684,7 +4701,7 @@ $('equipmentNoteForm').onsubmit=async e=>{
   e.preventDefault();if(notesBusy)return;notesBusy=true;$('equipmentNoteSave').disabled=$('equipmentNoteDelete').disabled=true;const now=new Date().toISOString();
   try{
     const notes=validateEquipmentNotes(workspace.notes),old=editEquipmentNote;
-    const n={id:old?.id||'note-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join(''),component:editNoteLink,title:$('equipmentNoteName').value.trim(),asset:$('equipmentNoteAsset').value.trim(),serial:$('equipmentNoteSerial').value.trim(),body:$('equipmentNoteBody').value.trim(),createdAt:old?.createdAt||now,updatedAt:old&&old.updatedAt>now?old.updatedAt:now,...(old?.lookupSource?{lookupSource:old.lookupSource}:{})};
+    const n={id:old?.id||'note-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join(''),component:editNoteLink,title:$('equipmentNoteName').value.trim(),asset:$('equipmentNoteAsset').value.trim(),serial:$('equipmentNoteSerial').value.trim(),body:$('equipmentNoteBody').value.trim(),createdAt:old?.createdAt||now,updatedAt:old&&old.updatedAt>now?old.updatedAt:now,...(old?.lookupSource?{lookupSource:old.lookupSource}:{}),...(old?.importedSource?{importedSource:old.importedSource}:{})};
     await persistEquipmentNotes([...notes.filter(x=>x.id!==n.id),n]);noteDirty=false;$('equipmentNoteDialog').close();
   }catch(e){$('equipmentNoteStatus').textContent='Note not saved: '+e.message;}finally{notesBusy=false;$('equipmentNoteSave').disabled=$('equipmentNoteDelete').disabled=false;refreshNoteCounts();}
 };
@@ -4905,6 +4922,7 @@ async function knowledgeRestorePackage(parsed){
  }
  throw Error('Unsupported workspace or knowledge package.');
 }
+function knowledgeNoteEquivalent(a,b){const data=n=>[n.id,n.component,n.title,n.asset,n.serial,n.body,n.createdAt,n.lookupSource??null];return JSON.stringify(data(a))===JSON.stringify(data(b));}
 function knowledgeStableReference(existing,incoming){
  return (!!existing.id&&existing.id===incoming.id)||knowledgeIdentity(existing)===knowledgeIdentity(incoming);
 }
@@ -4927,7 +4945,7 @@ async function knowledgePrepareImport(file){
   }
   if(categorySet.has('notes'))for(const item of importedWorkspace.notes){
    const local=current.notes.find(n=>n.id===item.id);
-   if(!local)newCount++;else if(JSON.stringify(local)===JSON.stringify(item))identicalCount++;else conflicts.push({type:'note',identity:'note:'+item.id,localId:local.id,local,item,choice:null});
+   if(!local)newCount++;else if(knowledgeNoteEquivalent(local,item))identicalCount++;else conflicts.push({type:'note',identity:'note:'+item.id,localId:local.id,local,item,choice:null});
   }
   const docsNow=current.documents;
   const existingHashes=new Map();
@@ -5067,7 +5085,7 @@ async function knowledgeApplyImport(){
    const type=item.kind==='component'||item.kind==='document'?'reference':'note',conflict=knowledgeConflictList.find(c=>c.type===type&&(type==='reference'?knowledgeStableReference(c.item,item):c.item.id===item.id));
    if(conflict?.choice==='local'||conflict?.choice==='later')continue;
    const priorLocal=type==='reference'?candidate.current.workspace.references.find(r=>knowledgeStableReference(r,item)):candidate.current.notes.find(n=>n.id===item.id);
-   if(priorLocal&&JSON.stringify(priorLocal)===JSON.stringify(item)&&!conflict)continue;
+   if(priorLocal&&!conflict&&(type==='note'?knowledgeNoteEquivalent(priorLocal,item):JSON.stringify(priorLocal)===JSON.stringify(item)))continue;
    const id=conflict?.resolutionId||conflict?.localId||item.id,record=(type==='reference'?workspace.references:workspace.notes).find(r=>r.id===id)||item;
    const inherited=pack.recordAttributions[item.id]||{},prior=recordAttributions[id];
    const revision={creator:inherited.creator||record.creator||prior?.creator||actor,modifier:actor,source:inherited.source||inherited.importedSource||actor,createdAt:prior?.createdAt||inherited.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString(),revisionId:documentID(),priorRevisionId:prior?.revisionId||inherited.revisionId||record.previousRevisionId||null};
@@ -5236,6 +5254,136 @@ $('knowledgeCategory').addEventListener('change',knowledgeOpenExport);
 $('knowledgeProfileSave').onclick=async()=>{try{const p={displayName:$('knowledgeDisplayName').value.trim(),initials:$('knowledgeInitials').value.trim(),team:$('knowledgeTeam').value.trim()};if(p.displayName.length>120||p.initials.length>12||p.team.length>120)throw Error('Profile field is too long.');await putKnowledgeMeta('profile',p);$('knowledgeProfileStatus').textContent='Profile saved on this device only.';}catch(e){$('knowledgeProfileStatus').textContent='Profile not saved: '+e.message;}};
 $('knowledgeProfileCancel').onclick=()=>knowledgeShowPanel('');
 $('knowledgeRecovery').addEventListener('click',e=>{if(e.target.closest('[data-restore-recovery]')){}});
+
+/* V5.32 — local discovery and derived installed-equipment views */
+function privateNoteRank(n,q){
+ const raw=searchText(q),compact=searchCompact(raw);if(!raw||!compact)return 0;
+ const ids=[n.serial,n.component?.serial,n.asset].filter(Boolean),exact=ids.some(id=>searchCompact(id)===compact);
+ if(exact)return 100;
+ if(compact.length>=3&&ids.some(id=>searchCompact(id).includes(compact)))return 85;
+ const fields=[n.title,n.asset,n.serial,n.body,n.component?.title,n.component?.manufacturer,n.component?.designation,n.component?.readout,n.component?.serial];
+ const hay=searchText(fields.filter(Boolean).join(' ')),tokens=searchTokens(raw);
+ if(hay.includes(raw))return 70;
+ if(tokens.length&&tokens.every(t=>hay.includes(t)))return 50;
+ return 0;
+}
+function privateNoteMatches(q,module=''){
+ if(!notesReady||!q.trim())return [];
+ return workspace.notes.filter(n=>!module||n.component?.module===module).map(n=>({n,score:privateNoteRank(n,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.n.updatedAt.localeCompare(a.n.updatedAt)).map(x=>x.n);
+}
+let privateSearchExpanded=false,privateSearchKey='';
+function renderPrivateSearch(){
+ const panel=$('privateSearchPanel'),root=$('privateSearchResults'),q=$('universalQuery').value.trim(),module=$('universalModule').value;
+ const hidden=!q||documentsOnly||universalFittingsOnly||$('universalSaved').checked||$('universalImported').checked;
+ panel.hidden=hidden;if(hidden){root.replaceChildren();return;}
+ const key=JSON.stringify([q,module]);if(privateSearchKey!==key){privateSearchKey=key;privateSearchExpanded=false;}
+ root.replaceChildren();
+ if(!notesReady){$('privateSearchStatus').textContent=notesError?'Private notes unavailable.':'Opening private notes…';$('privateSearchMore').hidden=true;return;}
+ const matches=privateNoteMatches(q,module);
+ panel.hidden=!matches.length;
+ $('privateSearchStatus').textContent=matches.length+' private note'+(matches.length===1?'':'s')+' · on this device only';
+ for(const n of matches.slice(0,privateSearchExpanded?matches.length:5)){
+  const row=addText(root,'article','');row.className='document-row note-row';
+  const title=action(row,n.title,()=>openEquipmentNote(n.component,n.id));title.className='summary-launch';
+  addText(row,'small',[n.asset,n.serial,n.component?.title].filter(Boolean).join(' · ')||'General note');
+  addText(row,'p',n.body.slice(0,120)+(n.body.length>120?'…':'')).className='note-body';
+  if(n.asset||n.serial||n.component?.serial)action(row,'Equipment history',()=>openEquipmentGroup(equipmentGroupKey(n)));
+ }
+ if(!matches.length)addText(root,'p','No matching private notes.');
+ $('privateSearchMore').hidden=matches.length<=5||privateSearchExpanded;
+}
+function equipmentGroupKey(n){
+ const asset=knowledgeNorm(n.asset),serial=knowledgeNorm(n.serial||n.component?.serial);
+ // Keep different asset labels and serials separate; this is a derived grouping, not a verified asset identity.
+ return asset||serial?JSON.stringify([asset,serial]):JSON.stringify(['note',n.id]);
+}
+function equipmentGroups(notes=workspace.notes){
+ const groups=new Map();
+ for(const n of notes){
+  const key=equipmentGroupKey(n);if(!groups.has(key))groups.set(key,{key,notes:[],asset:n.asset||'',serial:n.serial||n.component?.serial||''});
+  groups.get(key).notes.push(n);
+ }
+ for(const g of groups.values())g.notes.sort((a,b)=>b.createdAt.localeCompare(a.createdAt)||b.updatedAt.localeCompare(a.updatedAt));
+ return [...groups.values()].sort((a,b)=>(a.asset||a.serial||a.notes[0].title).localeCompare(b.asset||b.serial||b.notes[0].title));
+}
+let activeEquipmentGroupKey=null;
+function equipmentGroupTitle(g){return g.asset||g.serial||g.notes[0]?.title||'Unassigned note';}
+function renderEquipmentRegister(){
+ const root=$('equipmentRegisterResults');root.replaceChildren();
+ if(!notesReady){$('equipmentRegisterStatus').textContent=notesError?'Private notes unavailable.':'Opening private notes…';return;}
+ const q=$('equipmentRegisterQuery').value.trim(),groups=equipmentGroups().filter(g=>!q||g.notes.some(n=>privateNoteRank(n,q)>0));
+ $('equipmentRegisterStatus').textContent=groups.length+' recorded group'+(groups.length===1?'':'s')+' · '+groups.reduce((n,g)=>n+g.notes.length,0)+' notes';
+ for(const g of groups){
+  const row=addText(root,'article','');row.className='document-row';
+  action(row,equipmentGroupTitle(g),()=>openEquipmentGroup(g.key)).className='summary-launch';
+  if(g.asset&&g.serial)addText(row,'small',g.serial);
+  addText(row,'small',g.notes.length+' note'+(g.notes.length===1?'':'s')+(g.serial?'':g.asset?' · location only':' · unassigned'));
+  const components=[...new Set(g.notes.map(n=>n.component?.title).filter(Boolean))];
+  if(components.length)addText(row,'p',components.slice(0,3).join(' · ')+(components.length>3?' · more':''));
+ }
+ if(!groups.length)addText(root,'p',q?'No matching equipment notes.':'No equipment notes yet. Add an observation to begin.');
+}
+function openEquipmentRegister(query=''){
+ $('equipmentRegisterQuery').value=query;$('equipmentRegisterDialog').showModal();renderEquipmentRegister();
+ refreshPrivateNotes().catch(e=>{$('equipmentRegisterStatus').textContent='Notes unavailable: '+e.message;});
+}
+function currentEquipmentGroup(){return equipmentGroups().find(g=>g.key===activeEquipmentGroupKey);}
+function openEquipmentGroup(key){
+ activeEquipmentGroupKey=key;$('equipmentGroupDialog').showModal();renderEquipmentGroup();
+ refreshPrivateNotes().catch(e=>{$('equipmentGroupStatus').textContent='Notes unavailable: '+e.message;});
+}
+function renderEquipmentGroup(){
+ const root=$('equipmentGroupTimeline');root.replaceChildren();const g=currentEquipmentGroup();
+ $('equipmentGroupAdd').disabled=!g;$('equipmentGroupExport').disabled=!g;
+ if(!g){$('equipmentGroupTitle').textContent='Equipment notes';$('equipmentGroupIdentity').textContent='';$('equipmentGroupStatus').textContent='This group no longer contains notes.';return;}
+ $('equipmentGroupTitle').textContent=equipmentGroupTitle(g);
+ $('equipmentGroupIdentity').textContent=[g.asset&&g.serial?g.serial:'',g.serial?'Recorded identity — verify against the actual installation':g.asset?'Location grouping only — may include multiple items':'Unassigned individual note'].filter(Boolean).join(' · ');
+ $('equipmentGroupStatus').textContent=g.notes.length+' observations · newest logged first';
+ for(const n of g.notes){
+  const row=addText(root,'article','');row.className='document-row note-row';
+  action(row,n.title,()=>openEquipmentNote(n.component,n.id)).className='summary-launch';
+  addText(row,'small',new Date(n.createdAt).toLocaleString()+(n.creator?' · '+n.creator:''));
+  if(n.component)addText(row,'small',n.component.title);
+  addText(row,'p',n.body.slice(0,240)+(n.body.length>240?'…':'')).className='note-body';
+  if(n.updatedAt!==n.createdAt)addText(row,'small','Updated '+new Date(n.updatedAt).toLocaleString());
+ }
+}
+async function equipmentAddObservation(){
+ const g=currentEquipmentGroup();if(!g)return;
+ // Do not assume model or manufacturer for a new observation merely from grouping.
+ await openEquipmentNote(null);
+ if(!$('equipmentNoteDialog').open)return;
+ $('equipmentNoteAsset').value=g.asset;$('equipmentNoteSerial').value=g.serial;
+}
+async function equipmentExportGroup(){
+ const key=activeEquipmentGroupKey;
+ try{
+  await refreshPrivateNotes();const g=equipmentGroups().find(group=>group.key===key);
+  if(!g)throw Error('Equipment group changed; reopen it.');
+  if(!confirm('Export '+g.notes.length+' private notes for this recorded group? The JSON file is unencrypted and includes serials, descriptions and technician attribution. No catalog or attachment records are included.'))return;
+  const notes=validateEquipmentNotes(g.notes),profile=knowledgeProfileNormalize(await knowledgeMeta('profile')),exportedAt=new Date().toISOString();
+  const w={favorites:[],history:[],comparison:[],snapshots:[],references:[],bookmarks:[],componentReports:[],notes};
+  const backup={format:'BearingSearch.workspace',schema:2,release:RELEASE,exportedAt,workspace:w,documents:[]};
+  const pkg={format:'BearingSearch.knowledge',schema:1,release:RELEASE,exportedAt,attribution:knowledgeAttribution(profile),manifest:{categories:['notes'],scope:'equipment-group',recordCount:notes.length,hashes:[]},backup};
+  validateBackup(backup);
+  downloadText(JSON.stringify(pkg),'BearingSearch-equipment-notes-'+exportedAt.slice(0,10)+'.json','application/json');
+  $('equipmentGroupStatus').textContent='Private notes download requested. Keep the file in approved storage; import through Knowledge & Sharing.';
+ }catch(e){$('equipmentGroupStatus').textContent='Export failed: '+e.message;}
+}
+$('privateSearchMore').onclick=()=>{privateSearchExpanded=true;renderPrivateSearch();};
+$('privateSearchBrowse').onclick=()=>openEquipmentRegister($('universalQuery').value);
+$('equipmentRegisterFromNotes').onclick=()=>openEquipmentRegister($('equipmentNotesQuery').value);
+$('equipmentRegisterBack').onclick=()=>$('equipmentRegisterDialog').close();
+$('equipmentRegisterQuery').oninput=renderEquipmentRegister;
+$('equipmentRegisterAdd').onclick=()=>openEquipmentNote(null);
+$('equipmentGroupBack').onclick=()=>$('equipmentGroupDialog').close();
+$('equipmentGroupAdd').onclick=equipmentAddObservation;
+$('equipmentGroupExport').onclick=equipmentExportGroup;
+const equipmentRegisterLauncher=document.createElement('button');
+equipmentRegisterLauncher.type='button';equipmentRegisterLauncher.id='equipmentRegisterOpen';
+equipmentRegisterLauncher.innerHTML='<b>Installed equipment</b><small>Find recorded assets, serials and observations</small>';
+$('homeGroup-workspace').querySelector('.module-menu').prepend(equipmentRegisterLauncher);
+equipmentRegisterLauncher.onclick=()=>openEquipmentRegister();
 
 const modalOrigins=new WeakMap(),modalStack=[];let clickedModalOrigin=null,modalHomeGeneration=0;
 function goHomeFromModal(){
