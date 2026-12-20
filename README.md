@@ -205,3 +205,9 @@ Home → Pneumatics → Universal cylinder compatibility or Home → Bearings �
 - Results-first universal lookup with a single search input, nameplate capture, contextual decoder/compatibility actions, and a separate Filters & tools dialog.
 - Direct SEW serial-format recognition and access to saved private manufacturer results; model and configuration remain unverified until reviewed. The factory site must be opened explicitly; no automatic cross-origin lookup or upload of local notes occurs.
 - Recorded serial-linked readouts expose clickable manufacturer field cards and local notes. Existing IndexedDB stores, import/export and recovery formats are unchanged.
+
+### V5.33.1 — TPC AQ2/ADQ2 lookup coverage
+
+- Added 80 generated standard large-diameter TPC ordering configurations: 125/140 mm, ten listed strokes, with/without magnet and female/male rod-end variants. References cite the TPC large-bore ordering and single-rod drawing pages; individual current SKU availability and installation compatibility are not inferred.
+- Recognize TPC AQ2/ADQ2 model markings directly, including a conservative small-bore B/A single-rod decoder. Unsupported codes retain the full marking and show an OEM review path instead of an empty lookup or a fabricated exact configuration.
+- Existing IndexedDB and offline data formats remain unchanged. No company nameplate photos or technician data are included.

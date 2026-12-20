@@ -199,7 +199,7 @@ try:
         assert page.evaluate("new Set(mountedCatalog.map(r=>r.id)).size") == 43
         assert page.evaluate("mountedCatalog.find(r=>r.part==='UCP205-100D1').bore") == 25.4
         assert page.evaluate("Object.keys(MODULES).sort().join(',')") == "bearings,drives,gearboxes,motors,pneumatics,sensors,technical"
-        assert page.evaluate("builtinReferences().length") == 1017
+        assert page.evaluate("builtinReferences().length") == 1097
         assert page.evaluate("sumitomoMotorReferences().length") == 10
         assert page.locator("#equipmentOpen").count() == 0
         assert page.evaluate("'equipment' in workspace") is False
@@ -364,7 +364,7 @@ try:
           return [items.length,linked];
         }""")
         print("Reference audit [total, linked]", audit)
-        assert audit == [1022, 929]
+        assert audit == [1102, 1009]
         page.click("#lookupToolsOpen")
         page.check("#universalSaved")
         page.get_by_role("button",name="Show results",exact=True).click()
