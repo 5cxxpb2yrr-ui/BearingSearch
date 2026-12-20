@@ -1,3 +1,5 @@
+import base64
+import re
 """Install/update flow, modal Home, Sumitomo and offline PDF import."""
 import os, shutil, time, tempfile, json
 from pathlib import Path
@@ -90,6 +92,50 @@ with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as prof
             page.locator("#motorQuery").fill("IE3")
             expect(page.locator("#motorCount")).to_have_text("2 of 10 references")
             page.locator("#motorDialog-home").click()
+            # Local nameplate reader: genuine OCR of a synthetic, non-private label while offline.
+            assert page.evaluate("async()=>!!(await caches.match('vendor/tesseract-7.0.0/tesseract-core-lstm.wasm'))&&!!(await caches.match('vendor/tesseract-7.0.0/eng.traineddata.gz'))")
+            label=page.evaluate('''() => {
+              const c=document.createElement('canvas');c.width=1400;c.height=520;const x=c.getContext('2d');
+              x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#111';x.font='bold 48px sans-serif';
+              ['SEW-EURODRIVE','Type K67 MT80N8/TH/ASB8','3 Phase TEFC IP54','V 480 Y   A 0.31   Hz 60','rpm 900/12   i 76.37:1','IM M6B'].forEach((t,i)=>x.fillText(t,45,75+i*77));return c.toDataURL('image/png').split(',')[1];
+            }''')
+            ctx.set_offline(True)
+            page.locator("#nameplateScanOpen").click()
+            assert page.locator("#npCameraInput").get_attribute("capture")=="environment"
+            assert page.locator("#npPhotoInput").get_attribute("capture") is None
+            page.locator("#npPhotoInput").set_input_files({"name":"synthetic-plate.png","mimeType":"image/png","buffer":base64.b64decode(label)})
+            expect(page.locator("#npImagePanel")).to_be_visible()
+            page.select_option("#npLayout","6")
+            page.click("#npScan")
+            expect(page.locator("#npReview")).to_be_visible(timeout=100000)
+            expect(page.locator("#npRaw")).to_have_value(re.compile("480"))
+            expect(page.locator("#npFind")).to_be_disabled()
+            # Parser exercise is deterministic using a synthetic text label. OCR output is independent.
+            page.fill("#npRaw","SEW-EURODRIVE\nType K67 MT80N8/TH/ASB8 3 Phase TEFC IP54\nrpm 900/12 i 76,37 :1\nMa Nm 0,80/S1 V 480 Y A 0,31\nHz 60\nIM M6B kg 42.188 Ins.Cl.F\nPower fact. 0,71\nLubricant CLP 220 MINER.OIL/2,60 L")
+            page.click("#npParse")
+            expect(page.locator("#npModel")).to_have_value("K67 MT80N8/TH/ASB8")
+            expect(page.locator("#npKind")).to_have_value("gearboxes")
+            expect(page.locator("#npField-voltage")).to_have_value("480")
+            expect(page.locator("#npField-output_speed")).to_have_value("12")
+            expect(page.locator("#npField-plate_torque")).to_have_value("0,80/S1")
+            expect(page.locator("#npField-oil_volume")).to_have_value("2.60")
+            expect(page.locator("#npFind")).to_be_disabled()
+            page.check("#npConfirmed");page.click("#npTell")
+            expect(page.locator("#npDetails")).to_contain_text("Legacy SEW torque-motor designation")
+            expect(page.locator("#npDetails")).to_contain_text("Bimetallic thermal motor protection")
+            page.locator('[data-close-modal="nameplateDetailsDialog"]').click()
+            page.click("#npFind")
+            expect(page.locator("#nameplateAlternativesDialog")).to_be_visible()
+            expect(page.locator("#nameplateAlternativesDialog")).to_contain_text("not proof of fit")
+            page.locator("#nameplateAlternativesDialog-home").click()
+            assert page.locator("dialog[open]").count()==0
+            assert page.evaluate("workspace.references.length")==0
+            # Label conflicts cannot silently select a reading.
+            assert page.evaluate(r'''() => {
+              const r=npParseText("Model: TEST-A\nVoltage: 460 V\nVoltage: 480 V\nCurrent: 2.2 A\n60 Hz\nRated speed: 1750 rpm\n3 phase TEFC IP55");
+              return r.values.voltage==='' && r.values.current==='2.2' && r.values.speed==='1750' && r.values.frequency==='60';
+            }''')
+            ctx.set_offline(False)
             # PDF parser and worker must be available from the service-worker cache.
             assert page.evaluate("async()=>!!(await caches.match('vendor/pdfjs-5.6.205/pdf.min.mjs'))&&!!(await caches.match('vendor/pdfjs-5.6.205/pdf.worker.min.mjs'))")
             ctx.set_offline(True)
@@ -139,15 +185,15 @@ with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as prof
             # A controlled navigation must retain the old HTML until explicit update.
             time.sleep(1.2)
             old=(site/"index.html").read_text()
-            new=old.replace("5.25.0","5.25.1")
+            new=old.replace("5.27.0","5.27.1")
             assert old!=new
             (site/"index.html").write_text(new)
-            (site/"sw.js").write_text((site/"sw.js").read_text().replace("5.25.0","5.25.1"))
+            (site/"sw.js").write_text((site/"sw.js").read_text().replace("5.27.0","5.27.1"))
             page.locator("#checkUpdate").click()
             expect(page.locator("#applyUpdate")).to_be_visible(timeout=60000)
-            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.25.0")
+            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.27.0")
             page.locator("#applyUpdate").click()
-            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.25.1",timeout=60000)
+            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.27.1",timeout=60000)
             expect(page.locator("#homeQuery")).to_be_visible()
             assert page.evaluate("workspace.references.length")==3
             assert not errors,errors
