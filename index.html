@@ -3193,6 +3193,7 @@ const configuratorTools=[
  {id:'balluff',brand:'Balluff',modules:['sensors'],name:'Product guides',type:'Online selection guides',url:'https://www.balluff.com/en-us/product-guide',scope:'Object detection, machine vision, networks and RFID selection.',local:'industrialSensor'},
  {id:'banner',brand:'Banner Engineering',modules:['sensors'],name:'Sensor Selection Guide',type:'Online catalog / PDF guide',url:'https://www.bannerengineering.com/us/en/products/sensors.html',scope:'Photoelectric, laser, ultrasonic and fiber-optic sensor selection.',local:'industrialSensor'},
  {id:'skf',brand:'SKF',modules:['bearings'],name:'SKF Product Select',type:'Online engineering tool',url:'https://productselect.skf.com/',scope:'Bearing performance, mounted solutions, seals, lubricants and housings.',local:'bearing'},
+ {id:'snr',brand:'SNR',modules:['bearings'],name:'SNR bearing catalog',type:'Online manufacturer catalog',url:'https://eshop.ntn-snr.com/en/',scope:'Search SNR designations and verify dimensions, ratings and exact suffixes in the NTN-SNR catalog.',purposes:['selection','documents'],local:'bearing'},
  {id:'ntn',brand:'NTN',modules:['bearings'],name:'Bearing Finder',type:'Online catalog and interchange',url:'https://bearingfinder.ntnamericas.com/',scope:'Dimensions, part interchange data and CAD drawings.',local:'mounted'},
  {id:'yaskawa',brand:'Yaskawa',modules:['drives'],name:'Drive Product Selector',type:'Desktop download',url:'https://www.yaskawa.com/products/drives/industrial-ac-drives/industrial-software-tools/product-selector',scope:'Industrial AC drive comparison by motor voltage and horsepower; Windows software.'},
  {"id":"mitsubishi-servo","brand":"Mitsubishi Electric","modules":["drives","motors"],"name":"NC Servo Selection","type":"Desktop software","url":"https://us.mitsubishielectric.com/fa/en/products/cnt/computerized-numerical-controllers/software-tools/nc-servo-selection/","scope":"NC servo motor selection and sizing; use the manufacturer software and machine data.","purposes":["engineering","software"]},
@@ -3216,9 +3217,10 @@ const configAliases={
  'Schneider Electric':['Schneider'],
  'SEW-EURODRIVE':['SEW','SEW Eurodrive'],
  'TPC Mechatronics':['TPC'],
+ 'SNR':['SNR','NTN-SNR','NTN SNR'],
  'Timken':['Timken']
 };
-const configPriority=['Mitsubishi Electric','Rockwell / Allen-Bradley','Schneider Electric','Balluff','Banner Engineering','Yaskawa','SKF','NTN','Timken'];
+const configPriority=['Mitsubishi Electric','Rockwell / Allen-Bradley','Schneider Electric','Balluff','Banner Engineering','Yaskawa','SKF','NTN','SNR','Timken'];
 const configPurposes={
  'sew-data':['documents'],'tpc':['selection','documents'],'smc':['selection','engineering'],'smc-cad':['selection','documents'],
  'festo':['engineering'],'siemens-tia':['selection','software'],'omron':['selection','replacement'],'omron-catalog':['selection','documents'],
@@ -4098,7 +4100,7 @@ const npDefs=[
  npDef('output_current','Output current','A','Explicit drive output current; verify duty/overload, motor and control compatibility.','drives'),
  npDef('certifications','Marks / certifications','','Only record marks actually visible. A mark alone does not establish suitability or current approval.','all')
 ];
-const npMakerNames=['SEW-EURODRIVE','Sumitomo','Mitsubishi Electric','Allen-Bradley','Schneider Electric','Siemens','Omron','Keyence','Balluff','Banner Engineering','Yaskawa','SKF','NTN','Timken','NSK','INA','FAG','KOYO','SMC','TPC','Festo','Parker','Bosch Rexroth','NITRA','Prince','Chief','ABB','WEG','Baldor','Danfoss','ifm','SICK','Pepperl+Fuchs'];
+const npMakerNames=['SEW-EURODRIVE','Sumitomo','Mitsubishi Electric','Allen-Bradley','Schneider Electric','Siemens','Omron','Keyence','Balluff','Banner Engineering','Yaskawa','SKF','NTN','SNR','Timken','NSK','INA','FAG','KOYO','SMC','TPC','Festo','Parker','Bosch Rexroth','NITRA','Prince','Chief','ABB','WEG','Baldor','Danfoss','ifm','SICK','Pepperl+Fuchs'];
 const npSewSources=[
  sourceLink('SEW nameplate field guide','https://media.sew-eurodrive.com/sew_in/media/sew-eurodrive/sew-ind-pdf/manuals/31557481-en-easy-guide-planetary.pdf#page=7'),
  sourceLink('SEW legacy motor nomenclature','https://download.sew-eurodrive.com/download/pdf/DR_Nomenclature_Poster_9TRP0700.pdf#page=1'),
@@ -4122,7 +4124,7 @@ function npParseText(raw){
  if(!kind){
   if(maker==='SEW-EURODRIVE'&&/^[RFKSW][A-Z]*\d{1,4}(?:\s|\/|$)/i.test(model)||/\bgear\s*(?:motor|unit|box)|\b(?:reduction|gear) ratio\b/i.test(text))kind='gearboxes';
   else if(/\b(?:cylinder|linear actuator|pneumatic|hydraulic)\b/i.test(text))kind='pneumatics';
-  else if(/\b(?:bearing|SKF|NTN|Timken|NSK|KOYO|FAG)\b/i.test(text))kind='bearings';
+  else if(/\b(?:bearing|SKF|NTN|SNR|Timken|NSK|KOYO|FAG)\b/i.test(text))kind='bearings';
   else if(/\b(?:inverter|variable.frequency drive|VFD|servo drive)\b/i.test(text))kind='drives';
   else if(/\b(?:sensor|photoelectric|proximity)\b/i.test(text))kind='sensors';
   else if(/\b(?:motor|TEFC|TENV|3\s*phase)\b/i.test(text))kind='motors';
