@@ -233,14 +233,62 @@ try:
         page.locator("#knowledgeMode").select_option("overwrite")
         upload(page, overwrite)
         expect(page.locator("#knowledgeOverwriteWarning")).to_be_visible()
-        page.once("dialog", lambda dialog: dialog.accept())
+        page.on("dialog", accept_dialog := lambda dialog: dialog.accept())
         with page.expect_download() as download:
             page.click("#knowledgeApply")
         assert "BearingSearch-recovery-" in download.value.suggested_filename
         expect(page.locator("#knowledgeImportStatus")).to_contain_text("Selected package categories were replaced")
+        page.remove_listener("dialog", accept_dialog)
         assert page.evaluate("async()=> (await documentTransaction()).some(d=>d.id==='fixture-existing-doc')")
         assert page.evaluate("async()=> (await privateNotesTransaction()).some(n=>n.id==='fixture-existing-note')")
         assert page.evaluate("async()=> (await knowledgeJournalList()).length>=1")
+
+        # A second tab writes after the initial review and before commit.
+        peer = context.new_page()
+        peer.goto(URL+"?fixture=peer")
+        peer.wait_for_function("notesReady")
+        racing = reference("Race fixture")
+        racing["designation"] = "QA-RACE"
+        page.locator("#knowledgeMode").select_option("integrate")
+        upload(page, package([racing], categories=["references"]))
+        page.evaluate("""()=>{
+          window.qaOriginalJournal=knowledgeWriteJournal;
+          knowledgeWriteJournal=async(...args)=>{
+            const entry=await window.qaOriginalJournal(...args);
+            await new Promise(resolve=>{window.qaReleaseJournal=resolve;});
+            return entry;
+          };
+        }""")
+        page.click("#knowledgeApply")
+        page.wait_for_function("typeof window.qaReleaseJournal==='function'")
+        peer.evaluate("""async()=>{
+          const notes=await refreshPrivateNotes();
+          await persistEquipmentNotes([...notes,{
+            id:'fixture-peer-race',component:null,title:'Concurrent fixture note',asset:'',serial:'',
+            body:'Must survive import',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()
+          }]);
+        }""")
+        page.evaluate("window.qaReleaseJournal()")
+        expect(page.locator("#knowledgeImportStatus")).to_contain_text("Local data changed after review")
+        page.wait_for_function("!knowledgeImportBusy")
+        assert page.evaluate("async()=> (await privateNotesTransaction()).some(n=>n.id==='fixture-peer-race')")
+        assert not page.evaluate("workspace.references.some(r=>r.designation==='QA-RACE')")
+        page.evaluate("knowledgeWriteJournal=window.qaOriginalJournal")
+        peer.close()
+        page.click("#knowledgeCancel")
+
+        # Union, not only the incoming package, must satisfy reference limits.
+        over_limit=[]
+        for i in range(500):
+            r=reference("Limit fixture")
+            r["designation"]=f"QA-LIMIT-{i:03d}"
+            over_limit.append(r)
+        upload(page,package(over_limit,categories=["references"]))
+        page.click("#knowledgeApply")
+        expect(page.locator("#knowledgeImportStatus")).to_contain_text("Maximum 500")
+        page.wait_for_function("!knowledgeImportBusy")
+        assert page.evaluate("workspace.references.length") == 1
+        page.click("#knowledgeCancel")
 
         # Schema-2 package attachments use content hashes; identical bytes add links, not duplicate blobs.
         component_link = page.evaluate("componentFileKey(workspace.references.find(r=>r.designation==='QA-MOTOR-01'))")
@@ -265,9 +313,22 @@ try:
         page.wait_for_function("!knowledgeImportBusy")
         assert page.evaluate("async()=> (await documentTransaction()).filter(d=>d.blob.size===%s).length===1" % len(html_bytes))
 
+        # Same document ID, different content must be reviewable.
+        different = dict(attachment, data=base64.b64encode(b"<!doctype html><p>Different fixture bytes</p>").decode())
+        upload(page, package([], schema=2, categories=["documents"], documents=[different]))
+        expect(page.locator("#knowledgeReview")).to_contain_text("Conflicting: 1")
+        page.click("#knowledgeReviewConflicts")
+        page.get_by_role("button", name="Keep Local", exact=True).click()
+        page.click("#knowledgeConflictsClose")
+        page.click("#knowledgeApply")
+        expect(page.locator("#knowledgeImportStatus")).to_contain_text("Import applied")
+        page.wait_for_function("!knowledgeImportBusy")
+        assert page.evaluate("async()=> (await documentTransaction()).find(d=>d.id==='fixture-schema2-doc').blob.text()") == html_bytes.decode()
+
         # Cancelled Web Share does not advance the incremental export checkpoint.
         page.click("#knowledgeExportOpen")
         page.locator("#knowledgeIncludeAttachments").check()
+        assert not page.locator("#knowledgeIncludeNotes").is_checked()
         page.evaluate("""()=>{
           Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});
           Object.defineProperty(navigator,'share',{configurable:true,value:async()=>{throw new DOMException('cancelled','AbortError');}});
@@ -287,6 +348,15 @@ try:
         assert "documents" in exported["manifest"]["categories"]
         checkpoint = page.evaluate("async()=>await knowledgeMeta('exportCheckpoint')")
         assert checkpoint is not None
+        assert exported["backup"]["workspace"]["notes"] == []
+        page.locator("#knowledgeExportScope").select_option("since")
+        page.locator("#knowledgeIncludeNotes").check()
+        page.click("#knowledgeExport")
+        expect(page.locator("#knowledgeExportPreview")).to_contain_text("Export completed")
+        unshared = json.loads(page.evaluate("window.sharedKnowledge"))
+        assert any(n["id"]=="fixture-existing-note" for n in unshared["backup"]["workspace"]["notes"])
+        assert unshared["backup"]["workspace"]["references"] == []
+        assert unshared["backup"]["documents"] == []
 
         page.evaluate("""async()=>{
           const notes=await refreshPrivateNotes();

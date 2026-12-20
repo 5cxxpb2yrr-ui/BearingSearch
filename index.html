@@ -1357,9 +1357,10 @@ $('backupFile').onchange=async()=>{
   try{
     if(f.size>110*1024*1024)throw Error('Backup exceeds 110 MB limit.');
     await refreshPrivateNotes();const parsed=JSON.parse(await f.text()),v=validateBackup(parsed),docs=await validateDocumentBackup(parsed);
-    const current=docs===null?null:await documentTransaction();
+    const reviewSnapshot=await knowledgeSnapshot(),current=docs===null?null:reviewSnapshot.documents;
+    if(!Object.prototype.hasOwnProperty.call(parsed.workspace,'notes'))v.notes=reviewSnapshot.notes;
     if(n!==backupReadGeneration)return;
-    reviewedBackup={workspace:v,documents:docs,notesBefore:JSON.stringify(workspace.notes)};const root=$('backupReview');root.replaceChildren();
+    reviewedBackup={workspace:v,documents:docs,notesBefore:JSON.stringify(workspace.notes),reviewSnapshot};const root=$('backupReview');root.replaceChildren();
     addText(root,'strong','Review replacement (current → backup)');
     for(const k of ['favorites','history','comparison','snapshots','references','bookmarks','componentReports','notes'])addText(root,'p',(k==='componentReports'?'Saved component reports':k==='notes'?'Saved notes':k)+': '+workspace[k].length+' → '+v[k].length);
     if(!Object.prototype.hasOwnProperty.call(parsed.workspace,'notes'))addText(root,'p','This older backup does not contain notes. Existing notes will be retained.');
@@ -1370,29 +1371,24 @@ $('backupFile').onchange=async()=>{
 $('backupConfirm').onchange=()=>{$('backupApply').disabled=!reviewedBackup||!$('backupConfirm').checked;};
 $('backupApply').onclick=async()=>{
   if(!reviewedBackup||!$('backupConfirm').checked||backupBusy)return;
-  const {workspace:v,documents:docs,notesBefore}=reviewedBackup,previous=localStorage.getItem(STORE);
+  const {workspace:v,documents:docs,reviewSnapshot}=reviewedBackup;
   backupBusy=true;$('backupDialog-home').disabled=true;for(const id of ['backupClose','backupApply','backupFile','backupConfirm','backupExport'])$(id).disabled=true;
   $('documentStorage').inert=true;
-  let workspaceWritten=false;
   try{
-    const snapshot=await knowledgeSnapshot(),recovery=await fullBackupPayload();
+    const snapshot=await knowledgeSnapshot();
+    if(snapshot.localStorage!==reviewSnapshot.localStorage||snapshot.notesSignature!==reviewSnapshot.notesSignature||snapshot.docsSignature!==reviewSnapshot.docsSignature)throw Error('Local data changed after review.');
+    const recovery=await knowledgeRecoveryPayload(snapshot);
     validateBackup(recovery);await validateDocumentBackup(recovery);
     const recoveryText=JSON.stringify(recovery);
-    if(await knowledgeHash(recoveryText)!==await knowledgeHash(JSON.stringify(JSON.parse(recoveryText))))throw Error('Recovery backup verification failed.');
-    await knowledgeWriteJournal(snapshot,'Pre-restore recovery');
+    const entry=await knowledgeWriteJournal(snapshot,'Pre-restore recovery');
     downloadText(recoveryText,'BearingSearch-recovery-'+new Date().toISOString().slice(0,10)+'.json','application/json');
-    await ensurePrivateNotes();
-    localStorage.setItem(STORE,workspaceStorageJSON(v));workspaceWritten=true;
-    // IndexedDB commits documents and equipment notes together; localStorage is rolled back on failure.
-    await privateNotesTransaction(current=>{if(JSON.stringify(current)!==notesBefore)throw Error('Notes changed after review; review backup again.');return v.notes;},docs);
+    workspace=await knowledgeCommit(snapshot,v,v.notes,docs??snapshot.documents,entry,'legacy restore',new Set(docs===null?['notes']:['notes','documents']));
   }catch(e){
-    let rollbackFailed=false;
-    if(workspaceWritten)try{if(previous===null)localStorage.removeItem(STORE);else localStorage.setItem(STORE,previous);}catch{rollbackFailed=true;}
-    $('backupStatus').textContent=rollbackFailed?'Restore failed and workspace rollback could not be verified. Reload and review your backup.':'Restore failed; previous data retained.';
+    $('backupStatus').textContent='Restore failed; previous data retained: '+e.message;
     $('backupApply').disabled=false;$('backupConfirm').disabled=false;
     return;
   }finally{backupBusy=false;$('backupDialog-home').disabled=false;for(const id of ['backupClose','backupFile','backupExport'])$(id).disabled=false;$('documentStorage').inert=false;}
-  workspace=v;chosen.clear();for(const k of v.comparison)chosen.add(k);renderLibrary();render();clearBackupReview();$('backupStatus').textContent='Reviewed backup restored.';renderDocumentStorage();
+  chosen.clear();for(const k of workspace.comparison)chosen.add(k);renderLibrary();render();clearBackupReview();$('backupStatus').textContent='Reviewed backup restored.';renderDocumentStorage();
 };
 function openInterchange(r){lastReview=null;$('interchangeShare').disabled=true;for(const id of ['interchangeRef','interchangeCandidate']){const sel=$(id);sel.replaceChildren();for(const v of data){const o=addText(sel,'option',(v.mfg||'Generic')+' '+v.part+' · '+v.type);o.value=String(v.key);}}if(r)$('interchangeRef').value=String(r.key);$('interchangeCandidate').selectedIndex=$('interchangeRef').selectedIndex===0?1:0;for(const id of ['reqC','reqC0','reqSpeed'])$(id).value='';$('interchangeResult').replaceChildren();$('interchangeDialog').showModal();}
 $('interchangeOpen').onclick=()=>openInterchange(null);$('interchangeClose').onclick=()=>$('interchangeDialog').close();$('detailInterchange').onclick=()=>{const r=record(detailKey);openInterchange(r);};
@@ -4754,7 +4750,7 @@ document.body.insertAdjacentHTML('beforeend',`<dialog id="knowledgeDialog" class
 <label>Scope<select id="knowledgeExportScope"><option value="selected">Selected records</option><option value="since">Since last completed export</option><option value="range">Date range</option><option value="manual">Manual selection</option></select></label>
 <div class="grid"><label>From<input id="knowledgeFrom" type="date"></label><label>To<input id="knowledgeTo" type="date"></label></div>
 <label>Search records<input id="knowledgeSearch" type="search" autocomplete="off"></label>
-<div class="knowledge-grid"><label><input id="knowledgeIncludeWorkspace" type="checkbox" checked> Include workspace preferences and history</label><label><input id="knowledgeIncludeNotes" type="checkbox" checked> Include private equipment notes</label><label><input id="knowledgeIncludeAttachments" type="checkbox"> Include attachment bytes (including photos)</label></div>
+<div class="knowledge-grid"><label><input id="knowledgeIncludeWorkspace" type="checkbox"> Include workspace preferences and history</label><label><input id="knowledgeIncludeNotes" type="checkbox"> Include private equipment notes</label><label><input id="knowledgeIncludeAttachments" type="checkbox"> Include attachment bytes (including photos)</label></div>
 <label>Reference categories<select id="knowledgeCategory" multiple size="4" aria-label="Select reference categories"></select></label>
 <div id="knowledgeRecords"></div><p id="knowledgeExportPreview" role="status"></p>
 <div class="knowledge-actions"><button id="knowledgeExport" class="primary" type="button">Prepare export</button><button id="knowledgeExportCancel" type="button">Cancel</button></div>
@@ -4815,18 +4811,71 @@ function knowledgeAttribution(profile=knowledgeProfileNormalize(null)){
 function knowledgeShowPanel(id){
  for(const panel of document.querySelectorAll('#knowledgeDialog>section'))panel.hidden=panel.id!==id;
 }
-let knowledgeCandidate=null,knowledgeConflictList=[],knowledgeExportItems=[],knowledgeImportBusy=false;
+let knowledgeCandidate=null,knowledgeConflictList=[],knowledgeExportItems=[],knowledgeImportBusy=false,knowledgeExportChoices=new Map(),knowledgeExportBusy=false;
+function knowledgeWorkspaceFromStorage(raw){
+ const value=JSON.parse(raw||'{}'),out={};
+ for(const key of ['favorites','history','comparison','snapshots','references','bookmarks','componentReports'])out[key]=Array.isArray(value[key])?value[key]:[];
+ return out;
+}
+function knowledgeDocDescriptor(d){
+ return {id:d.id,byteRevision:d.byteRevision||'',name:d.name,category:d.category,createdAt:d.createdAt||0,revision:d.revision||'',links:d.links,source:d.source??null,size:d.blob.size,type:d.blob.type};
+}
+function knowledgeDocState(docs){return JSON.stringify(docs.map(knowledgeDocDescriptor).sort((a,b)=>a.id.localeCompare(b.id)));}
 async function knowledgeSnapshot(){
- await refreshPrivateNotes();
- const docs=await documentTransaction();
- return {workspace:JSON.parse(workspaceStorageJSON(workspace)),notes:[...workspace.notes],documents:docs,localStorage:localStorage.getItem(STORE),notesSignature:await knowledgeHash(workspace.notes),docsSignature:await knowledgeHash(await Promise.all(docs.map(async d=>[d.id,d.byteRevision,d.name,d.category,d.links,await knowledgeHash(d.blob)])))};
+ await ensurePrivateNotes();
+ const raw=localStorage.getItem(STORE),notes=await privateNotesTransaction(),docs=await documentTransaction();
+ const documents=await Promise.all(docs.map(async d=>({...d,blob:new Blob([await d.blob.arrayBuffer()],{type:d.blob.type})})));
+ if(localStorage.getItem(STORE)!==raw)throw Error('Local data changed after review. Reload and review again.');
+ return {workspace:knowledgeWorkspaceFromStorage(raw),notes,documents,localStorage:raw,notesSignature:await knowledgeHash(notes),docsSignature:await knowledgeHash(await Promise.all(documents.map(async d=>[knowledgeDocDescriptor(d),await knowledgeHash(d.blob)])))};
+}
+async function knowledgeRecoveryPayload(snapshot){
+ return {format:'BearingSearch.workspace',schema:2,release:RELEASE,exportedAt:new Date().toISOString(),workspace:{...snapshot.workspace,notes:snapshot.notes},documents:await Promise.all(snapshot.documents.map(async d=>({id:d.id,name:d.name,category:d.category,createdAt:d.createdAt||0,revision:documentRevision(d.revision),links:d.links,source:d.source,data:await blobBase64(d.blob)})))};
+}
+function knowledgeValidateDocs(docs){
+ if(docs.length>10000||documentBytes(docs)>LIBRARY_LIMIT)throw Error('Merged documents exceed the 75 MB library limit.');
+ const ids=new Set();
+ for(const d of docs){
+  if(ids.has(d.id)||!d.blob.size||d.blob.size>DOC_LIMIT||!d.links.length||d.links.length>500||new Set(d.links).size!==d.links.length)throw Error('Merged document has duplicate ID or exceeds attachment/link limits.');
+  ids.add(d.id);
+ }
+}
+async function knowledgeCommit(snapshot,next,notes,docs,entry,mode,categories){
+ const serialized=workspaceStorageJSON(next),previous=snapshot.localStorage,marker='bearingsearch.importJournal.v1',operationId=documentID();
+ const db=await openDocumentDB();let wrote=false,problem;
+ try{
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(['documents','equipmentNotes','knowledgeJournal'],'readwrite'),ds=tx.objectStore('documents'),ns=tx.objectStore('equipmentNotes'),js=tx.objectStore('knowledgeJournal');
+   const dr=ds.getAll(),nr=ns.get('collection');let ready=0;
+   function apply(){
+    if(++ready!==2)return;
+    try{
+     if(localStorage.getItem(STORE)!==previous||knowledgeDocState(dr.result)!==knowledgeDocState(snapshot.documents)||JSON.stringify(validateEquipmentNotes(nr.result??[]))!==JSON.stringify(snapshot.notes))throw Error('Local data changed after review. Re-open the package and review current data.');
+     localStorage.setItem(marker,JSON.stringify({id:operationId,snapshotId:entry.id,state:'applying',startedAt:new Date().toISOString(),previous,expected:serialized}));
+     localStorage.setItem(STORE,serialized);wrote=true;
+     if(categories.has('documents')){
+      const old=new Map(dr.result.map(d=>[d.id,d])),desired=new Map(docs.map(d=>[d.id,d]));
+      for(const d of dr.result)if(!desired.has(d.id))ds.delete(d.id);
+      for(const d of docs)if(!old.has(d.id)||JSON.stringify(knowledgeDocDescriptor(old.get(d.id)))!==JSON.stringify(knowledgeDocDescriptor(d)))ds.put(d);
+     }
+     if(categories.has('notes'))ns.put(notes,'collection');
+     js.put({id:operationId,state:'committed',snapshotId:entry.id,at:new Date().toISOString(),mode,categories:[...categories]});
+    }catch(e){problem=e;tx.abort();}
+   }
+   dr.onsuccess=apply;nr.onsuccess=apply;tx.oncomplete=resolve;tx.onabort=()=>reject(problem||tx.error||Error('Import transaction failed.'));
+  });
+ }catch(e){
+  if(wrote&&localStorage.getItem(STORE)===serialized){if(previous===null)localStorage.removeItem(STORE);else localStorage.setItem(STORE,previous);}
+  try{if(JSON.parse(localStorage.getItem(marker)||'null')?.id===operationId)localStorage.removeItem(marker);}catch{}
+  throw e;
+ }finally{db.close();}
+ try{if(JSON.parse(localStorage.getItem(marker)||'null')?.id===operationId)localStorage.removeItem(marker);}catch{}
+ return {...knowledgeWorkspaceFromStorage(localStorage.getItem(STORE)),notes:categories.has('notes')?notes:snapshot.notes};
 }
 async function knowledgeWriteJournal(snapshot,label){
  const entry={id:'knowledge-'+documentID(),createdAt:new Date().toISOString(),label,format:'BearingSearch.recovery',schema:1,workspace:snapshot.workspace,notes:snapshot.notes,documents:snapshot.documents};
  const db=await openDocumentDB();
  try{await new Promise((resolve,reject)=>{const tx=db.transaction('knowledgeJournal','readwrite'),store=tx.objectStore('knowledgeJournal');store.put(entry);const req=store.getAll();req.onsuccess=()=>{const snapshots=req.result.filter(x=>x.format==='BearingSearch.recovery').sort((a,b)=>b.createdAt.localeCompare(a.createdAt));for(const old of snapshots.slice(5))store.delete(old.id);};tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('Recovery snapshot could not be stored.'));});}
  finally{db.close();}
- localStorage.setItem('bearingsearch.importJournal.v1',JSON.stringify({id:entry.id,state:'snapshot-ready',createdAt:entry.createdAt,label}));
  return entry;
 }
 async function knowledgeJournalList(){
@@ -4849,7 +4898,7 @@ async function knowledgeRestorePackage(parsed){
   return {backup:parsed.backup,categories:parsed.manifest.categories,attribution:parsed.attribution||{},package:parsed};
  }
  if(parsed?.format==='BearingSearch.workspace'&&[1,2].includes(parsed.schema)){
-  const categories=['favorites','history','comparison','snapshots','references','bookmarks','componentReports'];
+  const categories=['favorites','history','comparison','snapshots','references','bookmarks','componentReports'].filter(k=>Array.isArray(parsed.workspace?.[k]));
   if(Object.prototype.hasOwnProperty.call(parsed.workspace||{},'notes'))categories.push('notes');
   if(parsed.schema===2)categories.push('documents');
   return {backup:parsed,categories,attribution:{technician:'Imported workspace backup'},package:null};
@@ -4868,14 +4917,16 @@ async function knowledgePrepareImport(file){
   const importedWorkspace=validateBackup(backup),importedDocs=await validateDocumentBackup(backup),sourceName=wrapped.attribution.technician||wrapped.attribution.displayName||'Imported workspace backup';
   importedWorkspace.notes=importedWorkspace.notes.map(note=>({...note,creator:note.creator||sourceName,modifier:note.modifier||sourceName,revisionId:note.revisionId||('import:'+note.id).slice(0,100),importedSource:note.importedSource||sourceName}));
   const current=await knowledgeSnapshot(),categorySet=new Set(wrapped.categories);
+  if([...categorySet].some(k=>!['favorites','history','comparison','snapshots','references','bookmarks','componentReports','notes','documents'].includes(k)))throw Error('Unknown knowledge category.');
+  if([...categorySet].some(k=>k==='documents'?backup.schema!==2||!Array.isArray(backup.documents):!Array.isArray(backup.workspace[k])))throw Error('Declared category is missing from package.');
   const incoming={workspace:importedWorkspace,documents:importedDocs,categorySet,attribution:wrapped.attribution,recordAttributions:wrapped.package?.manifest?.attributionByRecord||{},package:wrapped.package,base:backup};
   const conflicts=[];let newCount=0,identicalCount=0,duplicateAttachments=0;
   if(categorySet.has('references'))for(const item of importedWorkspace.references){
-   const local=workspace.references.find(r=>knowledgeStableReference(r,item));
+   const local=current.workspace.references.find(r=>knowledgeStableReference(r,item));
    if(!local)newCount++;else if(JSON.stringify(local)===JSON.stringify(item))identicalCount++;else conflicts.push({type:'reference',identity:knowledgeIdentity(item),localId:local.id,local,item,choice:null});
   }
   if(categorySet.has('notes'))for(const item of importedWorkspace.notes){
-   const local=workspace.notes.find(n=>n.id===item.id);
+   const local=current.notes.find(n=>n.id===item.id);
    if(!local)newCount++;else if(JSON.stringify(local)===JSON.stringify(item))identicalCount++;else conflicts.push({type:'note',identity:'note:'+item.id,localId:local.id,local,item,choice:null});
   }
   const docsNow=current.documents;
@@ -4883,7 +4934,9 @@ async function knowledgePrepareImport(file){
   for(const doc of docsNow)existingHashes.set(doc.id,await knowledgeHash(doc.blob));
   if(categorySet.has('documents')&&importedDocs)for(const d of importedDocs){
    const hash=await knowledgeHash(d.blob),same=docsNow.find(x=>existingHashes.get(x.id)===hash);
-   if(!same)newCount++;else{identicalCount++;duplicateAttachments++;}
+   const sameId=docsNow.find(x=>x.id===d.id);
+   if(sameId&&existingHashes.get(sameId.id)!==hash)conflicts.push({type:'document',identity:'document:'+d.id,localId:sameId.id,local:{...knowledgeDocDescriptor(sameId),sha256:existingHashes.get(sameId.id)},item:{...knowledgeDocDescriptor(d),sha256:hash},choice:null});
+   else if(!same)newCount++;else{identicalCount++;duplicateAttachments++;}
   }
   knowledgeCandidate={incoming,current,conflicts,selectedMode:$('knowledgeMode').value,staleKey:current.localStorage,notesSignature:current.notesSignature,docsSignature:current.docsSignature};
   knowledgeConflictList=conflicts;
@@ -4910,7 +4963,7 @@ async function knowledgeReviewConflicts(){
   const left=addText(compare,'div','');addText(left,'strong','Local · '+knowledgeProfileNormalize(await knowledgeMeta('profile')).displayName);addText(left,'p',JSON.stringify(conflict.local,null,2));
   const right=addText(compare,'div','');addText(right,'strong','Imported · '+(knowledgeCandidate.incoming.attribution.technician||'unknown source'));addText(right,'p',JSON.stringify(conflict.item,null,2));
   const actions=addText(card,'div','');actions.className='knowledge-actions';
-  for(const [choice,label] of [['local','Keep Local'],['imported','Use Imported'],['both','Keep Both'],['merge','Merge Compatible Fields'],['later','Review Later']]){
+  for(const [choice,label] of [['local','Keep Local'],['imported','Use Imported'],['both','Keep Both'],...(conflict.type==='document'?[]:[['merge','Merge Compatible Fields']]),['later','Review Later']]){
    action(actions,label,()=>{conflict.choice=choice;card.dataset.choice=choice;card.querySelector('.knowledge-choice')?.remove();const state=addText(card,'p',label);state.className='knowledge-choice';knowledgeUpdateApply();});
   }
  }
@@ -4961,35 +5014,41 @@ async function knowledgeApplyImport(){
  let fresh,knowledgeCommitted=false,recoverySnapshot;
  try{
   fresh=await knowledgeSnapshot();
-  const signature=await knowledgeHash(await Promise.all(fresh.documents.map(async d=>[d.id,d.byteRevision,d.name,d.category,d.links,await knowledgeHash(d.blob)])));
+  const signature=fresh.docsSignature;
   if(fresh.localStorage!==candidate.staleKey||signature!==candidate.docsSignature||fresh.notesSignature!==candidate.notesSignature)throw Error('Local data changed after review. Re-open the package and review current data.');
   if(mode==='overwrite'){
-   const recovery=await fullBackupPayload();
+   const recovery=await knowledgeRecoveryPayload(fresh);
    validateBackup(recovery);await validateDocumentBackup(recovery);
    const recoveryText=JSON.stringify(recovery),roundTrip=JSON.parse(recoveryText);
    if(await knowledgeHash(recoveryText)!==await knowledgeHash(JSON.stringify(roundTrip)))throw Error('Recovery backup verification failed.');
    recoverySnapshot=await knowledgeWriteJournal(fresh,'Pre-import recovery');
    downloadText(recoveryText,'BearingSearch-recovery-'+new Date().toISOString().slice(0,10)+'.json','application/json');
    if(!recoverySnapshot?.id)throw Error('Recovery snapshot was not persisted.');
+   if(!confirm('Recovery download requested. Confirm that you saved the recovery file before overwriting.'))throw Error('Recovery export was not confirmed.');
   }else recoverySnapshot=await knowledgeWriteJournal(fresh,'Pre-import recovery');
   const pack=candidate.incoming,w=pack.workspace,categories=pack.categorySet;
-  const next=JSON.parse(workspaceStorageJSON(workspace));
+  const next={...fresh.workspace,notes:fresh.notes};
   const arrayKeys=['favorites','history','comparison','snapshots','references','bookmarks','componentReports','notes'];
   for(const key of arrayKeys)if(categories.has(key)){
    const source=w[key]||[];
    if(mode==='overwrite')next[key]=[...source];
-   else if(key==='references'||key==='notes')next[key]=knowledgeMergeArray(key==='notes'?workspace.notes:(next[key]||[]),source,key,knowledgeConflictList);
+   else if(key==='references'||key==='notes')next[key]=knowledgeMergeArray(next[key]||[],source,key,knowledgeConflictList);
    else next[key]=knowledgeMergeArray(next[key]||[],source,key,knowledgeConflictList);
   }
-  if(categories.has('notes'))await refreshPrivateNotes();
-  const mergedNotes=validateEquipmentNotes(next.notes||workspace.notes);
-  const existingDocs=await documentTransaction(),incomingDocs=categories.has('documents')?pack.documents:null,changedDocumentIds=[];
+  const mergedNotes=validateEquipmentNotes(next.notes);
+  const existingDocs=fresh.documents,incomingDocs=categories.has('documents')?pack.documents:null,changedDocumentIds=[];
   let mergedDocs=existingDocs;
   if(incomingDocs){
    if(mode==='overwrite')mergedDocs=[...incomingDocs];
    else{
-    mergedDocs=[...existingDocs];
-    for(const imported of incomingDocs){
+    mergedDocs=existingDocs.map(d=>({...d}));
+    for(const source of incomingDocs){
+     const imported={...source},conflict=knowledgeConflictList.find(c=>c.type==='document'&&c.localId===imported.id);
+     if(conflict){
+      if(conflict.choice==='local')continue;
+      if(conflict.choice==='imported')mergedDocs=mergedDocs.filter(d=>d.id!==imported.id);
+      else if(conflict.choice==='both')imported.id=documentID();
+     }
      const hash=await knowledgeHash(imported.blob);
      let duplicate=null;
      for(const local of mergedDocs)if(await knowledgeHash(local.blob)===hash){duplicate=local;break;}
@@ -4998,21 +5057,10 @@ async function knowledgeApplyImport(){
     }
    }
   }
-  const serialized=workspaceStorageJSON({...next,notes:mergedNotes}),oldLocal=localStorage.getItem(STORE);
-  localStorage.setItem('bearingsearch.importJournal.v1',JSON.stringify({id:documentID(),snapshotId:recoverySnapshot.id,state:'applying',startedAt:new Date().toISOString(),previous:oldLocal}));
-  localStorage.setItem(STORE,serialized);
-  try{
-   const db=await openDocumentDB();
-   try{await new Promise((resolve,reject)=>{
-    const tx=db.transaction(['documents','equipmentNotes','knowledgeJournal'],'readwrite'),docs=tx.objectStore('documents'),notes=tx.objectStore('equipmentNotes'),journal=tx.objectStore('knowledgeJournal');
-    docs.clear();for(const d of mergedDocs)docs.add(d);
-    notes.put(mergedNotes,'collection');
-    journal.put({id:'last-import',state:'committed',at:new Date().toISOString(),technician:pack.attribution.technician||'unknown',mode,categories:[...categories]});
-    tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('Import transaction failed.'));
-   });}finally{db.close();}
-   knowledgeCommitted=true;
-  }catch(e){if(oldLocal===null)localStorage.removeItem(STORE);else localStorage.setItem(STORE,oldLocal);throw e;}
-  workspace={...next,notes:mergedNotes};workspace.references=next.references;notesReady=true;renderLibrary();render();localStorage.removeItem('bearingsearch.importJournal.v1');
+  knowledgeValidateDocs(mergedDocs);
+  const validated=validateBackup({format:'BearingSearch.workspace',schema:2,workspace:{...next,notes:mergedNotes}});
+  workspace=await knowledgeCommit(fresh,validated,mergedNotes,mergedDocs,recoverySnapshot,mode,categories);
+  knowledgeCommitted=true;notesReady=true;chosen.clear();for(const key of workspace.comparison)chosen.add(key);renderLibrary();render();
   const history=await knowledgeMeta('history')||[];
   const recordAttributions=await knowledgeMeta('recordAttribution')||{},recordDates=await knowledgeMeta('recordDates')||{},actor=pack.attribution.technician||'unknown';
   for(const item of [...(categories.has('references')?w.references:[]),...(categories.has('notes')?w.notes:[])]){
@@ -5036,56 +5084,77 @@ async function knowledgeApplyImport(){
  finally{knowledgeImportBusy=false;$('knowledgeFile').disabled=false;$('knowledgeMode').disabled=false;if(knowledgeCandidate)knowledgeUpdateApply();}
 }
 async function knowledgeOpenExport(){
- const refs=workspace.references||[];
+ const refs=knowledgeWorkspaceFromStorage(localStorage.getItem(STORE)).references;
  const categorySelect=$('knowledgeCategory');
  if(!categorySelect.options.length)for(const [key,value] of Object.entries(MODULES)){const option=new Option(value.name,key);option.selected=true;categorySelect.append(option);}
  const categories=new Set([...categorySelect.selectedOptions].map(x=>x.value)),q=$('knowledgeSearch').value.toLocaleLowerCase().trim();
- const selectedIds=new Set([...document.querySelectorAll('#knowledgeRecords input:checked')].map(x=>x.dataset.knowledgeId));
+ for(const check of document.querySelectorAll('#knowledgeRecords input'))knowledgeExportChoices.set(check.dataset.knowledgeId,check.checked);
  const root=$('knowledgeRecords');root.replaceChildren();knowledgeExportItems=[];
- for(const item of refs.filter(r=>(!categories.size||categories.has(r.module))&&(!q||[r.title,r.manufacturer,r.designation,r.summary].join(' ').toLocaleLowerCase().includes(q)))){
-  const label=addText(root,'label','');const check=addText(label,'input','');check.type='checkbox';check.checked=selectedIds.size?selectedIds.has(item.id):true;check.dataset.knowledgeId=item.id;
+ for(const item of refs.filter(r=>categories.has(r.module)&&(!q||[r.title,r.manufacturer,r.designation,r.summary].join(' ').toLocaleLowerCase().includes(q)))){
+  const label=addText(root,'label',''),check=addText(label,'input','');check.type='checkbox';check.checked=knowledgeExportChoices.get(item.id)??true;check.dataset.knowledgeId=item.id;
+  check.onchange=()=>{knowledgeExportChoices.set(item.id,check.checked);knowledgeExportPreview();};
   label.append(document.createTextNode(' '+item.title+' · '+item.manufacturer+' · '+item.designation));knowledgeExportItems.push(item);
  }
- const notes=$('knowledgeIncludeNotes').checked?workspace.notes.length:0;
- $('knowledgeExportPreview').textContent=knowledgeExportItems.length+' references · '+notes+' notes · attachments '+($('knowledgeIncludeAttachments').checked?'included':'excluded')+'. Search and category filters are applied to listed references.';
+ await knowledgeExportPreview();
+}
+async function knowledgeExportPreview(){
+ const count=document.querySelectorAll('#knowledgeRecords input:checked').length;
+ const notes=$('knowledgeIncludeNotes').checked?(await privateNotesTransaction()).length:0;
+ const docs=$('knowledgeIncludeAttachments').checked?(await documentTransaction()).length:0;
+ $('knowledgeExportPreview').textContent=count+' selected references · '+notes+' private notes · '+docs+' attachments before date/revision filters. Notes and attachments include all eligible records in those categories. Review on your device before sharing.';
 }
 async function knowledgeExportPackage(){
+ if(knowledgeExportBusy)return;
+ knowledgeExportBusy=true;$('knowledgeExport').disabled=true;
  try{
-  await refreshPrivateNotes();
+  const current=await knowledgeSnapshot(),w0=current.workspace;
   const selectedIds=new Set([...document.querySelectorAll('#knowledgeRecords input:checked')].map(x=>x.dataset.knowledgeId));
   const scope=$('knowledgeExportScope').value,profile=knowledgeProfileNormalize(await knowledgeMeta('profile'));
-  const refs=(workspace.references||[]).filter(r=>selectedIds.has(r.id));
-  let selectedRefs=refs;
-  if(scope==='since'){
-   const checkpoint=await knowledgeMeta('exportCheckpoint')||0,dates=await knowledgeMeta('recordDates')||{};
-   selectedRefs=refs.filter(r=>!checkpoint||(dates[r.id]||0)>checkpoint);
-  }else if(scope==='range'){
-   const from=$('knowledgeFrom').value?Date.parse($('knowledgeFrom').value+'T00:00:00Z'):0,to=$('knowledgeTo').value?Date.parse($('knowledgeTo').value+'T23:59:59Z'):Infinity,dates=await knowledgeMeta('recordDates')||{};
-   selectedRefs=refs.filter(r=>{const t=dates[r.id]||0;return t>=from&&t<=to;});
-  }
+  const prior=await knowledgeMeta('exportRevisions')||{},dates=await knowledgeMeta('recordDates')||{};
   const includeWorkspace=$('knowledgeIncludeWorkspace').checked,includeNotes=$('knowledgeIncludeNotes').checked,includeDocs=$('knowledgeIncludeAttachments').checked;
-  const checkpoint=scope==='since'?(await knowledgeMeta('exportCheckpoint')||0):0,recordDates=scope==='since'?(await knowledgeMeta('recordDates')||{}):{};
-  const notes=includeNotes?workspace.notes.filter(n=>scope==='since'?(!checkpoint||(recordDates[n.id]||Date.parse(n.updatedAt)||0)>checkpoint):scope==='range'?((!$('knowledgeFrom').value||Date.parse(n.updatedAt)>Date.parse($('knowledgeFrom').value+'T00:00:00Z'))&&(!$('knowledgeTo').value||Date.parse(n.updatedAt)<Date.parse($('knowledgeTo').value+'T23:59:59Z'))):true): [];
-  const categories=[...(includeWorkspace?['favorites','history','comparison','snapshots','bookmarks','componentReports']:[]),'references',...(includeNotes?['notes']:[])];
-  const w={favorites:includeWorkspace?[...workspace.favorites]:[],history:includeWorkspace?[...workspace.history]:[],comparison:includeWorkspace?[...workspace.comparison]:[],snapshots:includeWorkspace?[...workspace.snapshots]:[],references:selectedRefs,bookmarks:includeWorkspace?[...workspace.bookmarks]:[],componentReports:includeWorkspace?[...workspace.componentReports]:[],notes};
-  let docs=[];
-  if(includeDocs){
-   docs=await documentTransaction();
-   if(scope==='range')docs=docs.filter(d=>(!$('knowledgeFrom').value||d.createdAt>=Date.parse($('knowledgeFrom').value+'T00:00:00Z'))&&(!$('knowledgeTo').value||d.createdAt<=Date.parse($('knowledgeTo').value+'T23:59:59Z')));
-   else if(scope==='since')docs=docs.filter(d=>!checkpoint||(recordDates[d.id]||d.createdAt||0)>checkpoint);
+  const from=$('knowledgeFrom').value?Date.parse($('knowledgeFrom').value+'T00:00:00Z'):0,to=$('knowledgeTo').value?Date.parse($('knowledgeTo').value+'T23:59:59.999Z'):Infinity;
+  if(scope==='range'&&from>to)throw Error('Invalid date range.');
+  const revisions={};
+  async function eligible(category,list,signature,date){
+   const out=[];
+   for(const item of list){
+    const key=category+':'+item.id,hash=await signature(item),t=date(item);
+    if(scope==='since'&&prior[key]===hash)continue;
+    if(scope==='range'&&(!t||t<from||t>to))continue;
+    revisions[key]=hash;out.push(item);
+   }
+   return out;
   }
+  const selectedRefs=await eligible('references',w0.references.filter(r=>selectedIds.has(r.id)),knowledgeHash,r=>dates[r.id]||Date.parse(r.updatedAt||r.createdAt||'')||0);
+  const notes=includeNotes?await eligible('notes',current.notes,knowledgeHash,n=>Math.max(dates[n.id]||0,Date.parse(n.updatedAt)||0)):[];
+  const docs=includeDocs?await eligible('documents',current.documents,async d=>knowledgeHash([knowledgeDocDescriptor(d),await knowledgeHash(d.blob)]),d=>dates[d.id]||d.createdAt||0):[];
+  const categories=[...(includeWorkspace?['favorites','history','comparison','snapshots','bookmarks','componentReports']:[]),'references',...(includeNotes?['notes']:[])];
+  const known=new Set([...builtinReferences(),...selectedRefs].map(r=>r.id));
+  const w={favorites:includeWorkspace?[...w0.favorites]:[],history:includeWorkspace?[...w0.history]:[],comparison:includeWorkspace?[...w0.comparison]:[],snapshots:includeWorkspace?[...w0.snapshots]:[],references:selectedRefs,bookmarks:includeWorkspace?w0.bookmarks.filter(id=>known.has(id)):[],componentReports:includeWorkspace?[...w0.componentReports]:[],notes};
   const backup={format:'BearingSearch.workspace',schema:2,release:RELEASE,exportedAt:new Date().toISOString(),workspace:w,documents:await Promise.all(docs.map(async d=>({id:d.id,name:d.name,category:d.category,createdAt:d.createdAt||0,revision:documentRevision(d.revision),links:d.links,source:d.source,data:await blobBase64(d.blob)})))};
+  validateBackup(backup);knowledgeValidateDocs(docs);
   const hashes=await Promise.all([...selectedRefs.map(async r=>({id:r.id,sha256:await knowledgeHash(r)})),...docs.map(async d=>({id:d.id,sha256:await knowledgeHash(d.blob)}))]);
   const recordAttributions=await knowledgeMeta('recordAttribution')||{};
   const pkg={format:'BearingSearch.knowledge',schema:1,release:RELEASE,exportedAt:new Date().toISOString(),attribution:knowledgeAttribution(profile),manifest:{categories:[...new Set([...categories,...(includeDocs?['documents']:[])])],scope,recordCount:selectedRefs.length+notes.length+docs.length,hashes,attributionByRecord:Object.fromEntries([...selectedRefs,...notes].filter(r=>recordAttributions[r.id]).map(r=>[r.id,recordAttributions[r.id]]))},backup};
   const text=JSON.stringify(pkg),file=new File([text],'BearingSearch-knowledge-'+new Date().toISOString().slice(0,10)+'.json',{type:'application/json'});
+  const summary=selectedRefs.length+' references, '+notes.length+' private notes, '+docs.length+' attachments';
   let completed=false;
   if(navigator.canShare?.({files:[file]})&&navigator.share){
    try{await navigator.share({files:[file],title:'BearingSearch knowledge package'});completed=true;}
    catch(e){if(e.name==='AbortError'){$('knowledgeExportPreview').textContent='Share cancelled; export checkpoint was not advanced.';return;}throw e;}
-  }else{downloadText(text,file.name,file.type);completed=true;}
-  if(completed){await putKnowledgeMeta('exportCheckpoint',Date.now());$('knowledgeExportPreview').textContent='Export completed: '+selectedRefs.length+' references, '+notes.length+' notes, '+docs.length+' attachments. SHA-256 manifest included.';}
+  }else{
+   downloadText(text,file.name,file.type);
+   completed=confirm('Download requested: '+summary+'. Confirm the file was saved to advance the export checkpoint.');
+   if(!completed){$('knowledgeExportPreview').textContent='Download requested; save not confirmed. Export checkpoint was not advanced.';return;}
+  }
+  if(completed){
+   // Merge only successfully shared record signatures, not a global date cutoff.
+   await putKnowledgeMeta('exportRevisions',{...(await knowledgeMeta('exportRevisions')||{}),...revisions});
+   await putKnowledgeMeta('exportCheckpoint',Date.now());
+   $('knowledgeExportPreview').textContent='Export completed: '+summary+'. SHA-256 manifest included.';
+  }
  }catch(e){$('knowledgeExportPreview').textContent='Export failed: '+e.message;}
+ finally{knowledgeExportBusy=false;$('knowledgeExport').disabled=false;}
 }
 async function knowledgeRenderHistory(){
  const root=$('knowledgeHistory');root.replaceChildren();
@@ -5112,12 +5181,9 @@ async function knowledgeRestoreSnapshot(entry){
   const recoveryPayload={format:'BearingSearch.workspace',schema:2,release:RELEASE,exportedAt:entry.createdAt,workspace:{...entry.workspace,notes:entry.notes},documents:await Promise.all(entry.documents.map(async d=>({id:d.id,name:d.name,category:d.category,createdAt:d.createdAt||0,revision:documentRevision(d.revision),links:d.links,source:d.source,data:await blobBase64(d.blob)})))};
   const restoredWorkspace=validateBackup(recoveryPayload),restoredDocs=await validateDocumentBackup(recoveryPayload);
   const rollback=await knowledgeWriteJournal(snapshot,'Before recovery restore');if(!rollback.id)throw Error('Rollback snapshot was not persisted.');
-  currentStorage=localStorage.getItem(STORE);
-  localStorage.setItem(STORE,workspaceStorageJSON({...restoredWorkspace,notes:restoredWorkspace.notes}));
-  try{await privateNotesTransaction(()=>restoredWorkspace.notes,restoredDocs);}
-  catch(e){if(currentStorage===null)localStorage.removeItem(STORE);else localStorage.setItem(STORE,currentStorage);throw e;}
-  workspace={...restoredWorkspace,notes:restoredWorkspace.notes};notesReady=true;chosen.clear();for(const key of workspace.comparison)chosen.add(key);
-  renderLibrary();render();localStorage.removeItem('bearingsearch.importJournal.v1');
+  workspace=await knowledgeCommit(snapshot,restoredWorkspace,restoredWorkspace.notes,restoredDocs,rollback,'recovery',new Set(['notes','documents']));
+  notesReady=true;chosen.clear();for(const key of workspace.comparison)chosen.add(key);
+  renderLibrary();render();
   $('knowledgeRecoveryStatus').textContent='Recovery snapshot restored and verified.';
  }catch(e){$('knowledgeRecoveryStatus').textContent='Recovery restore failed; previous data retained: '+e.message;}
 }
@@ -5133,10 +5199,15 @@ async function knowledgeRenderRecovery(){
   const journal=localStorage.getItem('bearingsearch.importJournal.v1');
   if(journal){
    let state=null;try{state=JSON.parse(journal);}catch{}
+   const db=await openDocumentDB();let committed;
+   try{committed=await new Promise((resolve,reject)=>{const tx=db.transaction('knowledgeJournal','readonly'),req=tx.objectStore('knowledgeJournal').get(state?.id||'');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}finally{db.close();}
+   if(committed?.state==='committed'&&localStorage.getItem(STORE)===state.expected){
+    localStorage.removeItem('bearingsearch.importJournal.v1');addText(root,'p','Previous import committed successfully; recovery marker cleared.');return;
+   }
    addText(root,'p','Interrupted import journal found. Review the saved recovery snapshot before continuing.');
    const snapshot=entries.find(x=>x.id===state?.snapshotId);
    if(snapshot)action(root,'Recover interrupted import',()=>knowledgeRestoreSnapshot(snapshot));
-   else if(state?.previous!==undefined)action(root,'Restore saved local workspace',()=>{if(!confirm('Restore the workspace copy saved before the interrupted import?'))return;try{if(state.previous===null)localStorage.removeItem(STORE);else localStorage.setItem(STORE,state.previous);location.reload();}catch(e){$('knowledgeRecoveryStatus').textContent='Recovery failed: '+e.message;}});
+   else if(state?.previous!==undefined)addText(root,'p','Recovery snapshot missing. Do not overwrite newer data; export the current workspace and review your private backup.');
   }
   if(!entries.length)addText(root,'p','No recovery snapshots stored.');
  }catch(e){$('knowledgeRecoveryStatus').textContent='Recovery journal unavailable: '+e.message;}
