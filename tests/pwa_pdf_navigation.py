@@ -116,9 +116,12 @@ with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as prof
             # Local nameplate reader: genuine OCR of a synthetic, non-private label while offline.
             assert page.evaluate("async()=>!!(await caches.match('vendor/tesseract-7.0.0/tesseract-core-lstm.wasm'))&&!!(await caches.match('vendor/tesseract-7.0.0/eng.traineddata.gz'))")
             label=page.evaluate('''() => {
-              const c=document.createElement('canvas');c.width=1400;c.height=520;const x=c.getContext('2d');
-              x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#111';x.font='bold 48px sans-serif';
-              ['SEW-EURODRIVE','Type K67 MT80N8/TH/ASB8','3 Phase TEFC IP54','V 480 Y   A 0.31   Hz 60','rpm 900/12   i 76.37:1','IM M6B'].forEach((t,i)=>x.fillText(t,45,75+i*77));return c.toDataURL('image/png').split(',')[1];
+              const c=document.createElement('canvas');c.width=1700;c.height=960;const ctx=c.getContext('2d');
+              ctx.fillStyle='#38424a';ctx.fillRect(0,0,c.width,c.height);
+              const plate=document.createElement('canvas');plate.width=1400;plate.height=520;const x=plate.getContext('2d');
+              x.fillStyle='#fff';x.fillRect(0,0,plate.width,plate.height);x.fillStyle='#111';x.font='bold 48px sans-serif';
+              ['SEW-EURODRIVE','Type K67 MT80N8/TH/ASB8','3 Phase TEFC IP54','V 480 Y   A 0.31   Hz 60','rpm 900/12   i 76.37:1','IM M6B'].forEach((t,i)=>x.fillText(t,45,75+i*77));ctx.transform(1,-.12,.04,1,110,250);ctx.drawImage(plate,0,0);
+              return c.toDataURL('image/png').split(',')[1];
             }''')
             ctx.set_offline(True)
             page.locator("#nameplateScanOpen").click()
@@ -126,10 +129,26 @@ with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as prof
             assert page.locator("#npPhotoInput").get_attribute("capture") is None
             page.locator("#npPhotoInput").set_input_files({"name":"synthetic-plate.png","mimeType":"image/png","buffer":base64.b64decode(label)})
             expect(page.locator("#npImagePanel")).to_be_visible()
-            page.select_option("#npLayout","6")
+            expect(page.locator("#npAlignStatus")).to_contain_text("aligned automatically")
+            assert page.evaluate("()=>npQuadValid(npQuad)&&npQuad[0][0]<.15&&npQuad[1][1]<.2")
+            page.click("#npResetCrop")
+            expect(page.locator("#npAlignStatus")).to_contain_text("Original image restored")
+            page.click("#npManualAlign")
+            expect(page.locator("#npCornerPanel")).to_be_visible()
+            for x,y in [(110/1700,250/960),(1510/1700,82/960),(1530.8/1700,602/960),(130.8/1700,770/960)]:
+                page.locator("#npCornerCanvas").evaluate("(el,p)=>{const r=el.getBoundingClientRect();el.dispatchEvent(new MouseEvent('click',{clientX:r.left+p[0]*r.width,clientY:r.top+p[1]*r.height,bubbles:true}));}",[x,y])
+            expect(page.locator("#npAlignStatus")).to_contain_text("four selected corners")
+            expect(page.locator("#npCornerPanel")).to_be_hidden()
+            page.click("#npAutoAlign")
+            expect(page.locator("#npAlignStatus")).to_contain_text("aligned automatically")
+            expect(page.locator("#npLayout")).to_have_value("auto")
             page.click("#npScan")
             expect(page.locator("#npReview")).to_be_visible(timeout=100000)
             expect(page.locator("#npRaw")).to_have_value(re.compile("480"))
+            expect(page.locator("#npReadings")).to_be_visible(timeout=100000)
+            assert page.locator("#npReadingList details").count()==2
+            # Complete structured serial is preserved even when OCR omitted its label.
+            assert page.evaluate("()=>npParseText('SEW-EURODRIVE\\n01.1234567890.0001X08').values.serial")=="01.1234567890.0001X08"
             expect(page.locator("#npFind")).to_be_disabled()
             # Parser exercise is deterministic using a synthetic text label. OCR output is independent.
             page.fill("#npRaw","SEW-EURODRIVE\nType K67 MT80N8/TH/ASB8 3 Phase TEFC IP54\nSerial: 01.1234567890.0001X08\nrpm 900/12 i 76,37 :1\nMa Nm 0,80/S1 V 480 Y A 0,31\nHz 60\nIM M6B kg 42.188 Ins.Cl.F\nPower fact. 0,71\nLubricant CLP 220 MINER.OIL/2,60 L")
@@ -263,15 +282,15 @@ with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as prof
             # A controlled navigation must retain the old HTML until explicit update.
             time.sleep(1.2)
             old=(site/"index.html").read_text()
-            new=old.replace("5.28.0","5.28.1")
+            new=old.replace("5.29.0","5.29.1")
             assert old!=new
             (site/"index.html").write_text(new)
-            (site/"sw.js").write_text((site/"sw.js").read_text().replace("5.28.0","5.28.1"))
+            (site/"sw.js").write_text((site/"sw.js").read_text().replace("5.29.0","5.29.1"))
             page.locator("#checkUpdate").click()
             expect(page.locator("#applyUpdate")).to_be_visible(timeout=60000)
-            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.28.0")
+            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.29.0")
             page.locator("#applyUpdate").click()
-            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.28.1",timeout=60000)
+            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.29.1",timeout=60000)
             expect(page.locator("#homeQuery")).to_be_visible()
             assert page.evaluate("workspace.references.length")==3
             assert page.evaluate("workspace.notes.length")==3

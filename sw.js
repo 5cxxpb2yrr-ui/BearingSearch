@@ -1,4 +1,4 @@
-const CACHE='bearingsearch-5.28.0';
+const CACHE='bearingsearch-5.29.0';
 const scope=new URL(self.registration.scope),index=new URL('index.html',scope).href;
 const paths=['index.html','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png','vendor/pdfjs-5.6.205/pdf.min.mjs','vendor/pdfjs-5.6.205/pdf.worker.min.mjs','vendor/pdfjs-5.6.205/LICENSE','vendor/tesseract-7.0.0/LICENSE','vendor/tesseract-7.0.0/eng.traineddata.LICENSE','vendor/tesseract-7.0.0/eng.traineddata.gz','vendor/tesseract-7.0.0/tesseract-core-lstm.js','vendor/tesseract-7.0.0/tesseract-core-lstm.wasm','vendor/tesseract-7.0.0/tesseract.min.js','vendor/tesseract-7.0.0/tesseract.min.js.LICENSE.txt','vendor/tesseract-7.0.0/worker.min.js','vendor/tesseract-7.0.0/worker.min.js.LICENSE.txt'];
 const files=paths.map(v=>new URL(v,scope).href);
