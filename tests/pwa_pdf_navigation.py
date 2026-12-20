@@ -139,15 +139,15 @@ with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as prof
             # A controlled navigation must retain the old HTML until explicit update.
             time.sleep(1.2)
             old=(site/"index.html").read_text()
-            new=old.replace("5.25.0","5.25.1")
+            new=old.replace("5.26.0","5.26.1")
             assert old!=new
             (site/"index.html").write_text(new)
-            (site/"sw.js").write_text((site/"sw.js").read_text().replace("5.25.0","5.25.1"))
+            (site/"sw.js").write_text((site/"sw.js").read_text().replace("5.26.0","5.26.1"))
             page.locator("#checkUpdate").click()
             expect(page.locator("#applyUpdate")).to_be_visible(timeout=60000)
-            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.25.0")
+            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.26.0")
             page.locator("#applyUpdate").click()
-            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.25.1",timeout=60000)
+            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.26.1",timeout=60000)
             expect(page.locator("#homeQuery")).to_be_visible()
             assert page.evaluate("workspace.references.length")==3
             assert not errors,errors

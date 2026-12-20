@@ -369,6 +369,48 @@ try:
         page.click("#ucLoad")
         expect(page.locator("#ucMarking")).to_have_value("6308-2RS")
         page.click("#universalCompatibilityDialog-home")
+        # V5.26: hydraulic catalog, separate technology filtering, construction-specific needle comparisons.
+        assert page.evaluate("""() => {
+          const rows=compatibilityCatalog526(),all=builtinReferences(),counts=Object.fromEntries(['Prince','Chief','SKF','NTN'].map(b=>[b,rows.filter(r=>r.manufacturer===b).length]));
+          return rows.length===202 && counts.Prince===61 && counts.Chief===8 && counts.SKF===53 && counts.NTN===80 &&
+            rows.every(r=>all.filter(x=>stableIdentity(x)===stableIdentity(r)).length===1 && r.sources.every(s=>safeURL(s.url))) &&
+            new Set(rows.map(r=>r.id)).size===202;
+        }""")
+        assert page.evaluate("""() => {
+          const rec=(m,p)=>ucAllRecords(m==='SKF'||m==='NTN'?'bearings':'pneumatics').find(r=>r.manufacturer===m&&r.marking===p);
+          const a=rec('Prince','SAE-42008'), b=rec('Chief','207383'), c=rec('Prince','SAE-42516'), d=rec('Chief','207408');
+          const h=ucCompare('pneumatics',a,b), rating=ucCompare('pneumatics',c,d);
+          const skf=rec('SKF','HK 2016'), closed=rec('SKF','BK 2016'), full=rec('SKF','HN 2016'), ntn=rec('NTN','HK2016F');
+          const x=ucCompare('bearings',skf,closed), y=ucCompare('bearings',skf,full), z=ucCompare('bearings',skf,ntn);
+          return a.values.bore==='50.8' && h.coreMatches && h.rows.some(r=>r.key==='mount'&&r.status==='conflict') &&
+            h.rows.some(r=>r.key==='port_thread'&&r.status==='match') && !a.values.column_load &&
+            a.unmapped.some(f=>f.key==='catalog_column_note'&&f.value==='Full PSI') && !a.values.retracted_length &&
+            b.values.pin_diameter==='25.4' && rating.rows.some(r=>r.key==='column_load'&&r.status==='unknown') &&
+            rec('Chief','216030').values.hydraulic_function.includes('Rephasing') &&
+            skf.values.raceway_diameter==='20' && !skf.values.bore && !skf.values.dynamic_rating &&
+            x.coreMatches && x.rows.some(r=>r.key==='cup_end'&&r.status==='conflict') &&
+            y.coreMatches && y.rows.some(r=>r.key==='roller_fill'&&r.status==='conflict') &&
+            z.coreMatches && ntn.values.dynamic_rating==='12.5' && ntn.values.speed==='8000';
+        }""")
+        page.evaluate("openUC('pneumatics')")
+        page.select_option("#ucTechnologyFilter","Hydraulic")
+        page.select_option("#ucBrandFilter","Prince")
+        page.fill("#ucQuery","SAE-42008")
+        page.select_option("#ucPick","compat-526:Prince:SAE-42008")
+        page.click("#ucLoad")
+        expect(page.locator("#ucField-bore")).to_have_value("50.8")
+        page.click("#ucNext")
+        expect(page.locator("#ucTechnologyFilter")).to_have_value("")
+        page.select_option("#ucTechnologyFilter","Hydraulic")
+        page.select_option("#ucBrandFilter","Chief")
+        page.select_option("#ucPick","compat-526:Chief:207383")
+        page.click("#ucLoad")
+        page.click("#ucNext")
+        expect(page.locator("#ucDecision")).to_contain_text("Known differences")
+        expect(page.locator("#ucEvidence")).to_contain_text("Cross Tube")
+        page.click("#ucOriginalTab")
+        expect(page.locator("#ucTechnologyFilter")).to_have_value("Hydraulic")
+        page.click("#universalCompatibilityDialog-home")
         # Catalog expansion: exact listed cylinder, historical bearing model and a current catalog configuration.
         assert page.evaluate("expandedCompatibilityCatalog().length") == 108
         assert page.evaluate("new Set(expandedCompatibilityCatalog().map(r=>r.id)).size") == 108
