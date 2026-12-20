@@ -27,7 +27,7 @@ try:
         page.evaluate("""async () => {
           const bytes=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGPomLkKiBggFAAxugctG6y9twAAAABJRU5ErkJggg=='),c=>c.charCodeAt(0));
           const cache=await caches.open('bearingsearch-product-images-v1');
-          for(const source of productVisualSources)await cache.put(source.url,new Response(bytes,{headers:{'Content-Type':'image/png'}}));
+          for(const source of productVisualSources)for(const url of [source.url,source.fallback?.url].filter(Boolean))await cache.put(url,new Response(bytes,{headers:{'Content-Type':'image/png'}}));
         }""")
         ctx.set_offline(True)
         page.reload()
