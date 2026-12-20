@@ -4379,15 +4379,22 @@ function npParseText(raw){
  if(!maker){const m=text.match(/\b(?:manufacturer|brand|make)\s*[:=]\s*([^\n;]{1,100})/i);maker=m?.[1].trim()||'';}
  let model='', mm=text.match(/(?:^|\n|\s)(?:type|model(?:\s*(?:no\.?|number))?|part\s*(?:no\.?|number)|p\/n)\s*[:=]?\s+([^\n;]{1,140})/i);
  if(mm){model=mm[1].split(/\s{2,}|\s+(?=\d\s*(?:phase|~)\b|(?:TEFC|TENV|IP\s*\d\d|No\.|S\/N|Serial|Hz|V)\b)/i)[0].trim().slice(0,120);}
+ if(maker&&!model){const same=sealPumpReferences().filter(r=>r.kind==='component'&&ucKey(r.manufacturer)===ucKey(maker)&&text.split('\n').some(line=>{const marking=line.trim();return ucKey(marking)===ucKey(r.designation)||ucKey(marking)===ucKey(maker+' '+r.designation);}));if(same.length===1)model=same[0].designation;}
  let kind='';
  const exact=maker&&model?[...builtinReferences(),...workspace.references].filter(r=>r.kind==='component'&&ucKey(r.manufacturer)===ucKey(maker)&&ucKey(r.designation)===ucKey(model)):[];if(exact.length===1)kind=exact[0].module;
  if(!kind){
   if(maker==='SEW-EURODRIVE'&&/^[RFKSW][A-Z]*\d{1,4}(?:\s|\/|$)/i.test(model)||/\bgear\s*(?:motor|unit|box)|\b(?:reduction|gear) ratio\b/i.test(text))kind='gearboxes';
+  else if(/\b(?:oil seal|radial shaft seal|simmerring)\b/i.test(text))kind='seals';
+  else if(/\b(?:pump|pumps)\b/i.test(text))kind='pumps';
   else if(/\b(?:cylinder|linear actuator|pneumatic|hydraulic)\b/i.test(text))kind='pneumatics';
   else if(/\b(?:bearing|SKF|NTN|SNR|Timken|NSK|KOYO|FAG)\b/i.test(text))kind='bearings';
   else if(/\b(?:inverter|variable.frequency drive|VFD|servo drive)\b/i.test(text))kind='drives';
   else if(/\b(?:sensor|photoelectric|proximity)\b/i.test(text))kind='sensors';
   else if(/\b(?:motor|TEFC|TENV|3\s*phase)\b/i.test(text))kind='motors';
+ }
+ if(kind==='seals'){
+  for(const m of text.matchAll(/\b(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)(?:\s*mm)?\b/gi)){put('shaft_diameter',num(m[1]),m[0]);put('housing_bore',num(m[2]),m[0]);put('width',num(m[3]),m[0]);}
+  one('lip_material',/\b(NBR|FKM|HNBR|PTFE)\b/gi,v=>v.toUpperCase());
  }
  one('serial',/(?:^|\n|\s)(?:serial(?:\s*(?:no\.?|number))?|s\/n|no\.)\s*[:=]?\s*([A-Z0-9][A-Z0-9.\-\/]{4,80})(?=\s|$)/gi);
  // Preserve an explicitly read complete SEW-style serial even when the preceding field label is mangled.
