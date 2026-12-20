@@ -39,6 +39,7 @@ try:
         page.reload()
         page.fill("#homeQuery","[A.5]")
         page.locator("#homeQuery").press("Enter")
+        page.click("#lookupToolsOpen")
         page.click("#universalOfflineFiles")
         expect(page.locator("#offlineCenterQuery")).to_have_value("[A.5]")
         expect(page.locator("#offlineCenterCount")).to_have_text("1 saved documents")
