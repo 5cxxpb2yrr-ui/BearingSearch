@@ -217,3 +217,5 @@ Home → Pneumatics → Universal cylinder compatibility or Home → Bearings �
 - Cylinder detail opens ranked local screening candidates directly when documented core specifications are present. The original identity and core values stay visible; each candidate opens comparison with one tap. Manual entry, catalog filters, coverage and source lookup remain available under Advanced filters. Generic comparison entry retains the original-first flow.
 - Added 52 SMC CQ2-Z large-bore standard B, female rod-end configurations (125/140 mm, 13 catalog strokes, with/without magnet), citing SMC ordering and drawing references. These are catalog-derived model configurations, not confirmed stock or drop-in replacements. Review mechanical interfaces, pressure, duty and exact drawings before choosing a replacement.
 - Existing local storage and IndexedDB schemas remain unchanged. No proprietary information is included.
+
+- The source drawings distinguish the 140 mm TPC 12.7 mm mounting hole from SMC's 12.5 mm hole; the comparison flags this as a known fit difference rather than certifying interchangeability.
