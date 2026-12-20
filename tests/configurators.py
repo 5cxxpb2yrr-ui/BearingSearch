@@ -23,6 +23,12 @@ try:
         page.evaluate("navigator.serviceWorker.ready")
         page.reload()
         page.wait_for_function("navigator.serviceWorker.controller !== null")
+        # Synthetic cache fixture: verify offline image requests without relying on an OEM host.
+        page.evaluate("""async () => {
+          const bytes=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGPomLkKiBggFAAxugctG6y9twAAAABJRU5ErkJggg=='),c=>c.charCodeAt(0));
+          const cache=await caches.open('bearingsearch-product-images-v1');
+          for(const source of productVisualSources)await cache.put(source.url,new Response(bytes,{headers:{'Content-Type':'image/png'}}));
+        }""")
         ctx.set_offline(True)
         page.reload()
         expect(page.locator("#homeQuery")).to_be_visible()
@@ -495,6 +501,13 @@ try:
         page.locator("#homeForm").evaluate("(form)=>form.requestSubmit()")
         result=page.locator("#universalResults").get_by_role("button",name="View details: TPC AQ2B140-50DC",exact=True)
         expect(result).to_be_visible()
+        thumb=page.locator("#universalResults button[data-visual-for='tpc-aq2:AQ2B140-50DC']")
+        expect(thumb).to_be_visible()
+        page.wait_for_function("""document.querySelector("#universalResults button[data-visual-for='tpc-aq2:AQ2B140-50DC'] img").naturalWidth>0""")
+        thumb.click()
+        expect(page.locator("#productVisualDialog")).to_be_visible()
+        expect(page.locator("#productVisualBody")).to_contain_text("manufacturer series photo")
+        page.locator("#productVisualDialog").get_by_role("button",name="Back",exact=True).click()
         result.click()
         detail=page.locator("#referenceDetailBody")
         for value in ("140 mm","50 mm","Rubber cushion","Rc 3/8","M22 × 2.5 female","149 mm","Catalog-derived"):
@@ -509,8 +522,20 @@ try:
         candidate=page.locator("#ucResultCards button[data-candidate-id='smc-cq2-large:CQ2B140-50DCZ']")
         expect(candidate).to_be_visible()
         expect(candidate).to_contain_text("Core match")
+        image=page.locator("#ucResultCards button[data-visual-for='smc-cq2-large:CQ2B140-50DCZ']")
+        expect(image).to_be_visible()
+        page.wait_for_function("""document.querySelector("#ucResultCards button[data-visual-for='smc-cq2-large:CQ2B140-50DCZ'] img").naturalWidth>0""")
+        image.click()
+        expect(page.locator("#productVisualBody")).to_contain_text("not an exact-model photograph")
+        page.locator("#productVisualDialog").get_by_role("button",name="Back",exact=True).click()
         candidate.click()
         expect(page.locator("#ucPair")).to_have_text("TPC AQ2B140-50DC → SMC CQ2B140-50DCZ")
+        expect(page.locator("#ucCompareVisuals img")).to_have_count(2)
+        page.locator("#ucCompareVisuals button[data-visual-for='tpc-aq2:AQ2B140-50DC']").click()
+        page.locator("#productVisualBody input[type=file]").set_input_files({"name":"Private technician image.png","mimeType":"image/png","buffer":__import__("base64").b64decode("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGPomLkKiBggFAAxugctG6y9twAAAABJRU5ErkJggg==")})
+        expect(page.locator("#productVisualBody")).to_contain_text("Private technician image.png")
+        assert page.evaluate("""async()=>{const docs=await documentTransaction();return docs.some(d=>d.name==='Private technician image.png'&&d.links.some(k=>k.includes('tpc-aq2:AQ2B140-50DC'))&&d.blob.type==='image/png')}""")
+        page.locator("#productVisualDialog").get_by_role("button",name="Back",exact=True).click()
         expect(page.locator("#ucDecision")).to_contain_text("Known differences")
         expect(page.locator("#ucEvidence")).to_contain_text("12.7 mm through holes")
         expect(page.locator("#ucEvidence")).to_contain_text("12.5 mm through holes")
