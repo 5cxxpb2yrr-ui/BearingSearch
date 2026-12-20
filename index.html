@@ -693,7 +693,7 @@ const docCategories=['Specifications','Drawing','Wiring','Manual','Catalog','Oth
 function componentFileKey(item){return JSON.stringify([item.id||'gear',item.title,item.manufacturer,item.designation,item.sources.map(s=>s.url)]);}
 // Fixed, public series-level image references. Never construct a remote URL from a private marking, serial or note.
 const productVisualSources=[
- {prefix:'tpc-aq2:',url:"https://en.tpcrobotics.com/upload/product/AQ2_ADQ2%20double%20action%280%29.png",page:'https://en.tpcrobotics.com/product/gong_list_view.asp?Bcode=01&Mcode=01&Scode=42&productNumber=522',label:'TPC AQ2/ADQ2 · manufacturer series photo',detail:'Series image, not verified as the exact bore, stroke or rod-end configuration.'},
+ {prefix:'tpc-aq2:',url:"https://en.tpcrobotics.com/upload/product/AQ2_ADQ2%20double%20action%280%29.png",page:'https://en.tpcrobotics.com/product/gong_list_view.asp?Bcode=01&Mcode=01&Scode=42&productNumber=522',label:'TPC AQ2/ADQ2 · manufacturer series photo',detail:'Series image, not verified as the exact bore, stroke or rod-end configuration.',fallback:{url:"https://mromeca.com/web/product/small/gudong/ADQ2.jpg",page:"https://mromeca.com/product/%EB%B0%95%ED%98%95%EC%8B%A4%EB%A6%B0%EB%8D%94-%ED%91%9C%EC%A4%80%ED%98%95-%EB%8B%A8%EB%8F%99-%ED%8E%B8%EB%A1%9C%EB%93%9C-aq2a20-15d/10947/",label:'TPC AQ2/ADQ2 · dealer series photo',detail:'Related small-bore catalog image from MROMECA; not the exact large-bore cylinder.'}},
  {prefix:'smc-cq2-large:',url:"https://media.rs-online.com/image/upload/bo_1.5px_solid_white%2Cb_auto%2Cc_pad%2Cdpr_1.5%2Cf_auto%2Ch_399%2Cq_auto%2Cw_710/c_pad%2Ch_399%2Cw_710/Y0369272-01?pgw=1",page:'https://kr.rs-online.com/web/p/pneumatic-piston-rod-cylinders/0369272',label:'SMC CQ2-Z · RS distributor series photo',detail:'Distributor image of CDQ2B140TF-20DCZ, a related configuration; not an exact-model photograph.'}
 ];
 function productVisualInfo(item){return item&&productVisualSources.find(e=>String(item.id||'').startsWith(e.prefix));}
@@ -707,7 +707,7 @@ function visualImage(parent,info,file=null,large=false){
  const img=addText(parent,'img','');img.alt=file?file.name:info.label;img.referrerPolicy='no-referrer';img.className=large?'product-visual-main':'product-visual-thumb';img.decoding='async';
  const state=addText(parent,'small',file?'Local linked image':large?info.label:'Series photo');state.className='product-visual-source';
  const url=file?URL.createObjectURL(file.blob):info.url;
- img.onload=()=>{if(file)URL.revokeObjectURL(url);};img.onerror=()=>{if(file)URL.revokeObjectURL(url);img.hidden=true;state.textContent=file?'Local image could not be decoded':'Photo unavailable offline / from source';};
+ img.onload=()=>{if(file)URL.revokeObjectURL(url);};let alternate=false;img.onerror=()=>{if(file)URL.revokeObjectURL(url);if(!file&&!alternate&&info.fallback){alternate=true;img.alt=info.fallback.label;state.textContent=large?info.fallback.label:'Dealer series photo';img.src=info.fallback.url;return;}img.hidden=true;state.textContent=file?'Local image could not be decoded':'Photo unavailable offline / from source';};
  img.src=url;return img;
 }
 function productVisualButton(parent,item,always=false){
@@ -722,7 +722,7 @@ async function openProductVisual(item){
  const dialog=$('productVisualDialog'),root=$('productVisualBody');$('productVisualTitle').textContent=item.title+' · Images';root.replaceChildren();const marker=addText(root,'div','');marker.className='product-visual-source';
  if(!dialog.open)dialog.showModal();
  const info=productVisualInfo(item);
- if(info){visualImage(marker,info,null,true);addText(marker,'p',info.detail);ucLink(marker,'Image source',info.page);addText(marker,'small','Previously loaded catalog photos are cached on this device when supported.').className='muted';}
+ if(info){visualImage(marker,info,null,true);addText(marker,'p',info.detail);ucLink(marker,'Image source',info.page);if(info.fallback){addText(marker,'p','Fallback: '+info.fallback.detail);ucLink(marker,'Fallback image source',info.fallback.page);}addText(marker,'small','Previously loaded catalog photos are cached on this device when supported.').className='muted';}
  else if(!item.id) addText(marker,'p','Identify a catalog record to associate images.');
  const local=addText(root,'div','');const status=addText(root,'p','');status.setAttribute('role','status');
  const docs=await visualDocuments();if(!dialog.open||!marker.isConnected)return;
