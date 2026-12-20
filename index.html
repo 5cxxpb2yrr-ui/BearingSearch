@@ -647,9 +647,45 @@ function componentFields(key){try{const p=JSON.parse(key);return [p[1],p[2],p[3]
 function componentMaker(key){try{return JSON.parse(key)[2]||"";}catch{return "";}}
 function documentRevision(value){if(value==null)return "";if(typeof value!=="string"||value.length>80)throw Error("Invalid document revision (80 characters maximum).");return value.trim();}
 function documentID(){return crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('');}
+// ---- V5.31.0 knowledge layer (IndexedDB v4): per-record identity, revisions, attribution ----
+const KN_FIELDS=['component','title','asset','serial','body','lookupSource'],KN_REV_CAP=50;
+let knContext=null;
+function knContent(n){const c={};for(const k of KN_FIELDS)if(n[k]!==undefined)c[k]=n[k];return c;}
+function knKey(c){return JSON.stringify(KN_FIELDS.map(k=>c[k]===undefined?null:c[k]));}
+function knWho(p){return p&&typeof p.name==='string'&&p.name?{name:p.name,initials:p.initials||'',team:p.team||''}:null;}
+function knSeed(kr,rv,n,op,who,importedFrom){
+  const rid=documentID(),content=knContent(n);
+  rv.put({rid,recordId:n.id,rev:1,prev:null,at:n.updatedAt,by:who,op,content,importedFrom:importedFrom||null});
+  kr.put({id:n.id,kind:'note',createdAt:n.createdAt,createdBy:who,modifiedAt:n.updatedAt,modifiedBy:who,importedFrom:importedFrom||null,rid,rev:1,contentKey:knKey(content),deleted:false});
+}
+function knRevise(kr,rv,cur,n,op,who,importedFrom){
+  const rid=documentID(),content=knContent(n),rev=cur.rev+1;
+  rv.put({rid,recordId:n.id,rev,prev:cur.rid,at:n.updatedAt,by:who,op,content,importedFrom:importedFrom||null});
+  kr.put({...cur,rid,rev,modifiedAt:n.updatedAt,modifiedBy:who,contentKey:knKey(content),deleted:false,...(importedFrom?{importedFrom}:{})});
+  rv.index('byRecord').getAll(IDBKeyRange.only(n.id)).onsuccess=e=>{
+    const list=e.target.result.sort((a,b)=>a.rev-b.rev);
+    if(list.length>KN_REV_CAP)for(const old of list.slice(1,list.length-(KN_REV_CAP-1)))rv.delete(old.rid);
+  };
+}
+// Runs inside the notes transaction, so the blob and per-record store commit or abort together.
+function knSync(tx,notes){
+  const kr=tx.objectStore('knowledgeRecords'),rv=tx.objectStore('revisions'),meta=tx.objectStore('kmeta'),ctx=knContext;
+  kr.getAll().onsuccess=e=>{
+    const records=e.target.result;
+    meta.get('profile').onsuccess=pe=>{
+      const who=ctx?ctx.who:knWho(pe.target.result),byId=new Map(records.map(r=>[r.id,r])),seen=new Set(),now=new Date().toISOString();
+      for(const n of notes){
+        seen.add(n.id);const cur=byId.get(n.id),key=knKey(knContent(n)),pre=ctx?.preserve?.get(n.id),w=pre?pre.by:who,src=pre?pre.importedFrom:(ctx?ctx.importedFrom:null),op=ctx?ctx.op:'edit';
+        if(!cur)knSeed(kr,rv,n,ctx?ctx.op:'create',w,src);
+        else if(cur.deleted||cur.contentKey!==key)knRevise(kr,rv,cur,n,cur.deleted&&!ctx?'restore':op,w,src);
+      }
+      for(const r of records)if(!seen.has(r.id)&&!r.deleted)kr.put({...r,deleted:true,deletedAt:now});
+    };
+  };
+}
 function openDocumentDB(){
   return new Promise((resolve,reject)=>{
-    const req=indexedDB.open('bearingsearch.componentFiles',3);
+    const req=indexedDB.open('bearingsearch.componentFiles',4);
     req.onupgradeneeded=()=>{
       const db=req.result,created=!db.objectStoreNames.contains('documents'),store=created?db.createObjectStore('documents',{keyPath:'id'}):req.transaction.objectStore('documents');
       if(!db.objectStoreNames.contains('equipmentNotes'))db.createObjectStore('equipmentNotes');
@@ -665,6 +701,19 @@ function openDocumentDB(){
           cursor.delete();cursor.continue();
         };
       }
+      // V4: additive stores only. Nothing is deleted; the v3 notes blob is kept as a rollback copy.
+      for(const [name,opts] of [['knowledgeRecords',{keyPath:'id'}],['revisions',{keyPath:'rid'}],['attachments',{keyPath:'hash'}],['journal',{keyPath:'id'}],['snapshots',{keyPath:'id'}],['kmeta',null]]){
+        if(db.objectStoreNames.contains(name))continue;
+        const st=opts?db.createObjectStore(name,opts):db.createObjectStore(name);
+        if(name==='revisions')st.createIndex('byRecord','recordId');
+      }
+      const tx4=req.transaction,notesStore=tx4.objectStore('equipmentNotes');
+      notesStore.get('collection').onsuccess=ev=>{
+        const list=ev.target.result;if(!Array.isArray(list))return;
+        const kr=tx4.objectStore('knowledgeRecords'),rv=tx4.objectStore('revisions'),meta=tx4.objectStore('kmeta');
+        for(const n of list)knSeed(kr,rv,n,'migration',null,null);
+        meta.get('v3NotesBackup').onsuccess=be=>{if(be.target.result===undefined)meta.put({savedAt:new Date().toISOString(),notes:list},'v3NotesBackup');};
+      };
     };
     req.onerror=()=>reject(req.error);
     req.onblocked=()=>reject(Error('Close other BearingSearch tabs and retry.'));
@@ -4546,13 +4595,13 @@ function validateEquipmentNotes(raw){
 async function privateNotesTransaction(change=null,docs=null){
  const db=await openDocumentDB();
  return new Promise((resolve,reject)=>{
-  const names=docs===null?['equipmentNotes']:['equipmentNotes','documents'],tx=db.transaction(names,change?'readwrite':'readonly'),store=tx.objectStore('equipmentNotes'),req=store.get('collection');
+  const names=docs===null?['equipmentNotes','knowledgeRecords','revisions','kmeta']:['equipmentNotes','knowledgeRecords','revisions','kmeta','documents'],tx=db.transaction(names,change?'readwrite':'readonly'),store=tx.objectStore('equipmentNotes'),req=store.get('collection');
   let result,problem;
   req.onsuccess=()=>{
    try{
     const current=validateEquipmentNotes(req.result??[]);
     result=change?validateEquipmentNotes(change(current,req.result!==undefined)):current;
-    if(change)store.put(result,'collection');
+    if(change){store.put(result,'collection');knSync(tx,result);}
     if(docs!==null){const d=tx.objectStore('documents');d.clear();for(const f of docs)d.add(f);}
    }catch(e){problem=e;tx.abort();}
   };
