@@ -317,6 +317,73 @@ try:
           return Math.abs(ucNumeric('12 bar','MPa')-1.2)<1e-10 && ref.values.raceway_diameter==='20' && !ref.values.bore && ucCompare('bearings',ref,koyo).coreMatches && ucCanonicalValue(ucBearingFields.find(x=>x.key==='bore'),'20 mm','in')==='' && ucAllRecords('bearings').some(r=>r.marking==='51105');
         }""")
         page.click("#universalCompatibilityDialog-home")
+        # Catalog expansion: exact listed cylinder, historical bearing model and a current catalog configuration.
+        assert page.evaluate("expandedCompatibilityCatalog().length") == 108
+        assert page.evaluate("new Set(expandedCompatibilityCatalog().map(r=>r.id)).size") == 108
+        historical=page.evaluate("""() => ucAllRecords('bearings').find(r=>r.manufacturer==='SNR'&&r.marking==='6203EEC3')""")
+        assert historical["values"]["clearance"]=="C3" and historical["values"]["bore"]=="17"
+        assert not historical["values"].get("dynamic_rating") and "historical" in historical["provenance"]
+        current=page.evaluate("""() => ucAllRecords('bearings').find(r=>r.manufacturer==='SNR'&&r.marking==='6006')""")
+        assert current["values"]["speed"]=="21000" and not current["values"].get("clearance")
+        page.fill("#homeQuery","NITRA A24010SN")
+        page.locator("#homeQuery").press("Enter")
+        page.click("#ucUniversalOpen")
+        expect(page.locator("#ucKind")).to_have_value("pneumatics")
+        expect(page.locator("#ucField-bore")).to_have_value("38.1")
+        expect(page.locator("#ucField-stroke")).to_have_value("25.4")
+        page.click("#ucCoverage summary")
+        expect(page.locator("#ucCoverageList")).to_contain_text("NITRA")
+        page.click("#ucNext")
+        page.select_option("#ucPick","compat-bulk:NITRA:A24010SP")
+        page.click("#ucLoad")
+        page.click("#ucNext")
+        expect(page.locator("#ucDecision")).to_contain_text("Known differences")
+        expect(page.locator("#ucEvidence")).to_contain_text("Rear pivot")
+        page.click("#ucOriginalTab")
+        page.click("#ucImport")
+        # Bulk import preserves source units, explicitly maps comparisons and applies shared family fields.
+        table="Part number\tBore (in)\tStroke (in)\n"+"\n".join(f"BULK-{i:02d}\t1.5\t1" for i in range(27))+"\nBULK-00\t1.5\t1\nBULK-BAD\t38 mm\t1"
+        page.fill("#importText",table)
+        page.click("#importPrepare")
+        expect(page.locator("#catalogCompat")).to_be_checked()
+        page.fill("#catalogMaker","Fixture Cylinders")
+        page.fill("#catalogSource","https://example.org/cylinders")
+        page.click("#catalogSuggest")
+        expect(page.locator('[data-column="1"] .catalog-compat-field select')).to_have_value("bore")
+        expect(page.locator('[data-column="2"] .catalog-compat-field select')).to_have_value("stroke")
+        for i,(key,value) in enumerate([("technology","Pneumatic"),("architecture","Round body"),("action","Single acting spring return")]):
+            page.click("#catalogSharedAdd")
+            page.locator(".catalog-shared-key").nth(i).select_option(key)
+            page.locator(".catalog-shared-value").nth(i).fill(value)
+        page.click("#importReview")
+        expect(page.locator("#importResult")).to_contain_text("27 new references selected")
+        expect(page.locator("#importApply")).to_be_disabled()
+        page.get_by_role("button",name="Next rows").click()
+        expect(page.locator("#importResult")).to_contain_text("Duplicate in this table")
+        expect(page.locator("#importResult")).to_contain_text("Invalid value or unit for Bore")
+        page.get_by_label("Exclude 2 duplicate/invalid rows; import selected valid rows only").check()
+        page.get_by_role("button",name="Deselect all").click()
+        expect(page.locator("#importApply")).to_be_disabled()
+        page.get_by_role("button",name="Select valid rows").click()
+        expect(page.locator("#importApply")).to_be_enabled()
+        page.get_by_label("Include row 28 · Fixture Cylinders BULK-26").uncheck()
+        expect(page.locator("#importResult")).to_contain_text("26 new references selected")
+        page.click("#importApply")
+        expect(page.locator("#importResult")).to_contain_text("26 references imported locally")
+        assert page.evaluate("""() => {
+          const r=workspace.references.find(v=>v.designation==='BULK-00');
+          return r.specs.some(f=>f.key==='bore'&&f.value==='1.5'&&f.unit==='in')
+              && ucReference(r).values.bore==='38.1' && ucReference(r).values.stroke==='25.4'
+              && ucReference(r).values.action==='Single acting spring return'
+              && ucAllRecords('pneumatics').filter(x=>x.manufacturer==='Fixture Cylinders').length===26;
+        }""")
+        page.click("#importClose")
+        page.fill("#ucQuery","BULK-00")
+        page.select_option("#ucPick",label="Fixture Cylinders BULK-00 · user-imported / unverified")
+        page.click("#ucLoad")
+        expect(page.locator("#ucField-bore")).to_have_value("38.1")
+        expect(page.locator("#ucField-stroke")).to_have_value("25.4")
+        page.click("#universalCompatibilityDialog-home")
         assert not page.locator("dialog[open]").count()
         assert not errors, errors
         print(f"PASS {engine}: offline OEM registry, filters, mobile layout, local builders, SEW round-trip, no inferred nameplate, sample filter, sharing, unresolved code preservation and SMC/TPC offline compatibility")

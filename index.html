@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V5.23.0</title><meta name="bearingsearch-version" content="5.23.0">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V5.24.0</title><meta name="bearingsearch-version" content="5.24.0">
 <style>
 .report-source-link{display:block;margin-top:8px;overflow-wrap:anywhere}
 .report-notes{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -240,7 +240,7 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
 #pdfImportPanel .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 #pdfDraftDetails{margin-top:12px}
 </style></head><body><main>
-<header><svg class="icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="30" cy="30" r="27"/><circle cx="30" cy="30" r="13"/><g fill="currentColor" stroke="none"><circle cx="30" cy="10" r="4"/><circle cx="44.1" cy="15.9" r="4"/><circle cx="50" cy="30" r="4"/><circle cx="44.1" cy="44.1" r="4"/><circle cx="30" cy="50" r="4"/><circle cx="15.9" cy="44.1" r="4"/><circle cx="10" cy="30" r="4"/><circle cx="15.9" cy="15.9" r="4"/></g></svg><div><div class="eyebrow">Industrial reference · <span id="releaseVersion">V5.23.0</span></div><h1>BearingSearch</h1><p class="muted" id="subtitle"></p></div><span class="offline">● Offline ready</span></header>
+<header><svg class="icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="30" cy="30" r="27"/><circle cx="30" cy="30" r="13"/><g fill="currentColor" stroke="none"><circle cx="30" cy="10" r="4"/><circle cx="44.1" cy="15.9" r="4"/><circle cx="50" cy="30" r="4"/><circle cx="44.1" cy="44.1" r="4"/><circle cx="30" cy="50" r="4"/><circle cx="15.9" cy="44.1" r="4"/><circle cx="10" cy="30" r="4"/><circle cx="15.9" cy="15.9" r="4"/></g></svg><div><div class="eyebrow">Industrial reference · <span id="releaseVersion">V5.24.0</span></div><h1>BearingSearch</h1><p class="muted" id="subtitle"></p></div><span class="offline">● Offline ready</span></header>
 <nav class="tabs" aria-label="Views"><button type="button" id="homeTab" class="active" aria-pressed="true"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H5V10m5 10v-6h4v6"/></svg><span>Home</span></button><button type="button" id="searchTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></button><button type="button" id="compareTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4M20 7l-4 4M4 17l4-4"/></svg><span>Compare</span><span class="nav-count" id="navCompareCount" hidden>0</span></button><button type="button" id="savedTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved</span></button><button type="button" id="aboutTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>About</span></button></nav>
 <section id="homeView" class="compact-home"><div class="panel dashboard module-dashboard"><div class="eyebrow">Identify · Compare · Verify</div><h2>Industrial reference</h2><form id="homeForm"><label for="homeQuery">UNIVERSAL SEARCH</label><div class="home-search"><input id="homeQuery" type="search" placeholder="Model, part number, manufacturer…" autocomplete="off"><button class="primary" type="submit">Search</button></div></form><div class="module-grid"><button class="module-card" id="home-bearings" type="button" data-home-module="bearings"><span class="module-symbol" aria-hidden="true">◎</span><span class="module-text"><b>Bearings</b><small>252 component records</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-motors" type="button" data-home-module="motors"><span class="module-symbol" aria-hidden="true">◉</span><span class="module-text"><b>Motors</b><small>SEW · Sumitomo · nameplates</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-gearboxes" type="button" data-home-module="gearboxes"><span class="module-symbol" aria-hidden="true">⚙</span><span class="module-text"><b>Gearboxes</b><small>SEW · Sumitomo · Hyponic</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-drives" type="button" data-home-module="drives"><span class="module-symbol" aria-hidden="true">∿</span><span class="module-text"><b>Drives</b><small>Mitsubishi · Siemens · Schneider · PowerFlex</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-sensors" type="button" data-home-module="sensors"><span class="module-symbol" aria-hidden="true">⌁</span><span class="module-text"><b>Sensors</b><small>Omron · ifm · Keyence · Balluff · Banner</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-pneumatics" type="button" data-home-module="pneumatics"><span class="module-symbol" aria-hidden="true">⇆</span><span class="module-text"><b>Pneumatics</b><small>SMC · Festo</small></span><span class="module-chevron" aria-hidden="true">›</span></button></div><div class="module-utility"><button class="module-card" id="home-library" type="button" data-home-module="library"><span class="module-symbol" aria-hidden="true">▤</span><span class="module-text"><b>Technical library</b><small>All references · documents</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-workspace" type="button" data-home-module="workspace"><span class="module-symbol" aria-hidden="true">▣</span><span class="module-text"><b>Workspace</b><small>History · backup</small></span><span class="module-chevron" aria-hidden="true">›</span></button></div><div class="row workspace-actions"><button id="installApp" type="button">Install app</button><button id="checkUpdate" type="button">Check for update</button><button id="applyUpdate" type="button" class="primary" hidden>Apply update</button></div><p id="pwaHomeStatus" class="muted" role="status" aria-live="polite">Checking offline app availability…</p><p id="homeCount" class="muted"></p><p class="notice">Reference data only · verify exact application.</p></div></section><section id="searchView" hidden><p class="image-note">Tap an illustration for dimensions, specifications and sources. Images are schematic.</p><div class="panel controls"><div class="search"><label for="query">SEARCH PART NUMBER OR TYPE</label><input id="query" type="search" placeholder="6205, NU 205 E, R8…" autocomplete="off" spellcheck="false"></div><div id="decoder" class="decode" hidden></div><div class="quick-series" aria-label="Popular bearing series"><span>QUICK SERIES</span><div class="series-scroll"><button data-series="60">6000</button><button data-series="62">6200</button><button data-series="63">6300</button><button data-series="68">6800</button><button data-series="69">6900</button><button data-series="NU">NU roller</button></div></div><div class="source-controls"><label><input id="verifiedOnly" type="checkbox"> Manufacturer-sourced only</label></div><div class="row between sectionhead"><h2>Dimensions</h2><div class="unit" aria-label="Dimension units"><button id="mm" aria-pressed="true">mm</button><button id="inch" aria-pressed="false">inch</button></div></div><div class="grid dimensions"><label>Bore (d)<input id="bore" type="number" min="0" step="any" placeholder="Any" inputmode="decimal"></label><label>Outer (D)<input id="od" type="number" min="0" step="any" placeholder="Any" inputmode="decimal"></label><label>Width (B/T)<input id="width" type="number" min="0" step="any" placeholder="Any" inputmode="decimal"></label></div><div class="filter-entry"><button id="openFilters" class="primary" type="button">Filters</button><div id="filterChips" class="filter-chips" aria-label="Active filters"></div></div><div class="row actions" style="margin-top:12px"><button id="reset">Clear filters</button></div></div>
 <section id="xrefPanel" class="panel xref" hidden><div class="row between"><div><div class="eyebrow">Automatic cross-reference</div><h2>Related bearings</h2></div><button id="xrefToggle" aria-expanded="true" aria-controls="xrefBody">Collapse</button></div><div id="xrefSummary" class="xref-total" aria-live="polite"></div><div id="matchSummary" class="match-summary" aria-label="Filter cross-reference groups"></div><div id="xrefBody"><div class="xref-controls controls"><label>Reference bearing<select id="xrefReference"></select></label><label>Near-size tolerance (± mm)<select id="xrefTolerance"><option value="0">Exact only</option><option value="0.25">0.25 mm</option><option value="0.5">0.5 mm</option><option value="1" selected>1 mm</option><option value="2">2 mm</option><option value="5">5 mm</option></select></label></div><div id="xrefAnchor" class="xref-ref"></div><p class="notice">Dimensional candidates only — not verified substitutes. Different architectures, clearances, seals, suffixes and load directions may make even exact-size bearings unsuitable. Near-size results require a fit review.</p><p class="muted" style="font-size:12px">Cross-references search the entire embedded catalog, independently of the main search filters. Missing ratings are not inferred.</p><div class="match-filters"><label><input id="sameBore" type="checkbox" checked> Keep same bore</label><label><input id="sameType" type="checkbox"> Same architecture only</label><label><input id="xrefVerified" type="checkbox"> Manufacturer-sourced only</label></div><details class="mfg-filter"><summary>Candidate manufacturers <span id="candidateSummary">All</span></summary><div id="candidateMfg" class="mfg-options" role="group" aria-label="Candidate manufacturers"></div><button id="clearCandidates">Clear selections</button></details><label class="screen-toggle"><input id="documentedMatch" type="checkbox"> Require documented matching closure and clearance</label><p class="muted" id="matchHint"></p><div id="xrefGroups"></div><div class="row xref-actions"><button id="xrefCompare">Compare reference</button><button id="xrefExport">Export all filtered matches</button></div></div></section><div class="panel"><div class="row between sectionhead"><div><div class="count" id="count" aria-live="polite"></div><small>Nominal catalog dimensions</small></div><div class="row actions"><button id="export" class="primary">Export CSV</button><button id="print">Print</button></div></div><div class="results-toolbar"><div class="row" aria-label="Result layout"><button id="cardMode" aria-pressed="true">▦ Cards</button><button id="tableMode" aria-pressed="false">☰ Table</button></div><small id="pageInfo"></small></div><div id="tableResults" class="desktop-results tablewrap" hidden><table><thead><tr><th>Designation / make</th><th>Architecture</th><th id="headBore">Bore d (mm)</th><th id="headOuter">Outer D (mm)</th><th id="headWidth">Width B/T (mm)</th><th>Dynamic kN</th><th>Static kN</th><th>Speed rpm</th><th>Compare</th></tr></thead><tbody id="rows"></tbody></table></div><div class="cards" id="cards"></div><div class="pager" id="pager"><button id="prevPage">Previous</button><small id="pageNum"></small><button id="nextPage">Next</button></div><p id="empty" class="empty" hidden>No bearings match. Try clearing a filter or broadening the tolerance.</p><p class="notice">Catalog includes supplied, manufacturer-sourced, and dimension-only references. Check the source and ratings before use. Matching dimensions alone do not establish interchangeability.</p></div></section>
@@ -279,7 +279,13 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
 <label>Source URL for all rows<input id="catalogSource" type="url" placeholder="https:// manufacturer catalog or datasheet"></label>
 <label>Source URL column<select id="catalogSourceCol"></select></label>
 </div>
-<details open><summary>Specification columns</summary><p class="muted">Choose the values to retain. Text is the default; use number only for a column containing plain numeric values. Blank cells are omitted. Units are never converted.</p><div id="catalogSpecs"></div></details>
+<section id="catalogCompatArea" class="panel" hidden>
+<label><input id="catalogCompat" type="checkbox"> Map for cylinder / bearing compatibility</label>
+<div id="catalogCompatSettings" hidden>
+<p class="muted">Assign comparison fields to relevant columns; explicitly enter source units. Unmapped columns remain as source information. Use shared fields only when they apply to every row.</p>
+<div class="row"><button id="catalogSuggest" type="button">Suggest matching fields</button><button id="catalogSharedAdd" type="button">Add shared specification</button></div>
+<div id="catalogSharedFields"></div></div></section>
+<details open><summary>Specification columns</summary><p class="muted">Choose values to retain. Text is the default; number is for plain numeric columns. Blank cells are omitted. Original values and units are retained; compatibility comparison converts only documented units.</p><div id="catalogSpecs"></div></details>
 <details><summary>Preview original rows</summary><div id="catalogSample" class="catalog-table-scroll"></div></details>
 </section>
 <div id="importInputStatus" role="status"></div>
@@ -332,7 +338,7 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
   <label>Catalog search<input id="ucQuery" type="search" maxlength="120" placeholder="Manufacturer, full marking or family"></label>
   <div id="ucCandidateFilters" hidden><label>Candidate list<select id="ucFilter"><option value="shortlist">Known core dimensions / type match</option><option value="review">Incomplete data / investigate</option><option value="all">All records (including conflicts)</option></select></label></div>
   <label>Available records<select id="ucPick"></select></label>
-  <p id="ucCatalogCount" class="muted" role="status"></p>
+  <p id="ucCatalogCount" class="muted" role="status"></p><details id="ucCoverage"><summary>Catalog coverage by manufacturer</summary><div id="ucCoverageList"></div></details>
   <div class="row"><button type="button" id="ucLoad">Load selected record</button><button type="button" id="ucManual">Enter any part manually</button><button type="button" id="ucImport">Import manufacturer PDF / table</button></div>
   <p id="ucProvenance" class="muted"></p>
   <div class="grid"><label>Manufacturer<input id="ucManufacturer" maxlength="100" autocomplete="off"></label><label>Complete part number<input id="ucMarking" maxlength="120" autocomplete="off"></label></div>
@@ -521,7 +527,7 @@ for(const o of $('type').options){const v=o.value,r=data.find(r=>r.type===v);if(
 for(const v of mfgChoices){const label=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=v;label.append(i,document.createTextNode(v==='generic'?'Generic / unspecified':v));$('candidateMfg').append(label)}
 const clearCandidateFilters=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;$('documentedMatch').checked=false};const previousReset=$('reset').onclick;$('reset').onclick=()=>{clearCandidateFilters();previousReset()};$('modalReset').onclick=()=>$('reset').click();$('openFilters').onclick=()=>$('filterDialog').showModal();$('closeFilters').onclick=$('applyFilters').onclick=()=>$('filterDialog').close();$('allTypes').onclick=()=>{$('type').value='';render()};$('candidateMfg').onchange=$('documentedMatch').onchange=()=>{matchGroup=-1;render()};$('clearCandidates').onclick=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;matchGroup=-1;render()};$('homeCount').textContent=data.length+' records · '+data.filter(r=>r.verified).length+' manufacturer-sourced · Offline ready';$('homeForm').onsubmit=e=>{e.preventDefault();$('reset').click();$('query').value=$('homeQuery').value;show('search');render()};document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{$('reset').click();show('search');const action=b.dataset.home;if(action==='types')$('filterDialog').showModal();else if(action==='dimensions')$('bore').focus();else if(action==='catalog'){$('verifiedOnly').checked=true;render()}else $('query').focus()});render();show('home');
 /* V4.7 local workspace and photo identification */
-const RELEASE='5.23.0', STORE='bearingsearch.workspace.v1';
+const RELEASE='5.24.0', STORE='bearingsearch.workspace.v1';
 const record=k=>data.find(r=>r.key===Number(k));
 const mountedCatalog=[{"id":"NTN:UCP205-013D1","part":"UCP205-013D1","mfg":"NTN","kind":"Pillow block","bore":20.638,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205-014D1","part":"UCP205-014D1","mfg":"NTN","kind":"Pillow block","bore":22.225,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205-015D1","part":"UCP205-015D1","mfg":"NTN","kind":"Pillow block","bore":23.813,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205-100D1","part":"UCP205-100D1","mfg":"NTN","kind":"Pillow block","bore":25.4,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205D1","part":"UCP205D1","mfg":"NTN","kind":"Pillow block","bore":25,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206","part":"UCP206","mfg":"NTN","kind":"Pillow block","bore":30,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-101D1","part":"UCP206-101D1","mfg":"NTN","kind":"Pillow block","bore":26.988,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-102D1","part":"UCP206-102D1","mfg":"NTN","kind":"Pillow block","bore":28.575,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-103D1","part":"UCP206-103D1","mfg":"NTN","kind":"Pillow block","bore":30.163,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-104D1","part":"UCP206-104D1","mfg":"NTN","kind":"Pillow block","bore":31.75,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206D1","part":"UCP206D1","mfg":"NTN","kind":"Pillow block","bore":30,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207","part":"UCP207","mfg":"NTN","kind":"Pillow block","bore":35,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-104D1","part":"UCP207-104D1","mfg":"NTN","kind":"Pillow block","bore":31.75,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-105D1","part":"UCP207-105D1","mfg":"NTN","kind":"Pillow block","bore":33.338,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-106D1","part":"UCP207-106D1","mfg":"NTN","kind":"Pillow block","bore":34.925,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-107D1","part":"UCP207-107D1","mfg":"NTN","kind":"Pillow block","bore":36.513,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207D1","part":"UCP207D1","mfg":"NTN","kind":"Pillow block","bore":35,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCFL202D1","part":"UCFL202D1","mfg":"NTN","kind":"Two-bolt flange","bore":15,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL203","part":"UCFL203","mfg":"NTN","kind":"Two-bolt flange","bore":17,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL203D1","part":"UCFL203D1","mfg":"NTN","kind":"Two-bolt flange","bore":17,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL204","part":"UCFL204","mfg":"NTN","kind":"Two-bolt flange","bore":20,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL204-012D1","part":"UCFL204-012D1","mfg":"NTN","kind":"Two-bolt flange","bore":19.05,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL204D1","part":"UCFL204D1","mfg":"NTN","kind":"Two-bolt flange","bore":20,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205","part":"UCFL205","mfg":"NTN","kind":"Two-bolt flange","bore":25,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-013D1","part":"UCFL205-013D1","mfg":"NTN","kind":"Two-bolt flange","bore":20.638,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-014D1","part":"UCFL205-014D1","mfg":"NTN","kind":"Two-bolt flange","bore":22.225,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-015D1","part":"UCFL205-015D1","mfg":"NTN","kind":"Two-bolt flange","bore":23.813,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-100D1","part":"UCFL205-100D1","mfg":"NTN","kind":"Two-bolt flange","bore":25.4,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205D1","part":"UCFL205D1","mfg":"NTN","kind":"Two-bolt flange","bore":25,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL206","part":"UCFL206","mfg":"NTN","kind":"Two-bolt flange","bore":30,"pitch":117,"length":148,"flangeWidth":80,"flangeDepth":31,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL206-101D1","part":"UCFL206-101D1","mfg":"NTN","kind":"Two-bolt flange","bore":26.988,"pitch":117,"length":148,"flangeWidth":80,"flangeDepth":31,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL206-102D1","part":"UCFL206-102D1","mfg":"NTN","kind":"Two-bolt flange","bore":28.575,"pitch":117,"length":148,"flangeWidth":80,"flangeDepth":31,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCF201-008D1","part":"UCF201-008D1","mfg":"NTN","kind":"Four-bolt flange","bore":12.7,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF201D1","part":"UCF201D1","mfg":"NTN","kind":"Four-bolt flange","bore":12,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF202-009D1","part":"UCF202-009D1","mfg":"NTN","kind":"Four-bolt flange","bore":14.288,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF202-010D1","part":"UCF202-010D1","mfg":"NTN","kind":"Four-bolt flange","bore":15.875,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF202D1","part":"UCF202D1","mfg":"NTN","kind":"Four-bolt flange","bore":15,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF203-011D1","part":"UCF203-011D1","mfg":"NTN","kind":"Four-bolt flange","bore":17.463,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF204D1","part":"UCF204D1","mfg":"NTN","kind":"Four-bolt flange","bore":20,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205","part":"UCF205","mfg":"NTN","kind":"Four-bolt flange","bore":25,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205-013D1","part":"UCF205-013D1","mfg":"NTN","kind":"Four-bolt flange","bore":20.638,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205-015D1","part":"UCF205-015D1","mfg":"NTN","kind":"Four-bolt flange","bore":23.813,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205-100D1","part":"UCF205-100D1","mfg":"NTN","kind":"Four-bolt flange","bore":25.4,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"}];
 let workspace={favorites:[],history:[],comparison:[],snapshots:[],references:[],bookmarks:[],componentReports:[]};
@@ -1444,7 +1450,55 @@ function universalBearingCatalog(){
  return rows;
 }
 
-function builtinReferences(){return [...universalCylinderCatalog(),...universalBearingCatalog(),...addedParts,...industrialParts,...data.map(looseReference),...mountedCatalog.map(mountedReference),...motorCatalog.map(motorReference),...sumitomoMotorReferences(),...priorityReferences(),...gearReferences(),...docRows.map(([id,title,manufacturer,module,summary,url])=>({id:'doc:'+id,module,kind:'document',title,manufacturer,designation:id,summary,provenance:'manufacturer reference link',checked:null,specs:[],sources:[sourceLink(title,url)],caution:'External link requires internet. Verify the current revision before use.'}))];}
+// Catalog-table facts only, kept separate from the legacy engineering selector.
+function expandedCompatibilityCatalog(){
+ const records=[];
+ const add=(module,brand,part,summary,source,sourceTitle,provenance,caution,specs)=>records.push({id:'compat-bulk:'+brand+':'+part,module,kind:'component',manufacturer:brand,designation:part,title:brand+' '+part,summary,provenance,checked:'2026-12-19',specs:specs.map(v=>fieldSpec(...v)),sources:[sourceLink(sourceTitle,source)],caution});
+ const snr='https://www.ntn-snr.com/sites/default/files/2018-06/doc.i_snrdgbb.gba_.pdf#page=6';
+ // Exact listed 62xx designations in the dated SNR Essentials table. Nominal size and clearance
+ // only; do not reuse the historical load/speed ratings as present-day performance.
+ for(const [base,d,D,B] of [[6200,10,30,9],[6201,12,32,10],[6202,15,35,11],[6203,17,40,12],[6204,20,47,14],[6205,25,52,15],[6206,30,62,16]]){
+  for(const [suffix,closure,clearance] of [['','Open','CN'],['C3','Open','C3'],['EE','Contact seals, both sides','CN'],['EEC3','Contact seals, both sides','C3'],['ZZ','Steel shields, both sides','CN'],['ZZC3','Steel shields, both sides','C3']]){
+   add('bearings','SNR',String(base)+suffix,'Deep groove ball · 62-series',snr,'SNR Essentials 2018 · listed part numbers, p. 6','historical manufacturer catalog / dimensional reference',
+    'Dated catalog listing. Verify current exact suffix, ratings, cage, lubrication and drawing; current load and speed ratings are not established here.',
+    [['architecture','Architecture','Deep Groove Ball'],['bore','Bore',d,'mm'],['outside_diameter','Outside diameter',D,'mm'],['width','Width',B,'mm'],['closure','Closure',closure],['clearance','Clearance',clearance]]);
+  }
+ }
+ // Open variants listed in SNR 2024 technical catalog, pp. 16–17. Clearance options do not
+ // identify a single clearance class. No inferred suffixes or current stock claims.
+ const current='https://www.ntn-snr.com/sites/default/files/2024-05/DOC_I_DGBB_CAT4_A4_GBa-WEB.pdf#page=9';
+ for(const [part,d,D,B,fillet,C,C0,speed] of [[6002,15,32,9,.3,5.9,2.85,39000],[6003,17,35,10,.3,6.3,3.25,35000],[6004,20,42,12,.6,9.9,5.1,29000],[6005,25,47,12,.6,10.6,5.9,25000],[6006,30,55,13,1,13.9,8.3,21000],[6007,35,62,14,1,16.8,10.3,19000],[6008,40,68,15,1,17.7,11.5,17000],[6009,45,75,16,1,22.1,15.2,15000],[6010,50,80,16,1,23,16.7,14000]]){
+  add('bearings','SNR',String(part),'Deep groove ball · open catalog variant',current,'SNR deep groove ball catalog 2024 · pp. 16–17','manufacturer-sourced catalog configuration',
+   'The table offers CN and C3; the exact unit clearance and ordering suffix must be confirmed. No availability or interchange approval.',
+   [['architecture','Architecture','Deep Groove Ball'],['bore','Bore',d,'mm'],['outside_diameter','Outside diameter',D,'mm'],['width','Width',B,'mm'],['fillet','Minimum corner radius',fillet,'mm'],['closure','Closure','Open'],['clearance_options','Available clearance classes','CN / C3'],['dynamic_rating','Dynamic rating',C,'kN'],['dynamic_basis','Dynamic rating basis','Radial catalog rating'],['static_rating','Static rating',C0,'kN'],['speed','Speed',speed,'rpm'],['speed_basis','Speed basis','Mechanical limiting speed']]);
+ }
+ // Each stroke below is explicitly listed in the corresponding NITRA catalog table.
+ const nitra=(bore,partPrefix,suffix,strokes,source,page,port,action,mount,magnet,pressure,temp)=>{
+  for(const stroke of strokes){
+   const part=partPrefix+String(Math.round(stroke*10)).padStart(3,'0')+suffix;
+   const specs=[['component_type','Component type','Cylinder'],['technology','Technology','Pneumatic'],['architecture','Architecture','Round body'],['action','Action',action],['rod_configuration','Rod configuration','Single rod'],['bore','Bore',bore,'in'],['stroke','Stroke',stroke,'in'],['mount','Mount type',mount],['port_thread','Port thread',port],['medium','Operating medium','Compressed air']];
+   if(magnet)specs.push(['magnet','Magnetic piston','Yes']);
+   if(pressure)specs.push(['maximum_pressure','Maximum operating pressure',pressure,'psi']);
+   if(temp)specs.push(['temperature','Operating temperature range',temp]);
+   add('pneumatics','NITRA',part,'A-Series round-body pneumatic cylinder',source,'NITRA A-Series specification table '+page,'manufacturer-sourced listed model',
+    'Catalog table listing; check precise rod thread, retracted/extended reference points, accessories, sensing and operating duty. No availability or interchange approval.',specs);
+  }
+ };
+ const n='https://cdn.automationdirect.com/static/specs/nitraca112.pdf';
+ const t='-28 to 93 °C',one=[1,2,3,4,5,6],pivot=[1,2,3,4,5,6,7,8,9,10,12];
+ nitra(1.5,'A24','SN',one,n+'#page=1','tNPC-44','1/8 NPT','Single acting spring return','Front nose',false,250,t);
+ nitra(1.5,'A24','SP',one,n+'#page=2','tNPC-45','1/8 NPT','Single acting spring return','Rear pivot',false,250,t);
+ nitra(1.5,'A24','DN',[1,1.5,2,3,4,5,6,7,8,9,10,11,12],n+'#page=3','tNPC-46','1/8 NPT','Double acting','Front nose',false,250,t);
+ nitra(1.5,'A24','DP',pivot,n+'#page=4','tNPC-47','1/8 NPT','Double acting','Rear pivot',false,250,t);
+ nitra(1.5,'A24','DP-M',pivot,n+'#page=5','tNPC-48','1/8 NPT','Double acting','Rear pivot',true,250,t);
+ nitra(7/16,'A07','SP',[.5,1,1.5,2],'https://cdn.automationdirect.com/static/specs/nitraca716.pdf#page=2','7/16 bore','#10-32','Single acting spring return','Rear pivot',false,250,t);
+ nitra(7/8,'A14','SN',[1,2],'https://cdn.automationdirect.com/static/specs/nitraca78.pdf#page=1','7/8 bore','1/8 NPT','Single acting spring return','Front nose',false,null,'');
+ nitra(7/8,'A14','DN',[1,2,3],'https://cdn.automationdirect.com/static/catalog/images/product-pdf/npc-nitra-pneumatic-cylinders.pdf#page=25','7/8 bore','1/8 NPT','Double acting','Front nose',false,null,'');
+ nitra(9/16,'A09','DN',[.5],'https://cdn.automationdirect.com/static/catalog/images/product-pdf/npc-nitra-pneumatic-cylinders.pdf#page=11','9/16 bore','#10-32','Double acting','Front nose',false,null,'');
+ return records;
+}
+
+function builtinReferences(){return [...expandedCompatibilityCatalog(),...universalCylinderCatalog(),...universalBearingCatalog(),...addedParts,...industrialParts,...data.map(looseReference),...mountedCatalog.map(mountedReference),...motorCatalog.map(motorReference),...sumitomoMotorReferences(),...priorityReferences(),...gearReferences(),...docRows.map(([id,title,manufacturer,module,summary,url])=>({id:'doc:'+id,module,kind:'document',title,manufacturer,designation:id,summary,provenance:'manufacturer reference link',checked:null,specs:[],sources:[sourceLink(title,url)],caution:'External link requires internet. Verify the current revision before use.'}))];}
 function derivedReference(title,module,entries,caution,sources=[]){return {id:'derived:'+Date.now(),module,kind:'calculation',title,manufacturer:'',designation:'',summary:'User-generated screening result',provenance:'calculated, not certified',checked:null,specs:entries.map(([label,value],i)=>fieldSpec('result_'+i,label,value)),sources,caution};}
 function normalizeImported(r){const str=(x,max,required=false)=>{if(typeof x!=='string'||x.length>max||(required&&!x.trim()))throw Error('Invalid reference text field.');return x.trim();};if(!r||!Object.prototype.hasOwnProperty.call(MODULES,r.module)||!['component','document'].includes(r.kind))throw Error('Unsupported module or reference kind.');const allowed=['id','module','kind','title','manufacturer','designation','summary','provenance','checked','specs','sources','caution'];if(Object.keys(r).some(k=>!allowed.includes(k)))throw Error('Unsupported reference field.');const manufacturer=str(r.manufacturer??'',100,r.kind==='component'),designation=str(r.designation??'',120,r.kind==='component'),title=str(r.title,180,true);if(!Array.isArray(r.specs)||r.specs.length>40||!Array.isArray(r.sources)||!r.sources.length||r.sources.length>5)throw Error('Provide a specification array and 1–5 source links.');const specs=r.specs.map(v=>{if(!v||Object.keys(v).some(k=>!['key','label','value','unit'].includes(k))||!['string','number'].includes(typeof v.value)&&v.value!==null||typeof v.value==='number'&&!Number.isFinite(v.value)||typeof v.value==='string'&&v.value.length>400)throw Error('Invalid typed specification value.');const key=str(v.key,80,true);if(!/^[a-z][a-z0-9_]*$/.test(key))throw Error('Specification keys must use lowercase letters, numbers and underscores.');return {key,label:str(v.label,100,true),value:v.value,unit:str(v.unit??'',40)};});if(new Set(specs.map(x=>x.key)).size!==specs.length)throw Error('Duplicate specification key.');const sources=r.sources.map(v=>{if(!v||!safeURL(v.url)||v.url.length>1500)throw Error('A source must be an HTTPS URL.');return {title:str(v.title,180,true),url:v.url};});const v={module:r.module,kind:r.kind,title,manufacturer,designation,summary:str(r.summary??'',1000),provenance:'user-imported / unverified',checked:null,specs,sources,caution:str(r.caution??'',1000)};v.id='import:'+JSON.stringify(r.kind==='document'?[v.module,v.kind,title.toLowerCase(),sources[0].url]:[v.module,v.kind,manufacturer.toLowerCase(),designation.toLowerCase()]);if(v.id.length>300)throw Error('Reference identity too long.');return v;}
 function collisionKey(r){return r.kind==='document'?'document|'+r.module+'|'+r.sources[0]?.url:stableIdentity(r);}
@@ -1595,6 +1649,7 @@ $('pdfDraftCreate').onclick=()=>{
   }catch(e){$('pdfExtractStatus').textContent='Draft not created: '+e.message;}
 };
 function clearCatalogMapping(){
+  $('catalogSharedFields').replaceChildren();$('catalogCompat').checked=catalogCompatRequested;
   catalogTables=[];catalogRows=null;catalogHeader=[];$('catalogMapping').hidden=true;
   $('catalogTableLabel').hidden=true;$('catalogSpecs').replaceChildren();$('catalogSample').replaceChildren();
   $('importInputStatus').textContent='';invalidateImport();
@@ -1695,7 +1750,7 @@ function syncSpecChoices(){
   }
 }
 function renderCatalogMapping(index){
-  invalidateImport();const table=catalogTables[index];catalogRows=null;catalogHeader=[];
+  invalidateImport();$('catalogSharedFields').replaceChildren();const table=catalogTables[index];catalogRows=null;catalogHeader=[];
   $('catalogSpecs').replaceChildren();$('catalogSample').replaceChildren();
   if(!table||table.error){$('catalogShape').textContent=table?.error||'Choose a usable table.';return;}
   catalogRows=table.rows;catalogHeader=table.header;
@@ -1709,9 +1764,10 @@ function renderCatalogMapping(index){
     const l=addText(opts,'label','Specification label'),name=addText(l,'input','');name.className='catalog-spec-name';name.value=(matched?.[1]||header).trim();name.maxLength=100;
     const u=addText(opts,'label','Unit (optional)'),unit=addText(u,'input','');unit.className='catalog-spec-unit';unit.value=matched?.[2]||'';unit.maxLength=40;
     const ty=addText(opts,'label','Value type'),type=addText(ty,'select','');type.className='catalog-spec-type';addText(type,'option','Text').value='text';addText(type,'option','Number').value='number';
+    const cm=addText(opts,'label','Comparison field');cm.className='catalog-compat-field';cm.hidden=true;const cs=addText(cm,'select','');catalogCompatOptions(cs);
     check.onchange=()=>{opts.hidden=!check.checked;};
   }
-  syncSpecChoices();
+  syncSpecChoices();catalogCompatRefresh();
   const preview=addText($('catalogSample'),'table',''),head=addText(addText(preview,'thead',''),'tr','');
   for(const h of catalogHeader)addText(head,'th',h);
   const body=addText(preview,'tbody','');for(const row of catalogRows.slice(0,3)){const tr=addText(body,'tr','');for(const value of row.cells)addText(tr,'td',value.slice(0,300));}
@@ -1730,6 +1786,72 @@ function prepareCatalogMapping(){
     $('importInputStatus').textContent='Confirm manufacturer, part number, source and specifications, then validate.';
   }catch(e){$('importResult').textContent='Import rejected: '+e.message;}
 }
+// Explicit compatibility mapping for bulk tables. No implicit values or unit guesses.
+let catalogCompatRequested=false;
+function catalogCompatFields(){const m=$('catalogModule').value;return ['bearings','pneumatics'].includes(m)?ucDefinitions(m):[];}
+function catalogCompatEnabled(){return $('catalogCompat').checked&&catalogCompatFields().length>0;}
+function catalogCompatOptions(select,placeholder='Keep source label'){
+ select.replaceChildren();addText(select,'option',placeholder).value='';
+ for(const f of catalogCompatFields())addText(select,'option',f.label+(f.unit?' · canonical '+f.unit:'')).value=f.key;
+}
+function catalogCompatRefresh(clear=false){
+ const supported=catalogCompatFields().length>0;$('catalogCompatArea').hidden=!supported;
+ if(!supported)$('catalogCompat').checked=false;
+ $('catalogCompatSettings').hidden=!catalogCompatEnabled();
+ for(const row of $('catalogSpecs').children){
+  const wrap=row.querySelector('.catalog-compat-field');if(!wrap)continue;
+  const select=wrap.querySelector('select'),old=clear?'':select.value;catalogCompatOptions(select);select.value=old;wrap.hidden=!catalogCompatEnabled();
+ }
+ if(clear)$('catalogSharedFields').replaceChildren();
+}
+function catalogSuggestMappings(){
+ if(!catalogCompatEnabled())return;
+ const defs=catalogCompatFields(),used=new Set([...$('catalogSpecs').querySelectorAll('.catalog-compat-field select')].map(x=>x.value).filter(Boolean));
+ for(const row of $('catalogSpecs').children){
+  if(row.hidden)continue;const select=row.querySelector('.catalog-compat-field select');if(select.value)continue;
+  const label=row.querySelector('.catalog-spec-name').value.trim();
+  // Short symbolic letters are intentionally not inferred (B vs T or C vs cup width).
+  const name=headerToken(label);if(name.length<3)continue;
+  const matches=defs.filter(f=>[f.key,f.label,...f.aliases].some(a=>String(a).length>2&&headerToken(a)===name));
+  if(matches.length===1&&!used.has(matches[0].key)){select.value=matches[0].key;used.add(select.value);}
+ }
+ invalidateImport();$('importInputStatus').textContent='Suggested mappings applied. Check each field and source unit, especially bearing ring widths and pressure/rating bases.';
+}
+function catalogAddShared(){
+ if(!catalogCompatEnabled()||$('catalogSharedFields').children.length>=12)return;
+ const row=addText($('catalogSharedFields'),'div','');row.className='catalog-spec-field catalog-shared';
+ const lbl=addText(row,'label','Shared compatibility field'),sel=addText(lbl,'select','');sel.className='catalog-shared-key';catalogCompatOptions(sel,'Choose field');
+ const grid=addText(row,'div','');grid.className='grid catalog-map-grid';
+ const v=addText(addText(grid,'label','Value for every row'),'input','');v.className='catalog-shared-value';v.maxLength=400;
+ const u=addText(addText(grid,'label','Source unit (if numeric)'),'input','');u.className='catalog-shared-unit';u.maxLength=40;
+ const remove=addText(row,'button','Remove shared field');remove.type='button';remove.onclick=()=>{row.remove();invalidateImport();};
+ invalidateImport();
+}
+function catalogValidateCompatibility(key,value,unit){
+ const f=catalogCompatFields().find(x=>x.key===key);if(!f)throw Error('Choose a valid compatibility field.');
+ if(!ucValueKnown(value))return null;
+ if(f.unit){
+  // A numeric field must carry a documented unit, either in the unit column or in its literal value.
+  if(!unit&&!/[a-zA-Z°″"]/.test(String(value)))throw Error('Source unit required for '+f.label+'.');
+  const canonical=ucCanonicalValue(f,value,unit);if(!ucValueKnown(canonical))throw Error('Invalid value or unit for '+f.label+': '+String(value).slice(0,60));
+  if(f.mode==='core'&&Number(canonical)<=0)throw Error('Positive value required for '+f.label+'.');
+ }
+ return {key:f.key,label:f.label,value,unit};
+}
+function catalogSharedSpecs(){
+ if(!catalogCompatEnabled())return [];
+ const result=[];
+ for(const row of $('catalogSharedFields').children){
+  const key=row.querySelector('.catalog-shared-key').value,value=row.querySelector('.catalog-shared-value').value.trim(),unit=row.querySelector('.catalog-shared-unit').value.trim();
+  if(!key||!ucValueKnown(value))throw Error('Complete or remove each shared compatibility field.');
+  const s=catalogValidateCompatibility(key,value,unit);if(s)result.push(s);
+ }
+ // The user chose cylinder compatibility, so this marker identifies the component;
+ // it does not assert any specific cylinder design, power source or performance.
+ if($('catalogModule').value==='pneumatics')result.push(fieldSpec('component_type','Component type','Cylinder'));
+ return result;
+}
+
 function fieldValue(value,type){
   if(type!=='number')return value;
   if(!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(value)||!Number.isFinite(Number(value)))throw Error('Expected plain numeric value: '+value.slice(0,80));
@@ -1745,8 +1867,10 @@ function catalogRecords(){
   if(makerCol<0&&!maker)throw Error('Provide a manufacturer or map its column.');
   if(sourceCol<0&&!safeURL(source))throw Error('Provide an HTTPS source URL or map its column.');
   if(source&&!safeURL(source))throw Error('Common source URL must use HTTPS.');
-  const specColumns=[...$('catalogSpecs').children].filter(row=>!row.hidden&&row.querySelector('input[type=checkbox]').checked).map(row=>({index:Number(row.dataset.column),label:row.querySelector('.catalog-spec-name').value.trim(),unit:row.querySelector('.catalog-spec-unit').value.trim(),type:row.querySelector('.catalog-spec-type').value}));
-  if(specColumns.length>40)throw Error('Choose up to 40 specification columns.');
+  const specColumns=[...$('catalogSpecs').children].filter(row=>!row.hidden&&row.querySelector('input[type=checkbox]').checked).map(row=>({index:Number(row.dataset.column),label:row.querySelector('.catalog-spec-name').value.trim(),unit:row.querySelector('.catalog-spec-unit').value.trim(),type:row.querySelector('.catalog-spec-type').value,key:catalogCompatEnabled()?row.querySelector('.catalog-compat-field select').value:''}));
+  const shared=catalogSharedSpecs(),mappedKeys=[...specColumns.map(s=>s.key).filter(Boolean),...shared.map(s=>s.key)];
+  if(new Set(mappedKeys).size!==mappedKeys.length)throw Error('A compatibility field may be mapped only once, including shared values.');
+  if(specColumns.length+shared.length>40)throw Error('Choose up to 40 specification columns and shared values in total.');
   if(specColumns.some(s=>!s.label))throw Error('Every selected specification needs a label.');
   const existing=new Map([...builtinReferences().filter(r=>!r.id.startsWith('family:')),...workspace.references].map(r=>[collisionKey(r),r]));
   const seen=new Set();
@@ -1756,7 +1880,7 @@ function catalogRecords(){
       const manufacturer=cell(makerCol)||maker,designation=cell(partCol),url=cell(sourceCol)||source;
       // Source links in HTML cells may display "View" rather than the URL.
       const href=sourceCol>=0?row.hrefs[sourceCol]:'',sourceURL=safeURL(url)?url:(href||url);
-      r=normalizeImported({module,kind:'component',title:cell(titleCol)||[manufacturer,designation].join(' '),manufacturer,designation,summary:cell(summaryCol),specs:specColumns.filter(s=>cell(s.index)!=='').map(s=>({key:'column_'+(s.index+1),label:s.label,unit:s.unit,value:fieldValue(cell(s.index),s.type)})),sources:[{title:'Catalog source',url:sourceURL}],caution:'Imported catalog value. Confirm original source and application requirements.'});
+      r=normalizeImported({module,kind:'component',title:cell(titleCol)||[manufacturer,designation].join(' '),manufacturer,designation,summary:cell(summaryCol),specs:[...shared,...specColumns.filter(s=>cell(s.index)!=='').map(s=>s.key?(ucValueKnown(cell(s.index))?catalogValidateCompatibility(s.key,fieldValue(cell(s.index),s.type),s.unit):null):({key:'column_'+(s.index+1),label:s.label,unit:s.unit,value:fieldValue(cell(s.index),s.type)})).filter(Boolean)],sources:[{title:'Catalog source',url:sourceURL}],caution:'Imported catalog value. Confirm original source and application requirements.'});
       if(r.designation==='EXAMPLE-ONLY'||r.sources.some(v=>v.url==='https://example.com/replace-me'))throw Error('Replace example values.');
       const key=collisionKey(r);
       if(existing.has(key))return {i,r,error:'Duplicate or built-in reference; existing record retained.'};
@@ -1773,19 +1897,35 @@ function appendImportDetails(root,r,summary){
 function reviewCatalogRows(){
   catalogCandidates=catalogRecords();
   const root=$('importResult');root.replaceChildren();const blocked=catalogCandidates.filter(c=>c.error);
-  const count=addText(root,'strong','');let ack;
+  const count=addText(root,'strong','');let ack,page=0;const limit=25;
   if(blocked.length){
     const label=addText(root,'label',''),input=addText(label,'input','');input.type='checkbox';ack=input;
     label.append(document.createTextNode(' Exclude '+blocked.length+' duplicate/invalid rows; import selected valid rows only'));
     input.onchange=update;
   }
-  for(const candidate of catalogCandidates){
-    const line=addText(root,'div','');line.className='catalog-review-row';
-    if(candidate.error){addText(line,'strong','Row '+(candidate.i+2)+' · '+(candidate.r?.title||candidate.label));addText(line,'p',candidate.error);continue;}
-    const label=addText(line,'label',''),check=addText(label,'input','');check.type='checkbox';check.checked=true;
-    label.append(document.createTextNode(' Include row '+(candidate.i+2)+' · '+candidate.r.title));
-    check.onchange=()=>{candidate.selected=check.checked;update();};
-    appendImportDetails(line,candidate.r,'Review specifications and source');
+  const manage=addText(root,'div','');manage.className='row';
+  for(const [label,selected] of [['Select valid rows',true],['Deselect all',false]]){
+    const b=addText(manage,'button',label);b.type='button';b.onclick=()=>{for(const c of catalogCandidates)if(!c.error)c.selected=selected;draw();update();};
+  }
+  const pager=addText(root,'div','');pager.className='row';
+  const prev=addText(pager,'button','Previous rows');prev.type='button';
+  const info=addText(pager,'span','');
+  const next=addText(pager,'button','Next rows');next.type='button';
+  const rows=addText(root,'div','');
+  prev.onclick=()=>{page--;draw();};next.onclick=()=>{page++;draw();};
+  function draw(){
+    page=Math.max(0,Math.min(page,Math.ceil(catalogCandidates.length/limit)-1));
+    pager.hidden=catalogCandidates.length<=limit;prev.disabled=page===0;next.disabled=(page+1)*limit>=catalogCandidates.length;
+    info.textContent='Rows '+(page*limit+1)+'–'+Math.min((page+1)*limit,catalogCandidates.length)+' of '+catalogCandidates.length;
+    rows.replaceChildren();
+    for(const candidate of catalogCandidates.slice(page*limit,(page+1)*limit)){
+      const line=addText(rows,'div','');line.className='catalog-review-row';
+      if(candidate.error){addText(line,'strong','Row '+(candidate.i+2)+' · '+(candidate.r?.title||candidate.label));addText(line,'p',candidate.error);continue;}
+      const label=addText(line,'label',''),check=addText(label,'input','');check.type='checkbox';check.checked=candidate.selected;
+      label.append(document.createTextNode(' Include row '+(candidate.i+2)+' · '+candidate.r.title));
+      check.onchange=()=>{candidate.selected=check.checked;update();};
+      appendImportDetails(line,candidate.r,'Review specifications and source');
+    }
   }
   function update(){
     const selected=catalogCandidates.filter(c=>c.selected&&!c.error).map(c=>c.r);
@@ -1795,17 +1935,17 @@ function reviewCatalogRows(){
     reviewedImport=selected.length&&capacity&&(!ack||ack.checked)?selected:null;
     $('importApply').disabled=!reviewedImport;
   }
-  update();
+  draw();update();
 }
 $('importOpen').onclick=()=>{
-  resetPdfImport();$('importFormat').value='auto';$('importFile').value='';$('importText').value='';$('catalogMaker').value='';$('catalogSource').value='';
+  catalogCompatRequested=false;resetPdfImport();$('importFormat').value='auto';$('importFile').value='';$('importText').value='';$('catalogMaker').value='';$('catalogSource').value='';
   $('catalogModule').value='bearings';clearCatalogMapping();renderCatalogQuotas();$('importDialog').showModal();
 };
 $('importClose').onclick=()=>{$('importDialog').close();invalidateImport();};
 $('importDialog').addEventListener('close',()=>{if(!$('importDialog').open){resetPdfImport();invalidateImport();}});
 for(const [module,v] of Object.entries(MODULES)){addText($('catalogModule'),'option',v.name).value=module;addText($('pdfDraftModule'),'option',v.name).value=module;}
 $('importExample').onclick=()=>{resetPdfImport();clearCatalogMapping();$('importFormat').value='json';$('importText').value=JSON.stringify({format:'industrial-reference.catalog',schema:1,records:[{module:'motors',kind:'component',title:'EXAMPLE — replace with actual source data',manufacturer:'Example manufacturer',designation:'EXAMPLE-ONLY',summary:'Template, not a product specification',specs:[{key:'power',label:'Rated power',value:null,unit:'kW'}],sources:[{title:'Replace with manufacturer datasheet',url:'https://example.com/replace-me'}],caution:'Template only'}]},null,2);};
-$('importCSVExample').onclick=()=>{resetPdfImport();clearCatalogMapping();$('importFormat').value='csv';$('importText').value='Manufacturer,Part number,Description,Source URL,Specification (unit)\n';};
+$('importCSVExample').onclick=()=>{resetPdfImport();clearCatalogMapping();$('importFormat').value='csv';const base='Manufacturer,Part number,Description,Source URL,';const profile=catalogCompatRequested&&$('catalogModule').value==='bearings'?'Architecture,Bore (mm),Outside diameter (mm),Width (mm),Closure,Clearance':catalogCompatRequested&&$('catalogModule').value==='pneumatics'?'Technology,Architecture,Action,Bore (mm),Stroke (mm),Mount type,Port thread':'Specification (unit)';$('importText').value=base+profile+'\n';};
 $('importText').oninput=clearCatalogMapping;$('importFormat').onchange=clearCatalogMapping;
 $('importFile').onchange=async()=>{
   resetPdfImport();clearCatalogMapping();const gen=importGeneration,f=$('importFile').files[0];if(!f)return;
@@ -1816,7 +1956,9 @@ $('importFile').onchange=async()=>{
 };
 $('importPrepare').onclick=prepareCatalogMapping;
 $('catalogTable').onchange=()=>renderCatalogMapping(Number($('catalogTable').value));
-$('catalogMapping').addEventListener('input',e=>{if(e.target.id==='catalogTable')return;invalidateImport();if(Object.keys(columnAliases).includes(e.target.id))syncSpecChoices();});
+$('catalogMapping').addEventListener('input',e=>{if(e.target.id==='catalogTable')return;invalidateImport();if(Object.keys(columnAliases).includes(e.target.id))syncSpecChoices();if(e.target.id==='catalogModule')catalogCompatRefresh(true);if(e.target.id==='catalogCompat'){catalogCompatRequested=e.target.checked;catalogCompatRefresh();}});
+$('catalogSuggest').onclick=catalogSuggestMappings;
+$('catalogSharedAdd').onclick=catalogAddShared;
 $('importReview').onclick=()=>{
   invalidateImport();
   try{
@@ -3431,7 +3573,7 @@ function ucCompare(kind,ref,cand){
  return {rows,coreMatches,conflicts,unknown,diff,matches,tier:conflicts?'conflict':coreMatches?'shortlist':'review'};
 }
 function ucRank(kind,ref,records){
- return records.filter(r=>r.id!==ref.id).map(r=>({r,...ucCompare(kind,ref,r)})).sort((a,b)=>Number(b.coreMatches)-Number(a.coreMatches)||({shortlist:0,review:1,conflict:2}[a.tier]-{shortlist:0,review:1,conflict:2}[b.tier])||a.conflicts-b.conflicts||b.matches-a.matches||a.unknown-b.unknown||a.r.marking.localeCompare(b.r.marking));
+ return records.filter(r=>r.id!==ref.id&&!(ref.manufacturer&&ref.marking&&ucNorm(r.manufacturer)===ucNorm(ref.manufacturer)&&ucNorm(r.marking)===ucNorm(ref.marking))).map(r=>({r,...ucCompare(kind,ref,r)})).sort((a,b)=>Number(b.coreMatches)-Number(a.coreMatches)||({shortlist:0,review:1,conflict:2}[a.tier]-{shortlist:0,review:1,conflict:2}[b.tier])||a.conflicts-b.conflicts||b.matches-a.matches||a.unknown-b.unknown||a.r.marking.localeCompare(b.r.marking));
 }
 // Family-level suggestions, explicitly separate from exact model candidates.
 const ucFamilies=[
@@ -3447,7 +3589,7 @@ const ucFamilies=[
  ['ISO 6432','Festo','DSNU','https://www.festo.com/cat/en-us_us/data/doc_enus/PDF/US/DSNU-ISO_ENUS.PDF',8,25]
 ];
 const ucStandards=[['ISO 15552','https://www.iso.org/standard/66921.html'],['ISO 21287','https://www.iso.org/standard/34465.html'],['ISO 6432','https://www.iso.org/standard/64054.html'],['ISO 15','https://www.iso.org/standard/69977.html'],['ISO 355','https://www.iso.org/standard/73836.html'],['ISO 492','https://www.iso.org/standard/80376.html']];
-const ucExtraTools=[['Parker pneumatic / hydraulic cylinder configurator','https://discover.parker.com/cylinder-CAD'],['Bosch Rexroth hydraulic cylinders','https://www.boschrexroth.com/en/us/c/cylinders/'],['CKD pneumatic and electric catalog','https://www.ckd.co.jp/kiki/en/catalog/index.html'],['AVENTICS PRA selector','https://discreteautomation.emerson.com/product/aventics-pra'],['IMI Norgren ISOLine model selector','https://www.norgren.com/en-us/products/pda-802032-m-150']];
+const ucExtraTools=[['NITRA cylinder cross-reference resources','https://cdn.automationdirect.com/static/specs/productselection.html'],['Parker pneumatic / hydraulic cylinder configurator','https://discover.parker.com/cylinder-CAD'],['Bosch Rexroth hydraulic cylinders','https://www.boschrexroth.com/en/us/c/cylinders/'],['CKD pneumatic and electric catalog','https://www.ckd.co.jp/kiki/en/catalog/index.html'],['AVENTICS PRA selector','https://discreteautomation.emerson.com/product/aventics-pra'],['IMI Norgren ISOLine model selector','https://www.norgren.com/en-us/products/pda-802032-m-150']];
 let ucKind='bearings',ucSide='original',ucRecords={original:ucBlank(),candidate:ucBlank()},ucSearchSession={original:'',candidate:''};
 function ucLink(root,label,url){if(!safeURL(url))return;const a=addText(root,'a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.className='config-oem-link';}
 function ucSourcePanel(){
@@ -3476,6 +3618,15 @@ function ucCatalogSearch(){
  $('ucLoad').disabled=!$('ucPick').value;
  $('ucCatalogCount').textContent=total+' of '+all.length+' local records'+(total>100?' · first 100 shown; narrow search':'')+(ucSide==='candidate'&&$('ucFilter').value==='shortlist'?' with matching documented core values (differences may remain).':'')+(total===0?' · enter another manufacturer/model manually or import the OEM specification.':'');
 }
+function ucRenderCoverage(){
+ const host=$('ucCoverageList');host.replaceChildren();const all=ucAllRecords(ucKind),groups=new Map();
+ for(const r of all){const name=r.manufacturer||'Generic / unspecified';const g=groups.get(name)||{listed:0,imported:0,historical:0};if(r.id.startsWith('import:'))g.imported++;else if(/historical|legacy/i.test(r.provenance))g.historical++;else g.listed++;groups.set(name,g);}
+ addText(host,'p',all.length+' local models · counts include incomplete or historical references; not a complete global catalog.');
+ for(const [name,counts] of [...groups.entries()].sort((a,b)=>b[1].listed+b[1].imported+b[1].historical-a[1].listed-a[1].imported-a[1].historical||a[0].localeCompare(b[0]))){
+  const b=addText(host,'button',name+' · '+counts.listed+' catalog / '+counts.imported+' imported / '+counts.historical+' legacy or dated');b.type='button';b.onclick=()=>{$('ucQuery').value=name==='Generic / unspecified'?'':name;ucCatalogSearch();};
+ }
+}
+$('ucCoverage').addEventListener('toggle',()=>{if($('ucCoverage').open&&$('universalCompatibilityDialog').open)ucRenderCoverage();});
 function ucUpdateProvenance(){const r=ucRecords[ucSide];$('ucProvenance').textContent=(r.provenance||'Manual entry / unverified')+(r.modified?' · edited locally / unverified':'');}
 function ucMarkChanged(){const r=ucRecords[ucSide];r.modified=true;ucResetReview();ucUpdateProvenance();$('ucEditorStatus').textContent='';}
 function ucRenderEditor(){
@@ -3499,7 +3650,7 @@ function ucRenderEditor(){
  }
  const un=$('ucUnmapped');un.replaceChildren();$('ucUnmappedSection').hidden=!r.unmapped?.length;
  for(const f of r.unmapped||[])addText(un,'p',f.label+': '+valueText(f));
- ucCatalogSearch();ucSourcePanel();
+ ucCatalogSearch();ucSourcePanel();if($('ucCoverage').open)ucRenderCoverage();
 }
 function ucReadIdentity(){
  if(ucSide==='review')return;
@@ -3511,7 +3662,7 @@ function ucRenderReview(){
  const identified=!!(a.manufacturer&&a.marking&&b.manufacturer&&b.marking);
  $('ucPair').textContent=(a.manufacturer+' '+a.marking).trim()+' → '+(b.manufacturer+' '+b.marking).trim();
  $('ucDecision').textContent=!identified?'Enter both manufacturers and complete part numbers before reviewing.':d.conflicts?'Known differences or lower capability — not a drop-in recommendation.':d.coreMatches?'Core values match — candidate for engineering review only.':'Insufficient core data — no compatibility conclusion.';
- $('ucEvidenceSummary').textContent=d.matches+' listed matches · '+d.diff+' differences · '+d.conflicts+' conflicts / lower ratings · '+d.unknown+' unknown or incomparable. '+(a.modified||b.modified||/unverified|legacy|manual/i.test(a.provenance+' '+b.provenance)?'Some values are user-entered or unverified. ':'')+'No result certifies interchange.';
+ $('ucEvidenceSummary').textContent=d.matches+' listed matches · '+d.diff+' differences · '+d.conflicts+' conflicts / lower ratings · '+d.unknown+' unknown or incomparable. '+(a.modified||b.modified||/unverified|legacy|manual|historical/i.test(a.provenance+' '+b.provenance)?'Some values are user-entered or unverified. ':'')+'No result certifies interchange.';
  const evidence=$('ucEvidence'),sr=$('ucSources');evidence.replaceChildren();sr.replaceChildren();
  const status={match:'Listed match',different:'Difference — review',conflict:'Known conflict',lower:'Lower / narrower capability',unknown:'Unknown / incomparable'};
  for(const x of d.rows.filter(r=>!$('ucOnlyReview').checked||r.status!=='match')){
@@ -3558,15 +3709,15 @@ $('ucSave').onclick=()=>{
   localStorage.setItem(STORE,JSON.stringify(next));workspace=next;renderCatalogQuotas();ucRecords[ucSide]=ucReference(refs.at(-1));ucRenderEditor();$('ucEditorStatus').textContent='Saved locally as user-imported / unverified. Also included in workspace backups.';
  }catch(e){$('ucEditorStatus').textContent='Not saved: '+e.message;}
 };
-$('ucImport').onclick=()=>{ucReadIdentity();$('importOpen').onclick();$('catalogModule').value=ucKind;$('pdfDraftModule').value=ucKind;};
+$('ucImport').onclick=()=>{ucReadIdentity();$('importOpen').onclick();catalogCompatRequested=true;$('catalogCompat').checked=true;$('catalogModule').value=ucKind;$('pdfDraftModule').value=ucKind;};
 $('ucOnlyReview').onchange=ucRenderReview;for(const id of ['ucDrawingReview','ucDutyReview','ucOEMReview'])$(id).onchange=ucReport;$('ucNotes').oninput=ucReport;
 $('ucCopy').onclick=()=>configCopy($('ucReport').value,'ucCopyStatus',$('ucReport'));$('ucDownload').onclick=()=>downloadText($('ucReport').value,'universal-compatibility-review.txt','text/plain;charset=utf-8');
 $('ucBearingOpen').onclick=()=>openUC('bearings');$('ucCylinderOpen').onclick=()=>openUC('pneumatics');
 $('ucBearingDetail').onclick=()=>{const r=data.find(r=>r.key===detailKey);if(r)openUC('bearings','',looseReference(r));};
-$('ucUniversalOpen').onclick=()=>{const raw=$('universalQuery').value,mod=$('universalModule').value;openUC(mod==='pneumatics'||/^(?:SMC|TPC|Festo|Parker|Norgren|CKD|AVENTICS|C[DQJMA]\d|DSBC|ADN)/i.test(raw)?'pneumatics':'bearings',raw);};
+$('ucUniversalOpen').onclick=()=>{const raw=$('universalQuery').value,mod=$('universalModule').value;const exact=['bearings','pneumatics'].filter(k=>ucKey(raw)&&ucAllRecords(k).some(r=>[r.marking,r.manufacturer+' '+r.marking].some(v=>ucKey(v)===ucKey(raw))));openUC(['bearings','pneumatics'].includes(mod)?mod:exact.length===1?exact[0]:/^(?:SMC|TPC|Festo|Parker|(?:IMI )?Norgren|CKD|AVENTICS|NITRA|C[DQJMA]\d|DSBC|ADN)/i.test(raw)?'pneumatics':'bearings',raw);};
 $('ucFromBearingCross').onclick=()=>{const r=crossRecord('bearingCrossSource');openUC('bearings',$('bearingCrossInput').value,r?looseReference(r):null);};
 $('ucFromCylinderCross').onclick=()=>{const raw=$('smcTpcInput').value;openUC('pneumatics',raw);ucRecords.original.manufacturer='SMC';ucRecords.original.marking=raw;ucRenderEditor();};
-$('importDialog').addEventListener('close',()=>{if(ucSide!=='review'&&$('universalCompatibilityDialog').open)ucCatalogSearch();});
+$('importDialog').addEventListener('close',()=>{if(ucSide!=='review'&&$('universalCompatibilityDialog').open){ucCatalogSearch();if($('ucCoverage').open)ucRenderCoverage();}});
 
 const SEW_SHELF='KF47 DRN80M4/BE1HR/ACB1/TF';
 const sewConfigSizes={R:['07','17','27','37','47','57','67','77','87','97','107','127','137','147','167'],RX:['57','67','77','87','97','107'],F:['27','37','47','57','67','77','87','97','107','127','157'],K:['19','29','37','39','47','49','57','67','77','87','97','107','127','157','167','187'],S:['37','47','57','67','77','87','97'],W:['10','20','30','19','29','39','49','59']};
