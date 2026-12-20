@@ -317,6 +317,58 @@ try:
           return Math.abs(ucNumeric('12 bar','MPa')-1.2)<1e-10 && ref.values.raceway_diameter==='20' && !ref.values.bore && ucCompare('bearings',ref,koyo).coreMatches && ucCanonicalValue(ucBearingFields.find(x=>x.key==='bore'),'20 mm','in')==='' && ucAllRecords('bearings').some(r=>r.marking==='51105');
         }""")
         page.click("#universalCompatibilityDialog-home")
+        # V5.25: catalog records, provenance, article lookup, inch conversion, bounded variants.
+        assert page.evaluate("""() => {
+          const rows=compatibilityCatalog525(),all=builtinReferences(),counts=Object.fromEntries(['Timken','NITRA','Festo'].map(b=>[b,rows.filter(r=>r.manufacturer===b).length]));
+          return rows.length===312 && counts.Timken===197 && counts.NITRA===37 && counts.Festo===78 &&
+            rows.every(r=>all.filter(x=>stableIdentity(x)===stableIdentity(r)).length===1 && r.sources.every(s=>safeURL(s.url))) &&
+            new Set(rows.map(r=>r.id)).size===312;
+        }""")
+        assert page.evaluate("""() => {
+          const cylinders=ucAllRecords('pneumatics'),bearings=ucAllRecords('bearings');
+          const n=cylinders.find(r=>r.marking==='C320075D'), e=cylinders.find(r=>r.marking==='EPCC-BS-32-25-3P-A'), alt=cylinders.find(r=>r.marking==='EPCC-BS-32-25-8P-A');
+          const open=bearings.find(r=>r.manufacturer==='Timken'&&r.marking==='6308'),sealed=bearings.find(r=>r.manufacturer==='Timken'&&r.marking==='6308-2RS');
+          const diff=ucCompare('pneumatics',e,alt);
+          return n.values.bore==='50.8' && n.values.stroke==='19.05' && n.values.architecture==='Compact' &&
+            ucExact(e,'5428833') && ucExact(e,'Festo 5428833') && !e.values.bore && e.values.spindle_pitch==='3' &&
+            diff.coreMatches && diff.rows.some(r=>r.key==='spindle_pitch'&&r.status==='conflict') &&
+            open.values.speed==='8500' && sealed.values.closure==='Contact seals, both sides' && !sealed.values.speed &&
+            !sealed.values.clearance && !sealed.values.dynamic_rating && ucNumeric('0.5 in/rev','mm/rev')===12.7;
+        }""")
+        page.fill("#homeQuery","5428833")
+        page.locator("#homeQuery").press("Enter")
+        page.click("#ucUniversalOpen")
+        expect(page.locator("#ucKind")).to_have_value("pneumatics")
+        expect(page.locator("#ucMarking")).to_have_value("EPCC-BS-32-25-3P-A")
+        expect(page.locator("#ucField-spindle_pitch")).to_have_value("3")
+        page.click("#ucNext")
+        page.select_option("#ucBrandFilter","Festo")
+        expect(page.locator("#ucPick option[value='compat-525:Festo:EPCC-BS-32-25-8P-A']")).to_have_count(1)
+        page.select_option("#ucFilter","clean")
+        expect(page.locator("#ucPick option[value='compat-525:Festo:EPCC-BS-32-25-8P-A']")).to_have_count(0)
+        page.select_option("#ucFilter","shortlist")
+        page.select_option("#ucPick","compat-525:Festo:EPCC-BS-32-25-8P-A")
+        page.click("#ucLoad")
+        page.click("#ucNext")
+        expect(page.locator("#ucDecision")).to_contain_text("Known differences")
+        expect(page.locator("#ucEvidence")).to_contain_text("Spindle pitch")
+        page.click("#universalCompatibilityDialog-home")
+        page.evaluate("openUC('bearings')")
+        page.select_option("#ucBrandFilter","Timken")
+        expect(page.locator("#ucCatalogPager")).to_be_visible()
+        expect(page.locator("#ucCatalogCount")).to_contain_text("1–50 shown")
+        first=page.locator("#ucPick option").nth(1).get_attribute("value")
+        page.click("#ucNextPage")
+        expect(page.locator("#ucCatalogCount")).to_contain_text("51–100 shown")
+        expect(page.locator(f"#ucPick option[value='{first}']")).to_have_count(0)
+        page.click("#ucPrevPage")
+        expect(page.locator(f"#ucPick option[value='{first}']")).to_have_count(1)
+        page.fill("#ucQuery","Timken 6308-2RS")
+        expect(page.locator("#ucCatalogPager")).to_be_hidden()
+        page.select_option("#ucPick","compat-525:Timken:6308-2RS")
+        page.click("#ucLoad")
+        expect(page.locator("#ucMarking")).to_have_value("6308-2RS")
+        page.click("#universalCompatibilityDialog-home")
         # Catalog expansion: exact listed cylinder, historical bearing model and a current catalog configuration.
         assert page.evaluate("expandedCompatibilityCatalog().length") == 108
         assert page.evaluate("new Set(expandedCompatibilityCatalog().map(r=>r.id)).size") == 108
