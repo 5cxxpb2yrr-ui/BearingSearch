@@ -30,7 +30,7 @@ try:
         page.click("#configuratorOpen-library")
         hub = page.locator("#configuratorDialog")
         expect(hub).to_be_visible()
-        expect(page.locator("#configuratorCount")).to_have_text("36 tools · 20 manufacturers")
+        expect(page.locator("#configuratorCount")).to_have_text("37 tools · 21 manufacturers")
         assert page.evaluate("configuratorTools.every(t=>safeURL(t.url)) && new Set(configuratorTools.map(t=>t.id)).size===configuratorTools.length")
         for brand, key in [("TPC","tpc"), ("Siemens","siemens-tia"), ("SMC","smc"), ("Omron","omron"), ("Keyence","keyence")]:
             page.fill("#configuratorQuery",brand)
@@ -38,7 +38,7 @@ try:
             expect(card).to_be_visible()
             expect(card.locator("a")).to_have_attribute("target","_blank")
             expect(card.locator("a")).to_have_attribute("rel","noopener noreferrer")
-        for brand, key in [("Mitsubishi Electric","mitsubishi-servo"),("Allen-Bradley","rockwell-lifecycle"),("Schneider Electric","schneider-xref"),("Balluff","balluff-rfid"),("Banner Engineering","banner-catalog"),("Yaskawa","yaskawa-servo"),("SKF","skf-mount"),("NTN","ntn-calc"),("Timken","timken")]:
+        for brand, key in [("Mitsubishi Electric","mitsubishi-servo"),("Allen-Bradley","rockwell-lifecycle"),("Schneider Electric","schneider-xref"),("Balluff","balluff-rfid"),("Banner Engineering","banner-catalog"),("Yaskawa","yaskawa-servo"),("SKF","skf-mount"),("NTN","ntn-calc"),("SNR","snr"),("Timken","timken")]:
             page.select_option("#configuratorPriority", "Rockwell / Allen-Bradley" if brand == "Allen-Bradley" else brand)
             expect(page.locator(f'[data-tool="{key}"]')).to_be_visible()
         page.fill("#configuratorQuery","AB")
@@ -53,6 +53,14 @@ try:
         expect(page.locator("#part-manufacturer")).to_have_value("Banner")
         assert page.locator("#part-manufacturer option").count() == 1
         page.locator('#orderDialog [data-close-modal]').click()
+        page.fill("#configuratorQuery","SNR")
+        card = page.locator('[data-tool="snr"]')
+        expect(card.locator("a")).to_have_attribute("href","https://eshop.ntn-snr.com/en/")
+        card.get_by_role("button",name="Offline listed ball bearings").click()
+        expect(page.locator("#part-manufacturer")).to_have_value("SNR")
+        assert page.locator("#part-manufacturer option").count() == 1
+        page.locator('#orderDialog [data-close-modal]').click()
+        assert page.evaluate("configuratorBrand('SNR 6210ZZ')") == "SNR"
         page.fill("#configuratorQuery","Timken")
         card = page.locator('[data-tool="timken"]')
         card.get_by_role("button",name="Offline listed ball bearings").click()

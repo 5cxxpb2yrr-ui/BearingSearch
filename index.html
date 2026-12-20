@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V5.29.0</title><meta name="bearingsearch-version" content="5.29.0">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V5.30.0</title><meta name="bearingsearch-version" content="5.30.0">
 <style>
 .report-source-link{display:block;margin-top:8px;overflow-wrap:anywhere}
 .report-notes{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -195,6 +195,7 @@ body{font-size:15px}main{max-width:1240px;padding:18px 20px 100px}header{gap:11p
 #sewConfigDialog .grid>*{min-width:0}
 .config-variant{gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 @media(max-width:360px){#sewConfigDialog .grid{grid-template-columns:minmax(0,1fr)}}
+.oem-position-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.oem-position-grid .document-row{min-width:0;text-align:center}.oem-installed{border:2px solid var(--amber,#f5b64e)!important;background:#283049}.oem-value{width:100%;text-align:left;color:var(--accent,#9ed5ff);white-space:normal;overflow-wrap:anywhere}#npFields [data-oem-field]{width:100%;margin-top:3px}#oemFieldBody .note-body{white-space:pre-wrap;overflow-wrap:anywhere}
 </style><style>.mfg-filter{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:0 12px 8px;background:#0b1727}.mfg-filter summary{gap:8px;flex-wrap:wrap;padding:4px 0}.mfg-filter summary span{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600}.mfg-filter:not([open]){padding-bottom:0}.mfg-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:6px 0 10px}.mfg-options label{display:flex;align-items:center;gap:9px;min-height:48px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#172b43;color:var(--text);cursor:pointer;font-size:14px}.mfg-options label:has(input:checked){border-color:var(--accent);background:#244c79}.mfg-options input[type=checkbox]{display:block;flex:0 0 20px;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:#60a5fa}.mfg-help{font-size:12px}#mfgAll{width:100%}@media(max-width:380px){.mfg-options{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><style>.home-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.home-search input{margin:0}.dashboard h2{font-size:25px;margin:8px 0}.dashboard form{margin:22px 0}.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-actions button{text-align:left;min-height:98px;padding:12px;background:#142c46;border-color:#3b5877}.home-actions b,.home-actions small{display:block}.home-actions b{font-size:16px;margin-bottom:5px}.filter-entry{display:flex;gap:8px;align-items:flex-start;margin-top:12px}.filter-chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}.filter-chips button{font-size:12px;padding:5px 9px;min-height:44px;white-space:normal}.filter-dialog{max-width:650px}.architecture-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.architecture-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:112px;padding:6px;font-size:12px;line-height:1.3;overflow-wrap:anywhere}.architecture-grid svg{width:75px;max-width:100%;height:64px}.filter-footer{display:flex;gap:8px;position:sticky;bottom:0;padding:10px 0;background:#111f31;z-index:1}.filter-footer button{flex:1}.screen-toggle{display:flex;align-items:center;gap:8px;margin:12px 0;min-height:44px}.screen-toggle input{width:20px;height:20px;min-height:0;margin:0;accent-color:#60a5fa}.screen-card{grid-column:1/-1;background:#13243a;padding:8px;border:1px solid #344a64;border-radius:9px;font-size:12px}.screen-card summary{min-height:44px;font-size:12px;line-height:1.4}.screen-line{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #30435b}.screen-match{color:#86b6e9}.screen-different,.screen-lower{color:#f8c46b}.screen-unknown{color:#a8b9cf}#homeTab::before{content:"⌂"}@media(max-width:400px){.architecture-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media print{.filter-entry,.home-actions,.screen-card{display:none!important}}</style><style>/* V5.2.1 navigation */.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.tabs button{position:relative;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}.tabs button::before{display:none!important;content:none!important}.nav-icon{width:22px;height:22px;flex:none}.nav-count{font-size:10px;font-weight:750;min-width:18px;line-height:18px;text-align:center;border-radius:10px;background:#89baff;color:#08111f;padding:0 4px}#releaseVersion{white-space:nowrap;color:var(--accent)}@media(max-width:700px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr));width:100%;padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}.tabs button{flex-direction:column;gap:3px;padding:4px 2px;font-size:11px}.nav-count{position:absolute;top:3px;left:calc(50% + 7px);max-width:32px;overflow:hidden;text-overflow:ellipsis}.nav-icon{width:22px;height:22px}}@media print{.tabs{display:none!important}}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0f14"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.svg"><style>.tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}.tabs button{min-width:0}.library-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}.library-row>div,.library-row>strong{flex:1;min-width:100px;overflow-wrap:anywhere}.library-row small{display:block}.spec-line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.spec-line strong{text-align:right;overflow-wrap:anywhere;max-width:60%}.history-buttons{display:flex;flex-wrap:wrap;gap:6px}.photo-scroll{overflow:auto;max-height:42vh;background:#08111f}.photo-scroll img{display:block;width:100%;max-width:none}.photo-zoom{width:100%}.scan-form{display:grid;gap:10px}.scan-form input{width:100%}@media(max-width:350px){.tabs button{font-size:10px}.nav-icon{width:20px;height:20px}}@media print{#savedView,#scanDialog,.workspace-actions{display:none!important}}</style><style>.industrial-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;overflow-wrap:anywhere}.industrial-card p{margin:6px 0}.industrial-card svg{width:100%;max-width:240px;height:auto;color:var(--accent)}#importText,#sharePreview{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px}#interchangeDialog select{min-width:0;max-width:100%}#backupConfirm,#greaseConfirm{width:auto}</style><style>
 .bearing-dialog>.row:first-child{position:sticky;top:-12px;z-index:3;background:var(--panel);padding:9px 0;border-bottom:1px solid var(--line);margin-bottom:10px}.bearing-dialog>.row:first-child h2{margin:0}.bearing-dialog>.row:first-child button{flex:none;min-height:44px}.compact-ref{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}.compact-ref>button:first-child{flex:1;min-width:0;text-align:left;background:transparent;border:0;padding:7px 0;min-height:48px;overflow-wrap:anywhere}.compact-ref small{display:block;color:var(--muted);margin-top:4px;font-weight:400}.compact-ref .quick-action{flex:none;min-height:44px;padding:6px 10px}.summary-launch{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;width:100%;min-height:58px;margin-top:8px}.summary-launch small{display:block;color:var(--muted)}.compact-modal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.compact-modal-nav button{min-height:44px}.modal-specs{margin:10px 0}.modal-specs .spec-line{font-size:14px}.compact-home .home-actions button{min-height:56px;padding:8px}.compact-home .home-actions small{font-size:11px}.compact-home .home-actions{gap:7px}.compact-home .home-actions button b{font-size:14px}.compact-home #pwaStatus{font-size:12px}.compact-home #recentHome{max-height:88px;overflow:auto}.compact-home .dashboard>h3{margin:10px 0 4px}#pictureDialog .large-bearing{max-height:105px}#pictureDialog .large-bearing svg{max-height:100px}#pictureDialog .detail-actions{margin-top:10px}#pictureDialog .detail-actions button{min-height:44px}#referenceDetailDialog .industrial-card{padding:8px}.compact-ref .quick-action{font-size:12px}@media(max-width:380px){.compact-ref{gap:6px}.compact-ref .quick-action{padding:5px 7px}}@media print{#xrefDialog,#savedGroupDialog,#referenceDetailDialog,#bearingSpecsDialog,#bearingDrawingDialog,#aboutDialog{display:none!important}}
 </style><style>
@@ -241,7 +242,7 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
 #pdfDraftDetails{margin-top:12px}
 .note-row small{display:block;overflow-wrap:anywhere}.note-body{white-space:pre-wrap;overflow-wrap:anywhere}.note-actions{margin:.55rem 0}.note-row strong{overflow-wrap:anywhere}
 </style></head><body><main>
-<header><svg class="icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="30" cy="30" r="27"/><circle cx="30" cy="30" r="13"/><g fill="currentColor" stroke="none"><circle cx="30" cy="10" r="4"/><circle cx="44.1" cy="15.9" r="4"/><circle cx="50" cy="30" r="4"/><circle cx="44.1" cy="44.1" r="4"/><circle cx="30" cy="50" r="4"/><circle cx="15.9" cy="44.1" r="4"/><circle cx="10" cy="30" r="4"/><circle cx="15.9" cy="15.9" r="4"/></g></svg><div><div class="eyebrow">Industrial reference · <span id="releaseVersion">V5.29.0</span></div><h1>BearingSearch</h1><p class="muted" id="subtitle"></p></div><span class="offline">● Offline ready</span></header>
+<header><svg class="icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="30" cy="30" r="27"/><circle cx="30" cy="30" r="13"/><g fill="currentColor" stroke="none"><circle cx="30" cy="10" r="4"/><circle cx="44.1" cy="15.9" r="4"/><circle cx="50" cy="30" r="4"/><circle cx="44.1" cy="44.1" r="4"/><circle cx="30" cy="50" r="4"/><circle cx="15.9" cy="44.1" r="4"/><circle cx="10" cy="30" r="4"/><circle cx="15.9" cy="15.9" r="4"/></g></svg><div><div class="eyebrow">Industrial reference · <span id="releaseVersion">V5.30.0</span></div><h1>BearingSearch</h1><p class="muted" id="subtitle"></p></div><span class="offline">● Offline ready</span></header>
 <nav class="tabs" aria-label="Views"><button type="button" id="homeTab" class="active" aria-pressed="true"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H5V10m5 10v-6h4v6"/></svg><span>Home</span></button><button type="button" id="searchTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></button><button type="button" id="compareTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4M20 7l-4 4M4 17l4-4"/></svg><span>Compare</span><span class="nav-count" id="navCompareCount" hidden>0</span></button><button type="button" id="savedTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved</span></button><button type="button" id="aboutTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>About</span></button></nav>
 <section id="homeView" class="compact-home"><div class="panel dashboard module-dashboard"><div class="eyebrow">Identify · Compare · Verify</div><h2>Industrial reference</h2><form id="homeForm"><label for="homeQuery">UNIVERSAL SEARCH</label><div class="home-search"><input id="homeQuery" type="search" placeholder="Model, part number, manufacturer…" autocomplete="off"><button class="primary" type="submit">Search</button></div></form><button class="primary" type="button" id="nameplateScanOpen" style="width:100%;margin:0 0 12px">Scan nameplate / label</button><div class="module-grid"><button class="module-card" id="home-bearings" type="button" data-home-module="bearings"><span class="module-symbol" aria-hidden="true">◎</span><span class="module-text"><b>Bearings</b><small>252 component records</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-motors" type="button" data-home-module="motors"><span class="module-symbol" aria-hidden="true">◉</span><span class="module-text"><b>Motors</b><small>SEW · Sumitomo · nameplates</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-gearboxes" type="button" data-home-module="gearboxes"><span class="module-symbol" aria-hidden="true">⚙</span><span class="module-text"><b>Gearboxes</b><small>SEW · Sumitomo · Hyponic</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-drives" type="button" data-home-module="drives"><span class="module-symbol" aria-hidden="true">∿</span><span class="module-text"><b>Drives</b><small>Mitsubishi · Siemens · Schneider · PowerFlex</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-sensors" type="button" data-home-module="sensors"><span class="module-symbol" aria-hidden="true">⌁</span><span class="module-text"><b>Sensors</b><small>Omron · ifm · Keyence · Balluff · Banner</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-pneumatics" type="button" data-home-module="pneumatics"><span class="module-symbol" aria-hidden="true">⇆</span><span class="module-text"><b>Pneumatics</b><small>SMC · Festo</small></span><span class="module-chevron" aria-hidden="true">›</span></button></div><div class="module-utility"><button class="module-card" id="home-library" type="button" data-home-module="library"><span class="module-symbol" aria-hidden="true">▤</span><span class="module-text"><b>Technical library</b><small>All references · documents</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-workspace" type="button" data-home-module="workspace"><span class="module-symbol" aria-hidden="true">▣</span><span class="module-text"><b>Workspace</b><small>History · backup</small></span><span class="module-chevron" aria-hidden="true">›</span></button></div><div class="row workspace-actions"><button id="installApp" type="button">Install app</button><button id="checkUpdate" type="button">Check for update</button><button id="applyUpdate" type="button" class="primary" hidden>Apply update</button></div><p id="pwaHomeStatus" class="muted" role="status" aria-live="polite">Checking offline app availability…</p><p id="homeCount" class="muted"></p><p class="notice">Reference data only · verify exact application.</p></div></section><section id="searchView" hidden><p class="image-note">Tap an illustration for dimensions, specifications and sources. Images are schematic.</p><div class="panel controls"><div class="search"><label for="query">SEARCH PART NUMBER OR TYPE</label><input id="query" type="search" placeholder="6205, NU 205 E, R8…" autocomplete="off" spellcheck="false"></div><div id="decoder" class="decode" hidden></div><div class="quick-series" aria-label="Popular bearing series"><span>QUICK SERIES</span><div class="series-scroll"><button data-series="60">6000</button><button data-series="62">6200</button><button data-series="63">6300</button><button data-series="68">6800</button><button data-series="69">6900</button><button data-series="NU">NU roller</button></div></div><div class="source-controls"><label><input id="verifiedOnly" type="checkbox"> Manufacturer-sourced only</label></div><div class="row between sectionhead"><h2>Dimensions</h2><div class="unit" aria-label="Dimension units"><button id="mm" aria-pressed="true">mm</button><button id="inch" aria-pressed="false">inch</button></div></div><div class="grid dimensions"><label>Bore (d)<input id="bore" type="number" min="0" step="any" placeholder="Any" inputmode="decimal"></label><label>Outer (D)<input id="od" type="number" min="0" step="any" placeholder="Any" inputmode="decimal"></label><label>Width (B/T)<input id="width" type="number" min="0" step="any" placeholder="Any" inputmode="decimal"></label></div><div class="filter-entry"><button id="openFilters" class="primary" type="button">Filters</button><div id="filterChips" class="filter-chips" aria-label="Active filters"></div></div><div class="row actions" style="margin-top:12px"><button id="reset">Clear filters</button></div></div>
 <section id="xrefPanel" class="panel xref" hidden><div class="row between"><div><div class="eyebrow">Automatic cross-reference</div><h2>Related bearings</h2></div><button id="xrefToggle" aria-expanded="true" aria-controls="xrefBody">Collapse</button></div><div id="xrefSummary" class="xref-total" aria-live="polite"></div><div id="matchSummary" class="match-summary" aria-label="Filter cross-reference groups"></div><div id="xrefBody"><div class="xref-controls controls"><label>Reference bearing<select id="xrefReference"></select></label><label>Near-size tolerance (± mm)<select id="xrefTolerance"><option value="0">Exact only</option><option value="0.25">0.25 mm</option><option value="0.5">0.5 mm</option><option value="1" selected>1 mm</option><option value="2">2 mm</option><option value="5">5 mm</option></select></label></div><div id="xrefAnchor" class="xref-ref"></div><p class="notice">Dimensional candidates only — not verified substitutes. Different architectures, clearances, seals, suffixes and load directions may make even exact-size bearings unsuitable. Near-size results require a fit review.</p><p class="muted" style="font-size:12px">Cross-references search the entire embedded catalog, independently of the main search filters. Missing ratings are not inferred.</p><div class="match-filters"><label><input id="sameBore" type="checkbox" checked> Keep same bore</label><label><input id="sameType" type="checkbox"> Same architecture only</label><label><input id="xrefVerified" type="checkbox"> Manufacturer-sourced only</label></div><details class="mfg-filter"><summary>Candidate manufacturers <span id="candidateSummary">All</span></summary><div id="candidateMfg" class="mfg-options" role="group" aria-label="Candidate manufacturers"></div><button id="clearCandidates">Clear selections</button></details><label class="screen-toggle"><input id="documentedMatch" type="checkbox"> Require documented matching closure and clearance</label><p class="muted" id="matchHint"></p><div id="xrefGroups"></div><div class="row xref-actions"><button id="xrefCompare">Compare reference</button><button id="xrefExport">Export all filtered matches</button></div></div></section><div class="panel"><div class="row between sectionhead"><div><div class="count" id="count" aria-live="polite"></div><small>Nominal catalog dimensions</small></div><div class="row actions"><button id="export" class="primary">Export CSV</button><button id="print">Print</button></div></div><div class="results-toolbar"><div class="row" aria-label="Result layout"><button id="cardMode" aria-pressed="true">▦ Cards</button><button id="tableMode" aria-pressed="false">☰ Table</button></div><small id="pageInfo"></small></div><div id="tableResults" class="desktop-results tablewrap" hidden><table><thead><tr><th>Designation / make</th><th>Architecture</th><th id="headBore">Bore d (mm)</th><th id="headOuter">Outer D (mm)</th><th id="headWidth">Width B/T (mm)</th><th>Dynamic kN</th><th>Static kN</th><th>Speed rpm</th><th>Compare</th></tr></thead><tbody id="rows"></tbody></table></div><div class="cards" id="cards"></div><div class="pager" id="pager"><button id="prevPage">Previous</button><small id="pageNum"></small><button id="nextPage">Next</button></div><p id="empty" class="empty" hidden>No bearings match. Try clearing a filter or broadening the tolerance.</p><p class="notice">Catalog includes supplied, manufacturer-sourced, and dimension-only references. Check the source and ratings before use. Matching dimensions alone do not establish interchangeability.</p></div></section>
@@ -255,7 +256,9 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
   <label>Search notes<input id="equipmentNotesQuery" type="search" placeholder="Component, machine, serial, note…"></label>
   <p id="equipmentNotesCount" aria-live="polite" class="muted"></p>
   <div id="equipmentNotesList"></div>
-  <p class="muted">Private to this device. Included in workspace backups; never added to the public catalog.</p>
+  <div class="row"><button id="equipmentNotesExport" type="button">Export all notes</button><button id="equipmentNotesImport" type="button">Import notes</button><input id="equipmentNotesFile" type="file" accept=".json,application/json" hidden></div>
+  <p id="equipmentNotesStatus" role="status" class="muted"></p>
+  <p class="muted">Notes live in IndexedDB on this device; included in workspace backups. Export files contain private data: keep them in approved storage. Nothing is added to the public catalog.</p>
 </dialog>
 <dialog id="equipmentNoteDialog" class="bearing-dialog" aria-labelledby="equipmentNoteTitle">
   <div class="row between"><h2 id="equipmentNoteTitle">Add note</h2><button type="button" id="equipmentNoteBack">Back</button></div>
@@ -298,6 +301,10 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
   <div class="row"><button id="npFind" class="primary" type="button" disabled>Find alternatives</button><button id="npTell" type="button" disabled>Tell me more</button><button id="npSearch" type="button" disabled>Search exact model</button><button id="npShare" type="button" disabled>Share readout</button><button id="npNote" type="button" disabled>Add equipment note</button></div>
   <p id="npReviewStatus" role="status" class="muted"></p>
  </section>
+</dialog>
+<dialog id="oemFieldDialog" class="bearing-dialog" aria-labelledby="oemFieldTitle">
+ <div class="row between"><h2 id="oemFieldTitle">Manufacturer reference</h2><button data-close-modal="oemFieldDialog" type="button">Back</button></div>
+ <div id="oemFieldBody"></div>
 </dialog>
 <dialog id="nameplateDetailsDialog" class="bearing-dialog" aria-labelledby="nameplateDetailsTitle">
  <div class="row between"><h2 id="nameplateDetailsTitle">Nameplate explained</h2><button data-close-modal="nameplateDetailsDialog" type="button">Back</button></div>
@@ -589,12 +596,19 @@ for(const o of $('type').options){const v=o.value,r=data.find(r=>r.type===v);if(
 for(const v of mfgChoices){const label=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=v;label.append(i,document.createTextNode(v==='generic'?'Generic / unspecified':v));$('candidateMfg').append(label)}
 const clearCandidateFilters=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;$('documentedMatch').checked=false};const previousReset=$('reset').onclick;$('reset').onclick=()=>{clearCandidateFilters();previousReset()};$('modalReset').onclick=()=>$('reset').click();$('openFilters').onclick=()=>$('filterDialog').showModal();$('closeFilters').onclick=$('applyFilters').onclick=()=>$('filterDialog').close();$('allTypes').onclick=()=>{$('type').value='';render()};$('candidateMfg').onchange=$('documentedMatch').onchange=()=>{matchGroup=-1;render()};$('clearCandidates').onclick=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;matchGroup=-1;render()};$('homeCount').textContent=data.length+' records · '+data.filter(r=>r.verified).length+' manufacturer-sourced · Offline ready';$('homeForm').onsubmit=e=>{e.preventDefault();$('reset').click();$('query').value=$('homeQuery').value;show('search');render()};document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{$('reset').click();show('search');const action=b.dataset.home;if(action==='types')$('filterDialog').showModal();else if(action==='dimensions')$('bore').focus();else if(action==='catalog'){$('verifiedOnly').checked=true;render()}else $('query').focus()});render();show('home');
 /* V4.7 local workspace and photo identification */
-const RELEASE='5.29.0', STORE='bearingsearch.workspace.v1';
+const RELEASE='5.30.0', STORE='bearingsearch.workspace.v1';
 const record=k=>data.find(r=>r.key===Number(k));
 const mountedCatalog=[{"id":"NTN:UCP205-013D1","part":"UCP205-013D1","mfg":"NTN","kind":"Pillow block","bore":20.638,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205-014D1","part":"UCP205-014D1","mfg":"NTN","kind":"Pillow block","bore":22.225,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205-015D1","part":"UCP205-015D1","mfg":"NTN","kind":"Pillow block","bore":23.813,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205-100D1","part":"UCP205-100D1","mfg":"NTN","kind":"Pillow block","bore":25.4,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205D1","part":"UCP205D1","mfg":"NTN","kind":"Pillow block","bore":25,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206","part":"UCP206","mfg":"NTN","kind":"Pillow block","bore":30,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-101D1","part":"UCP206-101D1","mfg":"NTN","kind":"Pillow block","bore":26.988,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-102D1","part":"UCP206-102D1","mfg":"NTN","kind":"Pillow block","bore":28.575,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-103D1","part":"UCP206-103D1","mfg":"NTN","kind":"Pillow block","bore":30.163,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-104D1","part":"UCP206-104D1","mfg":"NTN","kind":"Pillow block","bore":31.75,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206D1","part":"UCP206D1","mfg":"NTN","kind":"Pillow block","bore":30,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207","part":"UCP207","mfg":"NTN","kind":"Pillow block","bore":35,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-104D1","part":"UCP207-104D1","mfg":"NTN","kind":"Pillow block","bore":31.75,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-105D1","part":"UCP207-105D1","mfg":"NTN","kind":"Pillow block","bore":33.338,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-106D1","part":"UCP207-106D1","mfg":"NTN","kind":"Pillow block","bore":34.925,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-107D1","part":"UCP207-107D1","mfg":"NTN","kind":"Pillow block","bore":36.513,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207D1","part":"UCP207D1","mfg":"NTN","kind":"Pillow block","bore":35,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCFL202D1","part":"UCFL202D1","mfg":"NTN","kind":"Two-bolt flange","bore":15,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL203","part":"UCFL203","mfg":"NTN","kind":"Two-bolt flange","bore":17,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL203D1","part":"UCFL203D1","mfg":"NTN","kind":"Two-bolt flange","bore":17,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL204","part":"UCFL204","mfg":"NTN","kind":"Two-bolt flange","bore":20,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL204-012D1","part":"UCFL204-012D1","mfg":"NTN","kind":"Two-bolt flange","bore":19.05,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL204D1","part":"UCFL204D1","mfg":"NTN","kind":"Two-bolt flange","bore":20,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205","part":"UCFL205","mfg":"NTN","kind":"Two-bolt flange","bore":25,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-013D1","part":"UCFL205-013D1","mfg":"NTN","kind":"Two-bolt flange","bore":20.638,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-014D1","part":"UCFL205-014D1","mfg":"NTN","kind":"Two-bolt flange","bore":22.225,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-015D1","part":"UCFL205-015D1","mfg":"NTN","kind":"Two-bolt flange","bore":23.813,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-100D1","part":"UCFL205-100D1","mfg":"NTN","kind":"Two-bolt flange","bore":25.4,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205D1","part":"UCFL205D1","mfg":"NTN","kind":"Two-bolt flange","bore":25,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL206","part":"UCFL206","mfg":"NTN","kind":"Two-bolt flange","bore":30,"pitch":117,"length":148,"flangeWidth":80,"flangeDepth":31,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL206-101D1","part":"UCFL206-101D1","mfg":"NTN","kind":"Two-bolt flange","bore":26.988,"pitch":117,"length":148,"flangeWidth":80,"flangeDepth":31,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL206-102D1","part":"UCFL206-102D1","mfg":"NTN","kind":"Two-bolt flange","bore":28.575,"pitch":117,"length":148,"flangeWidth":80,"flangeDepth":31,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCF201-008D1","part":"UCF201-008D1","mfg":"NTN","kind":"Four-bolt flange","bore":12.7,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF201D1","part":"UCF201D1","mfg":"NTN","kind":"Four-bolt flange","bore":12,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF202-009D1","part":"UCF202-009D1","mfg":"NTN","kind":"Four-bolt flange","bore":14.288,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF202-010D1","part":"UCF202-010D1","mfg":"NTN","kind":"Four-bolt flange","bore":15.875,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF202D1","part":"UCF202D1","mfg":"NTN","kind":"Four-bolt flange","bore":15,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF203-011D1","part":"UCF203-011D1","mfg":"NTN","kind":"Four-bolt flange","bore":17.463,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF204D1","part":"UCF204D1","mfg":"NTN","kind":"Four-bolt flange","bore":20,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205","part":"UCF205","mfg":"NTN","kind":"Four-bolt flange","bore":25,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205-013D1","part":"UCF205-013D1","mfg":"NTN","kind":"Four-bolt flange","bore":20.638,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205-015D1","part":"UCF205-015D1","mfg":"NTN","kind":"Four-bolt flange","bore":23.813,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205-100D1","part":"UCF205-100D1","mfg":"NTN","kind":"Four-bolt flange","bore":25.4,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"}];
 let workspace={favorites:[],history:[],comparison:[],snapshots:[],references:[],bookmarks:[],componentReports:[],notes:[]};
+let notesReady=false,notesInit=null,notesBusy=false,notesError='';
+function workspaceStorageJSON(w){
+  const copy={...w};delete copy.notes;
+  // Until migration commits, preserve the exact legacy notes field instead of deleting it on an unrelated workspace save.
+  const old=JSON.parse(localStorage.getItem(STORE)||'{}');if(Object.prototype.hasOwnProperty.call(old,'notes')){if(notesReady)throw Error('Legacy notes changed in another app version. Close other tabs and reopen notes.');copy.notes=old.notes;}
+  return JSON.stringify(copy);
+}
 function loadWorkspace(){try{const v=JSON.parse(localStorage.getItem(STORE)||'{}');for(const k of Object.keys(workspace))if(Array.isArray(v[k]))workspace[k]=v[k];}catch{}workspace.favorites=workspace.favorites.filter(k=>record(k));workspace.comparison=workspace.comparison.filter(k=>record(k));workspace.history=workspace.history.filter(q=>typeof q==='string').slice(0,20);workspace.snapshots=workspace.snapshots.filter(v=>v&&Array.isArray(v.keys)&&typeof v.name==='string').slice(0,12);}
-function saveWorkspace(){try{localStorage.setItem(STORE,JSON.stringify(workspace));$('storageNotice').textContent='Stored on this device.';}catch{$('storageNotice').textContent='Storage unavailable; changes last only for this session.';}}
+function saveWorkspace(){try{localStorage.setItem(STORE,workspaceStorageJSON(workspace));$('storageNotice').textContent='Stored on this device.';}catch{$('storageNotice').textContent='Storage unavailable; changes last only for this session.';}}
 function rememberQuery(q){q=String(q||'').trim().slice(0,120);if(!q)return;workspace.history=[q,...workspace.history.filter(v=>v.toLowerCase()!==q.toLowerCase())].slice(0,20);saveWorkspace();renderLibrary();}
 function runQuery(q){$('reset').click();$('query').value=q;show('search');render();rememberQuery(q);}
 function addText(parent,tag,value){const e=document.createElement(tag);e.textContent=value;parent.append(e);return e;}
@@ -635,10 +649,11 @@ function documentRevision(value){if(value==null)return "";if(typeof value!=="str
 function documentID(){return crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('');}
 function openDocumentDB(){
   return new Promise((resolve,reject)=>{
-    const req=indexedDB.open('bearingsearch.componentFiles',2);
+    const req=indexedDB.open('bearingsearch.componentFiles',3);
     req.onupgradeneeded=()=>{
-      const db=req.result,store=db.createObjectStore('documents',{keyPath:'id'});
-      if(db.objectStoreNames.contains('pdfs')){
+      const db=req.result,created=!db.objectStoreNames.contains('documents'),store=created?db.createObjectStore('documents',{keyPath:'id'}):req.transaction.objectStore('documents');
+      if(!db.objectStoreNames.contains('equipmentNotes'))db.createObjectStore('equipmentNotes');
+      if(created&&db.objectStoreNames.contains('pdfs')){
         const old=req.transaction.objectStore('pdfs');
         old.openCursor().onsuccess=e=>{
           const cursor=e.target.result;
@@ -1229,7 +1244,7 @@ $('applyUpdate').onclick=()=>{
   if(reloadApproved||updateInFlight)return;
   const worker=registration?.waiting;
   if(!worker){pwaMessage('No update is waiting. Check for an update.');updateAvailable(false);return;}
-  try{localStorage.setItem(STORE,JSON.stringify(workspace));}catch{pwaMessage('Workspace could not be saved. Download a backup before reloading.');return;}
+  try{localStorage.setItem(STORE,workspaceStorageJSON(workspace));}catch{pwaMessage('Workspace could not be saved. Download a backup before reloading.');return;}
   updateInFlight=true;reloadApproved=true;updateWorker=worker;$('applyUpdate').disabled=true;$('checkUpdate').disabled=true;pwaMessage('Activating update… BearingSearch will reload automatically.');
   watchUpdateWorker(worker);
   try{worker.postMessage({type:'SKIP_WAITING'});}catch{resetUpdateState('Activation message failed. Check for an update and try again.');return;}
@@ -1282,7 +1297,7 @@ function backupPayload(){return {format:'BearingSearch.workspace',schema:1,relea
 function validateBackup(v){if(!v||v.format!=='BearingSearch.workspace'||![1,2].includes(v.schema)||!v.workspace||typeof v.workspace!=='object')throw Error('Unrecognized backup format or schema.');const w=v.workspace,keys=['favorites','history','comparison','snapshots','references','bookmarks','componentReports','notes'];if(Object.keys(w).some(k=>!keys.includes(k)))throw Error('Unsupported workspace fields; restore not applied.');const ids=ls=>Array.isArray(ls)&&ls.length<=data.length&&ls.every(x=>Number.isInteger(x)&&!!record(x))&&new Set(ls).size===ls.length;if(!ids(w.favorites)||!ids(w.comparison)||!Array.isArray(w.history)||w.history.length>20||!w.history.every(x=>cleanString(x,120))||!Array.isArray(w.snapshots)||w.snapshots.length>12||!w.snapshots.every(x=>x&&cleanString(x.name,140)&&ids(x.keys)))throw Error('Invalid saved bearing workspace. Nothing was changed.');const refs=validateImportedList(w.references??[],(w.references??[]).length),marks=w.bookmarks??[];if(!Array.isArray(marks)||marks.length>500||!marks.every(x=>cleanString(x,300))||new Set(marks).size!==marks.length)throw Error('Invalid bookmarks.');const known=new Set([...builtinReferences(),...refs].map(x=>x.id));if(marks.some(x=>!known.has(x)))throw Error('Unknown reference bookmark.');return {favorites:[...w.favorites],history:[...w.history],comparison:[...w.comparison],snapshots:w.snapshots.map(x=>({name:x.name,keys:[...x.keys]})),references:refs,bookmarks:[...marks],componentReports:validateComponentReports(w.componentReports??[]),notes:validateEquipmentNotes(Object.prototype.hasOwnProperty.call(w,"notes")?w.notes:workspace.notes)};}
 function blobBase64(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(reader.error);reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.readAsDataURL(blob);});}
 async function fullBackupPayload(){
-  const docs=await documentTransaction();
+  await refreshPrivateNotes();const docs=await documentTransaction();
   if(documentBytes(docs)>LIBRARY_LIMIT)throw Error('Existing library exceeds 75 MB. Download original documents before removing files or creating a combined backup.');
   return {...backupPayload(),schema:2,documents:await Promise.all(docs.map(async d=>({id:d.id,name:d.name,category:d.category,createdAt:d.createdAt||0,revision:documentRevision(d.revision),links:d.links,source:d.source,data:await blobBase64(d.blob)})))};
 }
@@ -1336,10 +1351,10 @@ $('backupFile').onchange=async()=>{
   const f=$('backupFile').files[0];if(!f)return;
   try{
     if(f.size>110*1024*1024)throw Error('Backup exceeds 110 MB limit.');
-    const parsed=JSON.parse(await f.text()),v=validateBackup(parsed),docs=await validateDocumentBackup(parsed);
+    await refreshPrivateNotes();const parsed=JSON.parse(await f.text()),v=validateBackup(parsed),docs=await validateDocumentBackup(parsed);
     const current=docs===null?null:await documentTransaction();
     if(n!==backupReadGeneration)return;
-    reviewedBackup={workspace:v,documents:docs};const root=$('backupReview');root.replaceChildren();
+    reviewedBackup={workspace:v,documents:docs,notesBefore:JSON.stringify(workspace.notes)};const root=$('backupReview');root.replaceChildren();
     addText(root,'strong','Review replacement (current → backup)');
     for(const k of ['favorites','history','comparison','snapshots','references','bookmarks','componentReports','notes'])addText(root,'p',(k==='componentReports'?'Saved component reports':k==='notes'?'Saved notes':k)+': '+workspace[k].length+' → '+v[k].length);
     if(!Object.prototype.hasOwnProperty.call(parsed.workspace,'notes'))addText(root,'p','This older backup does not contain notes. Existing notes will be retained.');
@@ -1350,13 +1365,15 @@ $('backupFile').onchange=async()=>{
 $('backupConfirm').onchange=()=>{$('backupApply').disabled=!reviewedBackup||!$('backupConfirm').checked;};
 $('backupApply').onclick=async()=>{
   if(!reviewedBackup||!$('backupConfirm').checked||backupBusy)return;
-  const {workspace:v,documents:docs}=reviewedBackup,previous=localStorage.getItem(STORE);
+  const {workspace:v,documents:docs,notesBefore}=reviewedBackup,previous=localStorage.getItem(STORE);
   backupBusy=true;$('backupDialog-home').disabled=true;for(const id of ['backupClose','backupApply','backupFile','backupConfirm','backupExport'])$(id).disabled=true;
   $('documentStorage').inert=true;
   let workspaceWritten=false;
   try{
-    localStorage.setItem(STORE,JSON.stringify(v));workspaceWritten=true;
-    if(docs!==null)await documentTransaction((_,store)=>{store.clear();for(const d of docs)store.add(d);});
+    await ensurePrivateNotes();
+    localStorage.setItem(STORE,workspaceStorageJSON(v));workspaceWritten=true;
+    // IndexedDB commits documents and equipment notes together; localStorage is rolled back on failure.
+    await privateNotesTransaction(current=>{if(JSON.stringify(current)!==notesBefore)throw Error('Notes changed after review; review backup again.');return v.notes;},docs);
   }catch(e){
     let rollbackFailed=false;
     if(workspaceWritten)try{if(previous===null)localStorage.removeItem(STORE);else localStorage.setItem(STORE,previous);}catch{rollbackFailed=true;}
@@ -2177,7 +2194,7 @@ $('importApply').onclick=()=>{
   try{
     const count=reviewedImport.length,refs=validateImportedList([...workspace.references,...reviewedImport],workspace.references.length),next={...workspace,references:refs};
     if(new TextEncoder().encode(JSON.stringify(next)).length>4*1024*1024)throw Error('Workspace size limit reached.');
-    localStorage.setItem(STORE,JSON.stringify(next));workspace=next;renderCatalogQuotas();invalidateImport();
+    localStorage.setItem(STORE,workspaceStorageJSON(next));workspace=next;renderCatalogQuotas();invalidateImport();
     $('importResult').textContent=count+' references imported locally. They are searchable offline.';
     if($('universalDialog').open)renderUniversal();
   }catch(e){$('importResult').textContent='Nothing imported: '+e.message;}
@@ -2312,8 +2329,8 @@ function validateComponentReports(raw){
   return reports;
 }
 function persistComponentReports(reports){
-  const verified=validateComponentReports(reports),next={...workspace,componentReports:verified},serialized=JSON.stringify(next),size=new TextEncoder().encode(serialized).length;
-  if(size>WORKSPACE_BYTES&&size>=new TextEncoder().encode(JSON.stringify(workspace)).length)throw Error('Workspace storage limit reached; export a backup and remove unused records.');
+  const verified=validateComponentReports(reports),next={...workspace,componentReports:verified},serialized=workspaceStorageJSON(next),size=new TextEncoder().encode(serialized).length;
+  if(size>WORKSPACE_BYTES&&size>=new TextEncoder().encode(workspaceStorageJSON(workspace)).length)throw Error('Workspace storage limit reached; export a backup and remove unused records.');
   // Only adopt the new collection after localStorage confirms the write.
   localStorage.setItem(STORE,serialized);workspace=next;renderLibrary();
   if($('componentReportsDialog').open)renderComponentReports();
@@ -3176,6 +3193,7 @@ const configuratorTools=[
  {id:'balluff',brand:'Balluff',modules:['sensors'],name:'Product guides',type:'Online selection guides',url:'https://www.balluff.com/en-us/product-guide',scope:'Object detection, machine vision, networks and RFID selection.',local:'industrialSensor'},
  {id:'banner',brand:'Banner Engineering',modules:['sensors'],name:'Sensor Selection Guide',type:'Online catalog / PDF guide',url:'https://www.bannerengineering.com/us/en/products/sensors.html',scope:'Photoelectric, laser, ultrasonic and fiber-optic sensor selection.',local:'industrialSensor'},
  {id:'skf',brand:'SKF',modules:['bearings'],name:'SKF Product Select',type:'Online engineering tool',url:'https://productselect.skf.com/',scope:'Bearing performance, mounted solutions, seals, lubricants and housings.',local:'bearing'},
+ {id:'snr',brand:'SNR',modules:['bearings'],name:'SNR bearing catalog',type:'Online manufacturer catalog',url:'https://eshop.ntn-snr.com/en/',scope:'Search SNR designations and verify dimensions, ratings and exact suffixes in the NTN-SNR catalog.',purposes:['selection','documents'],local:'bearing'},
  {id:'ntn',brand:'NTN',modules:['bearings'],name:'Bearing Finder',type:'Online catalog and interchange',url:'https://bearingfinder.ntnamericas.com/',scope:'Dimensions, part interchange data and CAD drawings.',local:'mounted'},
  {id:'yaskawa',brand:'Yaskawa',modules:['drives'],name:'Drive Product Selector',type:'Desktop download',url:'https://www.yaskawa.com/products/drives/industrial-ac-drives/industrial-software-tools/product-selector',scope:'Industrial AC drive comparison by motor voltage and horsepower; Windows software.'},
  {"id":"mitsubishi-servo","brand":"Mitsubishi Electric","modules":["drives","motors"],"name":"NC Servo Selection","type":"Desktop software","url":"https://us.mitsubishielectric.com/fa/en/products/cnt/computerized-numerical-controllers/software-tools/nc-servo-selection/","scope":"NC servo motor selection and sizing; use the manufacturer software and machine data.","purposes":["engineering","software"]},
@@ -3199,9 +3217,10 @@ const configAliases={
  'Schneider Electric':['Schneider'],
  'SEW-EURODRIVE':['SEW','SEW Eurodrive'],
  'TPC Mechatronics':['TPC'],
+ 'SNR':['SNR','NTN-SNR','NTN SNR'],
  'Timken':['Timken']
 };
-const configPriority=['Mitsubishi Electric','Rockwell / Allen-Bradley','Schneider Electric','Balluff','Banner Engineering','Yaskawa','SKF','NTN','Timken'];
+const configPriority=['Mitsubishi Electric','Rockwell / Allen-Bradley','Schneider Electric','Balluff','Banner Engineering','Yaskawa','SKF','NTN','SNR','Timken'];
 const configPurposes={
  'sew-data':['documents'],'tpc':['selection','documents'],'smc':['selection','engineering'],'smc-cad':['selection','documents'],
  'festo':['engineering'],'siemens-tia':['selection','software'],'omron':['selection','replacement'],'omron-catalog':['selection','documents'],
@@ -3921,7 +3940,7 @@ $('ucSave').onclick=()=>{
   for(const f of defs){const v=r.values[f.key];if(!ucValueKnown(v))continue;const n=f.unit?ucNumeric(v,f.unit):null;if(f.unit&&n===null)throw Error('Check numeric value / unit for '+f.label+'.');specs.push(fieldSpec(f.key,f.label,f.unit?n:String(v),f.unit));}
   const record=normalizeImported({module:ucKind,kind:'component',title:(r.manufacturer+' '+r.marking).slice(0,180),manufacturer:r.manufacturer,designation:r.marking,summary:ucKind==='bearings'?'Bearing compatibility user reference':'Cylinder compatibility user reference',specs,sources:valid.slice(0,5),caution:r.extras||'User reviewed / unverified. Check current OEM drawing.'});
   const refs=validateImportedList([...workspace.references,record],workspace.references.length),next={...workspace,references:refs};if(new TextEncoder().encode(JSON.stringify(next)).length>4*1024*1024)throw Error('Workspace size limit reached.');
-  localStorage.setItem(STORE,JSON.stringify(next));workspace=next;renderCatalogQuotas();ucRecords[ucSide]=ucReference(refs.at(-1));ucRenderEditor();$('ucEditorStatus').textContent='Saved locally as user-imported / unverified. Also included in workspace backups.';
+  localStorage.setItem(STORE,workspaceStorageJSON(next));workspace=next;renderCatalogQuotas();ucRecords[ucSide]=ucReference(refs.at(-1));ucRenderEditor();$('ucEditorStatus').textContent='Saved locally as user-imported / unverified. Also included in workspace backups.';
  }catch(e){$('ucEditorStatus').textContent='Not saved: '+e.message;}
 };
 $('ucImport').onclick=()=>{ucReadIdentity();$('importOpen').onclick();catalogCompatRequested=true;$('catalogCompat').checked=true;$('catalogModule').value=ucKind;$('pdfDraftModule').value=ucKind;};
@@ -4081,7 +4100,7 @@ const npDefs=[
  npDef('output_current','Output current','A','Explicit drive output current; verify duty/overload, motor and control compatibility.','drives'),
  npDef('certifications','Marks / certifications','','Only record marks actually visible. A mark alone does not establish suitability or current approval.','all')
 ];
-const npMakerNames=['SEW-EURODRIVE','Sumitomo','Mitsubishi Electric','Allen-Bradley','Schneider Electric','Siemens','Omron','Keyence','Balluff','Banner Engineering','Yaskawa','SKF','NTN','Timken','NSK','INA','FAG','KOYO','SMC','TPC','Festo','Parker','Bosch Rexroth','NITRA','Prince','Chief','ABB','WEG','Baldor','Danfoss','ifm','SICK','Pepperl+Fuchs'];
+const npMakerNames=['SEW-EURODRIVE','Sumitomo','Mitsubishi Electric','Allen-Bradley','Schneider Electric','Siemens','Omron','Keyence','Balluff','Banner Engineering','Yaskawa','SKF','NTN','SNR','Timken','NSK','INA','FAG','KOYO','SMC','TPC','Festo','Parker','Bosch Rexroth','NITRA','Prince','Chief','ABB','WEG','Baldor','Danfoss','ifm','SICK','Pepperl+Fuchs'];
 const npSewSources=[
  sourceLink('SEW nameplate field guide','https://media.sew-eurodrive.com/sew_in/media/sew-eurodrive/sew-ind-pdf/manuals/31557481-en-easy-guide-planetary.pdf#page=7'),
  sourceLink('SEW legacy motor nomenclature','https://download.sew-eurodrive.com/download/pdf/DR_Nomenclature_Poster_9TRP0700.pdf#page=1'),
@@ -4105,7 +4124,7 @@ function npParseText(raw){
  if(!kind){
   if(maker==='SEW-EURODRIVE'&&/^[RFKSW][A-Z]*\d{1,4}(?:\s|\/|$)/i.test(model)||/\bgear\s*(?:motor|unit|box)|\b(?:reduction|gear) ratio\b/i.test(text))kind='gearboxes';
   else if(/\b(?:cylinder|linear actuator|pneumatic|hydraulic)\b/i.test(text))kind='pneumatics';
-  else if(/\b(?:bearing|SKF|NTN|Timken|NSK|KOYO|FAG)\b/i.test(text))kind='bearings';
+  else if(/\b(?:bearing|SKF|NTN|SNR|Timken|NSK|KOYO|FAG)\b/i.test(text))kind='bearings';
   else if(/\b(?:inverter|variable.frequency drive|VFD|servo drive)\b/i.test(text))kind='drives';
   else if(/\b(?:sensor|photoelectric|proximity)\b/i.test(text))kind='sensors';
   else if(/\b(?:motor|TEFC|TENV|3\s*phase)\b/i.test(text))kind='motors';
@@ -4187,6 +4206,7 @@ function npInvalidate(){if(npData)$('npConfirmed').checked=false;npUpdateActions
 function npUpdateActions(){
  const ok=!!npData&&!!$('npMaker').value.trim()&&!!$('npModel').value.trim()&&!!$('npKind').value&&$('npConfirmed').checked&&!npScanning;
  for(const id of ['npFind','npTell','npSearch','npShare','npNote'])$(id).disabled=!ok;
+ for(const b of $('npFields').querySelectorAll('[data-oem-field]'))b.disabled=!ok||!ucValueKnown(npData?.values[b.dataset.oemField]);
  $('npReviewStatus').textContent=ok?'Reviewed values ready for research. No installation or replacement approval.':'Review manufacturer, model, category and values, then check the review box.';
 }
 function npRenderFields(){
@@ -4195,9 +4215,10 @@ function npRenderFields(){
  for(const f of npDefs){const value=npData.values[f.key]||'',ev=npData.evidence[f.key]||'';
   if(!value&&!ev&&f.modules!=='all'&&!f.modules.split(' ').includes(kind))continue;
   const parent=value||ev?found:blank;if(parent===found)n++;
-  const label=addText(parent,'label',f.label+(f.unit?' ('+f.unit+')':''));const input=addText(label,'input','');input.id='npField-'+f.key;input.value=value;input.maxLength=180;input.placeholder='Unknown';if(f.unit&&f.key!=='ambient')input.inputMode='decimal';
+  const field=addText(parent,'div',''),label=addText(field,'label',f.label+(f.unit?' ('+f.unit+')':''));const input=addText(label,'input','');input.id='npField-'+f.key;input.value=value;input.maxLength=180;input.placeholder='Unknown';if(f.unit&&f.key!=='ambient')input.inputMode='decimal';
   if(ev)addText(label,'small','Read: '+ev).className='muted';addText(label,'small',f.help).className='muted';
   input.oninput=()=>{npData.values[f.key]=input.value.trim();npInvalidate();};
+  if(['serial','mounting','lubricant','oil_volume'].includes(f.key)){const b=action(field,oemActionLabel(f.key),()=>{const r=npReference();if(r)openOemField(r,f.key);});b.dataset.oemField=f.key;b.disabled=true;}
  }
  if(!n)addText(found,'p','No confidently structured fields found. Add values after reading the original label.');
 }
@@ -4213,6 +4234,20 @@ function npReference(){
  const sources=/^SEW[- ]?EURODRIVE$/i.test(maker)?npSewSources:configuratorTools.filter(t=>t.modules.includes(kind)&&ucKey(t.brand)===ucKey(maker)).slice(0,5).map(t=>sourceLink(t.brand+' catalog / tool — general reference',t.url));
  return {id:'plate:reviewed',module:kind,kind:'component',manufacturer:maker,designation:part,title:(maker+' '+part).slice(0,180),summary:'User-reviewed transcribed label; general manufacturer references do not verify this exact unit.',provenance:'Nameplate transcription / user-reviewed, not OEM-verified',checked:null,specs,sources,caution:npChecklists[kind]||npChecklists.technical};
 }
+const SEW_MOUNT_K='https://download.sew-eurodrive.com/download/pdf_u/20200544.pdf#page=116',SEW_MOUNT_GENERAL='https://download.sew-eurodrive.com/download/pdf/31551629.pdf#page=169';
+const SEW_LUBE_TABLE='https://media.sew-eurodrive.com/sew_master/media/sew-eurodrive/pdf/produkte-1/schmierstoffe/6308546132-en.pdf#page=7',SEW_LUBE_CURRENT='https://www.sew-eurodrive.de/products/gear-units/accessories-and-options-for-gear-units/lubricants/lubricants.html';
+const sewLube220=[['SEW-EURODRIVE','GearOil Base 220 E1/US1/CN1/BR1'],['Castrol','Optigear BM 220'],['FUCHS','Renolin CLP 220 Plus'],['Mobil','Mobilgear 600 XP 220'],['Klüber','Klüberoil GEM 1-220 N'],['Shell','Omala S2 GX Plus 220'],['Sinopec','AP-SGO 220'],['TotalEnergies','Carter EP 220']];
+const oemMaker=m=>/^SEW(?:[- ]?EURODRIVE)?$/i.test(String(m||'').trim());
+const oemSerial=s=>/^\d{2}\.\d{6,14}\.\d{4}[.X]\d{2}$/i.test(String(s||'').trim());
+const oemActionLabel=k=>({serial:'Serial lookup results',mounting:'Mounting positions',lubricant:'Lubricant approvals',oil_volume:'Lubricant approvals'})[k];
+const oemValue=(r,k)=>String(r.specs?.find(f=>f.key===k)?.value??'');
+function sewK7(r){
+ const m=String(r.designation||'').trim().match(/^K[A-Z]{0,3}(37|47|57|67|77|87|97|107|127|157|167|187)(?:B)?(?=\s|\/|$)/i);
+ return m?Number(m[1]):null;
+}
+function oemFieldAction(root,r,f){
+ if(oemActionLabel(f.key)&&ucValueKnown(f.value))action(root,oemActionLabel(f.key),()=>openOemField(r,f.key));
+}
 function sewSerialLinks(root,maker,serial){
  if(!/^SEW(?:[- ]?EURODRIVE)?$/i.test(maker)||!/^\d{2}\.\d{6,14}\.\d{4}[.X]\d{2}$/i.test(serial))return;
  const product=new URL('https://www.seweurodrive.com/os/dud/');product.search=new URLSearchParams({country:'US',language:'en_US',tab:'productdata',search:serial,doc_lang:'en-US'});
@@ -4223,13 +4258,74 @@ function sewSerialLinks(root,maker,serial){
 function npExplain(){
  const r=npReference();if(!r)return;const root=$('npDetails');root.replaceChildren();addText(root,'h3',r.title);addText(root,'p',r.provenance).className='notice';
  if(/^SEW[- ]?EURODRIVE$/i.test(r.manufacturer))for(const [label,detail] of npSewExplain(r.designation)){const d=addText(root,'article','');d.className='document-row';addText(d,'strong',label);addText(d,'p',detail);}
- for(const f of r.specs){const d=addText(root,'article','');d.className='document-row';addText(d,'strong',f.label+' · '+valueText(f));addText(d,'p',npDefs.find(v=>v.key===f.key)?.help||'Unresolved label information; check OEM records.');}
+ for(const f of r.specs){const d=addText(root,'article','');d.className='document-row';if(oemActionLabel(f.key)){const b=action(d,f.label+' · '+valueText(f),()=>openOemField(r,f.key));b.className='oem-value';}else addText(d,'strong',f.label+' · '+valueText(f));addText(d,'p',npDefs.find(v=>v.key===f.key)?.help||'Unresolved label information; check OEM records.');}
  const missing=npDefs.filter(f=>f.modules.split(' ').includes(r.module)&&!ucValueKnown(npData.values[f.key]));if(missing.length){const d=addText(root,'details','');addText(d,'summary','Not read / not provided');addText(d,'p',missing.map(x=>x.label).join(' · '));}
  const d=addText(root,'details','');addText(d,'summary','Original recognized / pasted text');addText(d,'p',npData.raw).style.whiteSpace='pre-wrap';
  addText(root,'h3','Next steps');addText(root,'p',r.caution);action(root,'Find alternatives',npFindAlternatives);action(root,'Search complete model',()=>openUniversal(false,false,r.designation));action(root,'Add equipment note',()=>openEquipmentNote(noteLink(r)));
  sewSerialLinks(root,r.manufacturer,String(r.specs.find(f=>f.key==='serial')?.value||''));
  for(const s of r.sources)ucLink(root,s.title,s.url);
  $('nameplateDetailsDialog').showModal();
+}
+let oemGeneration=0;
+async function openOemField(r,key){
+ const root=$('oemFieldBody'),g=++oemGeneration,dialog=$('oemFieldDialog');root.replaceChildren();$('oemFieldTitle').textContent=oemActionLabel(key)||'Manufacturer reference';
+ addText(root,'h3',r.title);
+ const v=oemValue(r,key);addText(root,'p','Recorded value: '+(v||'Unknown')).className='notice';
+ if(!dialog.open)dialog.showModal();
+ if(!oemMaker(r.manufacturer)){
+  addText(root,'p','No verified manufacturer-specific table or serial integration is configured for this component. Check the exact OEM documentation.');for(const x of r.sources||[])ucLink(root,x.title,x.url);return;
+ }
+ if(key==='mounting'){
+  const m=v.trim().toUpperCase().match(/^(M[1-6])([A-Z]?)$/),size=sewK7(r),specific=size&&size<=157&&/^K(?:37|47|57|67|77|87|97|107|127|157)(?=\s|\/|$)/i.test(r.designation);
+  if(!m)addText(root,'p','This code is not one of the documented M1–M6 base positions. No position is inferred.');
+  else if(m[2])addText(root,'p','Base position '+m[1]+' highlighted. Suffix '+m[2]+' is retained exactly as recorded; confirm its meaning using the original order/serial and drawing.').className='notice';
+  addText(root,'p',specific?'SEW K37–K157 helical-bevel mounting-position sheet (2012 instructions, p. 116).':'SEW standard gear-unit positions (general diagram; check exact series and variant).');
+  const grid=addText(root,'div','');grid.className='oem-position-grid';
+  for(let i=1;i<=6;i++){const code='M'+i,card=addText(grid,'div','');card.className='document-row';card.dataset.position=code;if(m?.[1]===code){card.dataset.installed='true';card.classList.add('oem-installed');}addText(card,'strong',code);addText(card,'small',m?.[1]===code?(m[2]?'Recorded base · '+v:'Recorded position'):'Reference option');}
+  ucLink(root,specific?'View K37–K157 OEM mounting diagrams':'View OEM M1–M6 diagrams',specific?SEW_MOUNT_K:SEW_MOUNT_GENERAL);
+  ucLink(root,'OEM mounting-position change requirements','https://download.sew-eurodrive.com/download/html/33346739/en-EN/53068520331.html');
+  addText(root,'p','Highlighted means recorded, not approval to change orientation. Verify shaft side, vent, drain and fill level against the exact OEM drawing.').className='muted';
+ }else if(key==='lubricant'||key==='oil_volume'){
+  const grade=oemValue(r,'lubricant'),fill=oemValue(r,'oil_volume'),size=sewK7(r);
+  addText(root,'p','Recorded lubricant: '+(grade||'Unknown')+' · fill: '+(fill?(fill.replace(/\s*L$/i,'')+' L'):'Unknown'));
+  ucLink(root,'Current SEW lubricant approval tables',SEW_LUBE_CURRENT);ucLink(root,'Standard gear units · document 01 751 32 04 · 19 May 2026, page 7',SEW_LUBE_TABLE);
+  if(size&&/^CLP\s+220(?:\s+(?:MINER\.?\s*OIL|MINERAL\s+OIL|MINER\.?\s*ÖL))?$/i.test(grade.trim())){
+   addText(root,'h3','K..7 · standard CLP · ISO VG 220');
+   addText(root,'p','Listed in the OEM table for approximate ambient preselection −15 to +40 °C. Use the individual product oil-sump limits and oil-seal limits for actual operation.');
+   const list=addText(root,'div','');list.id='oemLubricantProducts';
+   for(const [maker,product] of sewLube220){const row=addText(list,'article','');row.className='document-row';addText(row,'strong',product);addText(row,'small',maker+' · listed in standard CLP VG 220 row');}
+  }else addText(root,'p','No exact offline approval row matched this recorded series and lubricant. Open the current table and use its correct series, base oil and viscosity row; no equivalent is inferred.');
+  addText(root,'p','Do not mix mineral and synthetic lubricants. These are manufacturer-listed products for a family/grade, not an approval for a particular installed unit, seal, duty or temperature. Check the serial-specific factory data and current approvals before servicing. The plate fill quantity is not a substitute for the specified oil-level procedure.').className='notice';
+ }else if(key==='serial'){
+  if(!oemSerial(v)){addText(root,'p','Serial format is not recognized. Correct the full serial before using the SEW lookup.');return;}
+  addText(root,'p','Opening a manufacturer link sends only this serial to SEW. No notes, photo or location are sent. Internet required.');
+  const cockpit=new URL('https://www.sew-eurodrive.de/os/dsc/');cockpit.searchParams.set('search',v);ucLink(root,'Open serial-specific SEW product result',cockpit.href);
+  sewSerialLinks(root,r.manufacturer,v);
+  addText(root,'p','SEW results open on its own website. This offline app cannot read a cross-origin page automatically. Copy the product-data result here to retain a private copy for future offline lookup.').className='muted';
+  const cached=addText(root,'div','');cached.id='oemSavedResults';
+  const label=addText(root,'label','Paste SEW product-data result (include the exact serial)');const input=addText(label,'textarea','');input.id='oemResultPaste';input.rows=6;input.maxLength=8000;
+  const status=addText(root,'p','');status.id='oemResultStatus';status.setAttribute('role','status');
+  const draw=async()=>{
+   try{const notes=await refreshPrivateNotes();if(g!==oemGeneration||!dialog.open)return;cached.replaceChildren();
+    const results=notes.filter(n=>n.lookupSource==='SEW-EURODRIVE'&&n.serial.toUpperCase()===v.toUpperCase()).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
+    if(!results.length)addText(cached,'p','No saved OEM lookup result for this serial.');
+    for(const n of results){const row=addText(cached,'article','');row.className='document-row';addText(row,'strong','Saved manufacturer result · '+new Date(n.updatedAt).toLocaleString());addText(row,'small','User-copied from SEW · not automatically verified');addText(row,'p',n.body).className='note-body';if(!$('equipmentNoteDialog').open)action(row,'View saved note',()=>openEquipmentNote(n.component,n.id));}
+   }catch(e){if(g===oemGeneration)cached.textContent='Local result unavailable: '+e.message;}
+  };
+  const save=action(root,'Save result locally',async()=>{
+   if(notesBusy)return;const body=input.value.trim();if(!body||!body.toUpperCase().includes(v.toUpperCase())){status.textContent='Paste the full result including this exact serial. Nothing saved.';return;}
+   notesBusy=true;save.disabled=true;
+   try{const current=await refreshPrivateNotes(),now=new Date().toISOString(),n={id:'note-'+documentID(),component:noteLink(r),title:'SEW product-data result',asset:'',serial:v,body,createdAt:now,updatedAt:now,lookupSource:'SEW-EURODRIVE'};
+    await persistEquipmentNotes([...current,n]);input.value='';status.textContent='Result saved in private notes.';await draw();
+   }catch(e){status.textContent='Not saved: '+e.message;}finally{notesBusy=false;save.disabled=false;refreshNoteCounts();}
+  });
+  await draw();
+ }
+}
+function noteReadoutReference(link,serial){
+ const specs=[];for(const f of npDefs){const line=link.readout.split('\n').find(s=>s.startsWith(f.label+': '));if(line)specs.push(fieldSpec(f.key,f.label,line.slice(f.label.length+2),''));}
+ if(serial){const existing=specs.find(f=>f.key==='serial');if(existing)existing.value=serial;else specs.push(fieldSpec('serial','Serial number',serial,''));}
+ return {id:'plate:reviewed',kind:'component',module:link.module,title:link.title,manufacturer:link.manufacturer,designation:link.designation,provenance:link.provenance,specs,sources:[]};
 }
 function npCandidateRows(ref){
  const a=ref.specs.filter(f=>!['serial','other_markings','certifications','plate_torque','power_factor','weight','oil_volume'].includes(f.key));
@@ -4436,37 +4532,83 @@ function validateEquipmentNotes(raw){
   if(!Array.isArray(raw)||raw.length>NOTE_LIMIT)throw Error('Invalid notes collection (maximum 250).');
   const ids=new Set(),date=v=>typeof v==='string'&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString()===v;
   const notes=raw.map(n=>{
-    if(!n||typeof n!=='object'||Array.isArray(n)||Object.keys(n).some(k=>!['id','component','title','asset','serial','body','createdAt','updatedAt'].includes(k)))throw Error('Invalid note record.');
+    if(!n||typeof n!=='object'||Array.isArray(n)||Object.keys(n).some(k=>!['id','component','title','asset','serial','body','createdAt','updatedAt','lookupSource'].includes(k)))throw Error('Invalid note record.');
     const id=noteText(n.id,100,true);
     if(ids.has(id)||!date(n.createdAt)||!date(n.updatedAt)||n.updatedAt<n.createdAt)throw Error('Invalid or duplicate note ID/date.');
     ids.add(id);
-    return {id,component:validateNoteLink(n.component),title:noteText(n.title,160,true),asset:noteText(n.asset,180),serial:noteText(n.serial,180),body:noteText(n.body,8000,true),createdAt:n.createdAt,updatedAt:n.updatedAt};
+    if(n.lookupSource!==undefined&&(n.lookupSource!=='SEW-EURODRIVE' || !/^\d{2}\.\d{6,14}\.\d{4}[.X]\d{2}$/i.test(n.serial)))throw Error('Invalid manufacturer result reference.');
+    return {id,component:validateNoteLink(n.component),title:noteText(n.title,160,true),asset:noteText(n.asset,180),serial:noteText(n.serial,180),body:noteText(n.body,8000,true),createdAt:n.createdAt,updatedAt:n.updatedAt,...(n.lookupSource?{lookupSource:n.lookupSource}:{})};
   });
   if(new TextEncoder().encode(JSON.stringify(notes)).length>NOTE_BYTES)throw Error('Notes storage limit reached (1 MiB); back up and remove unused notes.');
   return notes;
 }
-function persistEquipmentNotes(notes){
-  const verified=validateEquipmentNotes(notes),next={...workspace,notes:verified},serialized=JSON.stringify(next),size=new TextEncoder().encode(serialized).length;
-  if(size>WORKSPACE_BYTES&&size>=new TextEncoder().encode(JSON.stringify(workspace)).length)throw Error('Workspace storage limit reached. Export a backup and remove unused records.');
-  localStorage.setItem(STORE,serialized);workspace=next;renderLibrary();
+// A single versioned collection in the private IndexedDB, with an atomic read/compare/write.
+async function privateNotesTransaction(change=null,docs=null){
+ const db=await openDocumentDB();
+ return new Promise((resolve,reject)=>{
+  const names=docs===null?['equipmentNotes']:['equipmentNotes','documents'],tx=db.transaction(names,change?'readwrite':'readonly'),store=tx.objectStore('equipmentNotes'),req=store.get('collection');
+  let result,problem;
+  req.onsuccess=()=>{
+   try{
+    const current=validateEquipmentNotes(req.result??[]);
+    result=change?validateEquipmentNotes(change(current,req.result!==undefined)):current;
+    if(change)store.put(result,'collection');
+    if(docs!==null){const d=tx.objectStore('documents');d.clear();for(const f of docs)d.add(f);}
+   }catch(e){problem=e;tx.abort();}
+  };
+  tx.oncomplete=()=>{db.close();resolve(result);};
+  tx.onabort=()=>{db.close();reject(problem||tx.error||Error('Notes transaction aborted.'));};
+ });
+}
+async function ensurePrivateNotes(){
+ if(notesReady)return;
+ if(!notesInit)notesInit=(async()=>{
+  const old=JSON.parse(localStorage.getItem(STORE)||'{}'),has=Object.prototype.hasOwnProperty.call(old,'notes');
+  const legacy=has?validateEquipmentNotes(old.notes):[];
+  const migrated=await privateNotesTransaction((current,exists)=>{
+   if(!exists)return legacy;
+   const combined=[...current];for(const n of legacy){const other=combined.find(x=>x.id===n.id);if(!other)combined.push(n);else if(JSON.stringify(other)!==JSON.stringify(n))throw Error('Legacy and database notes conflict. Keep both copies; resolve from a backup.');}
+   return combined;
+  });
+  // Read localStorage again so simultaneous non-note workspace changes are retained.
+  const fresh=JSON.parse(localStorage.getItem(STORE)||'{}');
+  if(has&&JSON.stringify(fresh.notes)!==JSON.stringify(old.notes))throw Error('Legacy notes changed during migration. Close other tabs and reload.');
+  if(!has&&Object.prototype.hasOwnProperty.call(fresh,'notes'))throw Error('Legacy notes appeared during migration. Close other tabs and reload.');
+  if(has){delete fresh.notes;localStorage.setItem(STORE,JSON.stringify(fresh));}
+  workspace.notes=migrated;notesReady=true;notesError='';refreshNoteCounts();
+ })().catch(e=>{notesInit=null;notesError=e.message;refreshNoteCounts();throw e;});
+ return notesInit;
+}
+async function refreshPrivateNotes(){
+ if(notesReady&&Object.prototype.hasOwnProperty.call(JSON.parse(localStorage.getItem(STORE)||'{}'),'notes')){notesReady=false;notesInit=null;}
+ await ensurePrivateNotes();workspace.notes=await privateNotesTransaction();refreshNoteCounts();return workspace.notes;
+}
+async function persistEquipmentNotes(notes){
+ await ensurePrivateNotes();
+ const verified=validateEquipmentNotes(notes),expected=JSON.stringify(workspace.notes);
+ const committed=await privateNotesTransaction(current=>{if(JSON.stringify(current)!==expected)throw Error('Notes changed in another tab. Reopen notes and review before saving.');return verified;});
+ workspace.notes=committed;renderLibrary();
 }
 let activeNotesLink=null,editEquipmentNote=null,editNoteLink=null,noteDirty=false;
 function noteCount(link){return workspace.notes.filter(n=>n?.component?.id===link.id).length;}
 function refreshNoteCounts(){
-  $('savedNotesOpen').textContent='Notes · '+workspace.notes.length+'  ›';
+  $('savedNotesOpen').textContent=notesReady?'Notes · '+workspace.notes.length+'  ›':'Notes · '+(notesError?'Storage error':'Loading…')+'  ›';
   for(const b of document.querySelectorAll('[data-note-count]'))b.textContent='Notes ('+workspace.notes.filter(n=>n?.component?.id===b.dataset.noteCount).length+')';
   if($('equipmentNotesDialog').open)renderEquipmentNotes();
 }
-function openEquipmentNotes(link=null){
-  activeNotesLink=link;$('equipmentNotesQuery').value='';renderEquipmentNotes();$('equipmentNotesDialog').showModal();
+async function openEquipmentNotes(link=null){
+ activeNotesLink=link;$('equipmentNotesQuery').value='';$('equipmentNotesStatus').textContent='';renderEquipmentNotes();$('equipmentNotesDialog').showModal();
+ try{await refreshPrivateNotes();}catch(e){$('equipmentNotesStatus').textContent='Notes unavailable: '+e.message;}
 }
 function renderEquipmentNotes(){
   const root=$('equipmentNotesList');root.replaceChildren();
   $('equipmentNotesTitle').textContent=activeNotesLink?'Component notes':'Notes';
   $('equipmentNotesContext').textContent=activeNotesLink?activeNotesLink.title:'Equipment observations and general notes';
   $('equipmentNotesAll').hidden=!activeNotesLink;
+  for(const id of ['equipmentNoteNew','equipmentNotesExport','equipmentNotesImport'])$(id).disabled=!notesReady||notesBusy;
+  if(!notesReady){$('equipmentNotesCount').textContent=notesError?'Notes unavailable. Existing data retained. '+notesError:'Opening private notes…';return;}
   let notes;try{notes=validateEquipmentNotes(workspace.notes);}catch(e){$('equipmentNotesCount').textContent=e.message+' Export a backup before making changes.';$('equipmentNoteNew').disabled=true;return;}
-  $('equipmentNoteNew').disabled=false;
+  $('equipmentNoteNew').disabled=notesBusy;
   const tokens=$('equipmentNotesQuery').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const matched=notes.filter(n=>(!activeNotesLink||n.component?.id===activeNotesLink.id)&&tokens.every(t=>[n.title,n.asset,n.serial,n.body,n.component?.title,n.component?.readout].join(' ').toLowerCase().includes(t))).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
   $('equipmentNotesCount').textContent=matched.length+' note'+(matched.length===1?'':'s');
@@ -4483,7 +4625,8 @@ function renderEquipmentNotes(){
 function noteSourceRecord(link){
   return link?[...builtinReferences(),...workspace.references].find(r=>r.id===link.id&&r.kind==='component'):null;
 }
-function openEquipmentNote(link=null,id=null){
+async function openEquipmentNote(link=null,id=null){
+  try{await refreshPrivateNotes();}catch(e){alert('Notes unavailable: '+e.message);return;}
   let notes;
   try{notes=validateEquipmentNotes(workspace.notes);}catch(e){alert('Notes could not be read: '+e.message);return;}
   const current=id?notes.find(n=>n.id===id):null;if(id&&!current)return;
@@ -4501,33 +4644,51 @@ function openEquipmentNote(link=null,id=null){
     const source=noteSourceRecord(editNoteLink);
     if(current&&source&&!$('referenceDetailDialog').open&&!$('pictureDialog').open)action(box,'Open component info',()=>{if(!noteCanLeave())return;noteDirty=false;$('equipmentNoteDialog').close();openUniversalResult(source);});
     else if(current&&!source)addText(box,'small',editNoteLink.readout?'Reviewed nameplate snapshot retained.':'Original catalog entry not available; identity retained.');
-    if(editNoteLink.readout){const d=addText(box,'details','');addText(d,'summary','Reviewed nameplate values');addText(d,'p',editNoteLink.readout).className='note-body';}
+    if(editNoteLink.readout){const d=addText(box,'details','');addText(d,'summary','Reviewed nameplate values');addText(d,'p',editNoteLink.readout).className='note-body';
+      const r=noteReadoutReference(editNoteLink,current?.serial??editNoteLink.serial);for(const f of r.specs)oemFieldAction(d,r,f);}
+    else if(oemMaker(editNoteLink.manufacturer)&&oemSerial(current?.serial??editNoteLink.serial)){const r=noteReadoutReference(editNoteLink,current?.serial??editNoteLink.serial);action(box,'Serial lookup results',()=>openOemField(r,'serial'));}
     sewSerialLinks(box,editNoteLink.manufacturer,current?.serial??editNoteLink.serial);
   }else addText(box,'p','General note · not linked to a catalog component').className='muted';
   $('equipmentNoteDialog').showModal();
 }
-function noteCanLeave(){return !$('equipmentNoteDialog').open||!noteDirty||confirm('Discard unsaved changes to this note?');}
+function noteCanLeave(){return !notesBusy&&(!$('equipmentNoteDialog').open||!noteDirty||confirm('Discard unsaved changes to this note?'));}
 function closeEquipmentNote(){if(noteCanLeave())$('equipmentNoteDialog').close();}
 $('equipmentNoteBack').onclick=closeEquipmentNote;
 $('equipmentNoteDialog').addEventListener('cancel',e=>{if(!noteCanLeave())e.preventDefault();});
 $('equipmentNoteDialog').addEventListener('close',()=>{if(!$('equipmentNoteDialog').open){noteDirty=false;editEquipmentNote=null;editNoteLink=null;}});
 $('equipmentNoteForm').oninput=()=>{noteDirty=true;};
-$('equipmentNoteForm').onsubmit=e=>{
-  e.preventDefault();const now=new Date().toISOString();
+$('equipmentNoteForm').onsubmit=async e=>{
+  e.preventDefault();if(notesBusy)return;notesBusy=true;$('equipmentNoteSave').disabled=$('equipmentNoteDelete').disabled=true;const now=new Date().toISOString();
   try{
     const notes=validateEquipmentNotes(workspace.notes),old=editEquipmentNote;
-    const n={id:old?.id||'note-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join(''),component:editNoteLink,title:$('equipmentNoteName').value.trim(),asset:$('equipmentNoteAsset').value.trim(),serial:$('equipmentNoteSerial').value.trim(),body:$('equipmentNoteBody').value.trim(),createdAt:old?.createdAt||now,updatedAt:old&&old.updatedAt>now?old.updatedAt:now};
-    persistEquipmentNotes([...notes.filter(x=>x.id!==n.id),n]);noteDirty=false;$('equipmentNoteDialog').close();
-  }catch(e){$('equipmentNoteStatus').textContent='Note not saved: '+e.message;}
+    const n={id:old?.id||'note-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join(''),component:editNoteLink,title:$('equipmentNoteName').value.trim(),asset:$('equipmentNoteAsset').value.trim(),serial:$('equipmentNoteSerial').value.trim(),body:$('equipmentNoteBody').value.trim(),createdAt:old?.createdAt||now,updatedAt:old&&old.updatedAt>now?old.updatedAt:now,...(old?.lookupSource?{lookupSource:old.lookupSource}:{})};
+    await persistEquipmentNotes([...notes.filter(x=>x.id!==n.id),n]);noteDirty=false;$('equipmentNoteDialog').close();
+  }catch(e){$('equipmentNoteStatus').textContent='Note not saved: '+e.message;}finally{notesBusy=false;$('equipmentNoteSave').disabled=$('equipmentNoteDelete').disabled=false;refreshNoteCounts();}
 };
-$('equipmentNoteDelete').onclick=()=>{
-  if(!editEquipmentNote||!confirm('Delete this note? The catalog record will not change.'))return;
-  try{persistEquipmentNotes(validateEquipmentNotes(workspace.notes).filter(n=>n.id!==editEquipmentNote.id));noteDirty=false;$('equipmentNoteDialog').close();}catch(e){$('equipmentNoteStatus').textContent='Note not deleted: '+e.message;}
+$('equipmentNoteDelete').onclick=async()=>{
+  if(notesBusy||!editEquipmentNote||!confirm('Delete this note? The catalog record will not change.'))return;
+  notesBusy=true;$('equipmentNoteSave').disabled=$('equipmentNoteDelete').disabled=true;
+  try{await persistEquipmentNotes(validateEquipmentNotes(workspace.notes).filter(n=>n.id!==editEquipmentNote.id));noteDirty=false;$('equipmentNoteDialog').close();}catch(e){$('equipmentNoteStatus').textContent='Note not deleted: '+e.message;}finally{notesBusy=false;$('equipmentNoteSave').disabled=$('equipmentNoteDelete').disabled=false;refreshNoteCounts();}
 };
 $('equipmentNotesQuery').oninput=renderEquipmentNotes;
 $('equipmentNotesAll').onclick=()=>{activeNotesLink=null;$('equipmentNotesQuery').value='';renderEquipmentNotes();};
 $('equipmentNoteNew').onclick=()=>openEquipmentNote(activeNotesLink);
 $('savedNotesOpen').onclick=()=>openEquipmentNotes();
+$('equipmentNotesExport').onclick=async()=>{
+ try{const notes=await refreshPrivateNotes();downloadText(JSON.stringify({format:'BearingSearch.notes',schema:1,exportedAt:new Date().toISOString(),notes},null,2),'BearingSearch-notes-'+new Date().toISOString().slice(0,10)+'.json','application/json');$('equipmentNotesStatus').textContent='Private notes export prepared.';}catch(e){$('equipmentNotesStatus').textContent='Export failed: '+e.message;}
+};
+$('equipmentNotesImport').onclick=()=>{$('equipmentNotesFile').value='';$('equipmentNotesFile').click();};
+$('equipmentNotesFile').onchange=async()=>{
+ if(notesBusy)return;const f=$('equipmentNotesFile').files[0];if(!f)return;
+ try{
+  if(f.size>3*1024*1024)throw Error('Notes file too large.');const payload=JSON.parse(await f.text());
+  if(payload.format!=='BearingSearch.notes'||payload.schema!==1)throw Error('Not a BearingSearch notes export.');
+  const imported=validateEquipmentNotes(payload.notes),current=await refreshPrivateNotes(),merged=[...current];let added=0;
+  for(const n of imported){const existing=merged.find(x=>x.id===n.id);if(!existing){merged.push(n);added++;}else if(JSON.stringify(existing)!==JSON.stringify(n))throw Error('Conflicting note ID; use a reviewed full workspace restore to replace it.');}
+  validateEquipmentNotes(merged);if(!confirm('Import '+added+' new notes? '+(imported.length-added)+' identical notes will be skipped. Existing notes remain.'))return;
+  notesBusy=true;await persistEquipmentNotes(merged);$('equipmentNotesStatus').textContent='Imported '+added+' notes. Existing notes retained.';
+ }catch(e){$('equipmentNotesStatus').textContent='Import rejected: '+e.message;}finally{notesBusy=false;refreshNoteCounts();}
+};
 function noteActions(root,r){
   const link=noteLink(r);if(!link)return;
   const box=document.createElement('div');box.className='row note-actions';
@@ -4661,5 +4822,5 @@ $('optionPicker').addEventListener('close',()=>{
 const pickerObserver=new MutationObserver(queuePickerSync);
 pickerObserver.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['disabled','hidden','selected','aria-invalid','open','value']});
 for(const name of ['click','input','change','reset'])document.addEventListener(name,queuePickerSync,true);
-renderLibrary();render();show('home');refreshPickers();
+renderLibrary();render();show('home');refreshPickers();ensurePrivateNotes().catch(()=>{});
 </script></body></html>

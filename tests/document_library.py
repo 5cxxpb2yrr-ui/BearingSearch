@@ -26,9 +26,12 @@ try:
         page.set_default_timeout(15000)
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
+        # Seed a genuine v1 database before application startup opens v3.
+        page.route(url, lambda route: route.fulfill(status=200, content_type="text/html", body="<html></html>"))
         page.goto(url)
+        page.unroute(url)
         page.evaluate("""async ({item,html})=>{
-          const key=componentFileKey(item);
+          const key=JSON.stringify([item.id||"gear",item.title,item.manufacturer,item.designation,item.sources.map(s=>s.url)]);
           await new Promise((resolve,reject)=>{
             const req=indexedDB.open('bearingsearch.componentFiles',1);
             req.onupgradeneeded=()=>req.result.createObjectStore('pdfs');
@@ -40,6 +43,7 @@ try:
             };
           });
         }""", {"item":a,"html":old_html.decode()})
+        page.goto(url)
         def show(item):
             page.evaluate("item=>openComponentSources(item)", item)
             page.locator(".spec-files > details > summary").click()
