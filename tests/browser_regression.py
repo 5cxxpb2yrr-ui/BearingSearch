@@ -228,7 +228,7 @@ try:
         assert page.evaluate("workspace.bookmarks.length") == 1
         page.click("#mountedClose")
         open_home_tool("library","technicalOpen")
-        assert "31 references" in page.locator("#universalCount").inner_text()
+        assert "36 references" in page.locator("#universalCount").inner_text()
         page.click("#universalClose")
         open_home_tool("library","importOpen")
         page.click("#importExample")
