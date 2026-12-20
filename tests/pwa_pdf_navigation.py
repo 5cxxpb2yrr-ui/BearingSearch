@@ -143,10 +143,11 @@ with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as prof
             expect(page.locator("#npAlignStatus")).to_contain_text("aligned automatically")
             expect(page.locator("#npLayout")).to_have_value("auto")
             page.click("#npScan")
-            expect(page.locator("#npReview")).to_be_visible(timeout=100000)
+            expect(page.locator("#npReview")).to_be_visible(timeout=130000)
             expect(page.locator("#npRaw")).to_have_value(re.compile("480"))
-            expect(page.locator("#npReadings")).to_be_visible(timeout=100000)
-            assert page.locator("#npReadingList details").count()==2
+            expect(page.locator("#npReadings")).to_be_visible(timeout=130000)
+            assert page.locator("#npReadingList details").count()==3
+            expect(page.locator("#npReadingList")).to_contain_text("Upper-left identity area (partial)")
             # Complete structured serial is preserved even when OCR omitted its label.
             assert page.evaluate("()=>npParseText('SEW-EURODRIVE\\n01.1234567890.0001X08').values.serial")=="01.1234567890.0001X08"
             expect(page.locator("#npFind")).to_be_disabled()

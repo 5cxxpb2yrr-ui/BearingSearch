@@ -282,7 +282,7 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
   <section id="npCornerPanel" hidden><p id="npCornerHint">Tap the top-left, top-right, bottom-right, and bottom-left corners.</p><canvas id="npCornerCanvas" aria-label="Tap the four plate corners in order" style="display:block;width:100%;height:auto;touch-action:manipulation;border-radius:8px"></canvas><div class="row"><button id="npCornerUndo" type="button">Undo point</button><button id="npCornerCancel" type="button">Cancel</button></div></section>
   <details><summary>Crop to the plate</summary><div class="grid"><label>Trim left %<input id="npLeft" type="range" min="0" max="45" value="0"></label><label>Trim right %<input id="npRight" type="range" min="0" max="45" value="0"></label><label>Trim top %<input id="npTop" type="range" min="0" max="45" value="0"></label><label>Trim bottom %<input id="npBottom" type="range" min="0" max="45" value="0"></label></div></details>
   <label>Image processing<select id="npEnhance"><option value="original">Original</option><option value="contrast">Grayscale contrast</option><option value="local">Uneven lighting / engraved metal</option><option value="etched">Etched metal / color contrast</option><option value="inverted">Light text on dark</option></select></label>
-  <label>Layout<select id="npLayout"><option value="auto">Auto · aligned and sparse readings</option><option value="11">Sparse label / nameplate</option><option value="6">Aligned rows of text</option><option value="7">Single line / marking</option></select></label>
+  <label>Layout<select id="npLayout"><option value="auto">Auto · full plate and identity area</option><option value="11">Sparse label / nameplate</option><option value="6">Aligned rows of text</option><option value="7">Single line / marking</option></select></label>
   <div class="row"><button id="npScan" type="button" class="primary">Read image</button><button id="npCancel" type="button" hidden>Cancel scan</button></div>
  </section>
  <div id="npReadings" hidden class="panel"><h3>Alternative OCR readings</h3><p class="muted">Compare these separate readings against the photo. Choosing one replaces the editable raw text; values are not merged automatically.</p><div id="npReadingList"></div></div><p id="npStatus" role="status" aria-live="polite">Take a photo, choose one, or paste nameplate text below.</p>
@@ -4271,7 +4271,7 @@ function npDetectPlate(pixels,w,h){
  for(let i=0;i<n;i++){const v=npGray(pixels[i*4],pixels[i*4+1],pixels[i*4+2]);gray[i]=v;hist[v]++;}
  let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];let seen=0,left=0,best=0,threshold=0;
  for(let t=0;t<256;t++){seen+=hist[t];left+=t*hist[t];if(!seen||seen===n)continue;const other=n-seen,d=left/seen-(sum-left)/other,between=seen*other*d*d;if(between>best){best=between;threshold=t;}}
- if(threshold<45||threshold>215)return null;
+ if(best<=0||threshold>215)return null;
  const mask=new Uint8Array(n),queue=new Int32Array(n);let largest=null,largestCount=0;
  for(let i=0;i<n;i++){if(mask[i]||gray[i]<=threshold)continue;let head=0,tail=1;queue[0]=i;mask[i]=1;
   while(head<tail){const u=queue[head++],x=u%w;for(const v of [x>0?u-1:-1,x<w-1?u+1:-1,u-w,u+w])if(v>=0&&v<n&&!mask[v]&&gray[v]>threshold){mask[v]=1;queue[tail++]=v;}}
@@ -4341,9 +4341,9 @@ function npAlign(auto=true){
  $('npAlignStatus').textContent=npQuad?'Plate aligned automatically. Check the preview; use Mark 4 corners if any text is missing.':'No plate border detected. Mark 4 corners or crop manually.';
 }
 function npRenderReadings(primary){
- const root=$('npReadingList');root.replaceChildren();$('npReadings').hidden=npReadings.length<2;
+ const root=$('npReadingList');root.replaceChildren();$('npReadings').hidden=npReadings.length<2&&!npReadings.some(v=>v.partial);
  for(const [i,r] of npReadings.entries()){const d=addText(root,'details','');addText(d,'summary',r.label+' · OCR confidence '+r.conf+'%'+(i===primary?' · selected':''));
-  addText(d,'p',r.txt).style.whiteSpace='pre-wrap';action(d,'Use this reading',()=>{$('npRaw').value=r.txt;$('npTextPanel').open=true;npInterpret();npSetStatus('Alternate OCR reading selected. Verify the characters against the photo.');});
+  if(r.partial)addText(d,'small','Partial image only. Compare the characters with the original and correct the full reading manually; this does not contain all ratings.');addText(d,'p',r.txt).style.whiteSpace='pre-wrap';action(d,'Use this reading',()=>{$('npRaw').value=r.txt;$('npTextPanel').open=true;npInterpret();npSetStatus('Alternate OCR reading selected. Verify the characters against the photo.');});
  }
 }
 function npReadingScore(raw,conf){
@@ -4370,12 +4370,19 @@ async function npRecognize(){
   const engine=await npEngine();if(token!==npEpoch)return;
   const start=engine.createWorker('eng',1,{workerPath:new URL('worker.min.js',npVendor).href,corePath:new URL('tesseract-core-lstm.js',npVendor).href,langPath:npVendor.href.replace(/\/$/,''),workerBlobURL:false,cacheMethod:'none',logger:m=>{if(token===npEpoch)npSetStatus('Reading locally · '+m.status+' '+Math.round((m.progress||0)*100)+'%');},errorHandler:()=>{}});
   start.then(w=>{if(token!==npEpoch)w.terminate().catch(()=>{});},()=>{});
-  const run=async()=>{worker=await start;if(token!==npEpoch){await worker.terminate();return null;}npWorker=worker;const mode=$('npLayout').value,modes=mode==='auto'?[6,11]:[Number(mode)];const readings=[];
-   for(const m of modes){if(token!==npEpoch)return null;await worker.setParameters({tessedit_pageseg_mode:String(m),preserve_interword_spaces:'1'});const result=await worker.recognize($('npPreview'));const txt=String(result.data?.text||'').trim().slice(0,12000),conf=Math.round(Number(result.data?.confidence)||0);if(txt)readings.push({txt,conf,label:m===6?'Aligned rows':m===11?'Sparse text':'Single line',score:npReadingScore(txt,conf)});}
+  const run=async()=>{worker=await start;if(token!==npEpoch){await worker.terminate();return null;}npWorker=worker;const mode=$('npLayout').value,modes=mode==='auto'?[6,11]:[Number(mode)],preview=$('npPreview');const readings=[];
+   const read=async(m,canvas,label,partial=false)=>{if(token!==npEpoch)return;await worker.setParameters({tessedit_pageseg_mode:String(m),preserve_interword_spaces:'1'});const result=await worker.recognize(canvas);const txt=String(result.data?.text||'').trim().slice(0,12000),conf=Math.round(Number(result.data?.confidence)||0);if(txt)readings.push({txt,conf,label,partial,score:partial?-1:npReadingScore(txt,conf)});};
+   for(const m of modes){if(token!==npEpoch)return null;await read(m,preview,m===6?'Aligned rows':m===11?'Sparse text':'Single line');}
+   // Many plates place identity above the ratings. This is only an extra, explicitly partial reading; it never replaces a full-plate result automatically.
+   if(mode==='auto'&&npQuad&&['npLeft','npRight','npTop','npBottom'].every(id=>Number($(id).value)===0)&&token===npEpoch){
+    const region=document.createElement('canvas'),w=preview.width,h=preview.height;region.width=Math.round(w*.65);region.height=Math.round(h*.33);
+    region.getContext('2d').drawImage(preview,Math.round(w*.03),Math.round(h*.04),region.width,region.height,0,0,region.width,region.height);
+    try{await read(6,region,'Upper-left identity area (partial)',true);}finally{region.width=1;region.height=1;}
+   }
    return readings;};
-  const r=await Promise.race([run(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Scan timed out. Crop smaller or paste text.')),90000);})]);
+  const r=await Promise.race([run(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Scan timed out. Crop smaller or paste text.')),120000);})]);
   if(token!==npEpoch||!r)return;
-  npReadings=r;const primary=r.reduce((best,v,i)=>best<0||v.score>r[best].score?i:best,-1);npRenderReadings(primary);$('npTextPanel').open=true;
+  npReadings=r;const primary=r.reduce((best,v,i)=>!v.partial&&(best<0||v.score>r[best].score)?i:best,-1);npRenderReadings(primary);$('npTextPanel').open=true;
   if(primary<0){$('npRaw').value='';npData=null;$('npReview').hidden=true;npSetStatus('No readable text found. Align the plate, adjust contrast, or retake.');return;}
   const {txt,conf}=r[primary];$('npRaw').value=txt;npInterpret();const weak=!npData.maker||!npData.model||conf<65;
   npSetStatus('OCR engine confidence '+conf+'% (not field certainty). '+(weak?'Identification incomplete or uncertain — adjust the crop, use the other reading, or manually correct the text. ':'')+'Check every character against the original. No model or serial is automatically verified.');
