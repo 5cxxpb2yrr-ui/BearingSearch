@@ -139,7 +139,7 @@ try:
         page.unroute(URL)
         page.goto(URL+"?fixture=application")
         expect(page.locator("#homeQuery")).to_be_visible()
-        expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content", "5.33.0")
+        expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content", "5.33.1")
         page.wait_for_function("notesReady")
         assert page.evaluate("openDocumentDB().then(db=>{const version=db.version;db.close();return version})") == 4
         assert page.evaluate("async()=> (await privateNotesTransaction()).some(n=>n.id==='fixture-existing-note')")

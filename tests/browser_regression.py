@@ -364,7 +364,7 @@ try:
           return [items.length,linked];
         }""")
         print("Reference audit [total, linked]", audit)
-        assert audit == [1022, 929]
+        assert audit == [1102, 1009]
         page.click("#lookupToolsOpen")
         page.check("#universalSaved")
         page.get_by_role("button",name="Show results",exact=True).click()
