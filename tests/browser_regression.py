@@ -28,10 +28,10 @@ try:
                 page.click("#home-"+group)
             assert page.locator("#homeGroup-"+group).is_visible()
             page.click("#"+tool)
-        assert page.locator("#homeView .module-card").count() == 8
+        assert page.locator("#homeView .module-card").count() == 10
         assert page.locator("#homeView #engineeringOpen").count() == 0
         assert page.locator("#homeView #motorOpen").count() == 0
-        for module in ("bearings","motors","gearboxes","drives","sensors","pneumatics","library","workspace"):
+        for module in ("bearings","motors","gearboxes","drives","sensors","pneumatics","seals","pumps","library","workspace"):
             page.click("#home-"+module)
             assert page.locator("#homeGroup-"+module).is_visible()
             page.locator("#homeGroup-"+module).get_by_role("button",name="Back",exact=True).click()
@@ -198,8 +198,8 @@ try:
         assert page.evaluate("mountedCatalog.length") == 43
         assert page.evaluate("new Set(mountedCatalog.map(r=>r.id)).size") == 43
         assert page.evaluate("mountedCatalog.find(r=>r.part==='UCP205-100D1').bore") == 25.4
-        assert page.evaluate("Object.keys(MODULES).sort().join(',')") == "bearings,drives,gearboxes,motors,pneumatics,sensors,technical"
-        assert page.evaluate("builtinReferences().length") == 1149
+        assert page.evaluate("Object.keys(MODULES).sort().join(',')") == "bearings,drives,gearboxes,motors,pneumatics,pumps,seals,sensors,technical"
+        assert page.evaluate("builtinReferences().length") == 1169
         assert page.evaluate("sumitomoMotorReferences().length") == 10
         assert page.locator("#equipmentOpen").count() == 0
         assert page.evaluate("'equipment' in workspace") is False
@@ -364,7 +364,7 @@ try:
           return [items.length,linked];
         }""")
         print("Reference audit [total, linked]", audit)
-        assert audit == [1154, 1061]
+        assert audit == [1174, 1081]
         page.click("#lookupToolsOpen")
         page.check("#universalSaved")
         page.get_by_role("button",name="Show results",exact=True).click()
@@ -507,7 +507,7 @@ try:
         assert "53068520331.html" in page.evaluate("gearService('sew','M4','KA77').sources[1].url")
 
         assert page.evaluate("gearReferences().length") == 9
-        assert page.locator("#homeView .module-card").count() == 8
+        assert page.locator("#homeView .module-card").count() == 10
         assert page.locator("#homeView #gearDecodeOpen").count() == 0
         open_home_tool("gearboxes","gearDecodeOpen")
         page.fill("#gearDecodePart","KA77 DRN100L4")
