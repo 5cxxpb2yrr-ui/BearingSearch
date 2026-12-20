@@ -51,6 +51,7 @@ try:
         close_home_menu()
         page.fill("#homeQuery","6205")
         page.locator("#homeForm button").click()
+        page.click("#lookupToolsOpen")
         page.click("#universalBearingTools")
         assert page.locator("#searchView").is_visible()
         assert page.locator("#cards article").count() > 1
@@ -110,6 +111,7 @@ try:
         assert page.locator("#query").input_value() == "6205"
         close_home_menu()
         page.click("#searchTab")
+        page.click("#lookupToolsOpen")
         page.click("#universalBearingTools")
         page.click("#reset")
         assert "209 of 209" in page.locator("#count").inner_text()
@@ -167,6 +169,7 @@ try:
         close_home_menu()
         page.fill("#homeQuery","6308")
         page.locator("#homeForm button").click()
+        page.click("#lookupToolsOpen")
         page.click("#universalBearingTools")
         page.locator("#cards button[data-picture]").first.click()
         page.click("#detailEngineering")
@@ -260,7 +263,9 @@ try:
         assert page.evaluate("data.length") == 209
         page.click("#importClose")
         open_home_tool("library","universalOpen")
+        page.click("#lookupToolsOpen")
         page.select_option("#universalModule","motors")
+        page.get_by_role("button",name="Show results",exact=True).click()
         page.fill("#universalQuery","QA-MOTOR")
         assert "1 references" in page.locator("#universalCount").inner_text()
         page.locator("#universalResults button",has_text="Share").first.click()
@@ -326,6 +331,7 @@ try:
         assert page.locator("#savedList .library-row").count() == 1
         close_home_menu()
         page.click("#searchTab")
+        page.click("#lookupToolsOpen")
         page.click("#universalBearingTools")
         assert "209 of 209" in page.locator("#count").inner_text()
         close_home_menu()
@@ -336,7 +342,9 @@ try:
         close_home_menu()
         page.click("#homeTab")
         open_home_tool("library","universalOpen")
+        page.click("#lookupToolsOpen")
         page.select_option("#universalModule","motors")
+        page.get_by_role("button",name="Show results",exact=True).click()
         page.fill("#universalQuery","QA-MOTOR")
         assert "Restored reference summary" in page.locator("#universalResults").inner_text()
         # Check source isolation across all built-ins and restored imports without a network request.
@@ -357,7 +365,9 @@ try:
         }""")
         print("Reference audit [total, linked]", audit)
         assert audit == [1022, 929]
+        page.click("#lookupToolsOpen")
         page.check("#universalSaved")
+        page.get_by_role("button",name="Show results",exact=True).click()
         assert "1 references" in page.locator("#universalCount").inner_text()
         page.click("#universalClose")
         open_home_tool("bearings","mountedOpen")
@@ -383,6 +393,7 @@ try:
         close_home_menu()
         page.fill("#homeQuery","6205")
         page.locator("#homeForm button").click()
+        page.click("#lookupToolsOpen")
         page.click("#universalBearingTools")
         page.click("#xrefToggle")
         assert page.locator("#xrefDialog").is_visible()
@@ -632,6 +643,7 @@ try:
         page.fill("#universalQuery","UNKNOWN-XYZ-908765")
         assert "No matching local reference" in page.locator("#universalResults").inner_text()
         assert not page.locator("#universalDecodeOpen").is_disabled()
+        page.click("#lookupToolsOpen")
         page.click("#universalDecodeOpen")
         assert page.locator("#universalDecodePart").input_value() == "UNKNOWN-XYZ-908765"
         page.locator('[data-close-modal="universalDecodeDialog"]').click()
@@ -641,7 +653,9 @@ try:
         assert page.locator("#universalModule").input_value() == ""
         page.fill("#universalQuery","QA-MOTOR")
         assert "Test motor fixture" in page.locator("#universalResults").inner_text()
+        page.click("#lookupToolsOpen")
         page.select_option("#universalModule","sensors")
+        page.get_by_role("button",name="Show results",exact=True).click()
         assert "0 references" in page.locator("#universalCount").inner_text()
         page.click("#universalClose")
         page.click("#homeTab")

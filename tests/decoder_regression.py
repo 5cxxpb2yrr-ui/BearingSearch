@@ -72,6 +72,7 @@ try:
         page.locator('#componentDecodeDialog [data-close-modal]').click()
         page.fill("#universalQuery","153049")
         expect(page.locator("#universalSuggestedDecode")).to_be_hidden()
+        page.click("#lookupToolsOpen")
         page.click("#universalDecodeOpen")
         page.get_by_role("button",name="Festo QS / QSL fitting").click()
         expect(result).to_contain_text("Exact offline catalog match")

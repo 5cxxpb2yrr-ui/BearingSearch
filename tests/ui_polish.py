@@ -48,6 +48,7 @@ try:
         page.locator('#universalClose').click()
         # V5.14 shared picker: filter, choose, cancel and enforce disabled options.
         page.locator("#searchTab").click()
+        page.click("#lookupToolsOpen")
         page.locator("#universalModule-picker").click()
         expect(page.locator("#optionPicker")).to_be_visible()
         page.locator("#optionPickerQuery").fill("sensor")
@@ -61,6 +62,7 @@ try:
         expect(page.locator("#optionPickerList")).to_contain_text("No matching options")
         page.locator('#optionPicker [data-close-modal]').click()
         expect(page.locator("#universalModule")).to_have_value("sensors")
+        page.get_by_role("button",name="Show results",exact=True).click()
         page.locator("#universalClose").click()
         page.locator("#home-pneumatics").click()
         page.locator("#buildCylinder").click()
@@ -90,6 +92,7 @@ try:
         # V5.15 universal comparison: real searchable selection, same-module scope,
         # imported provenance, missing and mismatched basis, focus filter and full share.
         page.locator("#searchTab").click()
+        page.click("#lookupToolsOpen")
         page.locator("#universalCompareOpen").click()
         expect(page.locator("#industrialCompareShare")).to_be_disabled()
         page.locator("#industrialCompareBase-picker").click()

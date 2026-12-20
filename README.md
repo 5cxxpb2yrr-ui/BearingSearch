@@ -199,3 +199,9 @@ Home → Pneumatics → Universal cylinder compatibility or Home → Bearings �
 - Workspace → **Installed equipment** groups existing notes by the normalized pair of equipment/location and recorded serial/asset ID, with unassigned notes separate. Distinct serials are not combined; location-only groups may contain multiple components. These are derived views, not confirmed asset identities or a separate inventory database. Search, open an observation, or add a new one with recorded identity prefilled. No schema migration or new persistent store.
 - **Export these notes** explicitly downloads an unencrypted notes-only BearingSearch knowledge package for one recorded group, importable via Knowledge & Sharing. No attachment bytes, unrelated notes or workspace history included; this targeted export does not move the general incremental-export checkpoint. Identical note content is deduplicated despite transport-only attribution differences. Existing note IDs and original imported-source attribution are preserved on edit.
 - Synthetic tests exercise offline restart, universal private-note lookup, exact group separation, adding an observation, targeted export and idempotent integration on Chromium/WebKit. Physical iPhone native-share and device storage-pressure validation remain pending.
+
+### V5.33.0 — Simplified lookup
+
+- Results-first universal lookup with a single search input, nameplate capture, contextual decoder/compatibility actions, and a separate Filters & tools dialog.
+- Direct SEW serial-format recognition and access to saved private manufacturer results; model and configuration remain unverified until reviewed. The factory site must be opened explicitly; no automatic cross-origin lookup or upload of local notes occurs.
+- Recorded serial-linked readouts expose clickable manufacturer field cards and local notes. Existing IndexedDB stores, import/export and recovery formats are unchanged.
