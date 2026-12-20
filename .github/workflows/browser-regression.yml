@@ -24,6 +24,8 @@ jobs:
         run: python tests/browser_regression.py
       - name: Run offline document library regression
         run: python tests/document_library.py
+      - name: Run knowledge collaboration regression
+        run: python tests/knowledge_collaboration.py
       - name: Run manufacturer catalog import regression
         run: python tests/catalog_import.py
       - name: Run manufacturer designation decoder regression
@@ -54,6 +56,10 @@ jobs:
         env:
           DOCUMENT_TEST_BROWSER: webkit
         run: python tests/document_library.py
+      - name: Run mobile WebKit knowledge collaboration regression
+        env:
+          DOCUMENT_TEST_BROWSER: webkit
+        run: python tests/knowledge_collaboration.py
       - name: Run mobile WebKit manufacturer catalog import regression
         env:
           DOCUMENT_TEST_BROWSER: webkit

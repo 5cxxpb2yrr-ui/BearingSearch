@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V5.30.0</title><meta name="bearingsearch-version" content="5.30.0">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V5.31.0</title><meta name="bearingsearch-version" content="5.31.0">
 <style>
 .report-source-link{display:block;margin-top:8px;overflow-wrap:anywhere}
 .report-notes{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -596,7 +596,10 @@ for(const o of $('type').options){const v=o.value,r=data.find(r=>r.type===v);if(
 for(const v of mfgChoices){const label=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=v;label.append(i,document.createTextNode(v==='generic'?'Generic / unspecified':v));$('candidateMfg').append(label)}
 const clearCandidateFilters=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;$('documentedMatch').checked=false};const previousReset=$('reset').onclick;$('reset').onclick=()=>{clearCandidateFilters();previousReset()};$('modalReset').onclick=()=>$('reset').click();$('openFilters').onclick=()=>$('filterDialog').showModal();$('closeFilters').onclick=$('applyFilters').onclick=()=>$('filterDialog').close();$('allTypes').onclick=()=>{$('type').value='';render()};$('candidateMfg').onchange=$('documentedMatch').onchange=()=>{matchGroup=-1;render()};$('clearCandidates').onclick=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;matchGroup=-1;render()};$('homeCount').textContent=data.length+' records · '+data.filter(r=>r.verified).length+' manufacturer-sourced · Offline ready';$('homeForm').onsubmit=e=>{e.preventDefault();$('reset').click();$('query').value=$('homeQuery').value;show('search');render()};document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{$('reset').click();show('search');const action=b.dataset.home;if(action==='types')$('filterDialog').showModal();else if(action==='dimensions')$('bore').focus();else if(action==='catalog'){$('verifiedOnly').checked=true;render()}else $('query').focus()});render();show('home');
 /* V4.7 local workspace and photo identification */
-const RELEASE='5.30.0', STORE='bearingsearch.workspace.v1';
+const RELEASE='5.31.0', STORE='bearingsearch.workspace.v1';
+document.title='BearingSearch V'+RELEASE;
+if($('releaseVersion'))$('releaseVersion').textContent='V'+RELEASE;
+document.querySelector('meta[name="bearingsearch-version"]')?.setAttribute('content',RELEASE);
 const record=k=>data.find(r=>r.key===Number(k));
 const mountedCatalog=[{"id":"NTN:UCP205-013D1","part":"UCP205-013D1","mfg":"NTN","kind":"Pillow block","bore":20.638,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205-014D1","part":"UCP205-014D1","mfg":"NTN","kind":"Pillow block","bore":22.225,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205-015D1","part":"UCP205-015D1","mfg":"NTN","kind":"Pillow block","bore":23.813,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205-100D1","part":"UCP205-100D1","mfg":"NTN","kind":"Pillow block","bore":25.4,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP205D1","part":"UCP205D1","mfg":"NTN","kind":"Pillow block","bore":25,"pitch":105,"length":140,"baseWidth":38,"centerHeight":36.5,"totalHeight":71,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206","part":"UCP206","mfg":"NTN","kind":"Pillow block","bore":30,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-101D1","part":"UCP206-101D1","mfg":"NTN","kind":"Pillow block","bore":26.988,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-102D1","part":"UCP206-102D1","mfg":"NTN","kind":"Pillow block","bore":28.575,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-103D1","part":"UCP206-103D1","mfg":"NTN","kind":"Pillow block","bore":30.163,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206-104D1","part":"UCP206-104D1","mfg":"NTN","kind":"Pillow block","bore":31.75,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP206D1","part":"UCP206D1","mfg":"NTN","kind":"Pillow block","bore":30,"pitch":121,"length":165,"baseWidth":48,"centerHeight":42.9,"totalHeight":83,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207","part":"UCP207","mfg":"NTN","kind":"Pillow block","bore":35,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-104D1","part":"UCP207-104D1","mfg":"NTN","kind":"Pillow block","bore":31.75,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-105D1","part":"UCP207-105D1","mfg":"NTN","kind":"Pillow block","bore":33.338,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-106D1","part":"UCP207-106D1","mfg":"NTN","kind":"Pillow block","bore":34.925,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207-107D1","part":"UCP207-107D1","mfg":"NTN","kind":"Pillow block","bore":36.513,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCP207D1","part":"UCP207D1","mfg":"NTN","kind":"Pillow block","bore":35,"pitch":127,"length":167,"baseWidth":48,"centerHeight":47.6,"totalHeight":93,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/pillow-block-unit-with-set-screw/ow-block-unit-cast-housing-set-screw-ucp-ucpx-type?pagenum=2&pagesize=25","checked":"2026-12-16"},{"id":"NTN:UCFL202D1","part":"UCFL202D1","mfg":"NTN","kind":"Two-bolt flange","bore":15,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL203","part":"UCFL203","mfg":"NTN","kind":"Two-bolt flange","bore":17,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL203D1","part":"UCFL203D1","mfg":"NTN","kind":"Two-bolt flange","bore":17,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL204","part":"UCFL204","mfg":"NTN","kind":"Two-bolt flange","bore":20,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL204-012D1","part":"UCFL204-012D1","mfg":"NTN","kind":"Two-bolt flange","bore":19.05,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL204D1","part":"UCFL204D1","mfg":"NTN","kind":"Two-bolt flange","bore":20,"pitch":90,"length":113,"flangeWidth":60,"flangeDepth":25.5,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205","part":"UCFL205","mfg":"NTN","kind":"Two-bolt flange","bore":25,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-013D1","part":"UCFL205-013D1","mfg":"NTN","kind":"Two-bolt flange","bore":20.638,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-014D1","part":"UCFL205-014D1","mfg":"NTN","kind":"Two-bolt flange","bore":22.225,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-015D1","part":"UCFL205-015D1","mfg":"NTN","kind":"Two-bolt flange","bore":23.813,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205-100D1","part":"UCFL205-100D1","mfg":"NTN","kind":"Two-bolt flange","bore":25.4,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL205D1","part":"UCFL205D1","mfg":"NTN","kind":"Two-bolt flange","bore":25,"pitch":99,"length":130,"flangeWidth":68,"flangeDepth":27,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL206","part":"UCFL206","mfg":"NTN","kind":"Two-bolt flange","bore":30,"pitch":117,"length":148,"flangeWidth":80,"flangeDepth":31,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL206-101D1","part":"UCFL206-101D1","mfg":"NTN","kind":"Two-bolt flange","bore":26.988,"pitch":117,"length":148,"flangeWidth":80,"flangeDepth":31,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCFL206-102D1","part":"UCFL206-102D1","mfg":"NTN","kind":"Two-bolt flange","bore":28.575,"pitch":117,"length":148,"flangeWidth":80,"flangeDepth":31,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/viewitems/two-bolt-flange-units/mbus-flanged-unit-cast-housing-set-screw-ucfl-type","checked":"2026-12-16"},{"id":"NTN:UCF201-008D1","part":"UCF201-008D1","mfg":"NTN","kind":"Four-bolt flange","bore":12.7,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF201D1","part":"UCF201D1","mfg":"NTN","kind":"Four-bolt flange","bore":12,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF202-009D1","part":"UCF202-009D1","mfg":"NTN","kind":"Four-bolt flange","bore":14.288,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF202-010D1","part":"UCF202-010D1","mfg":"NTN","kind":"Four-bolt flange","bore":15.875,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF202D1","part":"UCF202D1","mfg":"NTN","kind":"Four-bolt flange","bore":15,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF203-011D1","part":"UCF203-011D1","mfg":"NTN","kind":"Four-bolt flange","bore":17.463,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF204D1","part":"UCF204D1","mfg":"NTN","kind":"Four-bolt flange","bore":20,"pitch":64,"length":86,"flangeDepth":25.5,"totalDepth":33.3,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205","part":"UCF205","mfg":"NTN","kind":"Four-bolt flange","bore":25,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205-013D1","part":"UCF205-013D1","mfg":"NTN","kind":"Four-bolt flange","bore":20.638,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205-015D1","part":"UCF205-015D1","mfg":"NTN","kind":"Four-bolt flange","bore":23.813,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"},{"id":"NTN:UCF205-100D1","part":"UCF205-100D1","mfg":"NTN","kind":"Four-bolt flange","bore":25.4,"pitch":70,"length":95,"flangeDepth":27,"totalDepth":35.8,"locking":"Set screw","housingMaterial":"Cast housing","source":"https://bearingfinder.ntnamericas.com/en-us/viewitems/four-bolt-flange-unit-square-style/quare-flanged-unit-cast-housing-set-screw-ucf-type","checked":"2026-12-16"}];
 let workspace={favorites:[],history:[],comparison:[],snapshots:[],references:[],bookmarks:[],componentReports:[],notes:[]};
@@ -649,10 +652,12 @@ function documentRevision(value){if(value==null)return "";if(typeof value!=="str
 function documentID(){return crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('');}
 function openDocumentDB(){
   return new Promise((resolve,reject)=>{
-    const req=indexedDB.open('bearingsearch.componentFiles',3);
+    const req=indexedDB.open('bearingsearch.componentFiles',4);
     req.onupgradeneeded=()=>{
       const db=req.result,created=!db.objectStoreNames.contains('documents'),store=created?db.createObjectStore('documents',{keyPath:'id'}):req.transaction.objectStore('documents');
       if(!db.objectStoreNames.contains('equipmentNotes'))db.createObjectStore('equipmentNotes');
+      if(!db.objectStoreNames.contains('knowledgeMeta'))db.createObjectStore('knowledgeMeta',{keyPath:'key'});
+      if(!db.objectStoreNames.contains('knowledgeJournal'))db.createObjectStore('knowledgeJournal',{keyPath:'id'});
       if(created&&db.objectStoreNames.contains('pdfs')){
         const old=req.transaction.objectStore('pdfs');
         old.openCursor().onsuccess=e=>{
@@ -1352,36 +1357,38 @@ $('backupFile').onchange=async()=>{
   try{
     if(f.size>110*1024*1024)throw Error('Backup exceeds 110 MB limit.');
     await refreshPrivateNotes();const parsed=JSON.parse(await f.text()),v=validateBackup(parsed),docs=await validateDocumentBackup(parsed);
-    const current=docs===null?null:await documentTransaction();
+    const reviewSnapshot=await knowledgeSnapshot(),current=docs===null?null:reviewSnapshot.documents;
+    if(!Object.prototype.hasOwnProperty.call(parsed.workspace,'notes'))v.notes=reviewSnapshot.notes;
     if(n!==backupReadGeneration)return;
-    reviewedBackup={workspace:v,documents:docs,notesBefore:JSON.stringify(workspace.notes)};const root=$('backupReview');root.replaceChildren();
+    reviewedBackup={workspace:v,documents:docs,notesBefore:JSON.stringify(workspace.notes),reviewSnapshot};const root=$('backupReview');root.replaceChildren();
     addText(root,'strong','Review replacement (current → backup)');
     for(const k of ['favorites','history','comparison','snapshots','references','bookmarks','componentReports','notes'])addText(root,'p',(k==='componentReports'?'Saved component reports':k==='notes'?'Saved notes':k)+': '+workspace[k].length+' → '+v[k].length);
     if(!Object.prototype.hasOwnProperty.call(parsed.workspace,'notes'))addText(root,'p','This older backup does not contain notes. Existing notes will be retained.');
     addText(root,'p',docs===null?'Legacy backup: existing offline documents will be retained.':'Offline documents: '+current.length+' → '+docs.length+' ('+(documentBytes(docs)/1000000).toFixed(2)+' MB). All current document links will be replaced.');
-    addText(root,'p','Download a current backup first. Existing workspace will be replaced.');$('backupConfirm').disabled=false;
+    addText(root,'p','Overwrite scope: the reviewed workspace categories will be replaced; schema-1 imports retain offline documents. A verified local recovery backup will be exported before restore.');$('backupConfirm').disabled=false;
   }catch(e){if(n===backupReadGeneration)$('backupReview').textContent='Restore rejected: '+e.message;}
 };
 $('backupConfirm').onchange=()=>{$('backupApply').disabled=!reviewedBackup||!$('backupConfirm').checked;};
 $('backupApply').onclick=async()=>{
   if(!reviewedBackup||!$('backupConfirm').checked||backupBusy)return;
-  const {workspace:v,documents:docs,notesBefore}=reviewedBackup,previous=localStorage.getItem(STORE);
+  const {workspace:v,documents:docs,reviewSnapshot}=reviewedBackup;
   backupBusy=true;$('backupDialog-home').disabled=true;for(const id of ['backupClose','backupApply','backupFile','backupConfirm','backupExport'])$(id).disabled=true;
   $('documentStorage').inert=true;
-  let workspaceWritten=false;
   try{
-    await ensurePrivateNotes();
-    localStorage.setItem(STORE,workspaceStorageJSON(v));workspaceWritten=true;
-    // IndexedDB commits documents and equipment notes together; localStorage is rolled back on failure.
-    await privateNotesTransaction(current=>{if(JSON.stringify(current)!==notesBefore)throw Error('Notes changed after review; review backup again.');return v.notes;},docs);
+    const snapshot=await knowledgeSnapshot();
+    if(snapshot.localStorage!==reviewSnapshot.localStorage||snapshot.notesSignature!==reviewSnapshot.notesSignature||snapshot.docsSignature!==reviewSnapshot.docsSignature)throw Error('Local data changed after review.');
+    const recovery=await knowledgeRecoveryPayload(snapshot);
+    validateBackup(recovery);await validateDocumentBackup(recovery);
+    const recoveryText=JSON.stringify(recovery);
+    const entry=await knowledgeWriteJournal(snapshot,'Pre-restore recovery');
+    downloadText(recoveryText,'BearingSearch-recovery-'+new Date().toISOString().slice(0,10)+'.json','application/json');
+    workspace=await knowledgeCommit(snapshot,v,v.notes,docs??snapshot.documents,entry,'legacy restore',new Set(docs===null?['notes']:['notes','documents']));
   }catch(e){
-    let rollbackFailed=false;
-    if(workspaceWritten)try{if(previous===null)localStorage.removeItem(STORE);else localStorage.setItem(STORE,previous);}catch{rollbackFailed=true;}
-    $('backupStatus').textContent=rollbackFailed?'Restore failed and workspace rollback could not be verified. Reload and review your backup.':'Restore failed; previous data retained.';
+    $('backupStatus').textContent='Restore failed; previous data retained: '+e.message;
     $('backupApply').disabled=false;$('backupConfirm').disabled=false;
     return;
   }finally{backupBusy=false;$('backupDialog-home').disabled=false;for(const id of ['backupClose','backupFile','backupExport'])$(id).disabled=false;$('documentStorage').inert=false;}
-  workspace=v;chosen.clear();for(const k of v.comparison)chosen.add(k);renderLibrary();render();clearBackupReview();$('backupStatus').textContent='Reviewed backup restored.';renderDocumentStorage();
+  chosen.clear();for(const k of workspace.comparison)chosen.add(k);renderLibrary();render();clearBackupReview();$('backupStatus').textContent='Reviewed backup restored.';renderDocumentStorage();
 };
 function openInterchange(r){lastReview=null;$('interchangeShare').disabled=true;for(const id of ['interchangeRef','interchangeCandidate']){const sel=$(id);sel.replaceChildren();for(const v of data){const o=addText(sel,'option',(v.mfg||'Generic')+' '+v.part+' · '+v.type);o.value=String(v.key);}}if(r)$('interchangeRef').value=String(r.key);$('interchangeCandidate').selectedIndex=$('interchangeRef').selectedIndex===0?1:0;for(const id of ['reqC','reqC0','reqSpeed'])$(id).value='';$('interchangeResult').replaceChildren();$('interchangeDialog').showModal();}
 $('interchangeOpen').onclick=()=>openInterchange(null);$('interchangeClose').onclick=()=>$('interchangeDialog').close();$('detailInterchange').onclick=()=>{const r=record(detailKey);openInterchange(r);};
@@ -4532,12 +4539,12 @@ function validateEquipmentNotes(raw){
   if(!Array.isArray(raw)||raw.length>NOTE_LIMIT)throw Error('Invalid notes collection (maximum 250).');
   const ids=new Set(),date=v=>typeof v==='string'&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString()===v;
   const notes=raw.map(n=>{
-    if(!n||typeof n!=='object'||Array.isArray(n)||Object.keys(n).some(k=>!['id','component','title','asset','serial','body','createdAt','updatedAt','lookupSource'].includes(k)))throw Error('Invalid note record.');
+    if(!n||typeof n!=='object'||Array.isArray(n)||Object.keys(n).some(k=>!['id','component','title','asset','serial','body','createdAt','updatedAt','lookupSource','creator','modifier','revisionId','previousRevisionId','importedSource'].includes(k)))throw Error('Invalid note record.');
     const id=noteText(n.id,100,true);
     if(ids.has(id)||!date(n.createdAt)||!date(n.updatedAt)||n.updatedAt<n.createdAt)throw Error('Invalid or duplicate note ID/date.');
     ids.add(id);
     if(n.lookupSource!==undefined&&(n.lookupSource!=='SEW-EURODRIVE' || !/^\d{2}\.\d{6,14}\.\d{4}[.X]\d{2}$/i.test(n.serial)))throw Error('Invalid manufacturer result reference.');
-    return {id,component:validateNoteLink(n.component),title:noteText(n.title,160,true),asset:noteText(n.asset,180),serial:noteText(n.serial,180),body:noteText(n.body,8000,true),createdAt:n.createdAt,updatedAt:n.updatedAt,...(n.lookupSource?{lookupSource:n.lookupSource}:{})};
+    return {id,component:validateNoteLink(n.component),title:noteText(n.title,160,true),asset:noteText(n.asset,180),serial:noteText(n.serial,180),body:noteText(n.body,8000,true),createdAt:n.createdAt,updatedAt:n.updatedAt,...(n.lookupSource?{lookupSource:n.lookupSource}:{}),...(n.creator?{creator:noteText(n.creator,120)}:{}),...(n.modifier?{modifier:noteText(n.modifier,120)}:{}),...(n.revisionId?{revisionId:noteText(n.revisionId,100)}:{}),...(n.previousRevisionId?{previousRevisionId:noteText(n.previousRevisionId,100)}:{}),...(n.importedSource?{importedSource:noteText(n.importedSource,200)}:{})};
   });
   if(new TextEncoder().encode(JSON.stringify(notes)).length>NOTE_BYTES)throw Error('Notes storage limit reached (1 MiB); back up and remove unused notes.');
   return notes;
@@ -4585,9 +4592,25 @@ async function refreshPrivateNotes(){
 }
 async function persistEquipmentNotes(notes){
  await ensurePrivateNotes();
- const verified=validateEquipmentNotes(notes),expected=JSON.stringify(workspace.notes);
- const committed=await privateNotesTransaction(current=>{if(JSON.stringify(current)!==expected)throw Error('Notes changed in another tab. Reopen notes and review before saving.');return verified;});
+ const verified=validateEquipmentNotes(notes),expected=JSON.stringify(workspace.notes),profile=knowledgeProfileNormalize(await knowledgeMeta('profile')),actor=profile.displayName||profile.initials||'Local technician';
+ const revisioned=verified.map(note=>{
+  const previous=workspace.notes.find(n=>n.id===note.id),same=previous&&JSON.stringify({...previous,revisionId:null,modifier:null,previousRevisionId:null})===JSON.stringify({...note,revisionId:null,modifier:null,previousRevisionId:null});
+  if(same)return {...note,...(previous.creator?{creator:previous.creator}:{}),...(previous.revisionId?{revisionId:previous.revisionId}:{}),...(previous.modifier?{modifier:previous.modifier}:{})};
+  return {...note,creator:previous?.creator||note.creator||actor,modifier:actor,revisionId:documentID(),...(previous?.revisionId?{previousRevisionId:previous.revisionId}:note.previousRevisionId?{previousRevisionId:note.previousRevisionId}:{})};
+ });
+ const changed=revisioned.filter(note=>{const previous=workspace.notes.find(n=>n.id===note.id);return !previous||JSON.stringify(previous)!==JSON.stringify(note);});
+ const history=await knowledgeMeta('history')||[];
+ for(const note of changed){
+  const previous=workspace.notes.find(n=>n.id===note.id);
+  history.unshift({id:documentID(),at:new Date().toISOString(),action:previous?'Note revision':'Note created',technician:note.modifier||note.creator||actor,revisionId:note.revisionId||'legacy',priorRevisionId:previous?.revisionId||note.previousRevisionId||null,record:previous||note,source:'local note'});
+ }
+ const committed=await privateNotesTransaction(current=>{if(JSON.stringify(current)!==expected)throw Error('Notes changed in another tab. Reopen notes and review before saving.');return revisioned;});
  workspace.notes=committed;renderLibrary();
+ try{
+  const dates=await knowledgeMeta('recordDates')||{},attributions=await knowledgeMeta('recordAttribution')||{},now=Date.now();
+  for(const note of changed){dates[note.id]=now;attributions[note.id]={creator:note.creator||actor,modifier:note.modifier||actor,source:'local note',createdAt:note.createdAt,updatedAt:note.updatedAt,revisionId:note.revisionId||null,priorRevisionId:note.previousRevisionId||null};}
+  await Promise.all([putKnowledgeMeta('recordDates',dates),putKnowledgeMeta('recordAttribution',attributions),putKnowledgeMeta('history',history.slice(0,500))]);
+ }catch(e){$('equipmentNotesStatus').textContent='Note saved, but collaboration history could not be updated: '+e.message;}
 }
 let activeNotesLink=null,editEquipmentNote=null,editNoteLink=null,noteDirty=false;
 function noteCount(link){return workspace.notes.filter(n=>n?.component?.id===link.id).length;}
@@ -4701,9 +4724,522 @@ const beforeNotePicture=openBearingPicture;openBearingPicture=function(k){before
 const beforeNoteLibrary=renderLibrary;renderLibrary=function(){beforeNoteLibrary();refreshNoteCounts();};
 $('npNote').onclick=()=>{const r=npReference();if(r)openEquipmentNote(noteLink(r));};
 
+const knowledgeStyle=document.createElement('style');
+knowledgeStyle.textContent='#knowledgeDialog label,#knowledgeDialog input,#knowledgeDialog select,#knowledgeDialog textarea{font-size:16px}#knowledgeDialog button,#knowledgeConflicts button{min-height:44px}#knowledgeSearch{width:100%}.knowledge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}.knowledge-card{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.knowledge-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.knowledge-compare>div{min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:8px;padding:8px;white-space:pre-wrap}.knowledge-actions{display:flex;flex-wrap:wrap;gap:6px}.knowledge-actions button{flex:1 1 125px}#knowledgeRecords{max-height:28dvh;overflow:auto}';
+document.head.append(knowledgeStyle);
+document.body.insertAdjacentHTML('beforeend',`<dialog id="knowledgeDialog" class="bearing-dialog" aria-labelledby="knowledgeTitle">
+<div class="row between"><h2 id="knowledgeTitle">Knowledge &amp; Sharing</h2><button type="button" id="knowledgeClose">Close</button></div>
+<p class="notice">Private notes, serials, nameplates, locations and attachments remain on this device unless you explicitly export a file. No cloud upload.</p>
+<div class="module-menu">
+<button id="knowledgeImportOpen" type="button"><b>Import Knowledge</b><small>Review a local package; Integrate is non-destructive by default</small></button>
+<button id="knowledgeExportOpen" type="button"><b>Export Knowledge</b><small>Choose workspace, categories, records and attachments</small></button>
+<button id="knowledgeConflictsOpen" type="button"><b>Review Conflicts</b><small id="knowledgeConflictCount">No pending conflicts</small></button>
+<button id="knowledgeProfileOpen" type="button"><b>Technician Profile</b><small>Optional local attribution</small></button>
+<button id="knowledgeHistoryOpen" type="button"><b>Revision History</b><small>Inspect locally recorded import and note revisions</small></button>
+<button id="knowledgeRecoveryOpen" type="button"><b>Recovery &amp; Backups</b><small>Inspect and export verified local snapshots</small></button>
+</div>
+<section id="knowledgeImportPanel" hidden><h3>Import review</h3>
+<label>Choose a workspace backup or knowledge package<input id="knowledgeFile" type="file" accept=".json,application/json"></label>
+<label>Import mode<select id="knowledgeMode"><option value="integrate">Integrate (recommended)</option><option value="overwrite">Overwrite selected package categories</option></select></label>
+<p id="knowledgeOverwriteWarning" class="notice" hidden>Overwrite replaces only categories explicitly present in this package; omitted categories, documents from schema-1 backups, and unrelated data are retained. Before applying, BearingSearch verifies and exports a recovery backup. If backup creation or verification fails, import is cancelled.</p>
+<div id="knowledgeReview" role="status">No package selected.</div>
+<div id="knowledgeConflictPreview"></div>
+<div class="knowledge-actions"><button id="knowledgeReviewConflicts" type="button" disabled>Review Conflicts</button><button id="knowledgeApply" class="primary" type="button" disabled>Apply Import</button><button id="knowledgeCancel" type="button">Cancel</button></div>
+<p id="knowledgeImportStatus" role="status"></p></section>
+<section id="knowledgeExportPanel" hidden><h3>Selective export</h3>
+<label>Scope<select id="knowledgeExportScope"><option value="selected">Selected records</option><option value="since">Since last completed export</option><option value="range">Date range</option><option value="manual">Manual selection</option></select></label>
+<div class="grid"><label>From<input id="knowledgeFrom" type="date"></label><label>To<input id="knowledgeTo" type="date"></label></div>
+<label>Search records<input id="knowledgeSearch" type="search" autocomplete="off"></label>
+<div class="knowledge-grid"><label><input id="knowledgeIncludeWorkspace" type="checkbox"> Include workspace preferences and history</label><label><input id="knowledgeIncludeNotes" type="checkbox"> Include private equipment notes</label><label><input id="knowledgeIncludeAttachments" type="checkbox"> Include attachment bytes (including photos)</label></div>
+<label>Reference categories<select id="knowledgeCategory" multiple size="4" aria-label="Select reference categories"></select></label>
+<div id="knowledgeRecords"></div><p id="knowledgeExportPreview" role="status"></p>
+<div class="knowledge-actions"><button id="knowledgeExport" class="primary" type="button">Prepare export</button><button id="knowledgeExportCancel" type="button">Cancel</button></div>
+</section>
+<section id="knowledgeProfilePanel" hidden><h3>Technician profile · stored on this device</h3><div class="grid"><label>Display name<input id="knowledgeDisplayName" maxlength="120"></label><label>Initials<input id="knowledgeInitials" maxlength="12"></label><label>Team / department<input id="knowledgeTeam" maxlength="120"></label></div><div class="knowledge-actions"><button id="knowledgeProfileSave" class="primary" type="button">Save profile</button><button id="knowledgeProfileCancel" type="button">Cancel</button></div><p id="knowledgeProfileStatus" role="status"></p></section>
+<section id="knowledgeHistoryPanel" hidden><h3>Revision History</h3><div id="knowledgeHistory"></div></section>
+<section id="knowledgeRecoveryPanel" hidden><h3>Recovery journal</h3><p class="muted">Snapshots include local workspace, notes and document records. They are never uploaded.</p><div id="knowledgeRecovery"></div><p id="knowledgeRecoveryStatus" role="status"></p></section>
+</dialog>
+<dialog id="knowledgeConflicts" class="bearing-dialog" aria-labelledby="knowledgeConflictsTitle"><div class="row between"><h2 id="knowledgeConflictsTitle">Resolve import conflicts</h2><button id="knowledgeConflictsClose" type="button">Back</button></div><div id="knowledgeConflictsBody"></div></dialog>`);
+
+async function knowledgeMeta(key){
+ const db=await openDocumentDB();
+ return new Promise((resolve,reject)=>{const tx=db.transaction('knowledgeMeta','readonly'),req=tx.objectStore('knowledgeMeta').get(key);req.onsuccess=()=>resolve(req.result?.value??null);tx.oncomplete=()=>db.close();tx.onerror=()=>{db.close();reject(tx.error);};});
+}
+async function putKnowledgeMeta(key,value){
+ const db=await openDocumentDB();
+ return new Promise((resolve,reject)=>{const tx=db.transaction('knowledgeMeta','readwrite');tx.objectStore('knowledgeMeta').put({key,value});tx.oncomplete=()=>{db.close();resolve();};tx.onabort=tx.onerror=()=>{db.close();reject(tx.error||Error('Local knowledge metadata write failed.'));};});
+}
+async function knowledgeHash(value){
+ const bytes=value instanceof Blob?await value.arrayBuffer():new TextEncoder().encode(typeof value==='string'?value:JSON.stringify(value)).buffer;
+ return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function knowledgeNorm(value){return String(value??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleUpperCase();}
+function knowledgeManufacturer(value){
+ const maker=knowledgeNorm(value).replace(/[.]/g,'').replace(/\s+/g,' ');
+ const aliases={'SEW EURODRIVE':'SEW-EURODRIVE','SEW':'SEW-EURODRIVE','SKF GROUP':'SKF','NTN CORPORATION':'NTN','NTN-SNR':'SNR','SNR NTN':'SNR','FAG':'SCHAEFFLER','INA':'SCHAEFFLER'};
+ return aliases[maker]||maker;
+}
+function knowledgeIdentity(r){
+ const identityFields=new Set(['configuration','serial','clearance','closure','cage','precision','suffix','variant','frame','mounting']);
+ const specs=(r.specs||[]).filter(s=>identityFields.has(knowledgeNorm(s.key).toLocaleLowerCase())&&s.value!==null&&s.value!=='').map(s=>[knowledgeNorm(s.key),knowledgeNorm(s.value),knowledgeNorm(s.unit)]).sort((a,b)=>a[0].localeCompare(b[0]));
+ const attributes=['configuration','serial','serialNumber','clearance','closure','cage','precision','suffix','variant','frame','mounting'].map(k=>[k,knowledgeNorm(r[k])]).filter(([,v])=>v);
+ return JSON.stringify([r.kind,r.module||r.category,knowledgeManufacturer(r.manufacturer),knowledgeNorm(r.mpn||r.partNumber),knowledgeNorm(r.designation||r.title),attributes,specs]);
+}
+const knowledgeNormalizeImported=normalizeImported;
+normalizeImported=function(raw){
+ const normalized=knowledgeNormalizeImported(raw);
+ if(typeof raw?.id==='string'&&raw.id.startsWith(normalized.id+':copy:')&&/:copy:[0-9a-f-]{36}$/i.test(raw.id)&&raw.id.length<=300)normalized.id=raw.id;
+ return normalized;
+};
+validateImportedList=function(list,existingCount=0){
+ if(!Array.isArray(list)||list.length>500)throw Error('Maximum 500 imported references per workspace.');
+ const built=new Set(builtinReferences().filter(r=>!r.id.startsWith('family:')).map(collisionKey)),seen=new Set(),ids=new Set();
+ return list.map((raw,i)=>{
+  const r=normalizeImported(raw),key=collisionKey(r),explicitCopy=/:copy:[0-9a-f-]{36}$/i.test(r.id);
+  if((i>=existingCount&&built.has(key))||(seen.has(key)&&!explicitCopy)||ids.has(r.id))throw Error('Duplicate or built-in reference: '+r.title);
+  seen.add(key);ids.add(r.id);return r;
+ });
+};
+function knowledgeComponentLabel(key){try{const p=JSON.parse(key);return [p[2],p[3]||p[1]].filter(Boolean).join(' · ');}catch{return String(key);}}
+function knowledgeProfileNormalize(value){
+ const p=value&&typeof value==='object'?value:{};
+ return {displayName:typeof p.displayName==='string'?p.displayName.slice(0,120):'',initials:typeof p.initials==='string'?p.initials.slice(0,12):'',team:typeof p.team==='string'?p.team.slice(0,120):''};
+}
+function knowledgeAttribution(profile=knowledgeProfileNormalize(null)){
+ return {technician:profile.displayName||profile.initials||'Unspecified',initials:profile.initials||'',team:profile.team||''};
+}
+function knowledgeShowPanel(id){
+ for(const panel of document.querySelectorAll('#knowledgeDialog>section'))panel.hidden=panel.id!==id;
+}
+let knowledgeCandidate=null,knowledgeConflictList=[],knowledgeExportItems=[],knowledgeImportBusy=false,knowledgeExportChoices=new Map(),knowledgeExportBusy=false;
+function knowledgeWorkspaceFromStorage(raw){
+ const value=JSON.parse(raw||'{}'),out={};
+ for(const key of ['favorites','history','comparison','snapshots','references','bookmarks','componentReports'])out[key]=Array.isArray(value[key])?value[key]:[];
+ return out;
+}
+function knowledgeDocDescriptor(d){
+ return {id:d.id,byteRevision:d.byteRevision||'',name:d.name,category:d.category,createdAt:d.createdAt||0,revision:d.revision||'',links:d.links,source:d.source??null,size:d.blob.size,type:d.blob.type};
+}
+function knowledgeDocState(docs){return JSON.stringify(docs.map(knowledgeDocDescriptor).sort((a,b)=>a.id.localeCompare(b.id)));}
+async function knowledgeSnapshot(){
+ await ensurePrivateNotes();
+ const raw=localStorage.getItem(STORE),notes=await privateNotesTransaction(),docs=await documentTransaction();
+ const documents=await Promise.all(docs.map(async d=>({...d,blob:new Blob([await d.blob.arrayBuffer()],{type:d.blob.type})})));
+ if(localStorage.getItem(STORE)!==raw)throw Error('Local data changed after review. Reload and review again.');
+ return {workspace:knowledgeWorkspaceFromStorage(raw),notes,documents,localStorage:raw,notesSignature:await knowledgeHash(notes),docsSignature:await knowledgeHash(await Promise.all(documents.map(async d=>[knowledgeDocDescriptor(d),await knowledgeHash(d.blob)])))};
+}
+async function knowledgeRecoveryPayload(snapshot){
+ return {format:'BearingSearch.workspace',schema:2,release:RELEASE,exportedAt:new Date().toISOString(),workspace:{...snapshot.workspace,notes:snapshot.notes},documents:await Promise.all(snapshot.documents.map(async d=>({id:d.id,name:d.name,category:d.category,createdAt:d.createdAt||0,revision:documentRevision(d.revision),links:d.links,source:d.source,data:await blobBase64(d.blob)})))};
+}
+function knowledgeValidateDocs(docs){
+ if(docs.length>10000||documentBytes(docs)>LIBRARY_LIMIT)throw Error('Merged documents exceed the 75 MB library limit.');
+ const ids=new Set();
+ for(const d of docs){
+  if(ids.has(d.id)||!d.blob.size||d.blob.size>DOC_LIMIT||!d.links.length||d.links.length>500||new Set(d.links).size!==d.links.length)throw Error('Merged document has duplicate ID or exceeds attachment/link limits.');
+  ids.add(d.id);
+ }
+}
+async function knowledgeCommit(snapshot,next,notes,docs,entry,mode,categories){
+ const serialized=workspaceStorageJSON(next),previous=snapshot.localStorage,marker='bearingsearch.importJournal.v1',operationId=documentID();
+ const db=await openDocumentDB();let wrote=false,problem;
+ try{
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(['documents','equipmentNotes','knowledgeJournal'],'readwrite'),ds=tx.objectStore('documents'),ns=tx.objectStore('equipmentNotes'),js=tx.objectStore('knowledgeJournal');
+   const dr=ds.getAll(),nr=ns.get('collection');let ready=0;
+   function apply(){
+    if(++ready!==2)return;
+    try{
+     if(localStorage.getItem(STORE)!==previous||knowledgeDocState(dr.result)!==knowledgeDocState(snapshot.documents)||JSON.stringify(validateEquipmentNotes(nr.result??[]))!==JSON.stringify(snapshot.notes))throw Error('Local data changed after review. Re-open the package and review current data.');
+     localStorage.setItem(marker,JSON.stringify({id:operationId,snapshotId:entry.id,state:'applying',startedAt:new Date().toISOString(),previous,expected:serialized}));
+     localStorage.setItem(STORE,serialized);wrote=true;
+     if(categories.has('documents')){
+      const old=new Map(dr.result.map(d=>[d.id,d])),desired=new Map(docs.map(d=>[d.id,d]));
+      for(const d of dr.result)if(!desired.has(d.id))ds.delete(d.id);
+      for(const d of docs)if(!old.has(d.id)||JSON.stringify(knowledgeDocDescriptor(old.get(d.id)))!==JSON.stringify(knowledgeDocDescriptor(d)))ds.put(d);
+     }
+     if(categories.has('notes'))ns.put(notes,'collection');
+     js.put({id:operationId,state:'committed',snapshotId:entry.id,at:new Date().toISOString(),mode,categories:[...categories]});
+    }catch(e){problem=e;tx.abort();}
+   }
+   dr.onsuccess=apply;nr.onsuccess=apply;tx.oncomplete=resolve;tx.onabort=()=>reject(problem||tx.error||Error('Import transaction failed.'));
+  });
+ }catch(e){
+  if(wrote&&localStorage.getItem(STORE)===serialized){if(previous===null)localStorage.removeItem(STORE);else localStorage.setItem(STORE,previous);}
+  try{if(JSON.parse(localStorage.getItem(marker)||'null')?.id===operationId)localStorage.removeItem(marker);}catch{}
+  throw e;
+ }finally{db.close();}
+ try{if(JSON.parse(localStorage.getItem(marker)||'null')?.id===operationId)localStorage.removeItem(marker);}catch{}
+ return {...knowledgeWorkspaceFromStorage(localStorage.getItem(STORE)),notes:categories.has('notes')?notes:snapshot.notes};
+}
+async function knowledgeWriteJournal(snapshot,label){
+ const entry={id:'knowledge-'+documentID(),createdAt:new Date().toISOString(),label,format:'BearingSearch.recovery',schema:1,workspace:snapshot.workspace,notes:snapshot.notes,documents:snapshot.documents};
+ const db=await openDocumentDB();
+ try{await new Promise((resolve,reject)=>{const tx=db.transaction('knowledgeJournal','readwrite'),store=tx.objectStore('knowledgeJournal');store.put(entry);const req=store.getAll();req.onsuccess=()=>{const snapshots=req.result.filter(x=>x.format==='BearingSearch.recovery').sort((a,b)=>b.createdAt.localeCompare(a.createdAt));for(const old of snapshots.slice(5))store.delete(old.id);};tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('Recovery snapshot could not be stored.'));});}
+ finally{db.close();}
+ return entry;
+}
+async function knowledgeJournalList(){
+ const db=await openDocumentDB();
+ return new Promise((resolve,reject)=>{const tx=db.transaction('knowledgeJournal','readonly'),req=tx.objectStore('knowledgeJournal').getAll();req.onsuccess=()=>resolve(req.result.filter(x=>x.format==='BearingSearch.recovery'&&x.workspace&&Array.isArray(x.documents)).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)));tx.oncomplete=()=>db.close();tx.onerror=()=>{db.close();reject(tx.error);};});
+}
+async function knowledgeRestorePackage(parsed){
+ if(parsed?.format==='BearingSearch.knowledge'){
+  if(parsed.schema!==1||!parsed.backup||!parsed.manifest||!Array.isArray(parsed.manifest.categories))throw Error('Unrecognized knowledge package manifest.');
+  if(parsed.manifest.hashes!==undefined){
+   if(!Array.isArray(parsed.manifest.hashes)||parsed.manifest.hashes.length>10000)throw Error('Invalid knowledge manifest hashes.');
+   for(const entry of parsed.manifest.hashes){
+    if(!entry||typeof entry.id!=='string'||!/^([a-f0-9]{64})$/i.test(entry.sha256||''))throw Error('Invalid manifest hash entry.');
+    const ref=parsed.backup.workspace?.references?.find(r=>r.id===entry.id),doc=parsed.backup.documents?.find(d=>d.id===entry.id);
+    if(!ref&&!doc)throw Error('Manifest hash does not match a package record.');
+    const actual=ref?await knowledgeHash(ref):await knowledgeHash(new Blob([Uint8Array.from(atob(doc.data),c=>c.charCodeAt(0))]));
+    if(actual.toLowerCase()!==entry.sha256.toLowerCase())throw Error('Package integrity check failed for '+entry.id+'.');
+   }
+  }
+  return {backup:parsed.backup,categories:parsed.manifest.categories,attribution:parsed.attribution||{},package:parsed};
+ }
+ if(parsed?.format==='BearingSearch.workspace'&&[1,2].includes(parsed.schema)){
+  const categories=['favorites','history','comparison','snapshots','references','bookmarks','componentReports'].filter(k=>Array.isArray(parsed.workspace?.[k]));
+  if(Object.prototype.hasOwnProperty.call(parsed.workspace||{},'notes'))categories.push('notes');
+  if(parsed.schema===2)categories.push('documents');
+  return {backup:parsed,categories,attribution:{technician:'Imported workspace backup'},package:null};
+ }
+ throw Error('Unsupported workspace or knowledge package.');
+}
+function knowledgeStableReference(existing,incoming){
+ return (!!existing.id&&existing.id===incoming.id)||knowledgeIdentity(existing)===knowledgeIdentity(incoming);
+}
+async function knowledgePrepareImport(file){
+ knowledgeCandidate=null;knowledgeConflictList=[];$('knowledgeApply').disabled=true;$('knowledgeReviewConflicts').disabled=true;$('knowledgeConflictPreview').replaceChildren();$('knowledgeImportStatus').textContent='';
+ if(!file)return;
+ try{
+  if(file.size>110*1024*1024)throw Error('Import package exceeds 110 MB.');
+  const parsed=JSON.parse(await file.text()),wrapped=await knowledgeRestorePackage(parsed),backup=wrapped.backup;
+  const importedWorkspace=validateBackup(backup),importedDocs=await validateDocumentBackup(backup),sourceName=wrapped.attribution.technician||wrapped.attribution.displayName||'Imported workspace backup';
+  importedWorkspace.notes=importedWorkspace.notes.map(note=>({...note,creator:note.creator||sourceName,modifier:note.modifier||sourceName,revisionId:note.revisionId||('import:'+note.id).slice(0,100),importedSource:note.importedSource||sourceName}));
+  const current=await knowledgeSnapshot(),categorySet=new Set(wrapped.categories);
+  if([...categorySet].some(k=>!['favorites','history','comparison','snapshots','references','bookmarks','componentReports','notes','documents'].includes(k)))throw Error('Unknown knowledge category.');
+  if([...categorySet].some(k=>k==='documents'?backup.schema!==2||!Array.isArray(backup.documents):!Array.isArray(backup.workspace[k])))throw Error('Declared category is missing from package.');
+  const incoming={workspace:importedWorkspace,documents:importedDocs,categorySet,attribution:wrapped.attribution,recordAttributions:wrapped.package?.manifest?.attributionByRecord||{},package:wrapped.package,base:backup};
+  const conflicts=[];let newCount=0,identicalCount=0,duplicateAttachments=0;
+  if(categorySet.has('references'))for(const item of importedWorkspace.references){
+   const local=current.workspace.references.find(r=>knowledgeStableReference(r,item));
+   if(!local)newCount++;else if(JSON.stringify(local)===JSON.stringify(item))identicalCount++;else conflicts.push({type:'reference',identity:knowledgeIdentity(item),localId:local.id,local,item,choice:null});
+  }
+  if(categorySet.has('notes'))for(const item of importedWorkspace.notes){
+   const local=current.notes.find(n=>n.id===item.id);
+   if(!local)newCount++;else if(JSON.stringify(local)===JSON.stringify(item))identicalCount++;else conflicts.push({type:'note',identity:'note:'+item.id,localId:local.id,local,item,choice:null});
+  }
+  const docsNow=current.documents;
+  const existingHashes=new Map();
+  for(const doc of docsNow)existingHashes.set(doc.id,await knowledgeHash(doc.blob));
+  if(categorySet.has('documents')&&importedDocs)for(const d of importedDocs){
+   const hash=await knowledgeHash(d.blob),same=docsNow.find(x=>existingHashes.get(x.id)===hash);
+   const sameId=docsNow.find(x=>x.id===d.id);
+   if(sameId&&existingHashes.get(sameId.id)!==hash)conflicts.push({type:'document',identity:'document:'+d.id,localId:sameId.id,local:{...knowledgeDocDescriptor(sameId),sha256:existingHashes.get(sameId.id)},item:{...knowledgeDocDescriptor(d),sha256:hash},choice:null});
+   else if(!same)newCount++;else{identicalCount++;duplicateAttachments++;}
+  }
+  knowledgeCandidate={incoming,current,conflicts,selectedMode:$('knowledgeMode').value,staleKey:current.localStorage,notesSignature:current.notesSignature,docsSignature:current.docsSignature};
+  knowledgeConflictList=conflicts;
+  $('knowledgeReview').replaceChildren();
+  const storage=await navigator.storage?.estimate?.().catch(()=>null);
+  addText($('knowledgeReview'),'strong','Package review · '+(parsed.release||backup.release||'unknown release')+' · schema '+backup.schema);
+  addText($('knowledgeReview'),'p','Export date: '+(parsed.exportedAt||backup.exportedAt||'not provided')+' · Source / technician: '+(incoming.attribution.technician||incoming.attribution.displayName||'not provided'));
+  addText($('knowledgeReview'),'p','Categories in package: '+[...categorySet].join(', ')+' · References '+importedWorkspace.references.length+' · Notes '+importedWorkspace.notes.length+' · Attachments '+(importedDocs?.length??'not included'));
+  addText($('knowledgeReview'),'p','New records / attachments: '+newCount+' · Identical: '+identicalCount+' · Conflicting: '+conflicts.length+' · Duplicate attachments: '+duplicateAttachments+' · Invalid: 0 (invalid packages are rejected before writes)');
+  addText($('knowledgeReview'),'p','Package size '+(file.size/1048576).toFixed(2)+' MiB · Estimated available storage '+(storage?.quota?((storage.quota-storage.usage)/1048576).toFixed(1)+' MiB':'unavailable'));
+  $('knowledgeReviewConflicts').disabled=!conflicts.length;
+  $('knowledgeApply').disabled=conflicts.length>0&&$('knowledgeMode').value==='integrate';
+  if($('knowledgeMode').value==='overwrite')$('knowledgeOverwriteWarning').hidden=false;
+ }catch(e){knowledgeCandidate=null;$('knowledgeReview').textContent='Import rejected; nothing changed: '+e.message;}
+}
+async function knowledgeReviewConflicts(){
+ if(!knowledgeCandidate)return;
+ const body=$('knowledgeConflictsBody');body.replaceChildren();
+ if(!knowledgeConflictList.length){addText(body,'p','No unresolved conflicts.');return;}
+ for(const conflict of knowledgeConflictList){
+  const card=addText(body,'article','');card.className='knowledge-card';
+  addText(card,'h3',(conflict.type==='note'?'Private note':conflict.type==='document'?'Attachment':'Reference')+' conflict');
+  const compare=addText(card,'div','');compare.className='knowledge-compare';
+  const left=addText(compare,'div','');addText(left,'strong','Local · '+knowledgeProfileNormalize(await knowledgeMeta('profile')).displayName);addText(left,'p',JSON.stringify(conflict.local,null,2));
+  const right=addText(compare,'div','');addText(right,'strong','Imported · '+(knowledgeCandidate.incoming.attribution.technician||'unknown source'));addText(right,'p',JSON.stringify(conflict.item,null,2));
+  const actions=addText(card,'div','');actions.className='knowledge-actions';
+  for(const [choice,label] of [['local','Keep Local'],['imported','Use Imported'],['both','Keep Both'],...(conflict.type==='document'?[]:[['merge','Merge Compatible Fields']]),['later','Review Later']]){
+   action(actions,label,()=>{conflict.choice=choice;card.dataset.choice=choice;card.querySelector('.knowledge-choice')?.remove();const state=addText(card,'p',label);state.className='knowledge-choice';knowledgeUpdateApply();});
+  }
+ }
+}
+function knowledgeUpdateApply(){
+ const unresolved=knowledgeConflictList.some(c=>!c.choice||c.choice==='later');
+ $('knowledgeApply').disabled=!knowledgeCandidate||(unresolved&&$('knowledgeMode').value==='integrate');
+}
+function knowledgeMergeValues(local,incoming){
+ const merged={...local};
+ for(const [key,value] of Object.entries(incoming)){
+  if(key==='specs'&&Array.isArray(value)){
+   const specs=new Map((merged.specs||[]).map(s=>[s.key,s]));
+   for(const spec of value){const old=specs.get(spec.key);if(!old||old.value==null||old.value==='')specs.set(spec.key,spec);}
+   merged.specs=[...specs.values()];
+  }else if((merged[key]===''||merged[key]==null)&&value!==''&&value!=null)merged[key]=value;
+ }
+ return merged;
+}
+function knowledgeMergeArray(local,incoming,category,choices=[]){
+ const next=[...local],seen=new Set();
+ for(const source of incoming){
+  let matchIndex=-1;
+  if(category==='references')matchIndex=next.findIndex(v=>knowledgeStableReference(v,source));
+  else if(category==='notes')matchIndex=next.findIndex(v=>v.id===source.id);
+  else matchIndex=next.findIndex(v=>JSON.stringify(v)===JSON.stringify(source));
+  const conflict=choices.find(c=>c.type===(category==='references'?'reference':category==='notes'?'note':'')&&
+    (category==='references'?knowledgeStableReference(c.item,source):c.item.id===source.id));
+  if(matchIndex<0){next.push(source);continue;}
+  if(JSON.stringify(next[matchIndex])===JSON.stringify(source))continue;
+  if(!conflict||conflict.choice==='local'||conflict.choice==='later')continue;
+  if(conflict.choice==='imported')next[matchIndex]=source;
+  else if(conflict.choice==='both'){
+   const copy=JSON.parse(JSON.stringify(source));
+   if(category==='references')copy.id=(copy.id||'import:record')+':copy:'+documentID();
+   else copy.id=(copy.id||'note')+':copy:'+documentID();
+   conflict.resolutionId=copy.id;
+   next.push(copy);
+  }else if(conflict.choice==='merge')next[matchIndex]=knowledgeMergeValues(next[matchIndex],source);
+  seen.add(matchIndex);
+ }
+ return next;
+}
+async function knowledgeApplyImport(){
+ const candidate=knowledgeCandidate,mode=$('knowledgeMode').value;if(!candidate||knowledgeImportBusy||(mode==='integrate'&&knowledgeConflictList.some(c=>!c.choice||c.choice==='later')))return;
+ if(mode==='overwrite'&&!confirm('Overwrite only these categories: '+[...candidate.incoming.categorySet].join(', ')+'. A verified recovery backup will be exported first. Continue?'))return;
+ knowledgeImportBusy=true;$('knowledgeApply').disabled=true;$('knowledgeFile').disabled=true;$('knowledgeMode').disabled=true;
+ let fresh,knowledgeCommitted=false,recoverySnapshot;
+ try{
+  fresh=await knowledgeSnapshot();
+  const signature=fresh.docsSignature;
+  if(fresh.localStorage!==candidate.staleKey||signature!==candidate.docsSignature||fresh.notesSignature!==candidate.notesSignature)throw Error('Local data changed after review. Re-open the package and review current data.');
+  if(mode==='overwrite'){
+   const recovery=await knowledgeRecoveryPayload(fresh);
+   validateBackup(recovery);await validateDocumentBackup(recovery);
+   const recoveryText=JSON.stringify(recovery),roundTrip=JSON.parse(recoveryText);
+   if(await knowledgeHash(recoveryText)!==await knowledgeHash(JSON.stringify(roundTrip)))throw Error('Recovery backup verification failed.');
+   recoverySnapshot=await knowledgeWriteJournal(fresh,'Pre-import recovery');
+   downloadText(recoveryText,'BearingSearch-recovery-'+new Date().toISOString().slice(0,10)+'.json','application/json');
+   if(!recoverySnapshot?.id)throw Error('Recovery snapshot was not persisted.');
+   if(!confirm('Recovery download requested. Confirm that you saved the recovery file before overwriting.'))throw Error('Recovery export was not confirmed.');
+  }else recoverySnapshot=await knowledgeWriteJournal(fresh,'Pre-import recovery');
+  const pack=candidate.incoming,w=pack.workspace,categories=pack.categorySet;
+  const next={...fresh.workspace,notes:fresh.notes};
+  const arrayKeys=['favorites','history','comparison','snapshots','references','bookmarks','componentReports','notes'];
+  for(const key of arrayKeys)if(categories.has(key)){
+   const source=w[key]||[];
+   if(mode==='overwrite')next[key]=[...source];
+   else if(key==='references'||key==='notes')next[key]=knowledgeMergeArray(next[key]||[],source,key,knowledgeConflictList);
+   else next[key]=knowledgeMergeArray(next[key]||[],source,key,knowledgeConflictList);
+  }
+  const mergedNotes=validateEquipmentNotes(next.notes);
+  const existingDocs=fresh.documents,incomingDocs=categories.has('documents')?pack.documents:null,changedDocumentIds=[];
+  let mergedDocs=existingDocs;
+  if(incomingDocs){
+   if(mode==='overwrite')mergedDocs=[...incomingDocs];
+   else{
+    mergedDocs=existingDocs.map(d=>({...d}));
+    for(const source of incomingDocs){
+     const imported={...source},conflict=knowledgeConflictList.find(c=>c.type==='document'&&c.localId===imported.id);
+     if(conflict){
+      if(conflict.choice==='local')continue;
+      if(conflict.choice==='imported')mergedDocs=mergedDocs.filter(d=>d.id!==imported.id);
+      else if(conflict.choice==='both')imported.id=documentID();
+     }
+     const hash=await knowledgeHash(imported.blob);
+     let duplicate=null;
+     for(const local of mergedDocs)if(await knowledgeHash(local.blob)===hash){duplicate=local;break;}
+     if(duplicate){duplicate.links=[...new Set([...(duplicate.links||[]),...(imported.links||[])])];changedDocumentIds.push(duplicate.id);}
+     else{mergedDocs.push(imported);changedDocumentIds.push(imported.id);}
+    }
+   }
+  }
+  knowledgeValidateDocs(mergedDocs);
+  const validated=validateBackup({format:'BearingSearch.workspace',schema:2,workspace:{...next,notes:mergedNotes}});
+  workspace=await knowledgeCommit(fresh,validated,mergedNotes,mergedDocs,recoverySnapshot,mode,categories);
+  knowledgeCommitted=true;notesReady=true;chosen.clear();for(const key of workspace.comparison)chosen.add(key);renderLibrary();render();
+  const history=await knowledgeMeta('history')||[];
+  const recordAttributions=await knowledgeMeta('recordAttribution')||{},recordDates=await knowledgeMeta('recordDates')||{},actor=pack.attribution.technician||'unknown';
+  for(const item of [...(categories.has('references')?w.references:[]),...(categories.has('notes')?w.notes:[])]){
+   const type=item.kind==='component'||item.kind==='document'?'reference':'note',conflict=knowledgeConflictList.find(c=>c.type===type&&(type==='reference'?knowledgeStableReference(c.item,item):c.item.id===item.id));
+   if(conflict?.choice==='local'||conflict?.choice==='later')continue;
+   const priorLocal=type==='reference'?candidate.current.workspace.references.find(r=>knowledgeStableReference(r,item)):candidate.current.notes.find(n=>n.id===item.id);
+   if(priorLocal&&JSON.stringify(priorLocal)===JSON.stringify(item)&&!conflict)continue;
+   const id=conflict?.resolutionId||conflict?.localId||item.id,record=(type==='reference'?workspace.references:workspace.notes).find(r=>r.id===id)||item;
+   const inherited=pack.recordAttributions[item.id]||{},prior=recordAttributions[id];
+   const revision={creator:inherited.creator||record.creator||prior?.creator||actor,modifier:actor,source:inherited.source||inherited.importedSource||actor,createdAt:prior?.createdAt||inherited.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString(),revisionId:documentID(),priorRevisionId:prior?.revisionId||inherited.revisionId||record.previousRevisionId||null};
+   recordAttributions[id]=revision;recordDates[id]=Date.now();
+   history.unshift({id:documentID(),at:revision.updatedAt,action:'Imported record revision',technician:actor,revisionId:revision.revisionId,priorRevisionId:revision.priorRevisionId,source:revision.source,record});
+  }
+  for(const id of changedDocumentIds)recordDates[id]=Date.now();
+  await putKnowledgeMeta('recordAttribution',recordAttributions);await putKnowledgeMeta('recordDates',recordDates);
+  history.unshift({id:documentID(),at:new Date().toISOString(),action:mode==='overwrite'?'Import overwrite':'Import integrate',technician:pack.attribution.technician||'unknown',categories:[...categories],revisionId:documentID(),priorRevisionId:null,source:pack.base.release||'knowledge package'});
+  await putKnowledgeMeta('history',history.slice(0,500));
+  $('knowledgeImportStatus').textContent='Import applied. '+(mode==='integrate'?'Existing unrelated data and deletions were preserved.':'Selected package categories were replaced from a verified recovery point.');
+  knowledgeCandidate=null;$('knowledgeApply').disabled=true;$('knowledgeFile').value='';$('knowledgeReview').textContent='Import complete.';
+ }catch(e){$('knowledgeImportStatus').textContent=knowledgeCommitted?'Import applied, but post-import bookkeeping failed: '+e.message:'Import cancelled or failed; existing data retained: '+e.message;}
+ finally{knowledgeImportBusy=false;$('knowledgeFile').disabled=false;$('knowledgeMode').disabled=false;if(knowledgeCandidate)knowledgeUpdateApply();}
+}
+async function knowledgeOpenExport(){
+ const refs=knowledgeWorkspaceFromStorage(localStorage.getItem(STORE)).references;
+ const categorySelect=$('knowledgeCategory');
+ if(!categorySelect.options.length)for(const [key,value] of Object.entries(MODULES)){const option=new Option(value.name,key);option.selected=true;categorySelect.append(option);}
+ const categories=new Set([...categorySelect.selectedOptions].map(x=>x.value)),q=$('knowledgeSearch').value.toLocaleLowerCase().trim();
+ for(const check of document.querySelectorAll('#knowledgeRecords input'))knowledgeExportChoices.set(check.dataset.knowledgeId,check.checked);
+ const root=$('knowledgeRecords');root.replaceChildren();knowledgeExportItems=[];
+ for(const item of refs.filter(r=>categories.has(r.module)&&(!q||[r.title,r.manufacturer,r.designation,r.summary].join(' ').toLocaleLowerCase().includes(q)))){
+  const label=addText(root,'label',''),check=addText(label,'input','');check.type='checkbox';check.checked=knowledgeExportChoices.get(item.id)??true;check.dataset.knowledgeId=item.id;
+  check.onchange=()=>{knowledgeExportChoices.set(item.id,check.checked);knowledgeExportPreview();};
+  label.append(document.createTextNode(' '+item.title+' · '+item.manufacturer+' · '+item.designation));knowledgeExportItems.push(item);
+ }
+ await knowledgeExportPreview();
+}
+async function knowledgeExportPreview(){
+ const count=document.querySelectorAll('#knowledgeRecords input:checked').length;
+ const notes=$('knowledgeIncludeNotes').checked?(await privateNotesTransaction()).length:0;
+ const docs=$('knowledgeIncludeAttachments').checked?(await documentTransaction()).length:0;
+ $('knowledgeExportPreview').textContent=count+' selected references · '+notes+' private notes · '+docs+' attachments before date/revision filters. Notes and attachments include all eligible records in those categories. Review on your device before sharing.';
+}
+async function knowledgeExportPackage(){
+ if(knowledgeExportBusy)return;
+ knowledgeExportBusy=true;$('knowledgeExport').disabled=true;
+ try{
+  const current=await knowledgeSnapshot(),w0=current.workspace;
+  const selectedIds=new Set([...document.querySelectorAll('#knowledgeRecords input:checked')].map(x=>x.dataset.knowledgeId));
+  const scope=$('knowledgeExportScope').value,profile=knowledgeProfileNormalize(await knowledgeMeta('profile'));
+  const prior=await knowledgeMeta('exportRevisions')||{},dates=await knowledgeMeta('recordDates')||{};
+  const includeWorkspace=$('knowledgeIncludeWorkspace').checked,includeNotes=$('knowledgeIncludeNotes').checked,includeDocs=$('knowledgeIncludeAttachments').checked;
+  const from=$('knowledgeFrom').value?Date.parse($('knowledgeFrom').value+'T00:00:00Z'):0,to=$('knowledgeTo').value?Date.parse($('knowledgeTo').value+'T23:59:59.999Z'):Infinity;
+  if(scope==='range'&&from>to)throw Error('Invalid date range.');
+  const revisions={};
+  async function eligible(category,list,signature,date){
+   const out=[];
+   for(const item of list){
+    const key=category+':'+item.id,hash=await signature(item),t=date(item);
+    if(scope==='since'&&prior[key]===hash)continue;
+    if(scope==='range'&&(!t||t<from||t>to))continue;
+    revisions[key]=hash;out.push(item);
+   }
+   return out;
+  }
+  const selectedRefs=await eligible('references',w0.references.filter(r=>selectedIds.has(r.id)),knowledgeHash,r=>dates[r.id]||Date.parse(r.updatedAt||r.createdAt||'')||0);
+  const notes=includeNotes?await eligible('notes',current.notes,knowledgeHash,n=>Math.max(dates[n.id]||0,Date.parse(n.updatedAt)||0)):[];
+  const docs=includeDocs?await eligible('documents',current.documents,async d=>knowledgeHash([knowledgeDocDescriptor(d),await knowledgeHash(d.blob)]),d=>dates[d.id]||d.createdAt||0):[];
+  const categories=[...(includeWorkspace?['favorites','history','comparison','snapshots','bookmarks','componentReports']:[]),'references',...(includeNotes?['notes']:[])];
+  const known=new Set([...builtinReferences(),...selectedRefs].map(r=>r.id));
+  const w={favorites:includeWorkspace?[...w0.favorites]:[],history:includeWorkspace?[...w0.history]:[],comparison:includeWorkspace?[...w0.comparison]:[],snapshots:includeWorkspace?[...w0.snapshots]:[],references:selectedRefs,bookmarks:includeWorkspace?w0.bookmarks.filter(id=>known.has(id)):[],componentReports:includeWorkspace?[...w0.componentReports]:[],notes};
+  const backup={format:'BearingSearch.workspace',schema:2,release:RELEASE,exportedAt:new Date().toISOString(),workspace:w,documents:await Promise.all(docs.map(async d=>({id:d.id,name:d.name,category:d.category,createdAt:d.createdAt||0,revision:documentRevision(d.revision),links:d.links,source:d.source,data:await blobBase64(d.blob)})))};
+  validateBackup(backup);knowledgeValidateDocs(docs);
+  const hashes=await Promise.all([...selectedRefs.map(async r=>({id:r.id,sha256:await knowledgeHash(r)})),...docs.map(async d=>({id:d.id,sha256:await knowledgeHash(d.blob)}))]);
+  const recordAttributions=await knowledgeMeta('recordAttribution')||{};
+  const pkg={format:'BearingSearch.knowledge',schema:1,release:RELEASE,exportedAt:new Date().toISOString(),attribution:knowledgeAttribution(profile),manifest:{categories:[...new Set([...categories,...(includeDocs?['documents']:[])])],scope,recordCount:selectedRefs.length+notes.length+docs.length,hashes,attributionByRecord:Object.fromEntries([...selectedRefs,...notes].filter(r=>recordAttributions[r.id]).map(r=>[r.id,recordAttributions[r.id]]))},backup};
+  const text=JSON.stringify(pkg),file=new File([text],'BearingSearch-knowledge-'+new Date().toISOString().slice(0,10)+'.json',{type:'application/json'});
+  const summary=selectedRefs.length+' references, '+notes.length+' private notes, '+docs.length+' attachments';
+  let completed=false;
+  if(navigator.canShare?.({files:[file]})&&navigator.share){
+   try{await navigator.share({files:[file],title:'BearingSearch knowledge package'});completed=true;}
+   catch(e){if(e.name==='AbortError'){$('knowledgeExportPreview').textContent='Share cancelled; export checkpoint was not advanced.';return;}throw e;}
+  }else{
+   downloadText(text,file.name,file.type);
+   completed=confirm('Download requested: '+summary+'. Confirm the file was saved to advance the export checkpoint.');
+   if(!completed){$('knowledgeExportPreview').textContent='Download requested; save not confirmed. Export checkpoint was not advanced.';return;}
+  }
+  if(completed){
+   // Merge only successfully shared record signatures, not a global date cutoff.
+   await putKnowledgeMeta('exportRevisions',{...(await knowledgeMeta('exportRevisions')||{}),...revisions});
+   await putKnowledgeMeta('exportCheckpoint',Date.now());
+   $('knowledgeExportPreview').textContent='Export completed: '+summary+'. SHA-256 manifest included.';
+  }
+ }catch(e){$('knowledgeExportPreview').textContent='Export failed: '+e.message;}
+ finally{knowledgeExportBusy=false;$('knowledgeExport').disabled=false;}
+}
+async function knowledgeRenderHistory(){
+ const root=$('knowledgeHistory');root.replaceChildren();
+ const history=await knowledgeMeta('history')||[];
+ for(const item of history){
+  const row=addText(root,'article','');row.className='knowledge-card';addText(row,'strong',item.action+' · '+item.technician);addText(row,'p',new Date(item.at).toLocaleString()+' · '+item.source+' · revision '+item.revisionId);
+  if(item.record){
+   const detail=addText(row,'details','');addText(detail,'summary','Inspect record content');addText(detail,'pre',JSON.stringify(item.record,null,2));
+   action(row,'Restore as new revision',async()=>{
+    const copy={...item.record,id:(item.record.id||'record')+':copy:'+documentID(),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),previousRevisionId:item.revisionId};
+    if(item.record.kind==='component'||item.record.kind==='document'){workspace.references=[...workspace.references,copy];saveWorkspace();renderLibrary();render();}
+    else await persistEquipmentNotes([...await refreshPrivateNotes(),copy]);
+    $('knowledgeImportStatus').textContent='Restored as a new local revision.';
+   });
+  }
+ }
+ if(!history.length)addText(root,'p','No local revisions recorded yet.');
+}
+async function knowledgeRestoreSnapshot(entry){
+ if(!entry||!confirm('Restore this verified local snapshot? This replaces current workspace categories, private notes and document records. A rollback snapshot will be written first.'))return;
+ let snapshot,currentStorage;
+ try{
+  snapshot=await knowledgeSnapshot();
+  const recoveryPayload={format:'BearingSearch.workspace',schema:2,release:RELEASE,exportedAt:entry.createdAt,workspace:{...entry.workspace,notes:entry.notes},documents:await Promise.all(entry.documents.map(async d=>({id:d.id,name:d.name,category:d.category,createdAt:d.createdAt||0,revision:documentRevision(d.revision),links:d.links,source:d.source,data:await blobBase64(d.blob)})))};
+  const restoredWorkspace=validateBackup(recoveryPayload),restoredDocs=await validateDocumentBackup(recoveryPayload);
+  const rollback=await knowledgeWriteJournal(snapshot,'Before recovery restore');if(!rollback.id)throw Error('Rollback snapshot was not persisted.');
+  workspace=await knowledgeCommit(snapshot,restoredWorkspace,restoredWorkspace.notes,restoredDocs,rollback,'recovery',new Set(['notes','documents']));
+  notesReady=true;chosen.clear();for(const key of workspace.comparison)chosen.add(key);
+  renderLibrary();render();
+  $('knowledgeRecoveryStatus').textContent='Recovery snapshot restored and verified.';
+ }catch(e){$('knowledgeRecoveryStatus').textContent='Recovery restore failed; previous data retained: '+e.message;}
+}
+async function knowledgeRenderRecovery(){
+ const root=$('knowledgeRecovery');root.replaceChildren();
+ try{
+  const entries=await knowledgeJournalList();
+  for(const entry of entries){
+   const row=addText(root,'article','');row.className='knowledge-card';addText(row,'strong',entry.label+' · '+entry.createdAt);addText(row,'p',entry.notes.length+' notes · '+entry.documents.length+' documents');
+   action(row,'Export snapshot',async()=>{const payload={format:'BearingSearch.workspace',schema:2,release:RELEASE,exportedAt:entry.createdAt,workspace:{...entry.workspace,notes:entry.notes},documents:await Promise.all(entry.documents.map(async d=>({id:d.id,name:d.name,category:d.category,createdAt:d.createdAt||0,revision:documentRevision(d.revision),links:d.links,source:d.source,data:await blobBase64(d.blob)})))};downloadText(JSON.stringify(payload),'BearingSearch-recovery-snapshot.json','application/json');});
+   action(row,'Restore snapshot',()=>knowledgeRestoreSnapshot(entry));
+  }
+  const journal=localStorage.getItem('bearingsearch.importJournal.v1');
+  if(journal){
+   let state=null;try{state=JSON.parse(journal);}catch{}
+   const db=await openDocumentDB();let committed;
+   try{committed=await new Promise((resolve,reject)=>{const tx=db.transaction('knowledgeJournal','readonly'),req=tx.objectStore('knowledgeJournal').get(state?.id||'');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}finally{db.close();}
+   if(committed?.state==='committed'&&localStorage.getItem(STORE)===state.expected){
+    localStorage.removeItem('bearingsearch.importJournal.v1');addText(root,'p','Previous import committed successfully; recovery marker cleared.');return;
+   }
+   addText(root,'p','Interrupted import journal found. Review the saved recovery snapshot before continuing.');
+   const snapshot=entries.find(x=>x.id===state?.snapshotId);
+   if(snapshot)action(root,'Recover interrupted import',()=>knowledgeRestoreSnapshot(snapshot));
+   else if(state?.previous!==undefined)addText(root,'p','Recovery snapshot missing. Do not overwrite newer data; export the current workspace and review your private backup.');
+  }
+  if(!entries.length)addText(root,'p','No recovery snapshots stored.');
+ }catch(e){$('knowledgeRecoveryStatus').textContent='Recovery journal unavailable: '+e.message;}
+}
+const knowledgeLauncher=document.createElement('button');
+knowledgeLauncher.type='button';knowledgeLauncher.id='knowledgeShareOpen';knowledgeLauncher.innerHTML='<b>Knowledge &amp; Sharing</b><small>Import, export, conflicts, profile and recovery</small>';
+$('homeGroup-workspace').querySelector('.module-menu').prepend(knowledgeLauncher);
+knowledgeLauncher.onclick=()=>{$('knowledgeDialog').showModal();knowledgeShowPanel('');};
+$('knowledgeClose').onclick=()=>$('knowledgeDialog').close();
+$('knowledgeImportOpen').onclick=()=>knowledgeShowPanel('knowledgeImportPanel');
+$('knowledgeExportOpen').onclick=()=>{knowledgeShowPanel('knowledgeExportPanel');knowledgeOpenExport();};
+$('knowledgeConflictsOpen').onclick=()=>{$('knowledgeDialog').showModal();knowledgeShowPanel('knowledgeImportPanel');$('knowledgeConflicts').showModal();knowledgeReviewConflicts();};
+$('knowledgeProfileOpen').onclick=async()=>{knowledgeShowPanel('knowledgeProfilePanel');const p=knowledgeProfileNormalize(await knowledgeMeta('profile'));$('knowledgeDisplayName').value=p.displayName;$('knowledgeInitials').value=p.initials;$('knowledgeTeam').value=p.team;};
+$('knowledgeHistoryOpen').onclick=()=>{knowledgeShowPanel('knowledgeHistoryPanel');knowledgeRenderHistory();};
+$('knowledgeRecoveryOpen').onclick=()=>{knowledgeShowPanel('knowledgeRecoveryPanel');knowledgeRenderRecovery();};
+$('knowledgeFile').onchange=()=>knowledgePrepareImport($('knowledgeFile').files[0]);
+$('knowledgeMode').onchange=()=>{const over=$('knowledgeMode').value==='overwrite';$('knowledgeOverwriteWarning').hidden=!over;if(knowledgeCandidate){knowledgeCandidate.selectedMode=$('knowledgeMode').value;knowledgeCandidate.conflicts=knowledgeConflictList;knowledgeUpdateApply();}};
+$('knowledgeReviewConflicts').onclick=()=>{$('knowledgeConflicts').showModal();knowledgeReviewConflicts();};
+$('knowledgeConflictsClose').onclick=()=>$('knowledgeConflicts').close();
+$('knowledgeApply').onclick=knowledgeApplyImport;
+$('knowledgeCancel').onclick=()=>{$('knowledgeFile').value='';knowledgeCandidate=null;knowledgeConflictList=[];$('knowledgeReview').textContent='Import cancelled.';$('knowledgeApply').disabled=true;$('knowledgeConflictPreview').replaceChildren();};
+$('knowledgeExportCancel').onclick=()=>knowledgeShowPanel('');
+$('knowledgeExport').onclick=knowledgeExportPackage;
+for(const id of ['knowledgeSearch','knowledgeCategory','knowledgeIncludeNotes','knowledgeIncludeAttachments','knowledgeIncludeWorkspace','knowledgeExportScope','knowledgeFrom','knowledgeTo'])$(id).addEventListener('input',knowledgeOpenExport);
+$('knowledgeCategory').addEventListener('change',knowledgeOpenExport);
+$('knowledgeProfileSave').onclick=async()=>{try{const p={displayName:$('knowledgeDisplayName').value.trim(),initials:$('knowledgeInitials').value.trim(),team:$('knowledgeTeam').value.trim()};if(p.displayName.length>120||p.initials.length>12||p.team.length>120)throw Error('Profile field is too long.');await putKnowledgeMeta('profile',p);$('knowledgeProfileStatus').textContent='Profile saved on this device only.';}catch(e){$('knowledgeProfileStatus').textContent='Profile not saved: '+e.message;}};
+$('knowledgeProfileCancel').onclick=()=>knowledgeShowPanel('');
+$('knowledgeRecovery').addEventListener('click',e=>{if(e.target.closest('[data-restore-recovery]')){}});
+
 const modalOrigins=new WeakMap(),modalStack=[];let clickedModalOrigin=null,modalHomeGeneration=0;
 function goHomeFromModal(){
-  if(backupBusy||centerBusy)return;
+  if(backupBusy||centerBusy||knowledgeImportBusy)return;
   if($('importDialog').open&&(reviewedImport||pdfParsing||($('importText').value.trim()&&!$('importResult').textContent.includes('references imported locally')))&&!confirm('Leave the import review? Unaccepted references will not be imported.'))return;
   if($('componentReportSaveDialog').open&&!confirm('Leave the unsaved comparison report?'))return;
   if(!noteCanLeave())return;
