@@ -1771,7 +1771,8 @@ function tpcAq2LargeCatalog(){
    ['port_thread','Port thread','Rc 3/8'],['rod_thread','Rod-end thread',male?'M30 × 1.5 male':'M22 × 2.5 female'],
    ['rod_diameter','Piston rod diameter',36,'mm'],['body_length','Body length (83 + stroke)',83+stroke,'mm'],
    ['overall_length','Retracted overall length (catalog drawing)',(male?141:99)+stroke,'mm'],
-   ['drawing_a','Drawing dimension A',bore===125?142:158,'mm'],['drawing_b','Drawing dimension B',bore===125?114:128,'mm']
+   ['drawing_a','Drawing dimension A',bore===125?142:158,'mm'],['drawing_b','Drawing dimension B',bore===125?114:128,'mm'],
+   ['mount_pattern','Mounting pitch, holes, pins, pattern',(bore===125?'114 mm square pitch; 12.5 mm through holes':'128 mm square pitch; 12.7 mm through holes')]
   ];
   rows.push({id:'tpc-aq2:'+part,module:'pneumatics',kind:'component',manufacturer:'TPC',designation:part,title:'TPC '+part,
    summary:'Large-diameter compact cylinder · '+bore+' mm bore × '+stroke+' mm stroke · '+(magnet?'magnetic':'non-magnetic')+' · '+(male?'male':'female')+' rod end',
@@ -1784,7 +1785,7 @@ function tpcAq2LargeCatalog(){
 }
 // SMC CQ2-Z large bore, standard B, female rod, double acting, rubber bumper.
 function smcCq2LargeCatalog(){
- const rows=[],url='https://content.smcetech.com/pdf/CQ2_Z.pdf';
+ const rows=[],url='https://content2.smcetech.com/pdf/CQ2-Z-C_EU.pdf';
  for(const bore of [125,140])for(const stroke of [10,20,30,40,50,75,100,125,150,175,200,250,300])for(const magnet of [false,true]){
   const part=(magnet?'CDQ2':'CQ2')+'B'+bore+'-'+stroke+'DCZ';
   const specs=[
@@ -1800,7 +1801,7 @@ function smcCq2LargeCatalog(){
    summary:'Large-diameter compact cylinder · '+bore+' mm bore × '+stroke+' mm stroke · '+(magnet?'magnetic':'non-magnetic')+' · female rod end',
    provenance:'Catalog-derived ordering configuration (not an individually listed SKU)',checked:'2026-12-20',
    specs:specs.map(([key,label,value,unit])=>fieldSpec(key,label,value,unit||'')),
-   sources:[sourceLink('SMC CQ2-Z series ordering and specifications',url+'#page=62'),sourceLink('SMC large-bore dimensional drawings','https://static.smc.eu/pdf/CQ2_Z.pdf#page=59')],
+   sources:[sourceLink('SMC CQ2-Z series ordering and specifications',url+'#page=54'),sourceLink('SMC large-bore dimensional drawings',url+'#page=59')],
    caution:'Verify current ordering availability, mounting-hole tolerances and exact drawings with both manufacturers; shared bore and stroke do not establish interchange.'});
  }
  return rows;
@@ -3987,7 +3988,7 @@ function ucRenderCandidateCards(ranked){
  for(const c of sorted.slice(0,ucVisibleCandidates)){
   const button=addText(root,'button','');button.type='button';button.dataset.candidateId=c.r.id;
   addText(button,'strong',(c.r.manufacturer+' '+c.r.marking).trim());
-  addText(button,'small',(c.conflicts?'Known differences — review':c.coreMatches?'Core match — review required':'Incomplete data — investigate')+' · '+c.conflicts+' conflicts / '+c.unknown+' unknowns');
+  addText(button,'small',(c.conflicts?(c.coreMatches?'Core match · known differences — review':'Known differences — review'):c.coreMatches?'Core match — review required':'Incomplete data — investigate')+' · '+c.conflicts+' conflicts / '+c.unknown+' unknowns');
   addText(button,'small','Compare specifications ›');
   button.onclick=()=>{ucReadIdentity();if(ucRecords.candidate.modified&&!confirm('Replace this side’s manual edits with the selected catalog record?'))return;ucRecords.candidate=c.r;ucResetReview();ucSide='review';ucSetSide('review');};
  }
