@@ -356,7 +356,7 @@ try:
           return [items.length,linked];
         }""")
         print("Reference audit [total, linked]", audit)
-        assert audit[0] == 508
+        assert audit == [820, 727]
         page.check("#universalSaved")
         assert "1 references" in page.locator("#universalCount").inner_text()
         page.click("#universalClose")
