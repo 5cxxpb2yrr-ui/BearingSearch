@@ -75,6 +75,27 @@ with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as prof
             expect(page.locator("#referenceDetailBody")).to_contain_text("VFD required")
             expect(page.locator("#referenceDetailBody")).to_contain_text("0.75 kW")
             expect(page.locator("#referenceDetailBody").get_by_role("button",name="Motor calculations")).to_have_count(0)
+            # Component-linked notes remain distinct for two installed units of the same model.
+            for location,serial in (("Test line A","QA-001"),("Test line B","QA-002")):
+                page.locator("#referenceDetailBody").get_by_role("button",name="Add note",exact=True).click()
+                expect(page.locator("#equipmentNoteLink")).to_contain_text("AEPY6188-07P2")
+                page.fill("#equipmentNoteName","Inspection")
+                page.fill("#equipmentNoteAsset",location)
+                page.fill("#equipmentNoteSerial",serial)
+                page.fill("#equipmentNoteBody","Observed normal operation <test>.")
+                page.click("#equipmentNoteSave")
+                expect(page.locator("#equipmentNoteDialog")).not_to_be_visible()
+            page.locator("#referenceDetailBody").get_by_role("button",name="Notes (2)",exact=True).click()
+            expect(page.locator("#equipmentNotesCount")).to_have_text("2 notes")
+            page.fill("#equipmentNotesQuery","QA-002")
+            expect(page.locator("#equipmentNotesCount")).to_have_text("1 note")
+            page.get_by_role("button",name="View / edit note").click()
+            expect(page.locator("#equipmentNoteAsset")).to_have_value("Test line B")
+            page.fill("#equipmentNoteBody","Follow-up inspection planned.")
+            page.click("#equipmentNoteSave")
+            expect(page.locator("#equipmentNotesList")).to_contain_text("Follow-up inspection planned.")
+            page.locator('[data-close-modal="equipmentNotesDialog"]').click()
+            expect(page.locator("#referenceDetailDialog")).to_be_visible()
             page.locator("#referenceDetailBody").get_by_role("button",name="Open in part builder").click()
             expect(page.locator("#orderFamily")).to_have_value("sumitomoMotor")
             expect(page.locator("#orderNumber")).to_have_text("AEPY6188-07P2")
@@ -111,7 +132,7 @@ with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as prof
             expect(page.locator("#npRaw")).to_have_value(re.compile("480"))
             expect(page.locator("#npFind")).to_be_disabled()
             # Parser exercise is deterministic using a synthetic text label. OCR output is independent.
-            page.fill("#npRaw","SEW-EURODRIVE\nType K67 MT80N8/TH/ASB8 3 Phase TEFC IP54\nrpm 900/12 i 76,37 :1\nMa Nm 0,80/S1 V 480 Y A 0,31\nHz 60\nIM M6B kg 42.188 Ins.Cl.F\nPower fact. 0,71\nLubricant CLP 220 MINER.OIL/2,60 L")
+            page.fill("#npRaw","SEW-EURODRIVE\nType K67 MT80N8/TH/ASB8 3 Phase TEFC IP54\nSerial: 01.1234567890.0001X08\nrpm 900/12 i 76,37 :1\nMa Nm 0,80/S1 V 480 Y A 0,31\nHz 60\nIM M6B kg 42.188 Ins.Cl.F\nPower fact. 0,71\nLubricant CLP 220 MINER.OIL/2,60 L")
             page.click("#npParse")
             expect(page.locator("#npModel")).to_have_value("K67 MT80N8/TH/ASB8")
             expect(page.locator("#npKind")).to_have_value("gearboxes")
@@ -120,7 +141,19 @@ with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as prof
             expect(page.locator("#npField-plate_torque")).to_have_value("0,80/S1")
             expect(page.locator("#npField-oil_volume")).to_have_value("2.60")
             expect(page.locator("#npFind")).to_be_disabled()
-            page.check("#npConfirmed");page.click("#npTell")
+            expect(page.locator("#npNote")).to_be_disabled()
+            expect(page.locator("#npField-serial")).to_have_value("01.1234567890.0001X08")
+            page.check("#npConfirmed")
+            page.click("#npNote")
+            expect(page.locator("#equipmentNoteSerial")).to_have_value("01.1234567890.0001X08")
+            expect(page.locator("#equipmentNoteLink")).to_contain_text("Nameplate transcription")
+            page.fill("#equipmentNoteName","Label inspection")
+            page.fill("#equipmentNoteAsset","Test machine")
+            page.fill("#equipmentNoteBody","Reviewed plate while offline.")
+            page.click("#equipmentNoteSave")
+            expect(page.locator("#equipmentNoteDialog")).not_to_be_visible()
+            page.click("#npTell")
+            assert "01.1234567890.0001X08" in page.locator("#npDetails").get_by_role("link",name="Factory product data").get_attribute("href")
             expect(page.locator("#npDetails")).to_contain_text("Legacy SEW torque-motor designation")
             expect(page.locator("#npDetails")).to_contain_text("Bimetallic thermal motor protection")
             page.locator('[data-close-modal="nameplateDetailsDialog"]').click()
@@ -130,6 +163,51 @@ with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as prof
             page.locator("#nameplateAlternativesDialog-home").click()
             assert page.locator("dialog[open]").count()==0
             assert page.evaluate("workspace.references.length")==0
+            # Offline reload, independent scoped notes, general note, delete, and reviewed restore.
+            page.reload();expect(page.locator("#homeView")).to_be_visible()
+            page.click("#savedTab")
+            expect(page.locator("#savedNotesOpen")).to_contain_text("3")
+            page.click("#savedNotesOpen")
+            page.fill("#equipmentNotesQuery","test machine")
+            expect(page.locator("#equipmentNotesCount")).to_have_text("1 note")
+            page.get_by_role("button",name="View / edit note").click()
+            expect(page.locator("#equipmentNoteLink")).to_contain_text("K67 MT80N8")
+            page.locator("#equipmentNoteLink summary").click()
+            expect(page.locator("#equipmentNoteLink")).to_contain_text("480")
+            page.click("#equipmentNoteBack")
+            page.fill("#equipmentNotesQuery","")
+            page.click("#equipmentNoteNew")
+            page.fill("#equipmentNoteName","General test")
+            page.fill("#equipmentNoteBody","Temporary note")
+            page.click("#equipmentNoteSave")
+            expect(page.locator("#equipmentNotesCount")).to_have_text("4 notes")
+            page.fill("#equipmentNotesQuery","General test")
+            page.get_by_role("button",name="View / edit note").click()
+            page.once("dialog",lambda d:d.accept());page.click("#equipmentNoteDelete")
+            expect(page.locator("#equipmentNotesCount")).to_have_text("0 notes")
+            page.click("#equipmentNotesDialog-home")
+            assert page.evaluate("""() => {
+              const backup=backupPayload(), old=JSON.parse(JSON.stringify(backup)); delete old.workspace.notes;
+              const bad=JSON.parse(JSON.stringify(backup));bad.workspace.notes.push(bad.workspace.notes[0]);
+              let rejected=false;try{validateBackup(bad)}catch{rejected=true}
+              return validateBackup(backup).notes.length===3 && validateBackup(old).notes.length===3 && rejected && workspace.notes.every(n=>n.component);
+            }""")
+            # Exercise the actual reviewed restore, including legacy backups without notes.
+            page.click("#home-workspace");page.click("#backupOpen")
+            backup=page.evaluate("backupPayload()")
+            backup["workspace"]["notes"][0]["body"]="Restored note from backup"
+            page.locator("#backupFile").set_input_files({"name":"notes.json","mimeType":"application/json","buffer":json.dumps(backup).encode()})
+            expect(page.locator("#backupReview")).to_contain_text("Saved notes: 3 → 3")
+            page.check("#backupConfirm");page.click("#backupApply")
+            expect(page.locator("#backupStatus")).to_contain_text("restored")
+            assert page.evaluate("workspace.notes[0].body")=="Restored note from backup"
+            legacy=page.evaluate("backupPayload()");del legacy["workspace"]["notes"]
+            page.locator("#backupFile").set_input_files({"name":"legacy.json","mimeType":"application/json","buffer":json.dumps(legacy).encode()})
+            expect(page.locator("#backupReview")).to_contain_text("Existing notes will be retained")
+            page.check("#backupConfirm");page.click("#backupApply")
+            expect(page.locator("#backupStatus")).to_contain_text("restored")
+            assert page.evaluate("workspace.notes.length")==3
+            page.click("#backupDialog-home")
             # Label conflicts cannot silently select a reading.
             assert page.evaluate(r'''() => {
               const r=npParseText("Model: TEST-A\nVoltage: 460 V\nVoltage: 480 V\nCurrent: 2.2 A\n60 Hz\nRated speed: 1750 rpm\n3 phase TEFC IP55");
@@ -185,17 +263,18 @@ with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as prof
             # A controlled navigation must retain the old HTML until explicit update.
             time.sleep(1.2)
             old=(site/"index.html").read_text()
-            new=old.replace("5.27.0","5.27.1")
+            new=old.replace("5.28.0","5.28.1")
             assert old!=new
             (site/"index.html").write_text(new)
-            (site/"sw.js").write_text((site/"sw.js").read_text().replace("5.27.0","5.27.1"))
+            (site/"sw.js").write_text((site/"sw.js").read_text().replace("5.28.0","5.28.1"))
             page.locator("#checkUpdate").click()
             expect(page.locator("#applyUpdate")).to_be_visible(timeout=60000)
-            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.27.0")
+            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.28.0")
             page.locator("#applyUpdate").click()
-            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.27.1",timeout=60000)
+            expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content","5.28.1",timeout=60000)
             expect(page.locator("#homeQuery")).to_be_visible()
             assert page.evaluate("workspace.references.length")==3
+            assert page.evaluate("workspace.notes.length")==3
             assert not errors,errors
             print("PASS:",engine,"install guidance, nested Home, Sumitomo motor records, offline PDF table and single reference, blank PDF, explicit update and workspace retention")
             ctx.close()
