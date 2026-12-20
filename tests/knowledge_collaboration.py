@@ -273,7 +273,7 @@ try:
         page.wait_for_function("!knowledgeImportBusy")
         assert page.evaluate("async()=> (await privateNotesTransaction()).some(n=>n.id==='fixture-peer-race')")
         assert not page.evaluate("workspace.references.some(r=>r.designation==='QA-RACE')")
-        page.evaluate("knowledgeWriteJournal=window.qaOriginalJournal")
+        page.evaluate("()=>{knowledgeWriteJournal=window.qaOriginalJournal;}")
         peer.close()
         page.click("#knowledgeCancel")
 
