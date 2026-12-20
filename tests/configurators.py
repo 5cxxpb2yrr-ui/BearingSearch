@@ -59,6 +59,9 @@ try:
         page.click('[data-close-modal="referenceDetailDialog"]')
         page.click("#universalClose")
         page.click('[data-close-modal="homeGroup-pumps"]')
+        assert page.evaluate("npParseText('SKF\\n30X47X7 HMSA10 RG').kind") == "seals"
+        assert page.evaluate("npParseText('Yamada\\nNDP-25BAN').kind") == "pumps"
+        assert page.evaluate("npParseText('Hydraulic pump').kind") == "pumps"
         assert page.evaluate("sealPumpReferences().length") == 20
         assert page.evaluate("sealPumpReferences().every(r=>r.sources.length && r.sources.every(s=>safeURL(s.url)))")
         page.click("#home-library")
