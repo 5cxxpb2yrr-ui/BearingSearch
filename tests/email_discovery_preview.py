@@ -140,6 +140,28 @@ try:
         page.click("#discoveryBack")
         ctx.set_offline(False)
         assert not errors, errors
+        # Simulate the production hostname locally: no network requests to production.
+        # This fixture also confirms that stale preview preferences cannot enable legacy access.
+        prod = getattr(p, engine).launch(executable_path=os.getenv("CHROMIUM_EXECUTABLE"),args=['--no-sandbox'] if engine=="chromium" else [])
+        prod_ctx=prod.new_context(service_workers="block", viewport={"width":390,"height":844}, is_mobile=True,has_touch=True)
+        production_url="https://5cxxpb2yrr-ui.github.io/BearingSearch/"
+        production_portal="https://bearingsearch-discovery.phillipstg.workers.dev/email/"
+        prod_ctx.route("**/*",lambda route:route.fulfill(status=200,content_type="text/html",body=(root/"index.html").read_text()) if route.request.url==production_url else route.abort())
+        prod_ctx.add_init_script("""localStorage.setItem('bearingsearch.discovery.endpoint','https://gateway.example/search');
+        localStorage.setItem('bearingsearch.discovery.auto','true');
+        window.open=(url)=>{window.__portalFixture=url;return null;};""")
+        prod_page=prod_ctx.new_page()
+        prod_page.goto(production_url)
+        prod_page.click("#discoveryOpenHome")
+        expect(prod_page.locator("#discLegacyRun")).to_be_hidden()
+        prod_page.fill("#discQuery","production fixture")
+        prod_page.click("#discRun")
+        assert prod_page.evaluate("window.__portalFixture")==production_portal
+        prod_page.click("#discSettingsTab")
+        expect(prod_page.locator("#discEmailPortal")).to_have_attribute("href",production_portal)
+        expect(prod_page.locator("#discLegacySettings")).to_be_hidden()
+        prod_ctx.close()
+        prod.close()
         print(f"PASS email discovery {engine} fixture")
         ctx.close()
 finally:
