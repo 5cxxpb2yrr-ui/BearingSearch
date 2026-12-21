@@ -79,6 +79,14 @@ test('email portal requires signed, scoped Access JWT and same-origin requests',
  assert.equal((await worker.fetch(req('/email/',expired),cfg)).status,401);
  assert.equal((await worker.fetch(req('/email/',valid.slice(0,-8)+'xxxxxxxx'),cfg)).status,401);
  assert.equal((await worker.fetch(req('/email/',valid),cfg)).status,200);
+ const cookieRequest=new Request(portalOrigin+'/email/',{headers:{Cookie:'CF_Authorization='+valid}});
+ assert.equal((await worker.fetch(cookieRequest,cfg)).status,200);
+ const badCookie=new Request(portalOrigin+'/email/',{headers:{Cookie:'CF_Authorization='+wrong}});
+ const bad=await worker.fetch(badCookie,{...cfg,ACCESS_DIAGNOSTICS:'true'});assert.equal(bad.status,401);assert.equal((await bad.json()).diagnostic,'token_audience');
+ const duplicateCookie=new Request(portalOrigin+'/email/',{headers:{Cookie:'CF_Authorization='+valid+'; CF_Authorization='+valid}});
+ assert.equal((await worker.fetch(duplicateCookie,cfg)).status,401);
+ const headerWins=new Request(portalOrigin+'/email/',{headers:{Cookie:'CF_Authorization='+valid,'Cf-Access-Jwt-Assertion':wrong}});
+ assert.equal((await worker.fetch(headerWins,cfg)).status,401);
  assert.equal((await worker.fetch(req('/email/search',valid,'POST',origin),cfg)).status,403);
  assert.equal((await worker.fetch(req('/email/search',valid,'POST'),{...cfg,SEARCH_LIMITER:{limit:async({key})=>{keys.push(key);return {success:true}}}})).status,200);
  assert.deepEqual(keys,['tech:email:fixture-owner']);assert.equal(calls,1);

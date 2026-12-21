@@ -21,7 +21,7 @@ export default {async fetch(req,env){
   if(!env.ACCESS_ISSUER||!env.ACCESS_AUDIENCE||env.ACCESS_PORTAL_ORIGIN!==u.origin||!/^https:\/\/[a-z0-9.-]+$/.test(allowed||''))return json({error:'Email sign-in not configured'},503);
   if(u.pathname!=='/email/search'&&req.method!=='GET')return json({error:'Method not allowed'},405);
   if(u.pathname==='/email/search'&&(req.method!=='POST'||origin!==u.origin))return json({error:'Origin or method denied'},403);
-  const identity=await accessIdentity(req,env);if(!identity)return json({error:'Unauthorized'},401);
+  let diagnostic='token_invalid';const identity=await accessIdentity(req,env,reason=>{diagnostic=reason;});if(!identity)return json({error:'Unauthorized',...(env.ACCESS_DIAGNOSTICS==='true'?{diagnostic}:{})},401);
   if(u.pathname!=='/email/search')return portal(allowed);
   technician='email:'+identity;
  }else{
