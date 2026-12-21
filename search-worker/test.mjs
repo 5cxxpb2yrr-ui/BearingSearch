@@ -62,3 +62,43 @@ test('SQLite quota persists and refuses excess reservations',async()=>{
  globalThis.fetch=async()=>new Response('not JSON',{status:200});assert.equal((await worker.fetch(request(),metered)).status,502);
  }finally{globalThis.fetch=original;}
  });
+
+test('email portal requires signed, scoped Access JWT and same-origin requests',async()=>{
+ const issuer='https://example.cloudflareaccess.com',aud='fixture-audience',portalOrigin='https://gateway.example',secret=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+ const jwk={...await crypto.subtle.exportKey('jwk',secret.publicKey),kid:'fixture'};
+ const b64=v=>Buffer.from(v).toString('base64url'),now=Math.floor(Date.now()/1000);
+ const jwt=async overrides=>{const h=b64(JSON.stringify({alg:'RS256',kid:'fixture'})),p=b64(JSON.stringify({iss:issuer,aud:[aud],type:'app',exp:now+600,iat:now,email:'owner@example.com',sub:'fixture-owner',...overrides}));return h+'.'+p+'.'+b64(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',secret.privateKey,new TextEncoder().encode(h+'.'+p)));};
+ const valid=await jwt({}),wrong=await jwt({aud:['other']}),expired=await jwt({exp:now-1});
+ const cfg={...env,DISCOVERY_TECHNICIAN_CODES:undefined,ACCESS_ISSUER:issuer,ACCESS_AUDIENCE:aud,ACCESS_PORTAL_ORIGIN:portalOrigin};
+ let calls=0;const keys=[],original=globalThis.fetch;
+ const req=(path,token,method='GET',origin=portalOrigin)=>new Request(portalOrigin+path,{method,headers:{'Cf-Access-Jwt-Assertion':token,Origin:origin,'Content-Type':'application/json'},...(method==='POST'?{body:JSON.stringify({query:'fixture'})}:{})});
+ try{
+ globalThis.fetch=async u=>{if(u===issuer+'/cdn-cgi/access/certs')return Response.json({keys:[jwk]});calls++;return Response.json({results:[]});};
+ assert.equal((await worker.fetch(req('/email/',''),cfg)).status,401);
+ assert.equal((await worker.fetch(req('/email/',wrong),cfg)).status,401);
+ assert.equal((await worker.fetch(req('/email/',expired),cfg)).status,401);
+ assert.equal((await worker.fetch(req('/email/',valid.slice(0,-8)+'xxxxxxxx'),cfg)).status,401);
+ assert.equal((await worker.fetch(req('/email/',valid),cfg)).status,200);
+ const cookieRequest=new Request(portalOrigin+'/email/',{headers:{Cookie:'CF_Authorization='+valid}});
+ assert.equal((await worker.fetch(cookieRequest,cfg)).status,200);
+ const badCookie=new Request(portalOrigin+'/email/',{headers:{Cookie:'CF_Authorization='+wrong}});
+ const bad=await worker.fetch(badCookie,{...cfg,ACCESS_DIAGNOSTICS:'true'});assert.equal(bad.status,401);assert.equal((await bad.json()).diagnostic,'token_audience');
+ const duplicateCookie=new Request(portalOrigin+'/email/',{headers:{Cookie:'CF_Authorization='+valid+'; CF_Authorization='+valid}});
+ assert.equal((await worker.fetch(duplicateCookie,cfg)).status,401);
+ const headerWins=new Request(portalOrigin+'/email/',{headers:{Cookie:'CF_Authorization='+valid,'Cf-Access-Jwt-Assertion':wrong}});
+ assert.equal((await worker.fetch(headerWins,cfg)).status,401);
+ assert.equal((await worker.fetch(req('/email/search',valid,'POST',origin),cfg)).status,403);
+ assert.equal((await worker.fetch(req('/email/search',valid,'POST'),{...cfg,SEARCH_LIMITER:{limit:async({key})=>{keys.push(key);return {success:true}}}})).status,200);
+ const hash=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('owner@example.com'))).toString('hex');
+ assert.deepEqual(keys,['tech:email:'+hash]);assert.equal(calls,1);
+ // Runtime context is supplied by Cloudflare, never by a request header.
+ let lookups=0;globalThis.fetch=async()=>{lookups++;throw Error('network unavailable');};
+ const native={access:{aud,getIdentity:async()=>({email:'owner@example.com'})}};
+ assert.equal((await worker.fetch(req('/email/',''),cfg,native)).status,200);
+ assert.equal(lookups,0);
+ assert.equal((await worker.fetch(req('/email/',valid),cfg,{access:{aud:'wrong',getIdentity:async()=>({email:'owner@example.com'})}})).status,401);
+ assert.equal((await worker.fetch(req('/email/',''),cfg,{access:{aud,getIdentity:async()=>({})}})).status,401);
+ assert.equal((await worker.fetch(req('/email/',valid),{...cfg,ACCESS_DIAGNOSTICS:'true'})).status,401);
+ 
+ }finally{globalThis.fetch=original;}
+});
