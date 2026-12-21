@@ -54,7 +54,7 @@ try:
           };
         }""")
         page.click("#discSearchTab")
-        page.click("#discRun")
+        page.click("#discLegacyRun")
         expect(page.locator("#discStatus")).to_contain_text("1 online results")
         expect(page.locator("#discResults")).to_contain_text("Fixture product catalog")
         expect(page.locator("#discResults")).not_to_contain_text("Unsafe fixture")
