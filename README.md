@@ -227,3 +227,10 @@ Home → Pneumatics → Universal cylinder compatibility or Home → Bearings �
 ### V5.35.0 — Oil seals and pumps
 
 Dedicated Home modules and Universal Lookup filters. The initial offline catalog adds 10 radial shaft seals (SKF and Freudenberg), five exact pump models (Yamada and Bosch Rexroth), and five manufacturer family/catalog references (including NOK, Trelleborg, Graco and Grundfos). Search seal sizes in shaft × bore × width mm, model or manufacturer. Compare equal dimensions or documented pump architecture, not confirmed compatibility; review seal material/profile, pump duty curve, pressure, connections and all application requirements. Imported references, attachments, private notes and comparison reports use existing local storage and export/recovery paths. Eight OEM reference tools are linked; external catalogs require internet. This starter catalog is not exhaustive.
+
+### V5.36.0 — Valves and solenoids
+
+- Dedicated valve and coil modules with 20 article-level records and six manufacturer reference entries, initially focused on Bürkert and Festo.
+- Exact article/model lookup (including zero-padded Bürkert articles), accent-insensitive search, label review, source links and series photos; pressure, port, function, materials, electrical ratings and other listed specifications.
+- Same-function valve and same-AC/DC-rating coil screening is research only; unknowns and differences are not approvals. Confirm exact configuration, medium, operating conditions, fit and safety requirements with the manufacturer.
+- Bundled records work offline; photos cache after viewing, and permitted manufacturer documents can be saved locally. Notes, attachments and collaborative backup integrate/overwrite remain local and opt-in.
