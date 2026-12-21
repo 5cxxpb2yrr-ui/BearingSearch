@@ -89,6 +89,16 @@ test('email portal requires signed, scoped Access JWT and same-origin requests',
  assert.equal((await worker.fetch(headerWins,cfg)).status,401);
  assert.equal((await worker.fetch(req('/email/search',valid,'POST',origin),cfg)).status,403);
  assert.equal((await worker.fetch(req('/email/search',valid,'POST'),{...cfg,SEARCH_LIMITER:{limit:async({key})=>{keys.push(key);return {success:true}}}})).status,200);
- assert.deepEqual(keys,['tech:email:fixture-owner']);assert.equal(calls,1);
+ const hash=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('owner@example.com'))).toString('hex');
+ assert.deepEqual(keys,['tech:email:'+hash]);assert.equal(calls,1);
+ // Runtime context is supplied by Cloudflare, never by a request header.
+ let lookups=0;globalThis.fetch=async()=>{lookups++;throw Error('network unavailable');};
+ const native={access:{aud,getIdentity:async()=>({email:'owner@example.com'})}};
+ assert.equal((await worker.fetch(req('/email/',''),cfg,native)).status,200);
+ assert.equal(lookups,0);
+ assert.equal((await worker.fetch(req('/email/',valid),cfg,{access:{aud:'wrong',getIdentity:async()=>({email:'owner@example.com'})}})).status,401);
+ assert.equal((await worker.fetch(req('/email/',''),cfg,{access:{aud,getIdentity:async()=>({})}})).status,401);
+ assert.equal((await worker.fetch(req('/email/',valid),{...cfg,ACCESS_DIAGNOSTICS:'true'})).status,401);
+ 
  }finally{globalThis.fetch=original;}
 });

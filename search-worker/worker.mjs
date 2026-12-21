@@ -13,7 +13,7 @@ async function authorize(auth,env){
 }
 async function readBody(req){if(Number(req.headers.get('Content-Length'))>LIMIT)throw Error('body too large');const reader=req.body?.getReader();if(!reader)throw Error('missing body');const decoder=new TextDecoder();let total=0,s='';while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>LIMIT){await reader.cancel();throw Error('body too large');}s+=decoder.decode(value,{stream:true});}return JSON.parse(s+decoder.decode());}
 function safeResult(r){try{const u=new URL(r.url);if(u.protocol!=='https:'||u.username||u.password||u.href.length>2000)return null;return {title:String(r.title||u.hostname).slice(0,220),url:u.href,content:String(r.content||'').slice(0,200)};}catch{return null;}}
-export default {async fetch(req,env){
+export default {async fetch(req,env,ctx){
  const origin=req.headers.get('Origin'),allowed=env.ALLOWED_ORIGIN,u=new URL(req.url);
  const emailRoute=u.pathname==='/email'||u.pathname==='/email/'||u.pathname==='/email/search';
  let technician,corsOrigin;
@@ -21,7 +21,7 @@ export default {async fetch(req,env){
   if(!env.ACCESS_ISSUER||!env.ACCESS_AUDIENCE||env.ACCESS_PORTAL_ORIGIN!==u.origin||!/^https:\/\/[a-z0-9.-]+$/.test(allowed||''))return json({error:'Email sign-in not configured'},503);
   if(u.pathname!=='/email/search'&&req.method!=='GET')return json({error:'Method not allowed'},405);
   if(u.pathname==='/email/search'&&(req.method!=='POST'||origin!==u.origin))return json({error:'Origin or method denied'},403);
-  let diagnostic='token_invalid';const identity=await accessIdentity(req,env,reason=>{diagnostic=reason;});if(!identity)return json({error:'Unauthorized',...(env.ACCESS_DIAGNOSTICS==='true'?{diagnostic}:{})},401);
+  let diagnostic='token_invalid';const identity=await accessIdentity(req,env,reason=>{diagnostic=reason;},ctx);if(!identity)return json({error:'Unauthorized',...(env.ACCESS_DIAGNOSTICS==='true'?{diagnostic}:{})},401);
   if(u.pathname!=='/email/search')return portal(allowed);
   technician='email:'+identity;
  }else{
