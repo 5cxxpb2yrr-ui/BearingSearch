@@ -5906,7 +5906,7 @@ function emailSearch(){
  const query=clean(el('discQuery').value,180),maker=clean(el('discMaker').value,120);let host;
  try{host=domain(el('discDomain').value)}catch(e){status('discStatus',e.message);return;}
  if(!query)return;
- if(!navigator.onLine){search(false);return;}
+ if(!navigator.onLine){search(true);return;}
  const id=crypto.randomUUID(),popup=window.open(EMAIL_PORTAL,'_blank');
  if(!popup){status('discStatus','Allow popups or open email search from Settings.');return;}
  emailPending={id,popup,query,maker,domain:host};
