@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from './worker.mjs';
 const origin='https://5cxxpb2yrr-ui.github.io';
-const env={ALLOWED_ORIGIN:origin,DISCOVERY_ACCESS_TOKEN:'test-only',TAVILY_API_KEY:'provider-fixture',SEARCH_LIMITER:{limit:async()=>({success:true})}};
-const request=(body={query:'Example 123',domain:'example.com'},headers={},method='POST')=>new Request('https://gateway.example/search',{method,headers:{Origin:origin,Authorization:'Bearer test-only','Content-Type':'application/json',...headers},...(method==='POST'?{body:JSON.stringify(body)}:{})});
+const owner='owner-fixture-012345678901234567890123456789', tech='tech-fixture-012345678901234567890123456789';
+const env={ALLOWED_ORIGIN:origin,DISCOVERY_TECHNICIAN_CODES:JSON.stringify({owner,tech}),MONTHLY_CREDIT_LIMIT:'900',MONTHLY_QUOTA:{getByName:()=>({reserve:async()=>true})},TAVILY_API_KEY:'provider-fixture',SEARCH_LIMITER:{limit:async()=>({success:true})}};
+const request=(body={query:'Example 123',domain:'example.com'},headers={},method='POST')=>new Request('https://gateway.example/search',{method,headers:{Origin:origin,Authorization:'Bearer '+owner,'Content-Type':'application/json',...headers},...(method==='POST'?{body:JSON.stringify(body)}:{})});
 test('gateway CORS, auth, limits, provider data minimization and errors',async()=>{
  assert.equal((await worker.fetch(request({}, {Origin:'https://other.example'}),env)).status,403);
  assert.equal((await worker.fetch(request({}, {},'OPTIONS'),env)).status,204);
@@ -19,4 +20,33 @@ test('gateway CORS, auth, limits, provider data minimization and errors',async()
  assert.deepEqual(await response.json(),{results:[{title:'Fixture',url:'https://example.com/item',content:'a'.repeat(200)}]});assert.equal(calls,1);
  globalThis.fetch=async()=>new Response('',{status:503});assert.equal((await worker.fetch(request(),env)).status,502);
  }finally{globalThis.fetch=original;}
+});
+
+test('technician isolation, fail closed and global quota',async()=>{
+ const original=globalThis.fetch;let calls=0;const keys=[];
+ const common={...env,SEARCH_LIMITER:{limit:async({key})=>{keys.push(key);return {success:true};}}};
+ try{
+ globalThis.fetch=async()=>{calls++;return Response.json({results:[]});};
+ assert.equal((await worker.fetch(request(),common)).status,200);
+ assert.equal((await worker.fetch(request(undefined,{Authorization:'Bearer '+tech}),common)).status,200);
+ assert.deepEqual(keys,['tech:owner','tech:tech']);
+ assert.equal((await worker.fetch(request(undefined,{Authorization:'Bearer '+tech}),{...common,DISCOVERY_TECHNICIAN_CODES:JSON.stringify({owner})})).status,401);
+ assert.equal((await worker.fetch(request(),{...common,MONTHLY_QUOTA:{getByName:()=>({reserve:async()=>false})}})).status,429);
+ assert.equal((await worker.fetch(request(),{...common,MONTHLY_QUOTA:undefined})).status,503);
+ assert.equal((await worker.fetch(request(),{...common,MONTHLY_CREDIT_LIMIT:'1001'})).status,503);
+ assert.equal((await worker.fetch(request(),{...common,DISCOVERY_TECHNICIAN_CODES:JSON.stringify({owner,tech:owner})})).status,401);
+ assert.equal(calls,2);
+ }finally{globalThis.fetch=original;}
+});
+test('SQLite quota persists and refuses excess reservations',async()=>{
+ const {DatabaseSync}=await import('node:sqlite');
+ const {initQuota,reserveCredit}=await import('./quota.mjs');
+ const db=new DatabaseSync(':memory:');
+ const sql={exec:(q,...args)=>{const stmt=db.prepare(q);if(q.includes('RETURNING'))return {toArray:()=>stmt.all(...args)};stmt.run(...args);}};
+ initQuota(sql);
+ assert.equal(reserveCredit(sql,2),true);initQuota(sql);
+ assert.equal(reserveCredit(sql,2),true);
+ assert.equal(reserveCredit(sql,2),false);
+ assert.equal(reserveCredit(sql,0),false);
+ db.close();
 });
