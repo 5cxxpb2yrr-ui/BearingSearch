@@ -1,0 +1,28 @@
+name: BearingSearch email preview regression
+on:
+  pull_request:
+    branches: [v6-online-discovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  email-discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.66.0
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python tests/email_discovery_preview.py
+        env:
+          DOCUMENT_TEST_BROWSER: ${{ matrix.browser }}
