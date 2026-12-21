@@ -1,4 +1,4 @@
-const CACHE='bearingsearch-5.34.0';
+const CACHE='bearingsearch-5.35.0';
 const PRODUCT_IMAGES='bearingsearch-product-images-v1';
 const imageURLs=new Set(["https://en.tpcrobotics.com/upload/product/AQ2_ADQ2%20double%20action%280%29.png","https://media.rs-online.com/image/upload/bo_1.5px_solid_white%2Cb_auto%2Cc_pad%2Cdpr_1.5%2Cf_auto%2Ch_399%2Cq_auto%2Cw_710/c_pad%2Ch_399%2Cw_710/Y0369272-01?pgw=1","https://mromeca.com/web/product/small/gudong/ADQ2.jpg"]);
 const scope=new URL(self.registration.scope),index=new URL('index.html',scope).href;
