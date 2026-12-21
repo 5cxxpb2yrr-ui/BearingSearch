@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import worker from './worker.mjs';
 const origin='https://5cxxpb2yrr-ui.github.io';
 const owner='owner-fixture-012345678901234567890123456789', tech='tech-fixture-012345678901234567890123456789';
-const env={ALLOWED_ORIGIN:origin,DISCOVERY_TECHNICIAN_CODES:JSON.stringify({owner,tech}),MONTHLY_CREDIT_LIMIT:'900',MONTHLY_QUOTA:{getByName:()=>({reserve:async()=>true})},TAVILY_API_KEY:'provider-fixture',SEARCH_LIMITER:{limit:async()=>({success:true})}};
+const env={ALLOWED_ORIGIN:origin,DISCOVERY_TECHNICIAN_CODES:JSON.stringify({owner,tech}),MONTHLY_CREDIT_LIMIT:'900',MONTHLY_QUOTA:{getByName:()=>({reserve:async()=>true})},TAVILY_API_KEY:'tvly-provider-fixture',SEARCH_LIMITER:{limit:async()=>({success:true})}};
 const request=(body={query:'Example 123',domain:'example.com'},headers={},method='POST')=>new Request('https://gateway.example/search',{method,headers:{Origin:origin,Authorization:'Bearer '+owner,'Content-Type':'application/json',...headers},...(method==='POST'?{body:JSON.stringify(body)}:{})});
 test('gateway CORS, auth, limits, provider data minimization and errors',async()=>{
  assert.equal((await worker.fetch(request({}, {Origin:'https://other.example'}),env)).status,403);
@@ -15,7 +15,7 @@ test('gateway CORS, auth, limits, provider data minimization and errors',async()
  assert.equal((await worker.fetch(request(),{...env,SEARCH_LIMITER:{limit:async()=>({success:false})}})).status,429);
  const original=globalThis.fetch;let calls=0;
  try{
- globalThis.fetch=async (u,opts)=>{calls++;assert.equal(u,'https://api.tavily.com/search');assert.equal(opts.headers.Authorization,'Bearer provider-fixture');const b=JSON.parse(opts.body);assert.deepEqual(b.include_domains,['example.com']);assert.equal(b.query,'Example 123');assert.equal(b.include_raw_content,false);return Response.json({results:[{title:'Fixture',url:'https://example.com/item',content:'a'.repeat(600)},{title:'Unsafe',url:'javascript:alert(1)',content:'x'}]});};
+ globalThis.fetch=async (u,opts)=>{calls++;assert.equal(u,'https://api.tavily.com/search');assert.equal(opts.headers.Authorization,'Bearer tvly-provider-fixture');const b=JSON.parse(opts.body);assert.deepEqual(b.include_domains,['example.com']);assert.equal(b.query,'Example 123');assert.equal(b.include_raw_content,false);return Response.json({results:[{title:'Fixture',url:'https://example.com/item',content:'a'.repeat(600)},{title:'Unsafe',url:'javascript:alert(1)',content:'x'}]});};
  const response=await worker.fetch(request(),env);assert.equal(response.status,200);assert.equal(response.headers.get('Cache-Control'),'no-store');assert.equal(response.headers.get('Access-Control-Allow-Origin'),origin);
  assert.deepEqual(await response.json(),{results:[{title:'Fixture',url:'https://example.com/item',content:'a'.repeat(200)}]});assert.equal(calls,1);
  globalThis.fetch=async()=>new Response('',{status:503});assert.equal((await worker.fetch(request(),env)).status,502);
@@ -50,3 +50,15 @@ test('SQLite quota persists and refuses excess reservations',async()=>{
  assert.equal(reserveCredit(sql,0),false);
  db.close();
 });
+
+ test('live-compatible request transport refuses redirects and malformed credentials',async()=>{
+ const original=globalThis.fetch;let calls=0,reservations=0;
+ const metered={...env,TAVILY_API_KEY:'  tvly-provider-fixture  ',MONTHLY_QUOTA:{getByName:()=>({reserve:async()=>{reservations++;return true;}})}};
+ try{
+ globalThis.fetch=async (url,opts)=>{calls++;assert.equal(opts.redirect,'manual');assert.ok(opts.signal instanceof AbortSignal);assert.equal(opts.headers.Authorization,'Bearer tvly-provider-fixture');return new Response('',{status:302,headers:{Location:'https://untrusted.example'}});};
+ assert.equal((await worker.fetch(request(),metered)).status,502);
+ assert.equal((await worker.fetch(request(),{...metered,TAVILY_API_KEY:'not-a-key'})).status,503);
+ assert.equal(calls,1);assert.equal(reservations,1);
+ globalThis.fetch=async()=>new Response('not JSON',{status:200});assert.equal((await worker.fetch(request(),metered)).status,502);
+ }finally{globalThis.fetch=original;}
+ });
