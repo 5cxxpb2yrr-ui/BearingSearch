@@ -234,3 +234,8 @@ Dedicated Home modules and Universal Lookup filters. The initial offline catalog
 - Exact article/model lookup (including zero-padded Bürkert articles), accent-insensitive search, label review, source links and series photos; pressure, port, function, materials, electrical ratings and other listed specifications.
 - Same-function valve and same-AC/DC-rating coil screening is research only; unknowns and differences are not approvals. Confirm exact configuration, medium, operating conditions, fit and safety requirements with the manufacturer.
 - Bundled records work offline; photos cache after viewing, and permitted manufacturer documents can be saved locally. Notes, attachments and collaborative backup integrate/overwrite remain local and opt-in.
+
+### V5.36.1 — TPC NST stopper cylinders
+
+- 42 catalog-derived standard LA configurations (50/63/80 mm bore; catalog-listed strokes; action and roller options). NSTLA80-30ZM resolves directly offline. Optional lock, valve and switch suffix combinations remain unverified; family fallback links the OEM ordering table.
+- Source-linked specification, CAD and drawing references, distributor series photo, nameplate matching and stop-cylinder architecture-aware screening. Verify actual conveyor load, speed, shock absorber, fail state, dimensions, roller and mounting before replacement.
