@@ -7,8 +7,10 @@ from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 import re
+import subprocess
 
 root = Path(__file__).resolve().parents[1]
+subprocess.run(["node", "--test", str(root / "search-worker/test.mjs")], check=True)
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
 Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}/"
