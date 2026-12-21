@@ -23,6 +23,72 @@ try:
         page.evaluate("navigator.serviceWorker.ready")
         page.reload()
         page.wait_for_function("navigator.serviceWorker.controller !== null")
+        # V6 discovery uses synthetic examples only; no private directory is committed.
+        page.click("#discoveryOpenDirectory")
+        page.click("#discSettingsTab")
+        page.locator("#discImport").set_input_files({"name":"seed.csv","mimeType":"text/csv","buffer":b'manufacturer,source_aliases,verification_status\nExample Automation,Example Alias,unverified\nFixture Brand,Fixture Alias,unverified\n'})
+        expect(page.locator("#discImportStatus")).to_contain_text("2 manufacturers")
+        page.click("#discIntegrate")
+        expect(page.locator("#discImportStatus")).to_contain_text("Import complete")
+        page.click("#discDirectoryTab")
+        page.fill("#discFilter","Example Alias")
+        expect(page.locator("#discDirectoryCount")).to_contain_text("2 private manufacturers")
+        page.get_by_role("button", name="Browse product families", exact=True).click()
+        expect(page.locator("#discMaker")).to_have_value("Example Automation")
+        expect(page.locator("#discQuery")).to_have_value("product families catalog")
+        page.click("#discSettingsTab")
+        page.fill("#discEndpoint","https://gateway.example/search")
+        page.fill("#discToken","session-secret-fixture")
+        page.click("#discConnect")
+        expect(page.locator("#discConnectionStatus")).to_contain_text("Connection saved")
+        # Stub the external service only; all IndexedDB and UI flows are real.
+        page.evaluate("""() => {
+          const nativeFetch=window.fetch.bind(window);
+          window.fetch=(url, options)=>{
+            if(url!=='https://gateway.example/search')return nativeFetch(url,options);
+            const body=JSON.parse(options.body);
+            if(body.query!=='Example Automation product families catalog'||options.headers.Authorization!=='Bearer session-secret-fixture')throw Error('Unexpected outbound data');
+            return Promise.resolve(new Response(JSON.stringify({results:[{title:'Fixture product catalog',url:'https://example.com/catalog',content:'A synthetic source.'},{title:'Unsafe fixture',url:'javascript:alert(1)',content:'Ignored'}]}),{status:200}));
+          };
+        }""")
+        page.click("#discSearchTab")
+        page.click("#discRun")
+        expect(page.locator("#discStatus")).to_contain_text("1 online results")
+        expect(page.locator("#discResults")).to_contain_text("Fixture product catalog")
+        expect(page.locator("#discResults")).not_to_contain_text("Unsafe fixture")
+        page.click("#discSettingsTab")
+        page.locator("#discImport").set_input_files({"name":"more.csv","mimeType":"text/csv","buffer":b'manufacturer,source_aliases,verification_status\nExample Automation,New Alias,unverified\nThird Example,,unverified\n'})
+        page.click("#discIntegrate")
+        expect(page.locator("#discImportStatus")).to_contain_text("Import complete")
+        page.click("#discDirectoryTab")
+        page.fill("#discFilter","New Alias")
+        expect(page.locator("#discDirectoryCount")).to_have_text("3 private manufacturers · 1 matching entries")
+        page.click("#discSettingsTab")
+        with page.expect_download() as download:
+            page.click("#discExport")
+        import json
+        backup=json.loads(Path(download.value.path()).read_text())
+        assert len(backup["manufacturers"])==3 and len(backup["searches"])==1
+        assert "session-secret-fixture" not in json.dumps(backup)
+        page.locator("#discImport").set_input_files({"name":"replacement.csv","mimeType":"text/csv","buffer":b'manufacturer,source_aliases,verification_status\nReplacement Example,,unverified\n'})
+        page.once("dialog",lambda d:d.accept())
+        page.click("#discOverwrite")
+        expect(page.locator("#discImportStatus")).to_contain_text("Import complete")
+        page.click("#discDirectoryTab")
+        page.fill("#discFilter","Replacement")
+        expect(page.locator("#discDirectoryCount")).to_have_text("1 private manufacturers · 1 matching entries")
+        page.click("#discoveryBack")
+        ctx.set_offline(True)
+        page.reload()
+        page.click("#discoveryOpenHome")
+        page.fill("#discQuery","product families catalog")
+        page.click("#discSaved")
+        expect(page.locator("#discResults")).to_contain_text("Fixture product catalog")
+        page.click("#discRun")
+        expect(page.locator("#discStatus")).to_contain_text("Offline")
+        expect(page.locator("#discResults")).to_contain_text("Fixture product catalog")
+        page.click("#discoveryBack")
+        ctx.set_offline(False)
         # Synthetic cache fixture: verify offline image requests without relying on an OEM host.
         page.evaluate("""async () => {
           const bytes=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGPomLkKiBggFAAxugctG6y9twAAAABJRU5ErkJggg=='),c=>c.charCodeAt(0));
