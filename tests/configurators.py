@@ -561,6 +561,22 @@ try:
         expect(page.locator("#ucField-stroke")).to_have_value("25.4")
         page.click("#universalCompatibilityDialog-home")
         assert not page.locator("dialog[open]").count()
+        # TPC NST base ordering configurations are available offline, not generic cylinders.
+        assert page.evaluate("tpcNstCatalog().length===42 && new Set(tpcNstCatalog().map(r=>r.id)).size===42")
+        assert page.evaluate("npParseText('TPC\\nNSTLA80-30ZM').kind") == "pneumatics"
+        page.fill("#homeQuery","NSTLA80-30ZM")
+        page.locator("#homeForm").evaluate("(form)=>form.requestSubmit()")
+        nst=page.get_by_role("button",name="View details: TPC NSTLA80-30ZM",exact=True)
+        expect(nst).to_be_visible()
+        nst.click()
+        for value in ("80 mm","30 mm","Double acting with spring","Rolled steel","135 × 63 mm"):
+            expect(page.locator("#referenceDetailBody")).to_contain_text(value)
+        page.wait_for_function("document.querySelector('#referenceDetailBody img').naturalWidth>0")
+        page.click('[data-close-modal="referenceDetailDialog"]')
+        page.fill("#universalQuery","TPC NSTLA80-30ZM-UNKNOWN")
+        expect(page.locator("#universalResults")).to_contain_text("Family recognized")
+        assert page.evaluate("""()=>{const a=ucReference(tpcNstCatalog().find(r=>r.designation==='NSTLA80-30ZM'));const b={...a,values:{...a.values,architecture:'Profile'}};return ucCompare('pneumatics',a,b).tier==='conflict'&&!ucCompare('pneumatics',b,a).coreMatches}""")
+        page.click("#universalClose")
         # V5.33.1 — TPC direct order-code lookup offline, not reverse SMC conversion.
         assert page.evaluate("tpcAq2LargeCatalog().length===80 && new Set(tpcAq2LargeCatalog().map(r=>r.id)).size===80")
         page.fill("#homeQuery","AQ2B140-50DC")
