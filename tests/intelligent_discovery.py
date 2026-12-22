@@ -43,6 +43,7 @@ try:
         for field in page.locator("#discReviewFields input").all():
             field.check()
         expect(page.locator("#discReviewMatches")).to_contain_text("Local comparison leads")
+        expect(page.locator("#discReviewMatches .product-image-preview").first).to_be_visible()
         page.locator("#discReviewConfirm").check()
         page.click("#discReviewSave")
         expect(page.locator("#discReviewStatus")).to_contain_text("Saved locally")
@@ -69,6 +70,7 @@ try:
         page.select_option("#discReviewModule","bearings")
         page.click("#discExtract")
         expect(page.locator("#discReviewMatches")).to_contain_text("Exact reference already exists")
+        expect(page.locator("#discReviewMatches .visual-reference-card").first).to_be_visible()
         assert not errors, errors
         ctx.close()
 finally:
