@@ -35,6 +35,22 @@ try:
         page.locator("#homeQuery").press("Enter")
         expect(page.locator("#universalSuggestedDecode")).to_be_visible()
         expect(page.locator("#universalResults .badge--verified").first).to_be_visible()
+        # V6.2: image-first cards must retain usable actions at narrow widths.
+        card = page.locator("#universalResults .visual-reference-card").first
+        expect(card).to_be_visible()
+        for width in (320, 390, 430):
+            page.set_viewport_size({"width":width,"height":844})
+            image = card.locator(".product-image-preview")
+            expect(image).to_be_visible()
+            rect = image.bounding_box()
+            assert rect["width"] >= 90 and abs(rect["width"] - rect["height"]) <= 4, rect
+            assert card.locator("button[aria-label^='View details:']").bounding_box()["height"] >= 44
+            assert page.locator("#universalDialog").evaluate("el=>el.scrollWidth<=el.clientWidth+1"), width
+        page.set_viewport_size({"width":390,"height":844})
+        card.locator("button[aria-label^='View details:']").click()
+        expect(page.locator("#referenceDetailDialog h2")).to_have_text("Component Command Center")
+        expect(page.locator("#referenceDetailBody .product-image-preview")).to_be_visible()
+        page.locator('#referenceDetailDialog [data-close-modal]').click()
         page.locator("#universalSuggestedDecode").click()
         result = page.locator("#componentDecodeResult")
         expect(result.locator(".badge--verified")).to_contain_text("Exact offline catalog match")
