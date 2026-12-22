@@ -50,6 +50,13 @@ try:
         card.locator("button[aria-label^='View details:']").click()
         expect(page.locator("#referenceDetailDialog h2")).to_have_text("Component Command Center")
         expect(page.locator("#referenceDetailBody .product-image-preview")).to_be_visible()
+        # Command actions stay reachable without shrinking the image.
+        actions=page.locator("#referenceDetailBody .component-command-actions")
+        expect(actions.get_by_role("button",name="References",exact=True)).to_be_visible()
+        expect(actions.get_by_role("button",name="Compare listed specifications",exact=True)).to_be_visible()
+        expect(actions.get_by_role("button",name="Add note",exact=True)).to_be_visible()
+        assert page.evaluate("""()=>{const refs=builtinReferences();return ['catalog:Omron:E2E-X2F1 2M','catalog:Omron:E2E-X2E1-M1','motor:SEW:DRN80M4','bearing:95'].every(id=>{const r=refs.find(x=>x.id===id);return !!r&&!!productVisualInfo(r)})&&!productVisualInfo({id:'bearing:950'})}""")
+
         page.locator('#referenceDetailDialog [data-close-modal]').click()
         # Appearance screening is local and must not infer a matching component.
         page.locator("#lookupToolsOpen").click()
