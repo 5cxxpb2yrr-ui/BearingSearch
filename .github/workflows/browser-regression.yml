@@ -38,6 +38,12 @@ jobs:
         run: python tests/pwa_pdf_navigation.py
       - name: Verify manufacturer configurators and SEW draft
         run: python tests/configurators.py
+      - name: Run knowledge storage migration regression
+        run: python tests/knowledge_storage.py
+      - name: Run knowledge sharing regression
+        run: python tests/knowledge_sharing.py
+      - name: Run knowledge sharing interface regression
+        run: python tests/knowledge_ui.py
   webkit:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -82,3 +88,15 @@ jobs:
         env:
           DOCUMENT_TEST_BROWSER: webkit
         run: python tests/configurators.py
+      - name: Run mobile WebKit knowledge storage migration regression
+        env:
+          DOCUMENT_TEST_BROWSER: webkit
+        run: python tests/knowledge_storage.py
+      - name: Run mobile WebKit knowledge sharing regression
+        env:
+          DOCUMENT_TEST_BROWSER: webkit
+        run: python tests/knowledge_sharing.py
+      - name: Run mobile WebKit knowledge sharing interface regression
+        env:
+          DOCUMENT_TEST_BROWSER: webkit
+        run: python tests/knowledge_ui.py
