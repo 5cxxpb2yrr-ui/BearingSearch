@@ -35,6 +35,50 @@ try:
         page.locator("#homeQuery").press("Enter")
         expect(page.locator("#universalSuggestedDecode")).to_be_visible()
         expect(page.locator("#universalResults .badge--verified").first).to_be_visible()
+        # V6.2: image-first cards must retain usable actions at narrow widths.
+        card = page.locator("#universalResults .visual-reference-card").first
+        expect(card).to_be_visible()
+        for width in (320, 390, 430):
+            page.set_viewport_size({"width":width,"height":844})
+            image = card.locator(".product-image-preview")
+            expect(image).to_be_visible()
+            rect = image.bounding_box()
+            assert rect["width"] >= 90 and abs(rect["width"] - rect["height"]) <= 4, rect
+            assert card.locator("button[aria-label^='View details:']").bounding_box()["height"] >= 44
+            assert page.locator("#universalDialog").evaluate("el=>el.scrollWidth<=el.clientWidth+1"), width
+        page.set_viewport_size({"width":390,"height":844})
+        card.locator("button[aria-label^='View details:']").click()
+        expect(page.locator("#referenceDetailDialog h2")).to_have_text("Component Command Center")
+        expect(page.locator("#referenceDetailBody .product-image-preview")).to_be_visible()
+        # Command actions stay reachable without shrinking the image.
+        actions=page.locator("#referenceDetailBody .component-command-actions")
+        expect(actions.get_by_role("button",name="References",exact=True)).to_be_visible()
+        expect(actions.get_by_role("button",name="Compare listed specifications",exact=True)).to_be_visible()
+        expect(actions.get_by_role("button",name="Add note",exact=True)).to_be_visible()
+        assert page.evaluate("""()=>{const refs=builtinReferences();return ['catalog:Omron:E2E-X2F1 2M','catalog:Omron:E2E-X2E1-M1','motor:SEW:DRN80M4','bearing:95'].every(id=>{const r=refs.find(x=>x.id===id);return !!r&&!!productVisualInfo(r)})&&!productVisualInfo({id:'bearing:950'})}""")
+
+        page.locator('#referenceDetailDialog [data-close-modal]').click()
+        # Appearance screening is local and must not infer a matching component.
+        page.locator("#lookupToolsOpen").click()
+        page.locator("#visualFeatureFilter").fill("xyznonexistentfeature")
+        page.get_by_role("button",name="Show results",exact=True).click()
+        expect(page.locator("#universalResults")).to_contain_text("No component references match")
+        page.locator("#lookupToolsOpen").click()
+        page.locator("#lookupResetFilters").click()
+        page.get_by_role("button",name="Show results",exact=True).click()
+        expect(card).to_be_visible()
+        # Known image sources can be browsed without a readable part marking.
+        page.locator("#universalQuery").fill("")
+        page.locator("#lookupToolsOpen").click()
+        page.locator("#visualPhotoFilter").check()
+        expect(page.locator("#visualFilterStatus")).to_contain_text("Includes linked local photos")
+        page.get_by_role("button",name="Show results",exact=True).click()
+        expect(card).to_be_visible()
+        assert page.locator("#universalResults .visual-reference-card .product-image-preview").count() > 0
+        page.locator("#lookupToolsOpen").click()
+        page.locator("#lookupResetFilters").click()
+        page.get_by_role("button",name="Show results",exact=True).click()
+        page.locator("#universalQuery").fill("Omron E2E-X2F1 2M")
         page.locator("#universalSuggestedDecode").click()
         result = page.locator("#componentDecodeResult")
         expect(result.locator(".badge--verified")).to_contain_text("Exact offline catalog match")
