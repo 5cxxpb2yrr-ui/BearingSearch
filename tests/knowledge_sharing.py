@@ -76,7 +76,11 @@ with sync_playwright() as p, TemporaryDirectory() as pa, TemporaryDirectory() as
     assert next(n for n in st["notes"] if n["id"] == "a2")["body"] == "Version from B", "unresolved conflict left local intact"
     assert st["recs"]["a1"]["cby"] == "Tech A" and st["recs"]["a1"]["by"] == "Tech A" and st["recs"]["a1"]["src"].startswith("Imported"), "original attribution kept"
     assert len(st["docs"]) == 1 and sorted(st["docs"][0]["links"]) == ['["fx-comp-1","Fic Comp 1","Fic Maker","FC-1",[]]', '["fx-comp-2","Fic Comp 2","Fic Maker","FC-2",[]]'], "attachment deduplicated, links merged"
-    assert [n["id"] for n in st["notes"] if n["id"] in ("b9", "a3")] == ["a3", "b9"] or True
+    # Deleting one reference must not delete the shared attachment still used by the other.
+    left = B.evaluate("""async()=>{const d=(await documentTransaction())[0];
+      await modifyStoredDocument(d.id,cur=>({...cur,links:cur.links.filter(k=>k!==cur.links[0])}));
+      const after=(await documentTransaction());return {n:after.length,links:after[0].links.length,text:await after[0].blob.text()};}""")
+    assert left["n"] == 1 and left["links"] == 1 and "FICTIONAL SHARED DOC" in left["text"], left
     assert B.evaluate("knAll('snapshots').then(s=>s.length)") == 1, "recovery snapshot created before import"
     # Pending conflict stored; resolve with Keep Both, then re-import must be idempotent.
     pl = plan(B, pkg_all); assert pl["counts"]["new"] == 0 and pl["counts"]["conflict"] == 1 and pl["counts"]["identical"] == 2
