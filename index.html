@@ -241,13 +241,14 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
 #pdfImportPanel .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 #pdfDraftDetails{margin-top:12px}
 .note-row small{display:block;overflow-wrap:anywhere}.note-body{white-space:pre-wrap;overflow-wrap:anywhere}.note-actions{margin:.55rem 0}.note-row strong{overflow-wrap:anywhere}
-</style></head><body><main>
+</style><style>.kn-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kn-cols>div{min-width:0;overflow-wrap:anywhere;border:1px solid var(--border-subtle,#456);border-radius:10px;padding:8px}.kn-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.kn-actions>button{min-height:44px;flex:1 1 140px}.kn-card{margin:10px 0;padding:10px;border:1px solid var(--border-subtle,#456);border-radius:12px}#knBody button,#knBody input[type=search],#knBody input:not([type=checkbox]):not([type=radio]){min-height:44px}#knBody label{display:block;margin:6px 0}</style>
+</head><body><main>
 <header><svg class="icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="30" cy="30" r="27"/><circle cx="30" cy="30" r="13"/><g fill="currentColor" stroke="none"><circle cx="30" cy="10" r="4"/><circle cx="44.1" cy="15.9" r="4"/><circle cx="50" cy="30" r="4"/><circle cx="44.1" cy="44.1" r="4"/><circle cx="30" cy="50" r="4"/><circle cx="15.9" cy="44.1" r="4"/><circle cx="10" cy="30" r="4"/><circle cx="15.9" cy="15.9" r="4"/></g></svg><div><div class="eyebrow">Industrial reference · <span id="releaseVersion">V5.30.0</span></div><h1>BearingSearch</h1><p class="muted" id="subtitle"></p></div><span class="offline">● Offline ready</span></header>
 <nav class="tabs" aria-label="Views"><button type="button" id="homeTab" class="active" aria-pressed="true"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H5V10m5 10v-6h4v6"/></svg><span>Home</span></button><button type="button" id="searchTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></button><button type="button" id="compareTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4M20 7l-4 4M4 17l4-4"/></svg><span>Compare</span><span class="nav-count" id="navCompareCount" hidden>0</span></button><button type="button" id="savedTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved</span></button><button type="button" id="aboutTab" aria-pressed="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>About</span></button></nav>
 <section id="homeView" class="compact-home"><div class="panel dashboard module-dashboard"><div class="eyebrow">Identify · Compare · Verify</div><h2>Industrial reference</h2><form id="homeForm"><label for="homeQuery">UNIVERSAL SEARCH</label><div class="home-search"><input id="homeQuery" type="search" placeholder="Model, part number, manufacturer…" autocomplete="off"><button class="primary" type="submit">Search</button></div></form><button class="primary" type="button" id="nameplateScanOpen" style="width:100%;margin:0 0 12px">Scan nameplate / label</button><div class="module-grid"><button class="module-card" id="home-bearings" type="button" data-home-module="bearings"><span class="module-symbol" aria-hidden="true">◎</span><span class="module-text"><b>Bearings</b><small>252 component records</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-motors" type="button" data-home-module="motors"><span class="module-symbol" aria-hidden="true">◉</span><span class="module-text"><b>Motors</b><small>SEW · Sumitomo · nameplates</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-gearboxes" type="button" data-home-module="gearboxes"><span class="module-symbol" aria-hidden="true">⚙</span><span class="module-text"><b>Gearboxes</b><small>SEW · Sumitomo · Hyponic</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-drives" type="button" data-home-module="drives"><span class="module-symbol" aria-hidden="true">∿</span><span class="module-text"><b>Drives</b><small>Mitsubishi · Siemens · Schneider · PowerFlex</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-sensors" type="button" data-home-module="sensors"><span class="module-symbol" aria-hidden="true">⌁</span><span class="module-text"><b>Sensors</b><small>Omron · ifm · Keyence · Balluff · Banner</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-pneumatics" type="button" data-home-module="pneumatics"><span class="module-symbol" aria-hidden="true">⇆</span><span class="module-text"><b>Pneumatics</b><small>SMC · Festo</small></span><span class="module-chevron" aria-hidden="true">›</span></button></div><div class="module-utility"><button class="module-card" id="home-library" type="button" data-home-module="library"><span class="module-symbol" aria-hidden="true">▤</span><span class="module-text"><b>Technical library</b><small>All references · documents</small></span><span class="module-chevron" aria-hidden="true">›</span></button><button class="module-card" id="home-workspace" type="button" data-home-module="workspace"><span class="module-symbol" aria-hidden="true">▣</span><span class="module-text"><b>Workspace</b><small>History · backup</small></span><span class="module-chevron" aria-hidden="true">›</span></button></div><div class="row workspace-actions"><button id="installApp" type="button">Install app</button><button id="checkUpdate" type="button">Check for update</button><button id="applyUpdate" type="button" class="primary" hidden>Apply update</button></div><p id="pwaHomeStatus" class="muted" role="status" aria-live="polite">Checking offline app availability…</p><p id="homeCount" class="muted"></p><p class="notice">Reference data only · verify exact application.</p></div></section><section id="searchView" hidden><p class="image-note">Tap an illustration for dimensions, specifications and sources. Images are schematic.</p><div class="panel controls"><div class="search"><label for="query">SEARCH PART NUMBER OR TYPE</label><input id="query" type="search" placeholder="6205, NU 205 E, R8…" autocomplete="off" spellcheck="false"></div><div id="decoder" class="decode" hidden></div><div class="quick-series" aria-label="Popular bearing series"><span>QUICK SERIES</span><div class="series-scroll"><button data-series="60">6000</button><button data-series="62">6200</button><button data-series="63">6300</button><button data-series="68">6800</button><button data-series="69">6900</button><button data-series="NU">NU roller</button></div></div><div class="source-controls"><label><input id="verifiedOnly" type="checkbox"> Manufacturer-sourced only</label></div><div class="row between sectionhead"><h2>Dimensions</h2><div class="unit" aria-label="Dimension units"><button id="mm" aria-pressed="true">mm</button><button id="inch" aria-pressed="false">inch</button></div></div><div class="grid dimensions"><label>Bore (d)<input id="bore" type="number" min="0" step="any" placeholder="Any" inputmode="decimal"></label><label>Outer (D)<input id="od" type="number" min="0" step="any" placeholder="Any" inputmode="decimal"></label><label>Width (B/T)<input id="width" type="number" min="0" step="any" placeholder="Any" inputmode="decimal"></label></div><div class="filter-entry"><button id="openFilters" class="primary" type="button">Filters</button><div id="filterChips" class="filter-chips" aria-label="Active filters"></div></div><div class="row actions" style="margin-top:12px"><button id="reset">Clear filters</button></div></div>
 <section id="xrefPanel" class="panel xref" hidden><div class="row between"><div><div class="eyebrow">Automatic cross-reference</div><h2>Related bearings</h2></div><button id="xrefToggle" aria-expanded="true" aria-controls="xrefBody">Collapse</button></div><div id="xrefSummary" class="xref-total" aria-live="polite"></div><div id="matchSummary" class="match-summary" aria-label="Filter cross-reference groups"></div><div id="xrefBody"><div class="xref-controls controls"><label>Reference bearing<select id="xrefReference"></select></label><label>Near-size tolerance (± mm)<select id="xrefTolerance"><option value="0">Exact only</option><option value="0.25">0.25 mm</option><option value="0.5">0.5 mm</option><option value="1" selected>1 mm</option><option value="2">2 mm</option><option value="5">5 mm</option></select></label></div><div id="xrefAnchor" class="xref-ref"></div><p class="notice">Dimensional candidates only — not verified substitutes. Different architectures, clearances, seals, suffixes and load directions may make even exact-size bearings unsuitable. Near-size results require a fit review.</p><p class="muted" style="font-size:12px">Cross-references search the entire embedded catalog, independently of the main search filters. Missing ratings are not inferred.</p><div class="match-filters"><label><input id="sameBore" type="checkbox" checked> Keep same bore</label><label><input id="sameType" type="checkbox"> Same architecture only</label><label><input id="xrefVerified" type="checkbox"> Manufacturer-sourced only</label></div><details class="mfg-filter"><summary>Candidate manufacturers <span id="candidateSummary">All</span></summary><div id="candidateMfg" class="mfg-options" role="group" aria-label="Candidate manufacturers"></div><button id="clearCandidates">Clear selections</button></details><label class="screen-toggle"><input id="documentedMatch" type="checkbox"> Require documented matching closure and clearance</label><p class="muted" id="matchHint"></p><div id="xrefGroups"></div><div class="row xref-actions"><button id="xrefCompare">Compare reference</button><button id="xrefExport">Export all filtered matches</button></div></div></section><div class="panel"><div class="row between sectionhead"><div><div class="count" id="count" aria-live="polite"></div><small>Nominal catalog dimensions</small></div><div class="row actions"><button id="export" class="primary">Export CSV</button><button id="print">Print</button></div></div><div class="results-toolbar"><div class="row" aria-label="Result layout"><button id="cardMode" aria-pressed="true">▦ Cards</button><button id="tableMode" aria-pressed="false">☰ Table</button></div><small id="pageInfo"></small></div><div id="tableResults" class="desktop-results tablewrap" hidden><table><thead><tr><th>Designation / make</th><th>Architecture</th><th id="headBore">Bore d (mm)</th><th id="headOuter">Outer D (mm)</th><th id="headWidth">Width B/T (mm)</th><th>Dynamic kN</th><th>Static kN</th><th>Speed rpm</th><th>Compare</th></tr></thead><tbody id="rows"></tbody></table></div><div class="cards" id="cards"></div><div class="pager" id="pager"><button id="prevPage">Previous</button><small id="pageNum"></small><button id="nextPage">Next</button></div><p id="empty" class="empty" hidden>No bearings match. Try clearing a filter or broadening the tolerance.</p><p class="notice">Catalog includes supplied, manufacturer-sourced, and dimension-only references. Check the source and ratings before use. Matching dimensions alone do not establish interchangeability.</p></div></section>
 <section id="compareView" hidden><div class="panel"><div class="row between"><h2>Side-by-side comparison</h2><div class="row"><button id="shareComparison" type="button">Share comparison</button><button id="saveComparison">Save comparison</button><button id="clearCompare">Clear comparison</button><button id="exportCompare" class="primary">Export CSV</button></div></div><p class="muted">Selection stays in place as you change search filters. Amber values differ from the first selected bearing; blue values match. A matching value does not establish interchangeability.</p><div id="compareContent" style="margin-top:14px"></div><p class="notice">Check manufacturer specifications, suffixes, clearance, seals, speed and load direction before selecting a replacement.</p></div></section>
-<section id="savedView" hidden><div class="panel"><h2>Notes</h2><button id="savedNotesOpen" type="button" class="summary-launch">Notes · 0 ›</button></div><div class="panel"><h2>Saved bearings</h2><p id="savedCount"></p><p id="storageNotice" class="muted"></p><div id="savedList"></div></div><div class="panel"><div class="row between"><h2>Search history</h2><button id="clearHistory">Clear history</button></div><div id="historyList" class="history-buttons"></div></div><div class="panel"><h2>Saved comparisons</h2><button id="componentReportsSavedOpen" type="button" class="summary-launch">Saved component reports</button><div id="snapshotList"></div></div></section><section id="aboutView" hidden><div class="panel"><h2>About this catalog</h2><p>Images are embedded, illustrative bearing-architecture renderings, not exact manufacturer photographs. They are not suitable for confirming seals, cages, contact angles or fit.</p><p id="aboutCount"></p><h3>V4 industrial catalog</h3><p>72 new generic dimensional references: 6000, 6200, 6300, 6800, 6900, NU 200/300 and miniature bearings. New entries are dimension-only, not manufacturer-specific product verification. Load and speed values are intentionally blank.</p><p><a href="https://cballast.com/documents/deep-groove-ball-bearing-dimensions">6000 / 6200 / 6300 reference</a> · <a href="https://mlc.org.uk/guides/bearing-dimensions-chart">Thin section and miniature reference</a> · <a href="https://mechahandbook.com/en/tools/standard-components/bearings/roller/">NU roller reference</a></p><h3>V5 shared reference foundation</h3><p>Bearings, motors, sensors, drives and gearboxes share a typed reference schema. Bearings and SEW motors have built-in component catalogs; gearbox and drive family references cover SEW, Sumitomo/Hyponic and Mitsubishi. Other modules accept reviewed local imports. Imported data is user-provided and not manufacturer-verified. Reference sharing produces text, Markdown or structured JSON for manual note capture. No ERP inventory or direct LifeOS connection.</p><h3>V5.1 motor catalog</h3><p>Fourteen selected SEW DRN motor catalog ratings at 460 V, 60 Hz, four poles, from revision 03/2017. Sumitomo/Hyponic and Mitsubishi family documentation is provided separately from model-level data. Confirm the actual nameplate and exact equipment configuration.</p><h3>V5 mounted catalog</h3><p>43 NTN mounted-unit dimensional records, separate from 197 loose bearings. Mounting dimensions are manufacturer-sourced; ratings, insert designation and bolt size are not inferred. Verify exact catalog drawing.</p><h3>V4.9 catalog expansion</h3><p>12 additional product records from NTN and SNR. Grease limiting speeds and mechanical limiting speeds are kept distinct. Product links and check dates accompany each record.</p><h3>V4.4 catalog expansion</h3><p>Ten additional SKF and NTN manufacturer product records cover open, contact-sealed and shielded 6204, 6206 and 6305 bearings. Two conflicting static ratings are intentionally omitted. Manufacturer-sourced does not mean independently certified interchangeable.</p><h3>Manufacturer pilot (retained)</h3><p>Manufacturer-sourced entries record values checked against the linked product page or data sheet on December 15, 2026. Coverage starts with the 6205 family across six manufacturers. Legacy records remain unverified. Speed basis varies by product; compare lubrication conditions before use. Missing information remains unknown. Suffix hints are not a substitute for the full manufacturer designation.</p><div id="catalogSources"></div><p>Combined from the uploaded app.js, bearing-data.js, try.html and search.html. Exact duplicate generic records are collapsed; manufacturer-specific data is kept separate. All ratings are shown in kN, with the original manufacturer-specific N values converted to kN.</p><p>Needle and spherical roller entries are separated into their own architecture filters, consistent with the original data comments. A dash indicates a value not provided. No ratings or missing specifications have been invented.</p><p>Cross-references are computed from nominal dimensions across the entire embedded catalog, with exact and near-size candidates separated by architecture. Near-size tolerance applies independently to all three dimensions; it is not a manufacturing fit tolerance.</p><p>Everything needed for searching, comparing and exporting is embedded in this HTML file. No internet connection or server is required. Manufacturer names are text, not externally loaded logos.</p><p class="notice">This is a reference catalog, not a manufacturer-approved selection or engineering validation tool.</p></div></section>
+<section id="savedView" hidden><div class="panel"><h2>Notes</h2><button id="savedNotesOpen" type="button" class="summary-launch">Notes · 0 ›</button></div><div class="panel"><h2>Knowledge &amp; Sharing</h2><button id="knowledgeOpen" type="button" class="summary-launch">Import · export · conflicts · history ›</button></div><div class="panel"><h2>Saved bearings</h2><p id="savedCount"></p><p id="storageNotice" class="muted"></p><div id="savedList"></div></div><div class="panel"><div class="row between"><h2>Search history</h2><button id="clearHistory">Clear history</button></div><div id="historyList" class="history-buttons"></div></div><div class="panel"><h2>Saved comparisons</h2><button id="componentReportsSavedOpen" type="button" class="summary-launch">Saved component reports</button><div id="snapshotList"></div></div></section><section id="aboutView" hidden><div class="panel"><h2>About this catalog</h2><p>Images are embedded, illustrative bearing-architecture renderings, not exact manufacturer photographs. They are not suitable for confirming seals, cages, contact angles or fit.</p><p id="aboutCount"></p><h3>V4 industrial catalog</h3><p>72 new generic dimensional references: 6000, 6200, 6300, 6800, 6900, NU 200/300 and miniature bearings. New entries are dimension-only, not manufacturer-specific product verification. Load and speed values are intentionally blank.</p><p><a href="https://cballast.com/documents/deep-groove-ball-bearing-dimensions">6000 / 6200 / 6300 reference</a> · <a href="https://mlc.org.uk/guides/bearing-dimensions-chart">Thin section and miniature reference</a> · <a href="https://mechahandbook.com/en/tools/standard-components/bearings/roller/">NU roller reference</a></p><h3>V5 shared reference foundation</h3><p>Bearings, motors, sensors, drives and gearboxes share a typed reference schema. Bearings and SEW motors have built-in component catalogs; gearbox and drive family references cover SEW, Sumitomo/Hyponic and Mitsubishi. Other modules accept reviewed local imports. Imported data is user-provided and not manufacturer-verified. Reference sharing produces text, Markdown or structured JSON for manual note capture. No ERP inventory or direct LifeOS connection.</p><h3>V5.1 motor catalog</h3><p>Fourteen selected SEW DRN motor catalog ratings at 460 V, 60 Hz, four poles, from revision 03/2017. Sumitomo/Hyponic and Mitsubishi family documentation is provided separately from model-level data. Confirm the actual nameplate and exact equipment configuration.</p><h3>V5 mounted catalog</h3><p>43 NTN mounted-unit dimensional records, separate from 197 loose bearings. Mounting dimensions are manufacturer-sourced; ratings, insert designation and bolt size are not inferred. Verify exact catalog drawing.</p><h3>V4.9 catalog expansion</h3><p>12 additional product records from NTN and SNR. Grease limiting speeds and mechanical limiting speeds are kept distinct. Product links and check dates accompany each record.</p><h3>V4.4 catalog expansion</h3><p>Ten additional SKF and NTN manufacturer product records cover open, contact-sealed and shielded 6204, 6206 and 6305 bearings. Two conflicting static ratings are intentionally omitted. Manufacturer-sourced does not mean independently certified interchangeable.</p><h3>Manufacturer pilot (retained)</h3><p>Manufacturer-sourced entries record values checked against the linked product page or data sheet on December 15, 2026. Coverage starts with the 6205 family across six manufacturers. Legacy records remain unverified. Speed basis varies by product; compare lubrication conditions before use. Missing information remains unknown. Suffix hints are not a substitute for the full manufacturer designation.</p><div id="catalogSources"></div><p>Combined from the uploaded app.js, bearing-data.js, try.html and search.html. Exact duplicate generic records are collapsed; manufacturer-specific data is kept separate. All ratings are shown in kN, with the original manufacturer-specific N values converted to kN.</p><p>Needle and spherical roller entries are separated into their own architecture filters, consistent with the original data comments. A dash indicates a value not provided. No ratings or missing specifications have been invented.</p><p>Cross-references are computed from nominal dimensions across the entire embedded catalog, with exact and near-size candidates separated by architecture. Near-size tolerance applies independently to all three dimensions; it is not a manufacturing fit tolerance.</p><p>Everything needed for searching, comparing and exporting is embedded in this HTML file. No internet connection or server is required. Manufacturer names are text, not externally loaded logos.</p><p class="notice">This is a reference catalog, not a manufacturer-approved selection or engineering validation tool.</p></div></section>
 </main><div id="comparebar" class="comparebar" hidden><div class="row between"><span id="selectedCount"></span><button id="openCompare" class="primary">Compare selected</button></div></div>
 <dialog id="equipmentNotesDialog" class="bearing-dialog" aria-labelledby="equipmentNotesTitle">
   <div class="row between"><h2 id="equipmentNotesTitle">Notes</h2><button type="button" data-close-modal="equipmentNotesDialog">Back</button></div>
@@ -323,6 +324,7 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
 <section id="refSuffix"><div class="grid"><label>Manufacturer<select id="suffixMake"><option>SKF</option><option>NTN</option><option>SNR</option></select></label><label>Deep groove designation<input id="suffixPart" type="text" placeholder="6205-2RSH/C3"></label></div><button id="suffixDecode">Decode supported suffixes</button><div id="suffixResult" role="status"></div><p class="notice">Limited to supported deep groove ball bearing codes. Unrecognized text must be confirmed; absence of a code is not proof of a specification.</p><p><a href="https://evolution.skf.com/us/added-versatility-as-use-of-rsh-heavy-duty-seals-is-extended/" target="_blank" rel="noopener noreferrer">SKF seal reference</a> · <a href="https://ntnamericas.com/technical-resources/faqs/" target="_blank" rel="noopener noreferrer">NTN technical FAQ</a> · <a href="https://eshop.ntn-snr.com/en/product/6210ZZ-SNR/6210ZZ" target="_blank" rel="noopener noreferrer">SNR product example</a></p></section>
 <section id="refDamage" hidden><p>Isolate equipment under site lockout/tagout procedures before inspecting. Preserve orientation, lubricant samples and damage photographs. These clues are not a definitive diagnosis.</p><div id="damageCards"></div><p><a href="https://evolution.skf.com/us/bearing-damage-analysis-iso-15243-is-here-to-help-you/" target="_blank" rel="noopener noreferrer">SKF ISO 15243 damage reference</a></p></section>
 <section id="refSupplier" hidden><p id="supplierContext" class="muted"></p><div id="supplierProduct"></div><p><a href="https://ntnamericas.com/distributor-locator/" target="_blank" rel="noopener noreferrer">NTN authorized distributor locator</a></p><p><a href="https://www.skf.com/group/organisation/for-distributors" target="_blank" rel="noopener noreferrer">SKF distributor resources</a></p><p><a href="https://eshop.ntn-snr.com/en/" target="_blank" rel="noopener noreferrer">NTN-SNR catalog and purchasing portal</a></p><p>Confirm exact suffix, cage, clearance, stock, quote and authorized seller before purchase. Links require internet; no live pricing or inventory is claimed.</p><button id="supplierCopy">Copy RFQ description</button><p id="supplierStatus" role="status"></p></section></dialog><dialog id="mountedDialog" class="bearing-dialog" aria-labelledby="mountedTitle"><div class="row between"><h2 id="mountedTitle">Mounted units · NTN</h2><button id="mountedClose">Close</button></div><p class="notice">Separate assembly dimensions. Never substitute a loose bearing on these values. Verify housing, insert, locking, bolt size, ratings and drawing.</p><div class="grid"><label>Part or family<input id="mountedQuery" type="search"></label><label>Housing<select id="mountedKind"><option value="">All</option><option>Pillow block</option><option>Two-bolt flange</option><option>Four-bolt flange</option></select></label><label>Shaft bore (mm)<input id="mountedBore" type="number" step="any" inputmode="decimal"></label><label>Mounting centers J (mm)<input id="mountedPitch" type="number" step="any" inputmode="decimal"></label></div><p class="muted">Dimensions matched within ±0.01 mm; do not round inch shaft sizes to metric equivalents.</p><p id="mountedCount" role="status"></p><div id="mountedResults"></div></dialog>
+<dialog id="knDialog" class="bearing-dialog" aria-labelledby="knTitle"><div class="row between"><h2 id="knTitle">Knowledge &amp; Sharing</h2><button id="knBack" type="button">Close</button></div><p id="knStatus" role="status" aria-live="polite" class="muted"></p><input id="knFile" type="file" accept=".json,application/json" hidden><div id="knBody"></div></dialog>
 <dialog id="backupDialog" class="bearing-dialog" aria-labelledby="backupTitle"><div class="row between"><h2 id="backupTitle">Backup &amp; recovery</h2><button id="backupClose">Close</button></div><p>Export favorites, notes, history, comparisons, saved references, imported technical records and offline documents as a local JSON file. Built-in catalogs stay embedded in the app. No cloud upload.</p><button id="backupExport" class="primary">Download workspace backup</button><details><summary>Manage offline document storage</summary><div id="documentStorage"></div></details><h3>Review restore</h3><label>Choose BearingSearch backup<input id="backupFile" type="file" accept=".json,application/json"></label><div id="backupReview" role="status">No backup selected.</div><label><input id="backupConfirm" type="checkbox" disabled> Replace this device's saved workspace with the reviewed backup</label><button id="backupApply" disabled>Apply reviewed restore</button><p id="backupStatus" role="status"></p></dialog>
 <dialog id="interchangeDialog" class="bearing-dialog" aria-labelledby="interchangeTitle"><div class="row between"><h2 id="interchangeTitle">Interchange review</h2><button id="interchangeClose">Close</button></div><p class="notice">Screening only. Never a manufacturer-approved replacement. Missing or incompatible specifications require manual review.</p><div class="grid"><label>Reference<select id="interchangeRef"></select></label><label>Candidate<select id="interchangeCandidate"></select></label><label>Required dynamic rating (kN), optional<input id="reqC" type="number" step="any" inputmode="decimal"></label><label>Required static rating (kN), optional<input id="reqC0" type="number" step="any" inputmode="decimal"></label><label>Operating speed (rpm), optional<input id="reqSpeed" type="number" step="any" inputmode="decimal"></label></div><button id="interchangeRun" class="primary">Review specifications</button><button id="interchangeShare" type="button" disabled>Share review</button><div id="interchangeResult" role="status"></div><p class="muted">Confirm load calculation, speed basis/lubrication, shaft and housing fit, contact angle, precision, mounting and operating conditions against OEM documentation.</p></dialog><dialog id="universalDialog" class="bearing-dialog" aria-labelledby="universalTitle"><div class="row between"><h2 id="universalTitle">Industrial reference library</h2><button id="universalClose">Close</button></div><p class="muted">Search offline across all modules, manufacturer documents and reviewed local imports. Catalog coverage varies by module.</p><div class="grid"><label>Module<select id="universalModule"><option value="">All modules</option><option value="bearings">Bearings</option><option value="motors">Motors</option><option value="sensors">Sensors</option><option value="drives">Drives</option><option value="gearboxes">Gearboxes</option><option value="pneumatics">Pneumatics</option><option value="technical">Technical library</option></select></label><label>Search designation, maker or topic<input id="universalQuery" type="search"></label></div><label><input id="universalSaved" type="checkbox"> Saved references only</label><label><input id="universalImported" type="checkbox"> Imported references only</label><div class="row" id="universalActions"><button id="universalSuggestedDecode" class="primary" hidden>Decode candidate</button><button id="universalDecodeOpen" disabled>Choose decoder</button><button type="button" id="nameplateScanSearch">Scan nameplate / label</button><button id="universalBearingTools">Bearing search &amp; dimensions</button><button id="ucUniversalOpen" type="button">Universal compatibility</button><button id="universalBearingCross" type="button" hidden>Bearing compatibility</button><button id="universalTpcOpen" type="button" hidden>SMC → TPC compatibility</button><button id="universalConfiguratorOpen" type="button">Manufacturer configurators</button><button id="universalCompareOpen" type="button">Compare components</button></div><p id="universalDecodeHint" class="muted"></p><div id="universalSewPreview" class="panel" hidden></div><button id="universalOfflineFiles" type="button">Search saved files</button><p id="universalCount" role="status"></p><button id="orderSearch" hidden>How to order · SMC CQ2</button><div id="universalResults"></div><button id="universalMore" hidden>Show more</button></dialog>
 <dialog id="importDialog" class="bearing-dialog" aria-labelledby="importTitle">
@@ -653,15 +655,18 @@ let knContext=null;
 function knContent(n){const c={};for(const k of KN_FIELDS)if(n[k]!==undefined)c[k]=n[k];return c;}
 function knKey(c){return JSON.stringify(KN_FIELDS.map(k=>c[k]===undefined?null:c[k]));}
 function knWho(p){return p&&typeof p.name==='string'&&p.name?{name:p.name,initials:p.initials||'',team:p.team||''}:null;}
-function knSeed(kr,rv,n,op,who,importedFrom){
-  const rid=documentID(),content=knContent(n);
-  rv.put({rid,recordId:n.id,rev:1,prev:null,at:n.updatedAt,by:who,op,content,importedFrom:importedFrom||null});
-  kr.put({id:n.id,kind:'note',createdAt:n.createdAt,createdBy:who,modifiedAt:n.updatedAt,modifiedBy:who,importedFrom:importedFrom||null,rid,rev:1,contentKey:knKey(content),deleted:false});
+function knSeed(kr,rv,n,op,who,importedFrom,pre){
+  const content=knContent(n),by=pre?.modifiedBy??who,cby=pre?.createdBy??who,src=pre?.importedFrom??importedFrom??null;
+  const chain=Array.isArray(pre?.revisions)&&pre.revisions.length&&knKey(pre.revisions[pre.revisions.length-1].content)===knKey(content)?pre.revisions:null;
+  let rid,rev;
+  if(chain){for(const v of chain)rv.put({...v,recordId:n.id});const last=chain[chain.length-1];rid=last.rid;rev=last.rev;}
+  else{rid=documentID();rev=1;rv.put({rid,recordId:n.id,rev:1,prev:null,at:n.updatedAt,by,op,content,importedFrom:src});}
+  kr.put({id:n.id,kind:'note',createdAt:n.createdAt,createdBy:cby,modifiedAt:n.updatedAt,modifiedBy:by,importedFrom:src,rid,rev,contentKey:knKey(content),deleted:false});
 }
-function knRevise(kr,rv,cur,n,op,who,importedFrom){
+function knRevise(kr,rv,cur,n,op,who,importedFrom,extra){
   const rid=documentID(),content=knContent(n),rev=cur.rev+1;
-  rv.put({rid,recordId:n.id,rev,prev:cur.rid,at:n.updatedAt,by:who,op,content,importedFrom:importedFrom||null});
-  kr.put({...cur,rid,rev,modifiedAt:n.updatedAt,modifiedBy:who,contentKey:knKey(content),deleted:false,...(importedFrom?{importedFrom}:{})});
+  rv.put({rid,recordId:n.id,rev,prev:cur.rid,at:n.updatedAt,by:who,op,content,importedFrom:importedFrom||null,...(extra||{})});
+  kr.put({...cur,rid,rev,modifiedAt:n.updatedAt,modifiedBy:who,contentKey:knKey(content),deleted:false,deletedAt:undefined,...(importedFrom?{importedFrom}:{})});
   rv.index('byRecord').getAll(IDBKeyRange.only(n.id)).onsuccess=e=>{
     const list=e.target.result.sort((a,b)=>a.rev-b.rev);
     if(list.length>KN_REV_CAP)for(const old of list.slice(1,list.length-(KN_REV_CAP-1)))rv.delete(old.rid);
@@ -675,9 +680,9 @@ function knSync(tx,notes){
     meta.get('profile').onsuccess=pe=>{
       const who=ctx?ctx.who:knWho(pe.target.result),byId=new Map(records.map(r=>[r.id,r])),seen=new Set(),now=new Date().toISOString();
       for(const n of notes){
-        seen.add(n.id);const cur=byId.get(n.id),key=knKey(knContent(n)),pre=ctx?.preserve?.get(n.id),w=pre?pre.by:who,src=pre?pre.importedFrom:(ctx?ctx.importedFrom:null),op=ctx?ctx.op:'edit';
-        if(!cur)knSeed(kr,rv,n,ctx?ctx.op:'create',w,src);
-        else if(cur.deleted||cur.contentKey!==key)knRevise(kr,rv,cur,n,cur.deleted&&!ctx?'restore':op,w,src);
+        seen.add(n.id);const cur=byId.get(n.id),key=knKey(knContent(n)),pre=ctx?.preserve?.get(n.id),w=pre?.modifiedBy??who,src=pre?.importedFrom??(ctx?ctx.importedFrom:null),op=ctx?ctx.op:'edit';
+        if(!cur)knSeed(kr,rv,n,ctx?ctx.op:'create',w,src,pre);
+        else if(cur.deleted||cur.contentKey!==key)knRevise(kr,rv,cur,n,cur.deleted&&!ctx?'restore':op,w,src,ctx?.extra);
       }
       for(const r of records)if(!seen.has(r.id)&&!r.deleted)kr.put({...r,deleted:true,deletedAt:now});
     };
@@ -702,7 +707,7 @@ function openDocumentDB(){
         };
       }
       // V4: additive stores only. Nothing is deleted; the v3 notes blob is kept as a rollback copy.
-      for(const [name,opts] of [['knowledgeRecords',{keyPath:'id'}],['revisions',{keyPath:'rid'}],['attachments',{keyPath:'hash'}],['journal',{keyPath:'id'}],['snapshots',{keyPath:'id'}],['kmeta',null]]){
+      for(const [name,opts] of [['knowledgeRecords',{keyPath:'id'}],['revisions',{keyPath:'rid'}],['journal',{keyPath:'id'}],['snapshots',{keyPath:'id'}],['kmeta',null]]){
         if(db.objectStoreNames.contains(name))continue;
         const st=opts?db.createObjectStore(name,opts):db.createObjectStore(name);
         if(name==='revisions')st.createIndex('byRecord','recordId');
@@ -4749,6 +4754,520 @@ const beforeNoteDetails=openReferenceDetails;openReferenceDetails=function(r,mou
 const beforeNotePicture=openBearingPicture;openBearingPicture=function(k){beforeNotePicture(k);const r=record(k);if(!r)return;const root=$('pictureDialog');root.querySelector('.note-actions')?.remove();const box=document.createElement('div');root.querySelector('.detail-actions').before(box);noteActions(box,looseReference(r));if(box.firstElementChild){const child=box.firstElementChild;box.replaceWith(child);}};
 const beforeNoteLibrary=renderLibrary;renderLibrary=function(){beforeNoteLibrary();refreshNoteCounts();};
 $('npNote').onclick=()=>{const r=npReference();if(r)openEquipmentNote(noteLink(r));};
+
+// ===== V5.31.0 Knowledge & Sharing: all data stays in this device's IndexedDB unless the user exports it =====
+const KN={FORMAT:'BearingSearch.knowledge',SCHEMA:3,SNAP_KEEP:3,PENDING_MAX:200};
+const KN_ALIASES={'skf ab':'skf','sew-eurodrive':'sew','sew eurodrive':'sew','sew-eurodrive gmbh & co kg':'sew','ntn corporation':'ntn','nsk ltd':'nsk','timken company':'timken','the timken company':'timken'};
+const KN_CATS={notes:'Notes & troubleshooting',lookups:'Saved OEM lookups',documents:'Technical documents',references:'Component references',reports:'Cross-reference reports'};
+const KN_OPS=['create','edit','restore','import','migration'];
+function knNorm(s){return String(s??'').normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();}
+function knMaker(s){return KN_ALIASES[knNorm(s).replace(/[.,]$/,'')]||knNorm(s);}
+// Identity keeps every suffix/configuration character; only case, spacing and brand aliases are normalized.
+function knIdentity(c){const k=c?.component;return JSON.stringify([k?knMaker(k.manufacturer):'',k?knNorm(k.module):'',k?knNorm(k.designation||k.title):'',knNorm(c?.serial||k?.serial||'')]);}
+function knCanon(v){if(Array.isArray(v))return '['+v.map(knCanon).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+knCanon(v[k])).join(',')+'}';return JSON.stringify(v===undefined?null:v);}
+async function knSha(input){if(!globalThis.crypto?.subtle)throw Error('SHA-256 is unavailable here. Open the app from its https address or an installed copy.');const b=typeof input==='string'?new TextEncoder().encode(input):input;return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');}
+const knDocHashes=new Map();
+async function knDocHash(d){const k=d.id+':'+d.byteRevision;if(!knDocHashes.has(k))knDocHashes.set(k,await knSha(new Uint8Array(await d.blob.arrayBuffer())));return knDocHashes.get(k);}
+function knErr(e){return e?.name==='QuotaExceededError'?'Not enough device storage. Existing data was not changed.':(e?.message||String(e));}
+function knTx(names,write,fn){return openDocumentDB().then(db=>new Promise((res,rej)=>{const tx=db.transaction(names,write?'readwrite':'readonly'),r={};try{fn(tx,r);}catch(e){try{tx.abort();}catch{}db.close();rej(e);return;}tx.oncomplete=()=>{db.close();res(r.v);};tx.onabort=()=>{db.close();rej(tx.error||Error('Storage transaction aborted.'));};}));}
+const knAll=n=>knTx([n],false,(tx,r)=>{tx.objectStore(n).getAll().onsuccess=e=>r.v=e.target.result;});
+const knGet=(n,k)=>knTx([n],false,(tx,r)=>{tx.objectStore(n).get(k).onsuccess=e=>r.v=e.target.result;});
+const knPut=(n,v,k)=>knTx([n],true,tx=>{if(k===undefined)tx.objectStore(n).put(v);else tx.objectStore(n).put(v,k);});
+const knDel=(n,k)=>knTx([n],true,tx=>{tx.objectStore(n).delete(k);});
+const knMetaGet=k=>knGet('kmeta',k),knMetaPut=(k,v)=>knPut('kmeta',v,k);
+function knCleanWho(w){if(w==null)return null;if(typeof w!=='object'||Array.isArray(w)||typeof w.name!=='string'||!w.name.trim()||w.name.length>60||(w.initials!==undefined&&(typeof w.initials!=='string'||w.initials.length>4))||(w.team!==undefined&&(typeof w.team!=='string'||w.team.length>60)))throw Error('Invalid technician attribution.');return {name:w.name.trim(),initials:w.initials||'',team:w.team||''};}
+
+// ---- local inventory ----
+async function knItems(){
+  await refreshPrivateNotes();
+  const recs=new Map((await knAll('knowledgeRecords')).map(r=>[r.id,r])),docs=await documentTransaction(),items=[];
+  for(const n of workspace.notes){const content=knContent(n);items.push({key:'note:'+n.id,kind:'note',id:n.id,category:n.lookupSource?'lookups':'notes',title:n.title,sub:[n.component?.title,n.asset].filter(Boolean).join(' · '),createdAt:n.createdAt,modifiedAt:n.updatedAt,content,raw:n,meta:recs.get(n.id)||null,hash:await knSha('note'+knCanon(content))});}
+  for(const r of workspace.componentReports){const content={name:r.name,notes:r.notes,reference:r.reference,candidate:r.candidate};items.push({key:'report:'+r.id,kind:'report',id:r.id,category:'reports',title:r.name,sub:'Comparison report',createdAt:r.createdAt,modifiedAt:r.createdAt,content,raw:r,hash:await knSha('report'+knCanon(content))});}
+  for(const r of workspace.references)items.push({key:'reference:'+r.id,kind:'reference',id:r.id,category:'references',title:r.title,sub:[r.manufacturer,r.module].filter(Boolean).join(' · '),createdAt:null,modifiedAt:null,content:r,raw:r,hash:await knSha('reference'+knCanon(r))});
+  for(const d of docs)items.push({key:'doc:'+d.id,kind:'doc',id:d.id,category:'documents',title:d.name,sub:d.category+' · '+Math.ceil(d.blob.size/1000)+' kB',createdAt:d.createdAt?new Date(d.createdAt).toISOString():null,modifiedAt:d.createdAt?new Date(d.createdAt).toISOString():null,doc:d,hash:await knDocHash(d)});
+  return items;
+}
+async function knToken(items){return knSha(knCanon(items.map(i=>[i.key,i.hash]).sort()));}
+
+// ---- package parsing (nothing is written here) ----
+function knShort(v,max){return typeof v==='string'&&v.length<=max;}
+function knCleanRevisions(list,id){
+  if(!Array.isArray(list)||list.length>KN_REV_CAP)return null;const out=[];
+  for(const v of list){if(!v||typeof v!=='object'||!knShort(v.rid,100)||!v.rid||!Number.isInteger(v.rev)||v.rev<1||!(v.prev===null||knShort(v.prev,100))||!knShort(v.at,40)||!KN_OPS.includes(v.op)||!v.content||typeof v.content!=='object')return null;let by;try{by=knCleanWho(v.by);}catch{return null;}out.push({rid:v.rid,recordId:id,rev:v.rev,prev:v.prev,at:v.at,by,op:v.op,content:v.content,importedFrom:knShort(v.importedFrom,120)?v.importedFrom:null});}
+  return out.sort((a,b)=>a.rev-b.rev);
+}
+async function knParse(text,label){
+  if(typeof text!=='string'||text.length>110*1024*1024)throw Error('Package is empty or exceeds 110 MB.');
+  let v;try{v=JSON.parse(text);}catch{throw Error('Not a valid JSON file.');}
+  const pkg={type:'',schema:0,exportedAt:'',source:null,partial:true,categories:[],items:[],docs:[],invalid:[],metadataOnly:0,notIntegrated:[],raw:null};
+  if(v?.format==='BearingSearch.workspace'){
+    pkg.type='workspace';pkg.schema=v.schema;pkg.exportedAt=typeof v.exportedAt==='string'?v.exportedAt:'';pkg.partial=false;
+    const w=validateBackup(v),docs=await validateDocumentBackup(v);pkg.raw={workspace:w,documents:docs};
+    for(const n of w.notes){const c=knContent(n);pkg.items.push({kind:'note',id:n.id,category:n.lookupSource?'lookups':'notes',content:c,raw:n,createdAt:n.createdAt,modifiedAt:n.updatedAt,createdBy:null,modifiedBy:null,importedFrom:null,revisions:null,hash:await knSha('note'+knCanon(c))});}
+    for(const r of w.componentReports){const c={name:r.name,notes:r.notes,reference:r.reference,candidate:r.candidate};pkg.items.push({kind:'report',id:r.id,category:'reports',content:c,raw:r,createdAt:r.createdAt,modifiedAt:r.createdAt,hash:await knSha('report'+knCanon(c))});}
+    for(const r of w.references)pkg.items.push({kind:'reference',id:r.id,category:'references',content:r,raw:r,hash:await knSha('reference'+knCanon(r))});
+    for(const d of docs||[])pkg.docs.push({id:d.id,hash:await knSha(new Uint8Array(await d.blob.arrayBuffer())),doc:d});
+    for(const k of ['favorites','history','comparison','snapshots','bookmarks'])if(w[k].length)pkg.notIntegrated.push(k);
+    pkg.categories=['notes','lookups','references','reports',...(docs===null?[]:['documents'])];
+    return pkg;
+  }
+  if(v?.format==='BearingSearch.notes'){
+    if(v.schema!==1)throw Error('Unsupported notes export schema.');
+    pkg.type='notes';pkg.schema=1;pkg.exportedAt=typeof v.exportedAt==='string'?v.exportedAt:'';
+    for(const n of validateEquipmentNotes(v.notes)){const c=knContent(n);pkg.items.push({kind:'note',id:n.id,category:n.lookupSource?'lookups':'notes',content:c,raw:n,createdAt:n.createdAt,modifiedAt:n.updatedAt,createdBy:null,modifiedBy:null,importedFrom:null,revisions:null,hash:await knSha('note'+knCanon(c))});}
+    pkg.categories=['notes','lookups'];return pkg;
+  }
+  if(v?.format!==KN.FORMAT)throw Error('Unrecognized file. Expected a BearingSearch backup, notes export or knowledge package.');
+  if(v.schema!==KN.SCHEMA)throw Error('Unsupported knowledge package schema '+v.schema+'.');
+  const top=['format','schema','release','exportedAt','source','scope','manifest','records','attachments'];
+  if(Object.keys(v).some(k=>!top.includes(k))||!Array.isArray(v.records)||v.records.length>5000||!Array.isArray(v.attachments)||v.attachments.length>2000||!v.manifest||typeof v.manifest!=='object')throw Error('Malformed knowledge package. Nothing was changed.');
+  pkg.type='knowledge';pkg.schema=v.schema;pkg.exportedAt=knShort(v.exportedAt,40)?v.exportedAt:'';pkg.source=knCleanWho(v.source);
+  const cats=new Set();
+  for(const r of v.records){
+    const bad=why=>pkg.invalid.push({id:typeof r?.id==='string'?r.id.slice(0,60):'?',reason:why});
+    try{
+      if(!r||typeof r!=='object'||!knShort(r.id,100)||!r.id||!r.content||typeof r.content!=='object'||!knShort(r.contentHash,64))throw Error('malformed record');
+      if(await knSha(r.kind+knCanon(r.content))!==r.contentHash)throw Error('content hash mismatch');
+      let it;
+      if(r.kind==='note'){const n=validateEquipmentNotes([{id:r.id,...r.content,createdAt:r.createdAt,updatedAt:r.modifiedAt}])[0],c=knContent(n);it={kind:'note',id:n.id,category:n.lookupSource?'lookups':'notes',content:c,raw:n,createdAt:n.createdAt,modifiedAt:n.updatedAt,createdBy:knCleanWho(r.createdBy),modifiedBy:knCleanWho(r.modifiedBy),importedFrom:knShort(r.importedFrom,120)?r.importedFrom:null,revisions:knCleanRevisions(r.revisions,n.id),hash:await knSha('note'+knCanon(c))};}
+      else if(r.kind==='report'){const x=validateComponentReports([{id:r.id,...r.content,createdAt:r.createdAt}])[0],c={name:x.name,notes:x.notes,reference:x.reference,candidate:x.candidate};it={kind:'report',id:x.id,category:'reports',content:c,raw:x,createdAt:x.createdAt,modifiedAt:x.createdAt,hash:await knSha('report'+knCanon(c))};}
+      else if(r.kind==='reference'){const x=normalizeImported(r.content);it={kind:'reference',id:x.id,category:'references',content:x,raw:x,hash:await knSha('reference'+knCanon(x))};}
+      else throw Error('unsupported record type');
+      pkg.items.push(it);cats.add(it.category);
+    }catch(e){bad(e.message);}
+  }
+  const entries=[],byEntry=new Map(),seenAtt=new Set();
+  for(const a of v.attachments){
+    if(!a||typeof a!=='object'||typeof a.hash!=='string'||!/^[0-9a-f]{64}$/.test(a.hash)){pkg.invalid.push({id:'attachment',reason:'malformed attachment'});continue;}
+    if(a.data===undefined){pkg.metadataOnly++;continue;}
+    if(seenAtt.has(a.hash))continue;seenAtt.add(a.hash);
+    const e={id:'a-'+a.hash.slice(0,24),name:a.name,category:a.category,createdAt:a.createdAt||0,revision:a.revision||'',links:a.links,source:a.source,data:a.data};
+    entries.push(e);byEntry.set(e.id,a);
+  }
+  if(entries.length){
+    try{const docs=await validateDocumentBackup({schema:2,documents:entries});
+      for(const d of docs){const h=await knSha(new Uint8Array(await d.blob.arrayBuffer())),a=byEntry.get(d.id);if(!a||a.hash!==h){pkg.invalid.push({id:d.name,reason:'attachment hash mismatch'});continue;}pkg.docs.push({id:d.id,hash:h,doc:d});cats.add('documents');}
+    }catch(e){pkg.invalid.push({id:'attachments',reason:e.message});}
+  }
+  pkg.categories=[...cats];return pkg;
+}
+
+// ---- planning (read-only) ----
+function knMerge(local,imp){
+  const out={},taken=[],disagree=[],empty=v=>v===undefined||v===null||v==='';
+  for(const k of KN_FIELDS){const l=local[k],i=imp[k];
+    if(knCanon(l)===knCanon(i)){if(!empty(l))out[k]=l;}
+    else if(empty(l)){if(!empty(i)){out[k]=i;taken.push(k);}}
+    else if(empty(i))out[k]=l;
+    else{out[k]=l;disagree.push(k);}}
+  return {content:out,taken,disagree};
+}
+function knChanged(local,imp){return KN_FIELDS.filter(k=>knCanon(local[k])!==knCanon(imp[k]));}
+async function knPlan(pkg){
+  const local=await knItems(),resolved=(await knMetaGet('resolved'))||{},rows=[],docRows=[];
+  const byKey=new Map(local.map(i=>[i.key,i]));
+  for(const imp of pkg.items){
+    const key=imp.kind+':'+imp.id,same=byKey.get(key);let cls,loc=null,why='';
+    if(same&&same.hash===imp.hash){cls='identical';loc=same;}
+    else if(local.some(l=>l.kind===imp.kind&&l.hash===imp.hash)){cls='identical';loc=local.find(l=>l.kind===imp.kind&&l.hash===imp.hash);why='same content already present';}
+    else if(resolved[key+':'+imp.hash]){cls='identical';loc=same||null;why='previously resolved (kept local)';}
+    else if(same){cls='conflict';loc=same;}
+    else if(imp.kind==='reference'){const m=local.find(l=>l.kind==='reference'&&collisionKey(l.raw)===collisionKey(imp.raw));if(m){cls='conflict';loc=m;}else cls='new';}
+    else cls='new';
+    rows.push({key,imp,cls,local:loc,why,changed:cls==='conflict'&&imp.kind==='note'?knChanged(loc.content,imp.content):[]});
+  }
+  const localDocs=local.filter(l=>l.kind==='doc'),have=new Map(localDocs.map(l=>[l.hash,l])),seenHash=new Set();
+  for(const d of pkg.docs){
+    if(seenHash.has(d.hash))continue;seenHash.add(d.hash);const m=have.get(d.hash);
+    if(m){const add=d.doc.links.filter(x=>!m.doc.links.includes(x));docRows.push({imp:d,cls:'duplicate',local:m,linksToAdd:add});}
+    else docRows.push({imp:d,cls:'new',local:null,linksToAdd:[]});
+  }
+  const counts={new:0,identical:0,conflict:0,newDocs:docRows.filter(r=>r.cls==='new').length,dupDocs:docRows.filter(r=>r.cls==='duplicate').length,invalid:pkg.invalid.length};
+  for(const r of rows)counts[r.cls]++;
+  const newBytes=docRows.filter(r=>r.cls==='new').reduce((a,r)=>a+r.imp.doc.blob.size,0)+rows.filter(r=>r.cls==='new').reduce((a,r)=>a+JSON.stringify(r.imp.content).length,0);
+  const libBytes=localDocs.reduce((a,l)=>a+l.doc.blob.size,0);
+  const blockers=[];
+  if(libBytes+docRows.filter(r=>r.cls==='new').reduce((a,r)=>a+r.imp.doc.blob.size,0)>LIBRARY_LIMIT)blockers.push('New documents would exceed the 75 MB offline library limit.');
+  if(workspace.notes.length+rows.filter(r=>r.cls==='new'&&r.imp.kind==='note').length>NOTE_LIMIT)blockers.push('New notes would exceed the 250-note limit.');
+  let quota=null;try{if(navigator.storage?.estimate){const e=await navigator.storage.estimate();quota={usage:e.usage,quota:e.quota};}}catch{}
+  return {pkg,rows,docRows,counts,newBytes,blockers,quota,token:await knToken(local),decisions:new Map()};
+}
+
+// ---- recovery snapshots, journal, restore ----
+const KN_OPEN_STATES=['started','writing'];
+async function knSnapshot(reason){
+  const full=await fullBackupPayload(),createdAt=new Date().toISOString();
+  const knowledge={records:await knAll('knowledgeRecords'),revisions:await knAll('revisions'),profile:(await knMetaGet('profile'))||null,checkpoint:(await knMetaGet('exportCheckpoint'))||null};
+  const text=JSON.stringify({format:'BearingSearch.recovery',schema:1,createdAt,reason,release:RELEASE,backup:full,knowledge}),blob=new Blob([text],{type:'application/json'}),hash=await knSha(text),id=documentID();
+  await knPut('snapshots',{id,createdAt,reason,bytes:blob.size,hash,counts:{notes:workspace.notes.length,documents:full.documents.length,references:workspace.references.length,reports:workspace.componentReports.length},blob});
+  const back=await knGet('snapshots',id);
+  if(!back||back.hash!==hash||back.blob.size!==blob.size||await knSha(await back.blob.text())!==hash){await knDel('snapshots',id).catch(()=>{});throw Error('Recovery snapshot could not be verified. Nothing was changed.');}
+  const hold=new Set((await knAll('journal')).filter(j=>KN_OPEN_STATES.includes(j.state)).map(j=>j.snapshotId));hold.add(id);
+  for(const s of (await knAll('snapshots')).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(KN.SNAP_KEEP))if(!hold.has(s.id))await knDel('snapshots',s.id);
+  return id;
+}
+async function knRestore(id){
+  const s=await knGet('snapshots',id);if(!s)throw Error('Snapshot not found.');
+  const text=await s.blob.text();if(await knSha(text)!==s.hash)throw Error('Snapshot failed its integrity check and was not restored.');
+  const p=JSON.parse(text),v=validateBackup(p.backup),docs=await validateDocumentBackup(p.backup),k=p.knowledge||{};
+  await knTx(['equipmentNotes','knowledgeRecords','revisions','kmeta','documents'],true,tx=>{
+    tx.objectStore('equipmentNotes').put(v.notes,'collection');
+    const kr=tx.objectStore('knowledgeRecords'),rv=tx.objectStore('revisions'),m=tx.objectStore('kmeta'),ds=tx.objectStore('documents');
+    kr.clear();rv.clear();for(const r of k.records||[])kr.put(r);for(const r of k.revisions||[])rv.put(r);
+    if(k.profile)m.put(k.profile,'profile');else m.delete('profile');
+    if(k.checkpoint)m.put(k.checkpoint,'exportCheckpoint');else m.delete('exportCheckpoint');
+    if(docs!==null){ds.clear();for(const d of docs)ds.add(d);}
+  });
+  workspace=v;localStorage.setItem(STORE,workspaceStorageJSON(v));notesReady=true;chosen.clear();for(const x of v.comparison)chosen.add(x);
+  renderLibrary();render();refreshNoteCounts();
+}
+async function knInterrupted(){return (await knAll('journal')).filter(j=>KN_OPEN_STATES.includes(j.state)).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));}
+async function knJournal(j,state,extra){j.state=state;Object.assign(j,extra||{});j.updatedAt=new Date().toISOString();await knPut('journal',j);const old=(await knAll('journal')).filter(x=>!KN_OPEN_STATES.includes(x.state)).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(20);for(const x of old)await knDel('journal',x.id);}
+
+// ---- applying an import ----
+function knSource(pkg){return ('Imported '+(pkg.source?.name?'from '+pkg.source.name+' ':'')+new Date().toISOString().slice(0,10)).slice(0,120);}
+function knNewId(id,hash){return id.slice(0,90)+'~'+hash.slice(0,8);}
+function knAssertReady(plan){if(plan.blockers.length)throw Error(plan.blockers[0]);}
+async function knFinish(plan,work,mode,summary){
+  knAssertReady(plan);
+  const fresh=await knPlan(plan.pkg);
+  if(fresh.token!==plan.token)throw Error('Your local data changed after this review. Nothing was imported; review the file again.');
+  const snapshotId=await knSnapshot(mode==='overwrite'?'Before overwrite import':'Before import');
+  const j={id:documentID(),state:'started',mode,snapshotId,createdAt:new Date().toISOString(),summary};await knPut('journal',j);
+  const before=await knItems();let wrote=false;
+  try{
+    await knJournal(j,'writing');wrote=true;
+    const expect=await work(before);
+    const after=await knItems(),afterBy=new Map(after.map(i=>[i.key,i]));
+    for(const [key,hash] of expect.present){const a=afterBy.get(key);if(!a||(hash&&a.hash!==hash))throw Error('Post-import verification failed for '+key+'.');}
+    for(const b of before){if(expect.changed.has(b.key))continue;const a=afterBy.get(b.key);if(!a||a.hash!==b.hash)throw Error('Verification found an unexpected change to an existing record.');}
+    await knJournal(j,'committed',{finishedAt:new Date().toISOString()});
+    return {snapshotId,expect};
+  }catch(e){
+    if(!wrote){await knJournal(j,'aborted').catch(()=>{});throw Error(knErr(e));}
+    try{await knRestore(snapshotId);await knJournal(j,'rolledBack');}catch(re){await knJournal(j,'writing',{rollbackFailed:true}).catch(()=>{});throw Error('Import failed ('+knErr(e)+') and automatic rollback did not finish. Open Recovery & Backups to restore the snapshot taken before this import.');}
+    throw Error('Import failed and was rolled back; your previous data is restored. Reason: '+knErr(e));
+  }
+}
+async function knApplyIntegrate(plan){
+  const pkg=plan.pkg,src=knSource(pkg),profile=knCleanWho(await knMetaGet('profile')),resolved=(await knMetaGet('resolved'))||{},pending=[];
+  const summary={added:0,replaced:0,keptBoth:0,merged:0,keptLocal:0,identical:plan.counts.identical,pending:0,docsAdded:plan.counts.newDocs,docsLinked:plan.counts.dupDocs};
+  let result;
+  await knFinish(plan,async before=>{
+    const notes=workspace.notes.map(n=>({...n})),preserve=new Map(),present=[],changed=new Set();
+    let refs=[...workspace.references],reps=[...workspace.componentReports],notesTouched=false,refsTouched=false,repsTouched=false;
+    const byId=id=>notes.findIndex(n=>n.id===id);
+    for(const row of plan.rows){
+      const imp=row.imp,dec=plan.decisions.get(row.key)?.action;
+      const addNote=(n,pre)=>{notes.push(n);preserve.set(n.id,pre);present.push(['note:'+n.id,null]);notesTouched=true;};
+      if(row.cls==='new'){
+        summary.added++;
+        if(imp.kind==='note')addNote({...imp.raw},{createdBy:imp.createdBy,modifiedBy:imp.modifiedBy,importedFrom:src,revisions:imp.revisions});
+        else if(imp.kind==='report'){reps.push(imp.raw);repsTouched=true;present.push(['report:'+imp.id,imp.hash]);}
+        else{refs.push(imp.raw);refsTouched=true;present.push(['reference:'+imp.id,imp.hash]);}
+      }else if(row.cls==='conflict'){
+        if(dec==='local'){summary.keptLocal++;resolved[row.key+':'+imp.hash]='local';}
+        else if(dec==='imported'){
+          summary.replaced++;changed.add(row.local.key);
+          if(imp.kind==='note'){const i=byId(imp.id),created=row.local.raw.createdAt<imp.raw.createdAt?row.local.raw.createdAt:imp.raw.createdAt;notes[i]={...imp.raw,createdAt:created};preserve.set(imp.id,{modifiedBy:imp.modifiedBy,importedFrom:src});notesTouched=true;present.push([row.local.key,imp.hash]);}
+          else if(imp.kind==='report'){reps[reps.findIndex(r=>r.id===imp.id)]=imp.raw;repsTouched=true;present.push([row.local.key,imp.hash]);}
+          else{refs[refs.findIndex(r=>r.id===row.local.id)]=imp.raw;refsTouched=true;changed.add('reference:'+row.local.id);present.push(['reference:'+row.local.id,null]);}
+        }else if(dec==='both'&&imp.kind!=='reference'){
+          summary.keptBoth++;const nid=knNewId(imp.id,imp.hash);
+          if(imp.kind==='note')addNote({...imp.raw,id:nid},{createdBy:imp.createdBy,modifiedBy:imp.modifiedBy,importedFrom:src,revisions:null});
+          else{reps.push({...imp.raw,id:nid});repsTouched=true;present.push(['report:'+nid,null]);}
+        }else if(dec==='merge'&&imp.kind==='note'){
+          summary.merged++;changed.add(row.local.key);const m=knMerge(row.local.content,imp.content),i=byId(imp.id),now=new Date().toISOString();
+          const next={id:imp.id,...m.content,title:m.content.title??row.local.raw.title,body:m.content.body??row.local.raw.body,asset:m.content.asset??'',serial:m.content.serial??'',component:m.content.component??null,createdAt:row.local.raw.createdAt,updatedAt:now>row.local.raw.updatedAt?now:row.local.raw.updatedAt};
+          if(!m.content.lookupSource)delete next.lookupSource;
+          notes[i]=next;preserve.set(imp.id,{modifiedBy:profile,importedFrom:src});notesTouched=true;present.push([row.local.key,null]);
+        }else{summary.pending++;pending.push(row);}
+      }
+    }
+    if(notesTouched){
+      const expected=JSON.stringify(workspace.notes);knContext={who:null,op:'import',importedFrom:src,preserve};
+      try{await privateNotesTransaction(cur=>{if(JSON.stringify(cur)!==expected)throw Error('Notes changed during import.');return notes;});}finally{knContext=null;}
+      workspace.notes=await privateNotesTransaction();
+    }
+    if(refsTouched||repsTouched){
+      const nr=refsTouched?validateImportedList(refs,workspace.references.length):workspace.references,np=repsTouched?validateComponentReports(reps):workspace.componentReports;
+      workspace.references=nr;workspace.componentReports=np;saveWorkspace();
+      if(localStorage.getItem(STORE)!==workspaceStorageJSON(workspace))throw Error('Could not save references to device storage.');
+    }
+    const localDocs=await documentTransaction(),ids=new Set(localDocs.map(d=>d.id)),addDocs=plan.docRows.filter(r=>r.cls==='new').map(r=>{const d=r.imp.doc;return {id:ids.has(d.id)?documentID():d.id,byteRevision:documentID(),name:d.name,category:d.category,createdAt:d.createdAt,links:[...d.links],revision:d.revision,source:d.source,blob:d.blob,_hash:r.imp.hash};});
+    if(addDocs.length){await documentTransaction((docs,store)=>{assertCapacity(docs,addDocs.reduce((a,d)=>a+d.blob.size,0));for(const d of addDocs){const {_hash,...rec}=d;store.add(rec);}});for(const d of addDocs)present.push(['doc:'+d.id,d._hash]);}
+    for(const r of plan.docRows)if(r.cls==='duplicate'&&r.linksToAdd.length){await modifyStoredDocument(r.local.id,d=>({...d,links:[...new Set([...d.links,...r.linksToAdd])]}));changed.add('doc:'+r.local.id);}
+    const prior=(await knMetaGet('resolved'))||{};await knMetaPut('resolved',{...prior,...resolved});
+    const keep=(await knMetaGet('pending'))||[],gone=new Set(plan.rows.filter(r=>r.cls==='conflict'&&plan.decisions.get(r.key)&&plan.decisions.get(r.key).action!=='later').map(r=>r.key));
+    const next=[...keep.filter(p=>!gone.has(p.key)&&!pending.some(r=>r.key===p.key)),...pending.map(r=>knPendingEntry(r,pkg,src))].slice(-KN.PENDING_MAX);
+    await knMetaPut('pending',next);
+    return {present,changed};
+  },'integrate',summary);
+  return summary;
+}
+function knPendingEntry(r,pkg,src){const i=r.imp;return {key:r.key,savedAt:new Date().toISOString(),source:src,sourceName:pkg.source?.name||'',imp:{kind:i.kind,id:i.id,category:i.category,content:i.content,raw:i.raw,createdAt:i.createdAt,modifiedAt:i.modifiedAt,createdBy:i.createdBy||null,modifiedBy:i.modifiedBy||null,importedFrom:i.importedFrom||null,revisions:null,hash:i.hash}};}
+
+// ---- overwrite (explicit, snapshot-protected) ----
+async function knApplyOverwrite(plan,scope){
+  const pkg=plan.pkg,src=knSource(pkg),summary={mode:'overwrite',scope:scope.full?'entire workspace':[...scope.cats].join(', ')};
+  await knFinish(plan,async before=>{
+    knContext={who:null,op:'import',importedFrom:src};
+    try{
+      if(scope.full){
+        const {workspace:v,documents:docs}=pkg.raw,expected=JSON.stringify(workspace.notes);
+        localStorage.setItem(STORE,workspaceStorageJSON(v));
+        await privateNotesTransaction(cur=>{if(JSON.stringify(cur)!==expected)throw Error('Notes changed during import.');return v.notes;},docs);
+        workspace=v;chosen.clear();for(const k of v.comparison)chosen.add(k);renderLibrary();render();refreshNoteCounts();
+        const present=[...v.notes.map(n=>['note:'+n.id,null])];return {present,changed:new Set(before.map(b=>b.key))};
+      }
+      const cats=scope.cats,notesIn=pkg.items.filter(i=>i.kind==='note'&&cats.has(i.category)),keepLocal=workspace.notes.filter(n=>!cats.has(n.lookupSource?'lookups':'notes'));
+      const present=[],changed=new Set(before.filter(b=>cats.has(b.category)).map(b=>b.key));
+      if(cats.has('notes')||cats.has('lookups')){
+        const keptIds=new Set(keepLocal.map(n=>n.id)),preserve=new Map(),add=[];
+        for(const i of notesIn){if(keptIds.has(i.id))continue;add.push({...i.raw});preserve.set(i.id,{createdBy:i.createdBy,modifiedBy:i.modifiedBy,importedFrom:src,revisions:i.revisions});present.push(['note:'+i.id,null]);}
+        knContext={who:null,op:'import',importedFrom:src,preserve};const expected=JSON.stringify(workspace.notes);
+        await privateNotesTransaction(cur=>{if(JSON.stringify(cur)!==expected)throw Error('Notes changed during import.');return [...keepLocal,...add];});
+        workspace.notes=await privateNotesTransaction();
+      }
+      if(cats.has('references')||cats.has('reports')){
+        const nr=cats.has('references')?validateImportedList(pkg.items.filter(i=>i.kind==='reference').map(i=>i.raw),workspace.references.length):workspace.references,np=cats.has('reports')?validateComponentReports(pkg.items.filter(i=>i.kind==='report').map(i=>i.raw)):workspace.componentReports;
+        workspace.references=nr;workspace.componentReports=np;saveWorkspace();
+        if(localStorage.getItem(STORE)!==workspaceStorageJSON(workspace))throw Error('Could not save references to device storage.');
+        for(const i of pkg.items)if(cats.has(i.category)&&i.kind!=='note')present.push([i.kind+':'+i.id,i.hash]);
+      }
+      if(cats.has('documents')){
+        const add=pkg.docs.map(d=>({id:d.doc.id,byteRevision:documentID(),name:d.doc.name,category:d.doc.category,createdAt:d.doc.createdAt,links:[...d.doc.links],revision:d.doc.revision,source:d.doc.source,blob:d.doc.blob}));
+        await documentTransaction((docs,store)=>{store.clear();for(const d of add)store.add(d);});
+        for(const d of add)present.push(['doc:'+d.id,null]);
+      }
+      return {present,changed};
+    }finally{knContext=null;}
+  },'overwrite',summary);
+  return summary;
+}
+
+// ---- export ----
+async function knBuildPackage(items,{attachments,scope}){
+  const profile=knCleanWho(await knMetaGet('profile')),allRevs=await knAll('revisions'),revBy=new Map(),records=[],atts=[],cats=new Set();
+  for(const v of allRevs){if(!revBy.has(v.recordId))revBy.set(v.recordId,[]);revBy.get(v.recordId).push(v);}
+  for(const it of items){
+    cats.add(it.category);
+    if(it.kind==='doc'){const d=it.doc,a={hash:it.hash,name:d.name,category:d.category,type:d.blob.type||'',size:d.blob.size,createdAt:d.createdAt||0,revision:d.revision||'',links:d.links,source:d.source||undefined};if(attachments)a.data=await blobBase64(d.blob);atts.push(a);continue;}
+    const r={kind:it.kind,id:it.id,category:it.category,createdAt:it.createdAt,modifiedAt:it.modifiedAt,contentHash:it.hash,content:it.content};
+    if(it.kind==='note'){const m=it.meta;r.createdBy=m?.createdBy||null;r.modifiedBy=m?.modifiedBy||null;r.importedFrom=m?.importedFrom||null;r.rev=m?.rev||1;r.revisions=(revBy.get(it.id)||[]).sort((a,b)=>a.rev-b.rev).map(({rid,rev,prev,at,by,op,content,importedFrom})=>({rid,rev,prev,at,by,op,content,importedFrom}));}
+    records.push(r);
+  }
+  const manifest={categories:[...cats].sort(),records:records.map(r=>({id:r.id,kind:r.kind,category:r.category,contentHash:r.contentHash,rev:r.rev||1,modifiedAt:r.modifiedAt})),attachments:atts.map(a=>({hash:a.hash,name:a.name,size:a.size,type:a.type,included:a.data!==undefined}))};
+  const exportedAt=new Date().toISOString();
+  const text=JSON.stringify({format:KN.FORMAT,schema:KN.SCHEMA,release:RELEASE,exportedAt,source:profile,scope,manifest,records,attachments:atts});
+  return {blob:new Blob([text],{type:'application/json'}),name:'BearingSearch-knowledge-'+exportedAt.slice(0,10)+'.json',count:records.length+atts.length};
+}
+async function knDeliver(blob,name,via){
+  const file=new File([blob],name,{type:'application/json'});
+  if(via==='share'){if(!navigator.canShare?.({files:[file]}))throw Error('File sharing is not available here; use Download.');try{await navigator.share({files:[file],title:'BearingSearch knowledge'});return 'shared';}catch(e){if(e?.name==='AbortError')return 'cancelled';throw e;}}
+  downloadText(blob,name,'application/json');return 'downloaded';
+}
+async function knCommitCheckpoint(items){const cp=(await knMetaGet('exportCheckpoint'))||{at:null,hashes:{}};for(const i of items)cp.hashes[i.key]=i.hash;cp.at=new Date().toISOString();await knMetaPut('exportCheckpoint',cp);}
+async function knRestoreRevision(recordId,rev){
+  await refreshPrivateNotes();const cur=workspace.notes.find(n=>n.id===recordId),rec=await knGet('knowledgeRecords',recordId),c=rev.content,now=new Date().toISOString();
+  if(cur&&rec&&!rec.deleted&&knKey(c)===rec.contentKey)return false;
+  const created=cur?cur.createdAt:(rec?.createdAt||now);
+  const note={id:recordId,component:c.component??null,title:c.title,asset:c.asset??'',serial:c.serial??'',body:c.body,createdAt:created,updatedAt:now>created?now:created,...(c.lookupSource?{lookupSource:c.lookupSource}:{})};
+  knContext={who:knCleanWho(await knMetaGet('profile')),op:'restore',extra:{restoredFrom:rev.rev}};
+  try{await persistEquipmentNotes(cur?workspace.notes.map(n=>n.id===recordId?note:n):[...workspace.notes,note]);}finally{knContext=null;}
+  return true;
+}
+
+// ---- interface (modal screens; all text is inserted with textContent) ----
+const knUI={stack:[],busy:false};
+const kb=(p,label,fn,cls)=>{const b=addText(p,'button',label);b.type='button';if(cls)b.className=cls;b.onclick=fn;return b;};
+const kd=(p,cls)=>{const d=document.createElement('div');if(cls)d.className=cls;p.append(d);return d;};
+const kStatus=t=>{$('knStatus').textContent=t||'';};
+const kWho=w=>w?(w.name+(w.initials?' ('+w.initials+')':'')+(w.team?' · '+w.team:'')):'unattributed';
+const kDate=s=>{const d=Date.parse(s);return Number.isFinite(d)?new Date(d).toLocaleString():(s||'unknown');};
+const kMB=b=>b>=1e6?(b/1e6).toFixed(1)+' MB':Math.ceil(b/1000)+' kB';
+function knGo(name,arg){knUI.stack.push({name,arg});knRender();}
+function knReset(){knUI.stack=[{name:'menu'}];knRender();}
+function knRender(){
+  const top=knUI.stack[knUI.stack.length-1],root=$('knBody');root.replaceChildren();
+  $('knTitle').textContent={menu:'Knowledge & Sharing',review:'Review import',conflicts:'Review conflicts',done:'Import complete',export:'Export knowledge',profile:'Technician profile',history:'Revision history',revisions:'Revisions',recovery:'Recovery & backups'}[top.name];
+  $('knBack').textContent=knUI.stack.length>1?'Back':'Close';
+  Promise.resolve(knScreens[top.name](root,top.arg)).catch(e=>kStatus('Error: '+knErr(e)));
+}
+function knBusy(on){knUI.busy=on;backupBusy=on;for(const b of $('knDialog').querySelectorAll('button,input,select'))if(b.id!=='knDialog-home'&&b.id!=='knBack'&&b.id!=='knFile')b.disabled=on?true:b.dataset.keepDisabled==='1';$('knBack').disabled=on;const h=$('knDialog-home');if(h)h.disabled=on;}
+const knScreens={
+  async menu(root){
+    const j=await knInterrupted();
+    if(j.length){const box=kd(root,'kn-card');addText(box,'strong','An earlier import did not finish.');addText(box,'p','Restoring the snapshot taken before that import is recommended. Keeping current data leaves things as they are now.');const r=kd(box,'kn-actions');
+      kb(r,'Restore pre-import snapshot',async()=>{try{knBusy(true);await knRestore(j[0].snapshotId);await knJournal(j[0],'rolledBack');kStatus('Pre-import snapshot restored.');}catch(e){kStatus('Restore failed: '+knErr(e));}finally{knBusy(false);}knReset();},'primary');
+      kb(r,'Keep current data',async()=>{await knJournal(j[0],'discarded');kStatus('Interrupted import dismissed.');knReset();});}
+    const pend=((await knMetaGet('pending'))||[]).length,list=kd(root,'kn-actions');
+    kb(list,'Import Knowledge',()=>$('knFile').click(),'primary');kb(list,'Export Knowledge',()=>knGo('export'));
+    kb(list,'Review Conflicts'+(pend?' ('+pend+')':''),()=>knPending());kb(list,'Technician Profile',()=>knGo('profile'));
+    kb(list,'Revision History',()=>knGo('history'));kb(list,'Recovery & Backups',()=>knGo('recovery'));
+    addText(root,'p','Everything here is stored on this device. Nothing is uploaded; files leave only when you export or share them.').className='muted';
+  },
+  async review(root,plan){
+    const {pkg,counts}=plan,box=kd(root,'kn-card'),pending=pkg.type==='pending';
+    addText(box,'strong',pending?'Pending conflicts':'Package: '+({workspace:'Workspace backup',notes:'Notes export',knowledge:'Knowledge package'}[pkg.type]||pkg.type)+' · schema '+pkg.schema);
+    if(!pending){addText(box,'p','Exported: '+kDate(pkg.exportedAt));addText(box,'p','Source: '+(pkg.source?kWho(pkg.source):'not provided'));}
+    for(const t of ['New records: '+counts.new,'Identical records (skipped): '+counts.identical,'Conflicting records: '+counts.conflict,'New attachments: '+counts.newDocs,'Duplicate attachments: '+counts.dupDocs,'Invalid or unsupported: '+counts.invalid,'Estimated storage added: '+kMB(plan.newBytes)+(plan.quota?' of '+kMB(plan.quota.quota-plan.quota.usage)+' free (browser estimate)':'')])addText(box,'p',t);
+    if(pkg.metadataOnly)addText(box,'p',pkg.metadataOnly+' attachment(s) listed without file data were ignored.');
+    if(pkg.notIntegrated?.length)addText(box,'p','Not merged in Integrate mode (use Overwrite to replace): '+pkg.notIntegrated.join(', ')+'.').className='muted';
+    if(pkg.invalid.length){const d=document.createElement('details');box.append(d);addText(d,'summary','Invalid items');for(const x of pkg.invalid.slice(0,50))addText(d,'p',x.id+': '+x.reason);}
+    for(const b of plan.blockers)addText(box,'p','Blocked: '+b).className='notice';
+    let mode='integrate',confirmed=false;const sel={full:pkg.type==='workspace',cats:new Set()};
+    const modeBox=kd(root,'kn-card'),dyn=kd(root),acts=kd(root,'kn-actions');
+    const unresolved=()=>plan.rows.filter(r=>r.cls==='conflict'&&!['local','imported','both','merge'].includes(plan.decisions.get(r.key)?.action)).length;
+    const draw=()=>{
+      dyn.replaceChildren();acts.replaceChildren();
+      if(mode==='overwrite'){
+        const o=kd(dyn,'kn-card');addText(o,'strong','Overwrite replaces local data.');
+        addText(o,'p','A recovery snapshot of everything on this device is created and verified first, and the import is rolled back if anything fails.');
+        if(pkg.type==='workspace'){for(const [v,l] of [[true,'Replace the entire workspace (favorites, history, notes, references, documents)'],[false,'Replace only selected categories; everything else stays']]){const lab=addText(o,'label','');const r=document.createElement('input');r.type='radio';r.name='knScope';r.checked=sel.full===v;r.onchange=()=>{sel.full=v;draw();};lab.prepend(r);lab.append(' '+l);}}
+        if(!sel.full){addText(o,'p','Only the checked categories are replaced. Categories not in the file are never touched.');for(const c of pkg.categories){const lab=addText(o,'label','');const k=document.createElement('input');k.type='checkbox';k.checked=sel.cats.has(c);k.onchange=()=>{k.checked?sel.cats.add(c):sel.cats.delete(c);draw();};lab.prepend(k);lab.append(' '+KN_CATS[c]);}}
+        const lab=addText(o,'label','');const k=document.createElement('input');k.type='checkbox';k.id='knOverwriteConfirm';k.checked=confirmed;k.onchange=()=>{confirmed=k.checked;draw();};lab.prepend(k);lab.append(' I understand the selected local data will be replaced.');
+        kb(o,'Create and export recovery backup now',async()=>{try{knBusy(true);const id=await knSnapshot('Manual, before overwrite');const s=await knGet('snapshots',id);downloadText(s.blob,'BearingSearch-recovery-'+s.createdAt.slice(0,10)+'.json','application/json');kStatus('Recovery backup created, verified and downloaded.');}catch(e){kStatus('Could not create recovery backup: '+knErr(e));}finally{knBusy(false);}});
+      }
+      if(counts.conflict&&mode==='integrate')kb(acts,'Review Conflicts ('+unresolved()+' unresolved)',()=>knGo('conflicts',plan));
+      const ok=!plan.blockers.length&&(mode==='integrate'||(confirmed&&(sel.full||sel.cats.size)));
+      const apply=kb(acts,mode==='overwrite'?'Apply Overwrite':'Apply Import',async()=>{
+        try{knBusy(true);kStatus('Verifying and importing…');
+          const s=mode==='integrate'?await knApplyIntegrate(plan):await knApplyOverwrite(plan,sel);
+          knUI.stack=[{name:'menu'},{name:'done',arg:s}];kStatus('');
+        }catch(e){kStatus(knErr(e));}finally{knBusy(false);}knRender();
+      },'primary');apply.disabled=!ok;apply.dataset.keepDisabled=ok?'':'1';
+      kb(acts,'Cancel',()=>{kStatus('Import cancelled. Nothing was changed.');knUI.stack=[{name:'menu'}];knRender();});
+    };
+    if(!pending){addText(modeBox,'strong','Import mode');for(const [v,l] of [['integrate','Integrate (recommended): add new records, keep everything local'],['overwrite','Overwrite: replace local data (explicit confirmation)']]){const lab=addText(modeBox,'label','');const r=document.createElement('input');r.type='radio';r.name='knMode';r.value=v;r.checked=mode===v;r.onchange=()=>{mode=v;confirmed=false;draw();};lab.prepend(r);lab.append(' '+l);}}
+    else modeBox.remove();
+    draw();
+  },
+  async conflicts(root,plan){
+    const rows=plan.rows.filter(r=>r.cls==='conflict'),bar=kd(root,'kn-actions'),list=kd(root);
+    const draw=()=>{
+      list.replaceChildren();bar.replaceChildren();
+      const open=rows.filter(r=>!['local','imported','both','merge'].includes(plan.decisions.get(r.key)?.action));
+      addText(bar,'span',open.length+' of '+rows.length+' unresolved');
+      kb(bar,'Keep Local for all unresolved',()=>{for(const r of open)plan.decisions.set(r.key,{action:'local'});draw();});
+      kb(bar,'Keep Both for all unresolved',()=>{for(const r of open)if(r.imp.kind!=='reference')plan.decisions.set(r.key,{action:'both'});draw();});
+      kb(bar,'Done',()=>{knUI.stack.pop();knRender();},'primary');
+      addText(list,'p','Bulk actions never delete data. Use Imported always needs an individual decision.').className='muted';
+      for(const r of rows){
+        const card=kd(list,'kn-card'),imp=r.imp,loc=r.local,cur=plan.decisions.get(r.key)?.action;
+        addText(card,'strong',(imp.raw.title||imp.raw.name||imp.id)+' · '+imp.kind);
+        const cols=kd(card,'kn-cols'),a=kd(cols),b=kd(cols);
+        addText(a,'b','Local');addText(a,'p','By '+kWho(loc.meta?.modifiedBy)+' · '+kDate(loc.modifiedAt));
+        addText(b,'b','Imported');addText(b,'p','By '+kWho(imp.modifiedBy)+' · '+kDate(imp.modifiedAt));
+        if(imp.kind==='note'){for(const f of (r.changed.length?r.changed:KN_FIELDS)){if(knCanon(loc.content[f])===knCanon(imp.content[f]))continue;const show=v=>v===undefined||v===''||v===null?'(empty)':typeof v==='object'?(v.title||v.designation||JSON.stringify(v)):String(v).slice(0,600);addText(a,'p',f+': '+show(loc.content[f]));addText(b,'p',f+': '+show(imp.content[f]));}
+          const linked=(docs,id)=>docs.filter(d=>d.links?.some(k=>{try{return JSON.parse(k)[0]===id;}catch{return false;}})).length,cid=loc.content.component?.id;
+          if(cid){addText(a,'p','Attached documents: '+linked(plan.pkg.localDocs||[],cid));addText(b,'p','Attached documents in file: '+linked(plan.pkg.docs.map(d=>d.doc),cid));}}
+        else{addText(a,'p','Differs from the imported version');addText(b,'p','Differs from the local version');}
+        const row=kd(card,'kn-actions'),set=(act,label)=>{const bt=kb(row,label,()=>{plan.decisions.set(r.key,{action:act});draw();});bt.setAttribute('aria-pressed',String(cur===act));if(cur===act)bt.classList.add('primary');};
+        set('local','Keep Local');set('imported','Use Imported');
+        if(imp.kind!=='reference')set('both','Keep Both');
+        if(imp.kind==='note'){set('merge','Merge Compatible Fields');const m=knMerge(loc.content,imp.content);addText(card,'p','Merge fills empty local fields ('+(m.taken.join(', ')||'none')+'). Fields that still differ keep the local value ('+(m.disagree.join(', ')||'none')+').').className='muted';}
+        set('later','Review Later');
+      }
+    };
+    draw();
+  },
+  async done(root,s){
+    const box=kd(root,'kn-card');addText(box,'strong','Import verified and complete.');
+    const L={added:'New records added',replaced:'Replaced with imported',keptBoth:'Kept both versions',merged:'Merged compatible fields',keptLocal:'Kept local',identical:'Identical (skipped)',pending:'Unresolved, saved for later review',docsAdded:'Attachments added',docsLinked:'Duplicate attachments linked, not stored twice'};
+    for(const k of Object.keys(L))if(s[k])addText(box,'p',L[k]+': '+s[k]);if(s.mode)addText(box,'p','Overwrite scope: '+s.scope);
+    addText(box,'p','A recovery snapshot from just before this import is available under Recovery & Backups.').className='muted';
+    kb(root,'Back to menu',()=>knReset(),'primary');
+  },
+  async export(root){
+    const items=await knItems(),cp=(await knMetaGet('exportCheckpoint'))||{at:null,hashes:{}};
+    const ex={cats:new Set(Object.keys(KN_CATS).filter(c=>items.some(i=>i.category===c))),scope:'all',from:'',to:'',q:'',picked:new Set(),att:true,out:null};
+    const cats=kd(root,'kn-card'),scopeBox=kd(root,'kn-card'),listBox=kd(root,'kn-card'),sum=kd(root,'kn-card'),acts=kd(root,'kn-actions');
+    addText(cats,'strong','What to include');
+    for(const c of Object.keys(KN_CATS)){const n=items.filter(i=>i.category===c).length,lab=addText(cats,'label','');const k=document.createElement('input');k.type='checkbox';k.checked=ex.cats.has(c);k.disabled=!n;k.dataset.keepDisabled=n?'':'1';k.onchange=()=>{k.checked?ex.cats.add(c):ex.cats.delete(c);ex.out=null;draw();};lab.prepend(k);lab.append(' '+KN_CATS[c]+' ('+n+')');}
+    addText(scopeBox,'strong','Which records');
+    for(const [v,l] of [['all','All records in the checked categories'],['since','Added or changed since my last successful export'],['range','Changed within a date range'],['manual','Only records I pick below']]){const lab=addText(scopeBox,'label','');const r=document.createElement('input');r.type='radio';r.name='knScope2';r.checked=ex.scope===v;r.onchange=()=>{ex.scope=v;ex.out=null;draw();};lab.prepend(r);lab.append(' '+l);}
+    const dates=kd(scopeBox,'row');for(const f of ['from','to']){const lab=addText(dates,'label',f==='from'?'From ':'To ');const i=document.createElement('input');i.type='date';i.onchange=()=>{ex[f]=i.value;ex.out=null;draw();};lab.append(i);}
+    const attLab=addText(scopeBox,'label','');const att=document.createElement('input');att.type='checkbox';att.checked=true;att.onchange=()=>{ex.att=att.checked;ex.out=null;draw();};attLab.prepend(att);attLab.append(' Include attachment files (documents)');
+    const q=document.createElement('input');q.type='search';q.placeholder='Search records…';q.setAttribute('aria-label','Search records');q.oninput=()=>{ex.q=q.value;draw();};listBox.append(q);const listDyn=kd(listBox);
+    const eligible=()=>{const base=items.filter(i=>ex.cats.has(i.category));
+      if(ex.scope==='since')return base.filter(i=>cp.hashes[i.key]!==i.hash);
+      if(ex.scope==='range'){const a=ex.from?Date.parse(ex.from):-Infinity,b=ex.to?Date.parse(ex.to)+86400000:Infinity;return base.filter(i=>{const t=Date.parse(i.modifiedAt||'');return Number.isFinite(t)&&t>=a&&t<b;});}
+      if(ex.scope==='manual')return base.filter(i=>ex.picked.has(i.key));return base;};
+    function draw(){
+      dates.hidden=ex.scope!=='range';listBox.hidden=ex.scope!=='manual';listDyn.replaceChildren();
+      if(ex.scope==='manual'){const term=knNorm(ex.q),shown=items.filter(i=>ex.cats.has(i.category)&&(!term||knNorm(i.title+' '+i.sub).includes(term))).slice(0,200);
+        for(const i of shown){const lab=addText(listDyn,'label','');const k=document.createElement('input');k.type='checkbox';k.checked=ex.picked.has(i.key);k.onchange=()=>{k.checked?ex.picked.add(i.key):ex.picked.delete(i.key);ex.out=null;draw();};lab.prepend(k);lab.append(' '+i.title+(i.sub?' — '+i.sub:''));}
+        if(!shown.length)addText(listDyn,'p','No matching records.').className='muted';}
+      const sel=eligible(),docs=sel.filter(i=>i.kind==='doc'),by={};for(const i of sel)by[i.category]=(by[i.category]||0)+1;
+      sum.replaceChildren();addText(sum,'strong','Will be exported');
+      addText(sum,'p',sel.length?Object.keys(by).map(c=>KN_CATS[c]+': '+by[c]).join(' · '):'Nothing selected.');
+      if(docs.length)addText(sum,'p','Attachments: '+docs.length+(ex.att?' ('+kMB(docs.reduce((a,i)=>a+i.doc.blob.size,0))+' included)':' (listed, files not included)'));
+      addText(sum,'p','Last successful export: '+(cp.at?kDate(cp.at):'never')).className='muted';
+      acts.replaceChildren();
+      const gen=kb(acts,'Generate package',async()=>{try{knBusy(true);kStatus('Building package…');ex.out=await knBuildPackage(eligible(),{attachments:ex.att,scope:{type:ex.scope,from:ex.from||null,to:ex.to||null}});kStatus('Package ready: '+ex.out.count+' item(s), '+kMB(ex.out.blob.size)+'. Choose Share or Download.');}catch(e){kStatus('Export failed: '+knErr(e));}finally{knBusy(false);}draw();},'primary');gen.disabled=!sel.length;gen.dataset.keepDisabled=sel.length?'':'1';
+      if(ex.out){
+        const done=async via=>{try{knBusy(true);const r=await knDeliver(ex.out.blob,ex.out.name,via);if(r==='cancelled'){kStatus('Export cancelled. The export checkpoint was not changed.');return;}await knCommitCheckpoint(eligible());cp.hashes=((await knMetaGet('exportCheckpoint'))||cp).hashes;cp.at=new Date().toISOString();kStatus(r==='shared'?'Shared.':'Downloaded '+ex.out.name+'.');ex.out=null;}catch(e){kStatus('Export failed: '+knErr(e)+' The checkpoint was not changed.');}finally{knBusy(false);}draw();};
+        if(navigator.canShare)kb(acts,'Share…',()=>done('share'));kb(acts,'Download file',()=>done('download'));
+      }
+      kb(acts,'Entire workspace backup',async()=>{try{knBusy(true);downloadText(JSON.stringify(await fullBackupPayload()),'BearingSearch-workspace-'+new Date().toISOString().slice(0,10)+'.json','application/json');kStatus('Full workspace backup downloaded. The incremental checkpoint is unchanged.');}catch(e){kStatus('Backup failed: '+knErr(e));}finally{knBusy(false);}});
+    }
+    draw();
+  },
+  async profile(root){
+    const p=(await knMetaGet('profile'))||{name:'',initials:'',team:''},box=kd(root,'kn-card'),f={};
+    addText(box,'p','Optional. Added to notes you create or edit so teammates know who found what. No account is created and nothing is uploaded.').className='muted';
+    for(const [k,l,m] of [['name','Display name',60],['initials','Initials (optional)',4],['team','Team or department (optional)',60]]){const lab=addText(box,'label',l);const i=document.createElement('input');i.maxLength=m;i.value=p[k]||'';i.id='knProfile_'+k;lab.append(i);f[k]=i;}
+    const r=kd(box,'kn-actions');
+    kb(r,'Save profile',async()=>{try{const v=knCleanWho({name:f.name.value,initials:f.initials.value.trim(),team:f.team.value.trim()});await knMetaPut('profile',v);kStatus('Profile saved on this device.');}catch(e){kStatus(f.name.value.trim()?knErr(e):'Enter a display name, or use Clear profile.');}},'primary');
+    kb(r,'Clear profile',async()=>{await knDel('kmeta','profile');for(const k in f)f[k].value='';kStatus('Profile cleared. Existing attribution is unchanged.');});
+  },
+  async history(root){
+    const recs=await knAll('knowledgeRecords'),revs=await knAll('revisions'),last=new Map();for(const v of revs)if(!last.has(v.recordId)||last.get(v.recordId).rev<v.rev)last.set(v.recordId,v);
+    const rows=recs.map(r=>({r,title:workspace.notes.find(n=>n.id===r.id)?.title||last.get(r.id)?.content?.title||r.id})).sort((a,b)=>b.r.modifiedAt.localeCompare(a.r.modifiedAt));
+    const q=document.createElement('input');q.type='search';q.placeholder='Search notes…';q.setAttribute('aria-label','Search notes');root.append(q);const dyn=kd(root);
+    const draw=()=>{dyn.replaceChildren();const t=knNorm(q.value),shown=rows.filter(x=>!t||knNorm(x.title).includes(t)).slice(0,100);
+      for(const x of shown){const b=kb(dyn,x.title+' · rev '+x.r.rev+(x.r.deleted?' · deleted':'')+' · '+kDate(x.r.modifiedAt),()=>knGo('revisions',x.r.id),'summary-launch');b.style.width='100%';}
+      if(!shown.length)addText(dyn,'p','No records with history yet.').className='muted';};
+    q.oninput=draw;draw();
+  },
+  async revisions(root,id){
+    const revs=(await knTx(['revisions'],false,(tx,r)=>{tx.objectStore('revisions').index('byRecord').getAll(IDBKeyRange.only(id)).onsuccess=e=>r.v=e.target.result;})).sort((a,b)=>b.rev-a.rev);
+    const detail=kd(root);
+    for(const v of revs){const card=kd(root,'kn-card');addText(card,'strong','Revision '+v.rev+' · '+v.op+(v.restoredFrom?' of rev '+v.restoredFrom:''));addText(card,'p',kWho(v.by)+' · '+kDate(v.at)+(v.importedFrom?' · '+v.importedFrom:''));
+      const r=kd(card,'kn-actions');kb(r,'View',()=>{detail.replaceChildren();const b=kd(detail,'kn-card');addText(b,'strong','Revision '+v.rev);for(const k of KN_FIELDS)if(v.content[k]!==undefined&&v.content[k]!==''&&v.content[k]!==null)addText(b,'p',k+': '+(typeof v.content[k]==='object'?(v.content[k].title||JSON.stringify(v.content[k])):v.content[k]));b.scrollIntoView?.({block:'nearest'});});
+      let armed=false;const rb=kb(r,'Restore as new revision',async()=>{if(!armed){armed=true;rb.textContent='Tap again to confirm restore';return;}try{knBusy(true);const changed=await knRestoreRevision(id,v);kStatus(changed?'Restored as a new revision. Earlier revisions are kept.':'That is already the current version.');}catch(e){kStatus('Restore failed: '+knErr(e));}finally{knBusy(false);}knRender();});}
+    if(!revs.length)addText(root,'p','No revisions.');
+  },
+  async recovery(root){
+    const snaps=(await knAll('snapshots')).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)),top=kd(root,'kn-actions');
+    kb(top,'Create verified snapshot now',async()=>{try{knBusy(true);kStatus('Creating and verifying…');await knSnapshot('Manual snapshot');kStatus('Snapshot created and verified.');}catch(e){kStatus('Snapshot failed: '+knErr(e));}finally{knBusy(false);}knRender();},'primary');
+    addText(root,'p','The newest '+KN.SNAP_KEEP+' snapshots are kept on this device. Imports create one automatically.').className='muted';
+    const detail=kd(root);
+    for(const s of snaps){const card=kd(root,'kn-card');addText(card,'strong',s.reason+' · '+kDate(s.createdAt));addText(card,'p',kMB(s.bytes)+' · notes '+s.counts.notes+' · documents '+s.counts.documents+' · references '+s.counts.references+' · reports '+s.counts.reports);
+      const r=kd(card,'kn-actions');
+      kb(r,'Inspect',async()=>{detail.replaceChildren();const b=kd(detail,'kn-card');const ok=await knSha(await s.blob.text())===s.hash;addText(b,'strong','Snapshot inspection');addText(b,'p','Integrity check: '+(ok?'passed':'FAILED'));addText(b,'p','SHA-256 '+s.hash.slice(0,16)+'…');});
+      kb(r,'Export',()=>downloadText(s.blob,'BearingSearch-recovery-'+s.createdAt.slice(0,10)+'.json','application/json'));
+      let armed=false;const rb=kb(r,'Restore',async()=>{if(!armed){armed=true;rb.textContent='Tap again: replaces current data';return;}try{knBusy(true);await knSnapshot('Before restore');await knRestore(s.id);kStatus('Snapshot restored.');}catch(e){kStatus('Restore failed: '+knErr(e));}finally{knBusy(false);}knRender();},'danger-action');
+      kb(r,'Delete',async()=>{await knDel('snapshots',s.id);knRender();});}
+    if(!snaps.length)addText(root,'p','No snapshots yet.');
+  }
+};
+async function knPending(){
+  const pend=(await knMetaGet('pending'))||[];if(!pend.length){kStatus('No conflicts are waiting for review.');return;}
+  const pkg={type:'pending',schema:KN.SCHEMA,exportedAt:'',source:null,partial:true,categories:[],items:pend.map(p=>p.imp),docs:[],invalid:[],metadataOnly:0,notIntegrated:[]};
+  const plan=await knPlan(pkg);plan.pkg.localDocs=await documentTransaction();knGo('review',plan);
+}
+$('knowledgeOpen').onclick=()=>{kStatus('');knReset();$('knDialog').showModal();};
+$('knBack').onclick=()=>{if(knUI.busy)return;if(knUI.stack.length>1){knUI.stack.pop();knRender();}else $('knDialog').close();};
+$('knDialog').addEventListener('cancel',e=>{if(knUI.busy)e.preventDefault();});
+$('knFile').onchange=async()=>{
+  const f=$('knFile').files[0];$('knFile').value='';if(!f)return;
+  try{knBusy(true);kStatus('Reading package…');if(f.size>110*1024*1024)throw Error('File exceeds 110 MB.');
+    const pkg=await knParse(await f.text());const plan=await knPlan(pkg);plan.pkg.localDocs=await documentTransaction();kStatus('');knGo('review',plan);
+  }catch(e){kStatus('Package rejected: '+knErr(e)+' Nothing was changed.');}finally{knBusy(false);}
+};
+knInterrupted().then(j=>{if(j.length)$('knowledgeOpen').textContent='Import · export · conflicts · history — recovery needed ›';}).catch(()=>{});
 
 const modalOrigins=new WeakMap(),modalStack=[];let clickedModalOrigin=null,modalHomeGeneration=0;
 function goHomeFromModal(){

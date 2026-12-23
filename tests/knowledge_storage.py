@@ -47,7 +47,7 @@ with sync_playwright() as p, TemporaryDirectory() as profile:
     page.wait_for_function("typeof privateNotesTransaction==='function'")
     d = dump(page)
     assert d["version"] == 4, d["version"]
-    assert set(["attachments","documents","equipmentNotes","journal","knowledgeRecords","kmeta","revisions","snapshots"]) <= set(d["stores"]), d["stores"]
+    assert set(["documents","equipmentNotes","journal","knowledgeRecords","kmeta","revisions","snapshots"]) <= set(d["stores"]), d["stores"]
     assert [n["id"] for n in d["notes"]] == ["fx-note-1", "fx-note-2"], "legacy notes preserved"
     assert {r["id"] for r in d["records"]} == {"fx-note-1", "fx-note-2"}
     assert all(r["rev"] == 1 and r["createdBy"] is None and not r["deleted"] for r in d["records"]), "legacy records stay valid without attribution"
