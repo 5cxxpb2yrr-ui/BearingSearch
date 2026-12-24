@@ -1,0 +1,45 @@
+# Optional, BearingSearch only. Install as .github/workflows/retry-patch-ci.yml.
+# No checkout or execution of candidate code.
+name: Retry patch CI infrastructure once
+on:
+  workflow_run:
+    workflows: ["BearingSearch browser regression"]
+    types: [completed]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt == 1 && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository && startsWith(github.event.workflow_run.head_branch, 'updates/patch-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Retry only failures limited to dependency installation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs?filter=latest&per_page=100" > "$RUNNER_TEMP/jobs.json"
+          if python3 - "$RUNNER_TEMP/jobs.json" <<'PYTHON'
+          import json, sys
+          payload=json.load(open(sys.argv[1]))
+          jobs=payload["jobs"]
+          if payload["total_count"] != len(jobs):
+              sys.exit(1)
+          failed=[j for j in jobs if j.get("conclusion")=="failure"]
+          allowed={"Install browser test dependencies", "Install WebKit"}
+          if not failed or any(j.get("conclusion") not in {"success","failure","skipped"} for j in jobs):
+              sys.exit(1)
+          for j in failed:
+              steps=[s["name"] for s in j.get("steps",[]) if s.get("conclusion")=="failure"]
+              if not steps or any(name not in allowed for name in steps):
+                  sys.exit(1)
+          PYTHON
+          then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/rerun-failed-jobs"
+            echo "Requested one failed-job retry. Attempts beyond the first are not retried."
+          else
+            echo "Not a dependency-install-only failure. Inspect the failed test; no retry requested."
+          fi

@@ -1,0 +1,43 @@
+name: Import reviewed patch
+on:
+  workflow_dispatch:
+    inputs:
+      base_sha:
+        description: Full Git SHA the patch was written against (current main)
+        required: true
+        type: string
+      patch_commit:
+        description: Full commit SHA of patch-inbox containing updates/update.patch
+        required: true
+        type: string
+      dry_run:
+        description: Apply and check only; do not push or create PR
+        default: true
+        required: true
+        type: boolean
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: reviewed-patch-intake
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require default branch
+        run: test "$GITHUB_REF" = refs/heads/main
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Apply reviewed patch and prepare draft PR
+        env:
+          BASE_SHA: ${{ inputs.base_sha }}
+          PATCH_COMMIT: ${{ inputs.patch_commit }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp .github/scripts/import-patch.sh "$RUNNER_TEMP/import-patch.sh"
+          bash "$RUNNER_TEMP/import-patch.sh"
