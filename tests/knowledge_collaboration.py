@@ -562,6 +562,18 @@ try:
         assert base64.b64decode(component["record"]["files"][1]["data"])==pdf
         assert "fixture-existing-note" not in json.dumps(component)
         assert "workspace" not in component
+        # V6.4 reads/writes the base key only. Simulate its base-format revision
+        # write and verify the sidecar map survives without dropping markers.
+        assert page.evaluate("async()=>!(await knowledgeMeta(REBUILD_KEY))[0].marks")
+        assert page.evaluate("async()=> (await knowledgeMeta(REBUILD_MAP_KEY))[0].marks.length")==2
+        page.evaluate("""async()=>{
+          const base=await knowledgeMeta(REBUILD_KEY);
+          base[0].notes="Synthetic observation after older app edit";
+          base[0].previousRevisionId=base[0].revisionId;
+          base[0].revisionId=documentID();
+          await putKnowledgeMeta(REBUILD_KEY,base);
+        }""")
+        assert page.evaluate("async()=> (await rebuildTransaction())[0].marks.length")==2
         # A separately saved component must not be exported with the selected one.
         page.click("#rebuildGuideBack")
         page.click("#rebuildNew")

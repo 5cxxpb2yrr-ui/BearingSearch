@@ -5843,7 +5843,7 @@ equipmentRegisterLauncher.onclick=()=>openEquipmentRegister();
 const rebuildLauncher=document.createElement('button');rebuildLauncher.type='button';rebuildLauncher.id='rebuildOpen';rebuildLauncher.innerHTML='<b>Offline rebuilds</b><small>Private step-by-step components, photos and technician handoff</small>';
 $('homeGroup-workspace').querySelector('.module-menu').prepend(rebuildLauncher);
 /* V6.4 — portable private rebuild component. No network or catalog writes. */
-const REBUILD_KEY='rebuildComponents.v1', REBUILD_MAX=25_000_000, REBUILD_TOTAL=75_000_000;
+const REBUILD_KEY='rebuildComponents.v1', REBUILD_MAP_KEY='rebuildPhotoMaps.v1', REBUILD_MAX=25_000_000, REBUILD_TOTAL=75_000_000;
 const rebuildPhases=['Preparation','Teardown','Inspection','Reassembly','Verification'];
 let rebuildActive=null,rebuildDraft=null,rebuildImport=null,rebuildBusy=false,rebuildEpoch=0,rebuildStep=0;
 const rebuildText=(v,max,required=false)=>noteText(v,max,required);
@@ -5877,18 +5877,30 @@ async function rebuildVerify(r){const record=rebuildShape(r);for(const f of reco
 async function rebuildTransaction(change){
  const db=await openDocumentDB();
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction('knowledgeMeta',change?'readwrite':'readonly'),store=tx.objectStore('knowledgeMeta'),req=store.get(REBUILD_KEY);
-  let result,problem;
-  req.onsuccess=()=>{try{
-   const rows=req.result?.value??[];if(!Array.isArray(rows)||rows.length>40)throw Error('Invalid local rebuild collection.');
-   const current=rows.map(rebuildShape);
+  const tx=db.transaction('knowledgeMeta',change?'readwrite':'readonly'),store=tx.objectStore('knowledgeMeta'),req=store.get(REBUILD_KEY),mapReq=store.get(REBUILD_MAP_KEY);
+  let result,problem,ready=0;
+  const read=()=>{if(++ready!==2)return;try{
+   const rows=req.result?.value??[],sidecar=mapReq.result?.value??[];
+   if(!Array.isArray(rows)||rows.length>40||!Array.isArray(sidecar)||sidecar.length>40)throw Error('Invalid local rebuild collection.');
+   const maps=new Map();for(const entry of sidecar){const id=rebuildId(entry?.id);if(maps.has(id)||!Array.isArray(entry.marks))throw Error('Invalid local photo map.');maps.set(id,entry.marks);}
+   const current=rows.map(raw=>rebuildShape(maps.has(raw.id)?{...raw,marks:maps.get(raw.id)}:raw));
+   // If an earlier app removed an entire component, retain its detached map.
+   // If it removed a mapped photo, rebuildShape rejects the inconsistent record
+   // without rewriting either store. Restore the exported component to recover.
+   const detached=sidecar.filter(entry=>!rows.some(r=>r.id===entry.id));
    result=change?change(current):current;
    if(change){
-    result=result.map(rebuildShape);
+    result=result.map(r=>rebuildShape(maps.has(r.id)&&!Object.prototype.hasOwnProperty.call(r,'marks')?{...r,marks:maps.get(r.id)}:r));
     if(result.length>40||new Set(result.map(r=>r.id)).size!==result.length||result.reduce((n,r)=>n+rebuildSize(r),0)>REBUILD_TOTAL)throw Error('Private rebuild storage limit: 40 components / 75 MB attachments. Export before removing unused records.');
-    store.put({key:REBUILD_KEY,value:result});
+    const nextMaps=[...detached.filter(entry=>!result.some(r=>r.id===entry.id)),...result.filter(r=>Object.prototype.hasOwnProperty.call(r,'marks')).map(r=>({id:r.id,marks:r.marks}))];
+    if(nextMaps.length>40)throw Error('Photo map capacity reached. Recover private component files before continuing.');
+    // Keep base records in their established V6.4 layout. An older app can
+    // rewrite the base collection without removing this independent map store.
+    store.put({key:REBUILD_KEY,value:result.map(({marks,...base})=>base)});
+    store.put({key:REBUILD_MAP_KEY,value:nextMaps});
    }
   }catch(e){problem=e;tx.abort();}};
+  req.onsuccess=read;mapReq.onsuccess=read;
   tx.oncomplete=()=>{db.close();resolve(result);};tx.onabort=()=>{db.close();reject(problem||tx.error||Error('Private rebuild transaction aborted.'));};
  });
 }
@@ -5982,7 +5994,7 @@ async function rebuildPrepareImport(file){
   const rows=await rebuildTransaction(),local=rows.find(x=>x.id===r.id),same=(local&&JSON.stringify(local)===JSON.stringify(r))||rows.some(x=>x.copyOf===p.sha256),advance=local&&r.previousRevisionId===local.revisionId&&r.revisionId!==local.revisionId;
   if(epoch!==rebuildEpoch)return;
   const root=$('rebuildReviewBody');addText(root,'h3',r.title);addText(root,'p',[r.asset,r.serial,r.steps.length+' steps',r.files.length+' verified attachments'].filter(Boolean).join(' · '));addText(root,'p','Source: '+(r.source||'Not recorded'));addText(root,'p','Incoming revision: '+r.revisionId);
-  if(local)addText(root,'p','Local revision: '+local.revisionId);
+  if(local)addText(root,'p','Local revision: '+local.revisionId);if(advance&&local.marks&&!Object.prototype.hasOwnProperty.call(r,'marks'))addText(root,'p','Existing photo locations will be retained if their referenced images remain available.').className='notice';
   const review=addText(root,'details','');addText(review,'summary','Inspect incoming steps, notes and files');if(r.notes)addText(review,'p',r.notes).className='note-body';
   r.steps.forEach((s,i)=>{addText(review,'strong',(i+1)+'. '+s.phase+' · '+s.title);addText(review,'p',s.instruction);if(s.check)addText(review,'p','Evidence: '+s.check);});for(const f of r.files)addText(review,'p',f.name+' · '+f.size+' bytes · '+(f.stepId?'Step '+(r.steps.findIndex(s=>s.id===f.stepId)+1):'Overview'));
   for(const m of r.marks||[])addText(review,'p','Photo location: '+m.label+' · '+m.kind+' × '+m.quantity+' · '+m.designation+' · Evidence: '+(m.evidence||'Unverified'));
@@ -5993,8 +6005,8 @@ async function rebuildPrepareImport(file){
 async function rebuildApply(){
  const p=rebuildImport;if(!p||p.mode==='same'||rebuildBusy)return;rebuildBusy=true;$('rebuildApply').disabled=true;
  try{const r=p.mode==='copy'?{...p.r,id:documentID(),revisionId:documentID(),previousRevisionId:'',updatedAt:new Date().toISOString(),copyOf:p.digest}:p.r;
-  await rebuildTransaction(rows=>{const current=rows.find(x=>x.id===p.r.id);if((current?.revisionId||'')!==p.localRevision||rows.some(x=>x.copyOf===p.digest))throw Error('Local component changed after review. Reimport and review again.');return [...rows.filter(x=>x.id!==r.id),r];});
-  rebuildImport=null;rebuildOpenGuide(r);rebuildSetStatus('Reviewed component imported locally. Other records unchanged.');
+  const saved=await rebuildTransaction(rows=>{const current=rows.find(x=>x.id===p.r.id);if((current?.revisionId||'')!==p.localRevision||rows.some(x=>x.copyOf===p.digest))throw Error('Local component changed after review. Reimport and review again.');return [...rows.filter(x=>x.id!==r.id),r];});
+  rebuildImport=null;rebuildOpenGuide(saved.find(x=>x.id===r.id));rebuildSetStatus('Reviewed component imported locally. Other records unchanged.');
  }catch(e){rebuildSetStatus('Import not applied: '+e.message);$('rebuildApply').disabled=false;}finally{rebuildBusy=false;}
 }
 function rebuildCanLeave(){return !rebuildBusy&&(!$('rebuildDialog').open||!rebuildDraft||confirm('Discard unsaved rebuild edits?'));}
@@ -6019,7 +6031,7 @@ function rebuildValidateMarks(raw,files){
  if(!Array.isArray(raw)||raw.length>200)throw Error('Invalid photo map (maximum 200 locations).');
  const ids=new Set(),photos=new Set(files.filter(f=>f.type.startsWith('image/')).map(f=>f.id));
  return raw.map(m=>{
-  const id=rebuildId(m?.id);if(ids.has(id)||!photos.has(m.fileId)||!Number.isFinite(m.x)||!Number.isFinite(m.y)||m.x<0||m.x>1||m.y<0||m.y>1)throw Error('Invalid photo location or missing image.');
+  const id=rebuildId(m?.id);if(ids.has(id)||!photos.has(m.fileId)||!Number.isFinite(m.x)||!Number.isFinite(m.y)||m.x<0||m.x>1||m.y<0||m.y>1)throw Error('Invalid photo location or missing image. Restore the private component backup if an older app removed its photo.');
   if(!['O-ring','Seal','Bearing','Component','Port / connection','Inspection point'].includes(m.kind)||!Number.isInteger(m.quantity)||m.quantity<1||m.quantity>999)throw Error('Invalid location type or quantity.');
   ids.add(id);
   return {id,fileId:m.fileId,x:m.x,y:m.y,kind:m.kind,label:rebuildText(m.label,160,true),maker:rebuildText(m.maker,120),designation:rebuildText(m.designation,120),quantity:m.quantity,material:rebuildText(m.material,160),hardness:rebuildText(m.hardness,80),evidence:rebuildText(m.evidence,1000),notes:rebuildText(m.notes,2000)};
