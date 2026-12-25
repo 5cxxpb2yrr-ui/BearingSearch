@@ -756,9 +756,46 @@ try:
         expect(page.locator("#componentDecodeResult")).to_contain_text("Recognized model pattern")
         expect(page.locator("#componentDecodeResult")).to_contain_text("32 mm")
         page.click("#componentDecodeDialog-home")
+        # Online image selection: synthetic fetch only, exact component linking and hard cap.
+        ctx.set_offline(False)
+        page.evaluate("""async()=>{
+          window.qaImageCalls=[];const native=window.fetch.bind(window),canvas=document.createElement('canvas');
+          canvas.width=2200;canvas.height=1100;const c=canvas.getContext('2d');c.fillStyle='#4267aa';c.fillRect(0,0,2200,1100);
+          const fixture=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+          window.fetch=async(input,opts)=>{const u=String(input);if(!u.startsWith('https://images.example/'))return native(input,opts);
+            window.qaImageCalls.push(u);if(opts.credentials!=='omit'||opts.referrerPolicy!=='no-referrer'||opts.redirect!=='error')throw Error('Unexpected request options');
+            if(u.endsWith('blocked'))throw Error('CORS blocked');
+            if(u.endsWith('oversized'))return new Response(fixture,{headers:{'Content-Length':'12000001'}});
+            return new Response(fixture,{headers:{'Content-Type':'image/png'}});
+          };
+          const part=oringReferences().find(r=>r.id==='oring:jis-p16');openProductVisual(part);
+        }""")
+        modal=page.locator("#productVisualBody")
+        modal.get_by_text("Find online image",exact=True).click()
+        expect(modal.get_by_role("link",name="Search images in browser")).to_have_attribute("href",re.compile("P-16"))
+        assert page.evaluate("qaImageCalls.length")==0
+        field=modal.get_by_label("Direct HTTPS image URL")
+        for bad,message in [("https://images.example/blocked","Add local photo / drawing"),("https://images.example/oversized","12 MB download limit")]:
+            field.fill(bad);modal.get_by_role("button",name="Preview selected image").click()
+            expect(modal).to_contain_text(message)
+            expect(modal.get_by_role("button",name="Save reviewed image")).to_be_disabled()
+        field.fill("https://images.example/selected.png")
+        modal.get_by_label("Publisher / attribution (optional)").fill("Synthetic publisher")
+        modal.get_by_role("button",name="Preview selected image").click()
+        expect(modal).to_contain_text("1600 × 800 px")
+        assert not page.evaluate("async()=> (await documentTransaction()).some(d=>d.source?.url==='https://images.example/selected.png')")
+        modal.get_by_role("button",name="Save reviewed image").click()
+        expect(modal).to_contain_text("Synthetic publisher")
+        assert page.evaluate("""async()=>{const d=(await documentTransaction()).find(d=>d.source?.url==='https://images.example/selected.png');
+          return d.blob.size<=2000000&&d.blob.type==='image/jpeg'&&d.links.length===1&&d.links[0]===componentFileKey(oringReferences().find(r=>r.id==='oring:jis-p16'))}""")
+        page.locator("#productVisualDialog").get_by_role("button",name="Back",exact=True).click()
         # Search-derived library retains only bounded candidate sets and source links.
         ctx.set_offline(True)
         page.reload()
+        page.evaluate("openProductVisual(oringReferences().find(r=>r.id==='oring:jis-p16'))")
+        expect(page.locator("#productVisualBody")).to_contain_text("Synthetic publisher")
+        expect(page.locator("#productVisualBody img")).to_be_visible()
+        page.locator("#productVisualDialog").get_by_role("button",name="Back",exact=True).click()
         page.click("#home-library")
         page.click("#searchLibraryOpen")
         page.fill("#searchLibraryQuery","AN114")
