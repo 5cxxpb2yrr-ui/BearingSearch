@@ -1,0 +1,10 @@
+{
+  "name": "bearingsearch-private-capture",
+  "main": "entry.mjs",
+  "compatibility_date": "2026-12-21",
+  "vars": {"ALLOWED_ORIGIN":"https://5cxxpb2yrr-ui.github.io"},
+  "ratelimits": [{"name":"CAPTURE_LIMITER","namespace_id":"6201","simple":{"limit":20,"period":60}}],
+  "durable_objects":{"bindings":[{"name":"CAPTURE_INBOX","class_name":"PrivateCaptureInbox"}]},
+  "migrations":[{"tag":"v1","new_sqlite_classes":["PrivateCaptureInbox"]}],
+  "observability":{"enabled":false}
+}
