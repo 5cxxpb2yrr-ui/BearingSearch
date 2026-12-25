@@ -8,6 +8,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 import re
 import subprocess
+from urllib.parse import urlparse, parse_qs
 
 root = Path(__file__).resolve().parents[1]
 subprocess.run(["node", "--test", str(root / "search-worker/test.mjs")], check=True)
@@ -768,12 +769,42 @@ try:
             if(u.endsWith('oversized'))return new Response(fixture,{headers:{'Content-Length':'12000001'}});
             return new Response(fixture,{headers:{'Content-Type':'image/png'}});
           };
-          const part=oringReferences().find(r=>r.id==='oring:jis-p16');openProductVisual(part);
         }""")
+        # Follow the actual Home search -> reference -> image modal route.
+        page.fill("#homeQuery","P-16")
+        page.locator("#homeForm").evaluate("(form)=>form.requestSubmit()")
+        page.locator("#universalResults").get_by_role("button",name="View details: JIS B2401 P-16",exact=True).click()
+        page.locator("#referenceDetailBody").get_by_role("button",name="Enlarge images: JIS B2401 P-16",exact=True).click()
         modal=page.locator("#productVisualBody")
         modal.get_by_text("Find online image",exact=True).click()
-        expect(modal.get_by_role("link",name="Search images in browser")).to_have_attribute("href",re.compile("P-16"))
+        search=modal.get_by_role("link",name="Search images in browser")
+        href=search.get_attribute("href")
+        query=parse_qs(urlparse(href).query)
+        assert query=={"tbm":["isch"],"q":["JIS B2401 P-16 industrial O-rings"]},query
+        expect(modal).to_contain_text("JIS B2401 P-16 industrial O-rings")
         assert page.evaluate("qaImageCalls.length")==0
+        # Intercept the browser search itself: verify the link launches the reviewed
+        # exact query without relying on Google ranking or sending a live request.
+        searched=[]
+        def mock_image_search(route):
+            searched.append(route.request.url)
+            route.fulfill(status=200,content_type="text/html",body="<h1>Image search fixture</h1>")
+        ctx.route("https://www.google.com/search?*",mock_image_search)
+        with ctx.expect_page() as popup:
+            search.click()
+        image_search_page=popup.value
+        expect(image_search_page.get_by_role("heading",name="Image search fixture")).to_be_visible()
+        assert searched==[href],searched
+        image_search_page.close()
+        ctx.unroute("https://www.google.com/search?*",mock_image_search)
+        # Other families are contextualized without sending descriptions, notes or specifications.
+        assert page.evaluate('''()=>{
+          const rows=builtinReferences(),get=(title)=>rows.find(r=>r.title===title);
+          return onlineImageSearchQuery(get('Wonyoung AN-114'))==='Wonyoung AN-114 industrial O-rings'
+            &&onlineImageSearchQuery(get('SKF 30X47X7 HMSA10 RG')).endsWith('radial shaft oil seal')
+            &&onlineImageSearchQuery(get('TPC ADQ2B125-75DCM')).endsWith('pneumatic cylinder')
+            &&onlineImageSearchQuery({manufacturer:'Maker',designation:'X-1',module:'bearings',summary:'PRIVATE',specs:[]})==='Maker X-1 industrial bearing';
+        }''')
         field=modal.get_by_label("Direct HTTPS image URL")
         for bad,message in [("https://images.example/blocked","Add local photo / drawing"),("https://images.example/oversized","12 MB download limit")]:
             field.fill(bad);modal.get_by_role("button",name="Preview selected image").click()
