@@ -11,7 +11,7 @@ import subprocess
 from urllib.parse import urlparse, parse_qs
 
 root = Path(__file__).resolve().parents[1]
-subprocess.run(["node", "--test", str(root / "search-worker/test.mjs")], check=True)
+subprocess.run(["node", "--test", str(root / "search-worker/test.mjs"), str(root / "capture-worker/test.mjs")], check=True)
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
 Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}/"
@@ -835,6 +835,72 @@ try:
         expect(page.locator("#searchLibraryRows a").first).to_be_visible()
         assert page.evaluate("async()=> (await knowledgeMeta(SEARCH_LIBRARY_KEY)).every(s=>s.candidates.length<=50 && s.query.trim())")
         assert not page.evaluate("async()=> (await knowledgeMeta(SEARCH_LIBRARY_KEY)).some(s=>s.query==='O-ring')")
+        # Private Shortcut capture: no automatic network during offline open,
+        # explicit review, exact-reference selection, acknowledge only after IDB save.
+        page.click("#searchLibraryBack")
+        page.get_by_role("button",name="Private share inbox").click()
+        expect(page.locator("#captureInboxDialog")).to_be_visible()
+        expect(page.locator("#captureStatus")).to_contain_text("Connect when online")
+        page.fill("#captureEndpoint","https://bearingsearch-private-capture.qa.workers.dev")
+        page.fill("#captureToken","r"*43)
+        page.click("#captureRefresh")
+        expect(page.locator("#captureStatus")).to_contain_text("Offline")
+        ctx.set_offline(False)
+        page.evaluate("""async()=>{
+          const canvas=document.createElement('canvas');canvas.width=2200;canvas.height=1100;
+          canvas.getContext('2d').fillRect(0,0,2200,1100);
+          const id='12345678-1234-1234-1234-123456789abc',imageBase64=canvas.toDataURL('image/png').split(',')[1];
+          const item={id,createdAt:Date.now(),expiresAt:Date.now()+3600000,sourceUrl:'https://example.org/shared-photo.png',mimeType:'image/png',size:atob(imageBase64).length,imageBase64};
+          const linkOnly={id:'12345678-1234-1234-1234-123456789abd',createdAt:Date.now(),expiresAt:Date.now()+3600000,sourceUrl:'https://example.org/reference-page',mimeType:'',size:0,imageBase64:''};
+          window.qaCaptureRequests=[];window.qaCaptureItems=[item,linkOnly];window.qaFailFirstAck=true;
+          const original=window.fetch.bind(window);
+          window.fetch=async(input,opts)=>{
+            const u=String(input);if(!u.startsWith('https://bearingsearch-private-capture.qa.workers.dev/'))return original(input,opts);
+            if(opts.headers.Authorization!=='Bearer '+'r'.repeat(43)||opts.credentials!=='omit'||opts.redirect!=='error'||opts.referrerPolicy!=='no-referrer')throw Error('Unexpected private request options');
+            const path=new URL(u).pathname,body=JSON.parse(opts.body);qaCaptureRequests.push(path);
+            const respond=(x,status=200)=>new Response(JSON.stringify(x),{status,headers:{'Content-Type':'application/json'}});
+            if(path==='/inbox/list')return respond({items:qaCaptureItems.map(({imageBase64,...meta})=>meta)});
+            if(path==='/inbox/read')return respond({item:qaCaptureItems.find(r=>r.id===body.id)});
+            if(path==='/inbox/ack'){
+              if(!(await documentTransaction()).some(d=>d.id==='capture:'+body.id))throw Error('Acknowledged before local save');
+              if(qaFailFirstAck){qaFailFirstAck=false;return respond({error:'Synthetic interruption'},503);}
+              qaCaptureItems=qaCaptureItems.filter(r=>r.id!==body.id);return respond({removed:true});
+            }
+            throw Error('Unexpected route');
+          };
+        }""")
+        page.click("#captureRefresh")
+        expect(page.locator("#captureStatus")).to_contain_text("2 pending captures")
+        assert page.evaluate("qaCaptureRequests")==["/inbox/list"]
+        linkcard=page.locator("#captureItems article").filter(has_text="reference-page")
+        linkcard.get_by_role("button",name="Review capture").click()
+        expect(page.locator("#captureReview")).to_contain_text("No source is automatically fetched")
+        expect(page.locator("#captureReview").get_by_role("button",name="Save reviewed capture to reference")).to_be_disabled()
+        imagecard=page.locator("#captureItems article").filter(has_text="shared-photo.png")
+        imagecard.get_by_role("button",name="Review capture").click()
+        root=page.locator("#captureReview")
+        expect(root).to_contain_text("1600 × 800 px")
+        save=root.get_by_role("button",name="Save reviewed capture to reference")
+        expect(save).to_be_disabled()
+        assert page.evaluate("async()=>!(await documentTransaction()).some(d=>d.id.startsWith('capture:'))")
+        root.get_by_label("Find exact reference by manufacturer or part number").fill("P-16")
+        root.get_by_role("button",name="Select JIS B2401 P-16 · Seals & O-rings",exact=True).click()
+        expect(save).to_be_enabled()
+        save.click()
+        expect(root).to_contain_text("inbox acknowledgement failed")
+        assert page.evaluate("""async()=>{const d=(await documentTransaction()).find(d=>d.id==='capture:12345678-1234-1234-1234-123456789abc');
+          return d&&d.blob.size<=2000000&&d.links[0]===componentFileKey(oringReferences().find(r=>r.id==='oring:jis-p16'))&&d.source.url==='https://example.org/shared-photo.png'}""")
+        save.click()
+        expect(page.locator("#captureStatus")).to_contain_text("Pending capture removed")
+        assert page.evaluate("async()=> (await documentTransaction()).filter(d=>d.id.startsWith('capture:')).length===1")
+        page.click('[data-close-modal="captureInboxDialog"]')
+        expect(page.locator("#captureInboxDialog")).to_be_hidden()
+        expect(page.locator("#captureToken")).to_have_value("")
+        ctx.set_offline(True)
+        page.reload()
+        page.evaluate("openProductVisual(oringReferences().find(r=>r.id==='oring:jis-p16'))")
+        expect(page.locator("#productVisualBody")).to_contain_text("Shared image.jpg")
+        expect(page.locator("#productVisualBody")).to_contain_text("example.org")
         assert not errors, errors
         print(f"PASS {engine}: offline OEM registry, filters, mobile layout, local builders, SEW round-trip, no inferred nameplate, sample filter, sharing, unresolved code preservation and SMC/TPC offline compatibility")
         ctx.close()
