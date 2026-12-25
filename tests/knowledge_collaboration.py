@@ -139,7 +139,7 @@ try:
         page.unroute(URL)
         page.goto(URL+"?fixture=application")
         expect(page.locator("#homeQuery")).to_be_visible()
-        expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content", "6.4.0")
+        expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content", "6.5.0")
         page.wait_for_function("notesReady")
         assert page.evaluate("openDocumentDB().then(db=>{const version=db.version;db.close();return version})") == 4
         assert page.evaluate("async()=> (await privateNotesTransaction()).some(n=>n.id==='fixture-existing-note')")
@@ -520,6 +520,27 @@ try:
             page.locator("#rebuildAttach").set_input_files({"name":name,"mimeType":mime,"buffer":content})
             expect(page.locator("#rebuildStatus")).to_contain_text("File staged locally")
         page.locator("#rebuildFiles article").first.locator("select").select_option(index=1)
+        page.get_by_role("button",name="Edit photo map",exact=True).click()
+        page.get_by_role("button",name="Add center marker",exact=True).click()
+        page.locator("#rebuildMapBody select").select_option("O-ring")
+        page.get_by_label("Location name").fill("Synthetic seal location")
+        page.get_by_label("Manufacturer (if confirmed)").fill("JIS B2401")
+        page.get_by_label("Observed marking / part designation").fill("P-16")
+        page.get_by_label("Quantity at this location").fill("2")
+        page.get_by_label("Source / revision / verification evidence").fill("Synthetic fixture only")
+        page.get_by_role("button",name="Refresh offline evidence").click()
+        expect(page.locator("#rebuildMapBody")).to_contain_text("15.8 mm ID × 2.4 mm cross-section")
+        # Real photo tap creates a normalized marker; an ambiguous marking stays unconfirmed.
+        photo=page.locator(".rebuild-map-frame img")
+        bounds=photo.bounding_box()
+        photo.click(position={"x":bounds["width"]*.25,"y":bounds["height"]*.25})
+        page.locator("#rebuildMapBody select").select_option("O-ring")
+        page.get_by_label("Location name").fill("Second synthetic seal")
+        page.get_by_label("Manufacturer (if confirmed)").fill("Unverified fixture maker")
+        page.get_by_label("Observed marking / part designation").fill("AN114")
+        page.get_by_role("button",name="Refresh offline evidence").click()
+        expect(page.locator("#rebuildMapBody")).to_contain_text("No exact manufacturer/designation catalog match")
+        page.click("#rebuildMapBack")
         page.click("#rebuildSave")
         expect(page.locator("#rebuildStatus")).to_contain_text("Saved locally")
         expect(page.locator("#rebuildGuideBody")).to_contain_text("Current · 1 / 2")
@@ -530,6 +551,12 @@ try:
         with page.expect_download() as dl:
             page.click("#rebuildExport")
         component=json.loads(Path(dl.value.path()).read_text())
+        assert component["schema"]==2
+        assert component["record"]["marks"][0]["designation"]=="P-16"
+        assert component["record"]["marks"][0]["quantity"]==2
+        assert component["record"]["marks"][0]["x"]==.5
+        assert abs(component["record"]["marks"][1]["x"]-.25)<.01
+        assert abs(component["record"]["marks"][1]["y"]-.25)<.01
         assert component["record"]["notes"]=="Selected private observation"
         assert base64.b64decode(component["record"]["files"][0]["data"])==png
         assert base64.b64decode(component["record"]["files"][1]["data"])==pdf
@@ -576,6 +603,11 @@ try:
             rp.click("#rebuildApply")
             expect(rp.locator("#rebuildStatus")).to_contain_text("Reviewed component imported locally")
             expect(rp.locator("#rebuildGuideBody img")).to_be_visible()
+            rp.get_by_role("button",name="Photo location map (2)",exact=True).click()
+            rp.get_by_role("button",name="Location 1: Synthetic seal location").click()
+            expect(rp.locator("#rebuildMapBody")).to_contain_text("15.8 mm ID × 2.4 mm cross-section")
+            expect(rp.locator("#rebuildMapBody")).to_contain_text("Qty 2")
+            rp.click("#rebuildMapBack")
             assert rp.evaluate("async()=> (await rebuildTransaction())[0].files.map(f=>f.sha256)")==[f["sha256"] for f in component["record"]["files"]]
             rp.click("#rebuildGuideBack")
             receive(component)
@@ -588,6 +620,13 @@ try:
             expect(rp.locator("#rebuildStatus")).to_contain_text("Import rejected")
             expect(rp.locator("#rebuildApply")).to_be_disabled()
             assert rp.evaluate("async()=> (await rebuildTransaction()).length")==1
+            rp.click("#rebuildReviewBack")
+            dangling=json.loads(json.dumps(component))
+            dangling["record"]["marks"][0]["fileId"]="a"*32
+            dangling["sha256"]=rp.evaluate("(r)=>knowledgeHash(r)",dangling["record"])
+            receive(dangling)
+            expect(rp.locator("#rebuildStatus")).to_contain_text("Invalid photo location or missing image")
+            expect(rp.locator("#rebuildApply")).to_be_disabled()
             # Revision review: direct successor updates only the selected component.
             rp.click("#rebuildReviewBack")
             successor=json.loads(json.dumps(component))
@@ -609,6 +648,17 @@ try:
             receive(component)
             expect(rp.locator("#rebuildReviewBody")).to_contain_text("Identical component")
             assert rp.evaluate("async()=> (await rebuildTransaction()).length")==2
+            rp.click("#rebuildReviewBack")
+            # V6.4 schema-one packages remain portable, with no map field.
+            legacy=json.loads(json.dumps(component));legacy["schema"]=1
+            legacy["record"].pop("marks")
+            legacy["record"]["id"]="d"*32;legacy["record"]["revisionId"]="e"*32
+            legacy["sha256"]=rp.evaluate("(r)=>knowledgeHash(r)",legacy["record"])
+            receive(legacy)
+            expect(rp.locator("#rebuildReviewBody")).to_contain_text("New component")
+            rp.click("#rebuildApply")
+            expect(rp.locator("#rebuildStatus")).to_contain_text("Reviewed component imported locally")
+            assert rp.evaluate("async()=> (await rebuildTransaction()).length")==3
             receiver.close()
         context.set_offline(False)
         assert not errors, errors

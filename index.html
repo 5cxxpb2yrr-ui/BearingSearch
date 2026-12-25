@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V6.4.0</title><meta name="bearingsearch-version" content="6.4.0">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V6.5.0</title><meta name="bearingsearch-version" content="6.5.0">
 <style>
 .report-source-link{display:block;margin-top:8px;overflow-wrap:anywhere}
 .report-notes{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -304,6 +304,13 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
   <div class="row"><button type="button" id="equipmentRegisterAdd" class="primary">Add equipment note</button></div>
   <p id="equipmentRegisterStatus" role="status"></p><div id="equipmentRegisterResults"></div>
 </dialog>
+<style>
+.rebuild-map-frame{position:relative;width:100%;margin:8px 0;background:#101820;overflow:hidden;border-radius:8px}
+.rebuild-map-frame img{width:100%;height:auto;display:block}
+.rebuild-map-pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:2px solid white;border-radius:50%;background:#184db0;color:white;font-weight:800;box-shadow:0 1px 6px #000}
+.rebuild-map-pin[aria-pressed="true"]{background:#ffb739;color:#111}
+.rebuild-map-list{display:grid;gap:6px;margin:8px 0}
+</style><dialog id="rebuildMapDialog" class="bearing-dialog" aria-labelledby="rebuildMapTitle"><div class="row between"><h2 id="rebuildMapTitle">Photo location map</h2><button id="rebuildMapBack" type="button">Back</button></div><p id="rebuildMapHint" role="status"></p><div id="rebuildMapBody"></div></dialog>
 <dialog id="rebuildDialog" class="bearing-dialog" aria-labelledby="rebuildTitle">
  <div class="row between"><h2 id="rebuildTitle">Offline rebuild components</h2><button type="button" id="rebuildBack">Back</button></div>
  <p class="muted">Private and offline. Author from verified OEM or site procedures. Confirm identity, isolation, depressurization and applicable safety requirements before work. Never infer torque, pressure or port functions from a photo.</p>
@@ -706,7 +713,7 @@ for(const o of $('type').options){const v=o.value,r=data.find(r=>r.type===v);if(
 for(const v of mfgChoices){const label=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=v;label.append(i,document.createTextNode(v==='generic'?'Generic / unspecified':v));$('candidateMfg').append(label)}
 const clearCandidateFilters=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;$('documentedMatch').checked=false};const previousReset=$('reset').onclick;$('reset').onclick=()=>{clearCandidateFilters();previousReset()};$('modalReset').onclick=()=>$('reset').click();$('openFilters').onclick=()=>$('filterDialog').showModal();$('closeFilters').onclick=$('applyFilters').onclick=()=>$('filterDialog').close();$('allTypes').onclick=()=>{$('type').value='';render()};$('candidateMfg').onchange=$('documentedMatch').onchange=()=>{matchGroup=-1;render()};$('clearCandidates').onclick=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;matchGroup=-1;render()};$('homeCount').textContent=data.length+' records · '+data.filter(r=>r.verified).length+' manufacturer-sourced · Offline ready';$('homeForm').onsubmit=e=>{e.preventDefault();$('reset').click();$('query').value=$('homeQuery').value;show('search');render()};document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{$('reset').click();show('search');const action=b.dataset.home;if(action==='types')$('filterDialog').showModal();else if(action==='dimensions')$('bore').focus();else if(action==='catalog'){$('verifiedOnly').checked=true;render()}else $('query').focus()});render();show('home');
 /* V4.7 local workspace and photo identification */
-const RELEASE='6.4.0', STORE='bearingsearch.workspace.v1';
+const RELEASE='6.5.0', STORE='bearingsearch.workspace.v1';
 document.title='BearingSearch V'+RELEASE;
 if($('releaseVersion'))$('releaseVersion').textContent='V'+RELEASE;
 document.querySelector('meta[name="bearingsearch-version"]')?.setAttribute('content',RELEASE);
@@ -5856,6 +5863,7 @@ function rebuildShape(r){
   fileIds.add(id);return {id,stepId:f.stepId,name:rebuildText(f.name,240,true),type:f.type,size:f.size,sha256:f.sha256,data:f.data};
  });
  const result={id:rebuildId(r.id),revisionId:rebuildId(r.revisionId),previousRevisionId:r.previousRevisionId===''?'':rebuildId(r.previousRevisionId),updatedAt:rebuildDate(r.updatedAt),copyOf:r.copyOf===undefined?'':r.copyOf,title:rebuildText(r.title,160,true),asset:rebuildText(r.asset,180),serial:rebuildText(r.serial,180),source:rebuildText(r.source,1000),notes:rebuildText(r.notes,8000),steps,files};
+ if(Object.prototype.hasOwnProperty.call(r,'marks'))result.marks=rebuildValidateMarks(r.marks,files);
  if((result.copyOf!==''&&!/^[a-f0-9]{64}$/.test(result.copyOf))||result.revisionId===result.previousRevisionId||rebuildSize(result)>REBUILD_MAX)throw Error('Invalid revision or component exceeds 25 MB attachment limit.');
  return result;
 }
@@ -5923,7 +5931,8 @@ function rebuildRenderSteps(){
   const l=addText(row,'label','Attach to'),select=addText(l,'select','');
   for(const [val,name] of [['','Component overview'],...rebuildDraft.steps.map((s,i)=>[s.id,'Step '+(i+1)+': '+(s.title||'Untitled')])]){const o=addText(select,'option',name);o.value=val;}
   select.value=f.stepId;select.onchange=()=>f.stepId=select.value;
-  action(row,'Remove file',()=>{rebuildDraft.files=rebuildDraft.files.filter(x=>x.id!==f.id);rebuildRenderSteps();});
+  if(f.type.startsWith('image/'))action(row,'Edit photo map',()=>rebuildMapOpen(f,true));
+  action(row,'Remove file',()=>{if((rebuildDraft.marks||[]).some(m=>m.fileId===f.id)){rebuildSetStatus('Remove the photo markers before removing this image.');return;}rebuildDraft.files=rebuildDraft.files.filter(x=>x.id!==f.id);rebuildRenderSteps();});
  }
 }
 async function rebuildAddFile(file){
@@ -5948,7 +5957,7 @@ function rebuildRenderGuide(){
  const showFile=(parent,f)=>{
   const row=addText(parent,'article','');row.className='document-row';
   if(f.type.startsWith('image/')){const img=addText(row,'img','');img.src='data:'+f.type+';base64,'+f.data;img.alt=f.name;img.style.cssText='max-width:100%;max-height:240px;object-fit:contain;display:block';}
-  addText(row,'strong',f.name);action(row,'View offline',async()=>{try{const blob=await rebuildFileBlob(f);if($('rebuildDialog').open&&rebuildActive===r&&!$('rebuildGuide').hidden)viewAttachment({id:f.id,name:f.name,blob});}catch(e){rebuildSetStatus(e.message);}});action(row,'Download original',async()=>{try{const blob=await rebuildFileBlob(f);downloadText(blob,f.name,blob.type);}catch(e){rebuildSetStatus(e.message);}});
+  addText(row,'strong',f.name);if(f.type.startsWith('image/'))action(row,'Photo location map ('+(r.marks||[]).filter(m=>m.fileId===f.id).length+')',()=>rebuildMapOpen(f,false));action(row,'View offline',async()=>{try{const blob=await rebuildFileBlob(f);if($('rebuildDialog').open&&rebuildActive===r&&!$('rebuildGuide').hidden)viewAttachment({id:f.id,name:f.name,blob});}catch(e){rebuildSetStatus(e.message);}});action(row,'Download original',async()=>{try{const blob=await rebuildFileBlob(f);downloadText(blob,f.name,blob.type);}catch(e){rebuildSetStatus(e.message);}});
  };
  for(const f of r.files.filter(f=>!f.stepId))showFile(root,f);
  const s=r.steps[rebuildStep];
@@ -5957,17 +5966,18 @@ function rebuildRenderGuide(){
   const controls=addText(root,'div','');controls.className='row';action(controls,'Previous step',()=>{rebuildStep--;rebuildRenderGuide();}).disabled=rebuildStep===0;action(controls,'Next step',()=>{rebuildStep++;rebuildRenderGuide();}).disabled=rebuildStep>=r.steps.length-1;
   if(r.steps[rebuildStep+1])addText(root,'p','Next: '+r.steps[rebuildStep+1].title);
  }else addText(root,'p','No steps recorded. Edit to author a verified procedure.');
+ if(r.marks?.length){const parts=addText(root,'details','');addText(parts,'summary','Recorded component / seal locations ('+r.marks.length+')');for(const m of r.marks){const file=r.files.find(f=>f.id===m.fileId);action(parts,m.label+' · '+m.kind+' × '+m.quantity+(m.designation?' · '+m.designation:''),()=>rebuildMapOpen(file,false,m.id));}}
  const overview=addText(root,'details','');addText(overview,'summary','Step overview');r.steps.forEach((s,i)=>action(overview,(i+1)+'. '+s.phase+' · '+s.title,()=>{rebuildStep=i;rebuildRenderGuide();}));
 }
 async function rebuildExport(){
  if(!rebuildActive||rebuildBusy)return;const r=rebuildActive;
  if(!confirm('Export only this rebuild component, including its private notes, identity and attachments? The JSON file is not encrypted. Save in approved storage.'))return;
- rebuildBusy=true;try{const record=await rebuildVerify(r),payload={format:'BearingSearch.rebuildComponent',schema:1,record,sha256:await knowledgeHash(record)};downloadText(JSON.stringify(payload),'BearingSearch-rebuild-'+record.id+'.json','application/json');rebuildSetStatus('Component exported. No other local records included.');}catch(e){rebuildSetStatus(e.message);}finally{rebuildBusy=false;}
+ rebuildBusy=true;try{const record=await rebuildVerify(r),payload={format:'BearingSearch.rebuildComponent',schema:record.marks?2:1,record,sha256:await knowledgeHash(record)};downloadText(JSON.stringify(payload),'BearingSearch-rebuild-'+record.id+'.json','application/json');rebuildSetStatus('Component exported. No other local records included.');}catch(e){rebuildSetStatus(e.message);}finally{rebuildBusy=false;}
 }
 async function rebuildPrepareImport(file){
  if(!file||rebuildBusy)return;rebuildBusy=true;const epoch=++rebuildEpoch;rebuildImport=null;rebuildPanel('rebuildReview');$('rebuildApply').disabled=true;$('rebuildReviewBody').replaceChildren();
  try{if(file.size>36_000_000)throw Error('Component file exceeds import size limit.');
-  const p=JSON.parse(await file.text());if(p?.format!=='BearingSearch.rebuildComponent'||p.schema!==1||! /^[a-f0-9]{64}$/.test(p.sha256||''))throw Error('Not a supported private rebuild component.');
+  const p=JSON.parse(await file.text());if(p?.format!=='BearingSearch.rebuildComponent'||![1,2].includes(p.schema)||(p.schema===1&&Object.prototype.hasOwnProperty.call(p.record||{},'marks'))||(p.schema===2&&!Array.isArray(p.record?.marks))||! /^[a-f0-9]{64}$/.test(p.sha256||''))throw Error('Not a supported private rebuild component.');
   const r=await rebuildVerify(p.record);if(await knowledgeHash(r)!==p.sha256)throw Error('Component integrity check failed.');
   const rows=await rebuildTransaction(),local=rows.find(x=>x.id===r.id),same=(local&&JSON.stringify(local)===JSON.stringify(r))||rows.some(x=>x.copyOf===p.sha256),advance=local&&r.previousRevisionId===local.revisionId&&r.revisionId!==local.revisionId;
   if(epoch!==rebuildEpoch)return;
@@ -5975,6 +5985,7 @@ async function rebuildPrepareImport(file){
   if(local)addText(root,'p','Local revision: '+local.revisionId);
   const review=addText(root,'details','');addText(review,'summary','Inspect incoming steps, notes and files');if(r.notes)addText(review,'p',r.notes).className='note-body';
   r.steps.forEach((s,i)=>{addText(review,'strong',(i+1)+'. '+s.phase+' · '+s.title);addText(review,'p',s.instruction);if(s.check)addText(review,'p','Evidence: '+s.check);});for(const f of r.files)addText(review,'p',f.name+' · '+f.size+' bytes · '+(f.stepId?'Step '+(r.steps.findIndex(s=>s.id===f.stepId)+1):'Overview'));
+  for(const m of r.marks||[])addText(review,'p','Photo location: '+m.label+' · '+m.kind+' × '+m.quantity+' · '+m.designation+' · Evidence: '+(m.evidence||'Unverified'));
   addText(root,'strong',same?'Identical component — nothing to add.':local?(advance?'Direct successor. Review before replacing this component.':'Revision conflict. Import as a separate copy; local component stays unchanged.'):'New component. No other private records will change.');
   rebuildImport={r,digest:p.sha256,localRevision:local?.revisionId||'',mode:same?'same':local?(advance?'advance':'copy'):'new'};$('rebuildApply').disabled=!!same;$('rebuildApply').textContent=advance?'Apply reviewed revision':local?'Import separate copy':'Import reviewed component';
  }catch(e){if(epoch===rebuildEpoch)rebuildSetStatus('Import rejected: '+e.message);}finally{rebuildBusy=false;$('rebuildImportFile').value='';}
@@ -6001,6 +6012,65 @@ $('rebuildImportFile').onchange=e=>rebuildPrepareImport(e.target.files[0]);
 $('rebuildApply').onclick=rebuildApply;
 for(const id of ['rebuildEditorBack','rebuildGuideBack','rebuildReviewBack'])$(id).onclick=()=>{if(rebuildCanLeave())rebuildList();};
 $('rebuildDelete').onclick=async()=>{const r=rebuildActive;if(!r||rebuildBusy||!confirm('Delete this private component and its attachments? Export a backup first.'))return;rebuildBusy=true;try{await rebuildTransaction(rows=>{if(rows.find(x=>x.id===r.id)?.revisionId!==r.revisionId)throw Error('Component changed. Reopen it.');return rows.filter(x=>x.id!==r.id);});await rebuildList();}catch(e){rebuildSetStatus(e.message);}finally{rebuildBusy=false;}};
+
+/* V6.5 — photo-linked component and seal location maps. */
+let rebuildMapFile=null,rebuildMapEditing=false,rebuildMapSelected=null;
+function rebuildValidateMarks(raw,files){
+ if(!Array.isArray(raw)||raw.length>200)throw Error('Invalid photo map (maximum 200 locations).');
+ const ids=new Set(),photos=new Set(files.filter(f=>f.type.startsWith('image/')).map(f=>f.id));
+ return raw.map(m=>{
+  const id=rebuildId(m?.id);if(ids.has(id)||!photos.has(m.fileId)||!Number.isFinite(m.x)||!Number.isFinite(m.y)||m.x<0||m.x>1||m.y<0||m.y>1)throw Error('Invalid photo location or missing image.');
+  if(!['O-ring','Seal','Bearing','Component','Port / connection','Inspection point'].includes(m.kind)||!Number.isInteger(m.quantity)||m.quantity<1||m.quantity>999)throw Error('Invalid location type or quantity.');
+  ids.add(id);
+  return {id,fileId:m.fileId,x:m.x,y:m.y,kind:m.kind,label:rebuildText(m.label,160,true),maker:rebuildText(m.maker,120),designation:rebuildText(m.designation,120),quantity:m.quantity,material:rebuildText(m.material,160),hardness:rebuildText(m.hardness,80),evidence:rebuildText(m.evidence,1000),notes:rebuildText(m.notes,2000)};
+ });
+}
+function rebuildMapRecord(){return rebuildMapEditing?rebuildDraft:rebuildActive;}
+function rebuildMapMarks(){return (rebuildMapRecord()?.marks||[]).filter(m=>m.fileId===rebuildMapFile);}
+function rebuildMapOpen(file,edit,selected=null){
+ rebuildMapFile=file.id;rebuildMapEditing=edit;rebuildMapSelected=selected;
+ $('rebuildMapDialog').showModal();rebuildMapRender();
+}
+function rebuildMapCatalog(m,parent){
+ if(m.kind!=='O-ring'||!m.designation.trim())return;
+ const d=searchCompact(m.designation),maker=searchCompact(m.maker);
+ const refs=oringReferences().filter(r=>searchCompact(r.designation)===d&&(!maker||searchCompact(r.manufacturer)===maker));
+ addText(parent,'h4','Offline catalog evidence');
+ if(!refs.length){addText(parent,'p','No exact manufacturer/designation catalog match. Do not infer size or fit.');return;}
+ for(const r of refs.slice(0,20)){const row=addText(parent,'article','');row.className='document-row';addText(row,'strong',r.title);addText(row,'p',r.summary);addText(row,'small',r.sources[0]?.title||'Catalog reference');}
+ addText(parent,'p','Listed dimensions only. Confirm actual marking, compound, hardness, groove and service before selecting a replacement.').className='notice';
+}
+function rebuildMapRender(){
+ const r=rebuildMapRecord(),f=r?.files.find(f=>f.id===rebuildMapFile);
+ if(!f){$('rebuildMapDialog').close();return;}
+ const root=$('rebuildMapBody');root.replaceChildren();
+ $('rebuildMapTitle').textContent=f.name+' · location map';
+ $('rebuildMapHint').textContent=rebuildMapEditing?'Tap the photo to add a location. Select a numbered marker to edit.':'Tap a numbered marker or choose its label below. Recorded observations are not verified fit or port assignments.';
+ const marks=rebuildMapMarks(),frame=addText(root,'div','');frame.className='rebuild-map-frame';
+ const img=addText(frame,'img','');img.src='data:'+f.type+';base64,'+f.data;img.alt=f.name;
+ const add=(x,y)=>{if(!rebuildMapEditing||rebuildBusy)return;if((r.marks||[]).length>=200){$('rebuildMapHint').textContent='200 location limit reached.';return;}const m={id:documentID(),fileId:f.id,x,y,kind:'Component',label:'Location '+(marks.length+1),maker:'',designation:'',quantity:1,material:'',hardness:'',evidence:'',notes:''};(r.marks??=[]).push(m);rebuildMapSelected=m.id;rebuildMapRender();};
+ if(rebuildMapEditing){img.onclick=e=>{const b=img.getBoundingClientRect();if(b.width&&b.height)add(Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),Math.max(0,Math.min(1,(e.clientY-b.top)/b.height)));};action(root,'Add center marker',()=>add(.5,.5));}
+ marks.forEach((m,i)=>{const pin=action(frame,String(i+1),()=>{rebuildMapSelected=m.id;rebuildMapRender();});pin.className='rebuild-map-pin';pin.style.left=(m.x*100)+'%';pin.style.top=(m.y*100)+'%';pin.setAttribute('aria-label','Location '+(i+1)+': '+m.label);pin.setAttribute('aria-pressed',String(m.id===rebuildMapSelected));});
+ const list=addText(root,'div','');list.className='rebuild-map-list';marks.forEach((m,i)=>{const button=action(list,(i+1)+'. '+m.label+(m.designation?' · '+m.designation:''),()=>{rebuildMapSelected=m.id;rebuildMapRender();});button.setAttribute('aria-pressed',String(m.id===rebuildMapSelected));});
+ const m=marks.find(x=>x.id===rebuildMapSelected);if(!m)return;
+ const details=addText(root,'article','');details.className='document-row';
+ if(rebuildMapEditing){
+  const kindLabel=addText(details,'label','Location type'),kind=addText(kindLabel,'select','');for(const name of ['O-ring','Seal','Bearing','Component','Port / connection','Inspection point']){const o=addText(kind,'option',name);o.value=name;}kind.value=m.kind;kind.onchange=()=>{m.kind=kind.value;rebuildMapRender();};
+  for(const [key,label,max] of [['label','Location name',160],['maker','Manufacturer (if confirmed)',120],['designation','Observed marking / part designation',120],['material','Observed or specified material',160],['hardness','Specified hardness',80],['evidence','Source / revision / verification evidence',1000],['notes','Private observations',2000]]){
+   const l=addText(details,'label',label),input=addText(l,max>=1000?'textarea':'input','');input.value=m[key];input.maxLength=max;input.oninput=()=>m[key]=input.value;
+  }
+  const l=addText(details,'label','Quantity at this location'),q=addText(l,'input','');q.type='number';q.min='1';q.max='999';q.value=String(m.quantity);q.oninput=()=>m.quantity=q.valueAsNumber;
+  action(details,'Refresh offline evidence',()=>rebuildMapRender());
+  const adjust=addText(details,'div','');adjust.className='row';
+  for(const [label,dx,dy] of [['←',-.02,0],['→',.02,0],['↑',0,-.02],['↓',0,.02]]){const b=action(adjust,label,()=>{m.x=Math.max(0,Math.min(1,m.x+dx));m.y=Math.max(0,Math.min(1,m.y+dy));rebuildMapRender();});b.setAttribute('aria-label','Move marker '+label);}
+  action(details,'Remove marker',()=>{r.marks=r.marks.filter(x=>x.id!==m.id);rebuildMapSelected=null;rebuildMapRender();});
+ }else{
+  addText(details,'h3',m.label);addText(details,'p',m.kind+' · Qty '+m.quantity+' · '+[m.maker,m.designation].filter(Boolean).join(' '));if(m.material||m.hardness)addText(details,'p','Material / hardness: '+[m.material,m.hardness].filter(Boolean).join(' · '));addText(details,'p','Evidence: '+(m.evidence||'Not recorded — unverified observation.'));if(m.notes)addText(details,'p',m.notes).className='note-body';
+ }
+ rebuildMapCatalog(m,details);
+}
+$('rebuildMapBack').onclick=()=>$('rebuildMapDialog').close();
+$('rebuildMapDialog').addEventListener('close',()=>{if(rebuildMapEditing&&rebuildDraft&&$('rebuildDialog').open&&!$('rebuildEditor').hidden)rebuildRenderSteps();rebuildMapFile=null;rebuildMapSelected=null;rebuildMapEditing=false;});
 
 const modalOrigins=new WeakMap(),modalStack=[];let clickedModalOrigin=null,modalHomeGeneration=0;
 function goHomeFromModal(){
