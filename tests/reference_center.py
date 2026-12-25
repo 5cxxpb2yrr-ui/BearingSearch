@@ -121,7 +121,23 @@ try:
         expect(page.frame_locator("#attachmentBody iframe").locator("h1")).to_have_text("Manufacturer guide QA")
         assert not any("track.png" in x for x in requests)
         page.click('[data-close-modal="attachmentViewer"]')
-        page.fill("#offlineCenterQuery","CAT-B")
+        expect(page.locator("#attachmentViewer")).to_be_hidden()
+        expect(page.locator("#attachmentBody iframe")).to_have_count(0)
+        expect(page.locator("#offlineCenter")).to_be_visible()
+        # Exercise an actual focused keyboard edit after the viewer returns focus.
+        # Two distinct queries each match one result, so verify the intermediate
+        # unfiltered state and the typed value rather than accepting a stale count.
+        query=page.locator("#offlineCenterQuery")
+        query.click()
+        expect(query).to_be_focused()
+        expect(query).to_have_value("HTML-C")
+        query.press("ControlOrMeta+A")
+        query.press("Backspace")
+        expect(query).to_have_value("")
+        expect(page.locator("#offlineCenterCount")).to_have_text("3 saved documents")
+        expect(page.locator("#offlineCenterResults article")).to_have_count(3)
+        query.press_sequentially("CAT-B")
+        expect(query).to_have_value("CAT-B")
         expect(page.locator("#offlineCenterCount")).to_have_text("1 saved documents")
         # The previous HTML-C filter also had one result; count alone is not a readiness guard.
         shared=page.locator("#offlineCenterResults article").filter(has_text="QA-shared-catalog.pdf")
