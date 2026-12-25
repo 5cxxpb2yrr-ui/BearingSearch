@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V6.3.0</title><meta name="bearingsearch-version" content="6.3.0">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V6.4.0</title><meta name="bearingsearch-version" content="6.4.0">
 <style>
 .report-source-link{display:block;margin-top:8px;overflow-wrap:anywhere}
 .report-notes{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -304,6 +304,30 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
   <div class="row"><button type="button" id="equipmentRegisterAdd" class="primary">Add equipment note</button></div>
   <p id="equipmentRegisterStatus" role="status"></p><div id="equipmentRegisterResults"></div>
 </dialog>
+<dialog id="rebuildDialog" class="bearing-dialog" aria-labelledby="rebuildTitle">
+ <div class="row between"><h2 id="rebuildTitle">Offline rebuild components</h2><button type="button" id="rebuildBack">Back</button></div>
+ <p class="muted">Private and offline. Author from verified OEM or site procedures. Confirm identity, isolation, depressurization and applicable safety requirements before work. Never infer torque, pressure or port functions from a photo.</p>
+ <p id="rebuildStatus" role="status"></p>
+ <section id="rebuildList">
+  <div class="row"><button id="rebuildNew" type="button" class="primary">New component</button></div>
+  <label>Import a reviewed component file<input id="rebuildImportFile" type="file" accept=".json,application/json"></label>
+  <div id="rebuildRows"></div><p class="muted">Export components individually for backup or technician handoff. These are separate from workspace backups and are never uploaded.</p>
+ </section>
+ <section id="rebuildEditor" hidden>
+  <label>Component name<input id="rebuild-title" maxlength="160"></label>
+  <label>Equipment / assembly tag<input id="rebuild-asset" maxlength="180"></label>
+  <label>Serial / identity<input id="rebuild-serial" maxlength="180"></label>
+  <label>Verified procedure source / revision<textarea id="rebuild-source" maxlength="1000"></textarea></label>
+  <label>Private notes / observations<textarea id="rebuild-notes" maxlength="8000"></textarea></label>
+  <h3>Ordered rebuild steps</h3><div id="rebuildSteps"></div><button id="rebuildAddStep" type="button">Add step</button>
+  <h3>Photos and documents</h3><label>Add JPG, PNG, WebP or PDF (25 MB total)<input id="rebuildAttach" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf"></label><div id="rebuildFiles"></div>
+  <div class="row"><button id="rebuildSave" type="button" class="primary">Save component</button><button id="rebuildEditorBack" type="button">Return to list</button></div>
+ </section>
+ <section id="rebuildGuide" hidden><div id="rebuildGuideBody"></div><div class="row">
+  <button id="rebuildEdit" type="button">Edit component</button><button id="rebuildExport" class="primary" type="button">Export this component</button><button id="rebuildDelete" type="button" class="danger-action">Delete component</button><button id="rebuildGuideBack" type="button">Return to list</button>
+ </div></section>
+ <section id="rebuildReview" hidden><h3>Review incoming component</h3><div id="rebuildReviewBody"></div><div class="row"><button id="rebuildApply" type="button" class="primary" disabled>Import reviewed component</button><button id="rebuildReviewBack" type="button">Cancel</button></div></section>
+</dialog>
 <dialog id="equipmentGroupDialog" class="bearing-dialog" aria-labelledby="equipmentGroupTitle">
   <div class="row between"><h2 id="equipmentGroupTitle">Equipment notes</h2><button id="equipmentGroupBack" type="button">Back</button></div>
   <p id="equipmentGroupIdentity" class="muted"></p>
@@ -373,7 +397,7 @@ dialog.bearing-dialog>.row:first-child>button.modal-back{min-width:60px;padding:
 <section id="refSuffix"><div class="grid"><label>Manufacturer<select id="suffixMake"><option>SKF</option><option>NTN</option><option>SNR</option></select></label><label>Deep groove designation<input id="suffixPart" type="text" placeholder="6205-2RSH/C3"></label></div><button id="suffixDecode">Decode supported suffixes</button><div id="suffixResult" role="status"></div><p class="notice">Limited to supported deep groove ball bearing codes. Unrecognized text must be confirmed; absence of a code is not proof of a specification.</p><p><a href="https://evolution.skf.com/us/added-versatility-as-use-of-rsh-heavy-duty-seals-is-extended/" target="_blank" rel="noopener noreferrer">SKF seal reference</a> · <a href="https://ntnamericas.com/technical-resources/faqs/" target="_blank" rel="noopener noreferrer">NTN technical FAQ</a> · <a href="https://eshop.ntn-snr.com/en/product/6210ZZ-SNR/6210ZZ" target="_blank" rel="noopener noreferrer">SNR product example</a></p></section>
 <section id="refDamage" hidden><p>Isolate equipment under site lockout/tagout procedures before inspecting. Preserve orientation, lubricant samples and damage photographs. These clues are not a definitive diagnosis.</p><div id="damageCards"></div><p><a href="https://evolution.skf.com/us/bearing-damage-analysis-iso-15243-is-here-to-help-you/" target="_blank" rel="noopener noreferrer">SKF ISO 15243 damage reference</a></p></section>
 <section id="refSupplier" hidden><p id="supplierContext" class="muted"></p><div id="supplierProduct"></div><p><a href="https://ntnamericas.com/distributor-locator/" target="_blank" rel="noopener noreferrer">NTN authorized distributor locator</a></p><p><a href="https://www.skf.com/group/organisation/for-distributors" target="_blank" rel="noopener noreferrer">SKF distributor resources</a></p><p><a href="https://eshop.ntn-snr.com/en/" target="_blank" rel="noopener noreferrer">NTN-SNR catalog and purchasing portal</a></p><p>Confirm exact suffix, cage, clearance, stock, quote and authorized seller before purchase. Links require internet; no live pricing or inventory is claimed.</p><button id="supplierCopy">Copy RFQ description</button><p id="supplierStatus" role="status"></p></section></dialog><dialog id="mountedDialog" class="bearing-dialog" aria-labelledby="mountedTitle"><div class="row between"><h2 id="mountedTitle">Mounted units · NTN</h2><button id="mountedClose">Close</button></div><p class="notice">Separate assembly dimensions. Never substitute a loose bearing on these values. Verify housing, insert, locking, bolt size, ratings and drawing.</p><div class="grid"><label>Part or family<input id="mountedQuery" type="search"></label><label>Housing<select id="mountedKind"><option value="">All</option><option>Pillow block</option><option>Two-bolt flange</option><option>Four-bolt flange</option></select></label><label>Shaft bore (mm)<input id="mountedBore" type="number" step="any" inputmode="decimal"></label><label>Mounting centers J (mm)<input id="mountedPitch" type="number" step="any" inputmode="decimal"></label></div><p class="muted">Dimensions matched within ±0.01 mm; do not round inch shaft sizes to metric equivalents.</p><p id="mountedCount" role="status"></p><div id="mountedResults"></div></dialog>
-<dialog id="backupDialog" class="bearing-dialog" aria-labelledby="backupTitle"><div class="row between"><h2 id="backupTitle">Backup &amp; recovery</h2><button id="backupClose">Close</button></div><p>Export favorites, notes, history, comparisons, saved references, imported technical records and offline documents as a local JSON file. Built-in catalogs stay embedded in the app. No cloud upload.</p><button id="backupExport" class="primary">Download workspace backup</button><details><summary>Manage offline document storage</summary><div id="documentStorage"></div></details><h3>Review restore</h3><label>Choose BearingSearch backup<input id="backupFile" type="file" accept=".json,application/json"></label><div id="backupReview" role="status">No backup selected.</div><label><input id="backupConfirm" type="checkbox" disabled> Replace this device's saved workspace with the reviewed backup</label><button id="backupApply" disabled>Apply reviewed restore</button><p id="backupStatus" role="status"></p></dialog>
+<dialog id="backupDialog" class="bearing-dialog" aria-labelledby="backupTitle"><div class="row between"><h2 id="backupTitle">Backup &amp; recovery</h2><button id="backupClose">Close</button></div><p>Export favorites, notes, history, comparisons, saved references, imported technical records and offline documents as a local JSON file. Built-in catalogs stay embedded in the app. No cloud upload. Offline rebuild components are backed up individually through Offline rebuilds and are not included in this workspace backup.</p><button id="backupExport" class="primary">Download workspace backup</button><details><summary>Manage offline document storage</summary><div id="documentStorage"></div></details><h3>Review restore</h3><label>Choose BearingSearch backup<input id="backupFile" type="file" accept=".json,application/json"></label><div id="backupReview" role="status">No backup selected.</div><label><input id="backupConfirm" type="checkbox" disabled> Replace this device's saved workspace with the reviewed backup</label><button id="backupApply" disabled>Apply reviewed restore</button><p id="backupStatus" role="status"></p></dialog>
 <dialog id="interchangeDialog" class="bearing-dialog" aria-labelledby="interchangeTitle"><div class="row between"><h2 id="interchangeTitle">Interchange review</h2><button id="interchangeClose">Close</button></div><p class="notice">Screening only. Never a manufacturer-approved replacement. Missing or incompatible specifications require manual review.</p><div class="grid"><label>Reference<select id="interchangeRef"></select></label><label>Candidate<select id="interchangeCandidate"></select></label><label>Required dynamic rating (kN), optional<input id="reqC" type="number" step="any" inputmode="decimal"></label><label>Required static rating (kN), optional<input id="reqC0" type="number" step="any" inputmode="decimal"></label><label>Operating speed (rpm), optional<input id="reqSpeed" type="number" step="any" inputmode="decimal"></label></div><button id="interchangeRun" class="primary">Review specifications</button><button id="interchangeShare" type="button" disabled>Share review</button><div id="interchangeResult" role="status"></div><p class="muted">Confirm load calculation, speed basis/lubrication, shaft and housing fit, contact angle, precision, mounting and operating conditions against OEM documentation.</p></dialog><dialog id="universalDialog" class="bearing-dialog" aria-labelledby="universalTitle"><div class="row between"><h2 id="universalTitle">Universal lookup</h2><button id="universalClose">Close</button></div>
 <label>Part number, model, serial or asset<input id="universalQuery" type="search" autocomplete="off" placeholder="Search all manufacturers and local records"></label>
 <div class="row lookup-toolbar"><button id="nameplateScanSearch" type="button">Scan nameplate</button><button id="lookupToolsOpen" type="button" aria-haspopup="dialog" aria-controls="lookupToolsDialog">Filters &amp; tools</button></div>
@@ -682,7 +706,7 @@ for(const o of $('type').options){const v=o.value,r=data.find(r=>r.type===v);if(
 for(const v of mfgChoices){const label=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=v;label.append(i,document.createTextNode(v==='generic'?'Generic / unspecified':v));$('candidateMfg').append(label)}
 const clearCandidateFilters=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;$('documentedMatch').checked=false};const previousReset=$('reset').onclick;$('reset').onclick=()=>{clearCandidateFilters();previousReset()};$('modalReset').onclick=()=>$('reset').click();$('openFilters').onclick=()=>$('filterDialog').showModal();$('closeFilters').onclick=$('applyFilters').onclick=()=>$('filterDialog').close();$('allTypes').onclick=()=>{$('type').value='';render()};$('candidateMfg').onchange=$('documentedMatch').onchange=()=>{matchGroup=-1;render()};$('clearCandidates').onclick=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;matchGroup=-1;render()};$('homeCount').textContent=data.length+' records · '+data.filter(r=>r.verified).length+' manufacturer-sourced · Offline ready';$('homeForm').onsubmit=e=>{e.preventDefault();$('reset').click();$('query').value=$('homeQuery').value;show('search');render()};document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{$('reset').click();show('search');const action=b.dataset.home;if(action==='types')$('filterDialog').showModal();else if(action==='dimensions')$('bore').focus();else if(action==='catalog'){$('verifiedOnly').checked=true;render()}else $('query').focus()});render();show('home');
 /* V4.7 local workspace and photo identification */
-const RELEASE='6.3.0', STORE='bearingsearch.workspace.v1';
+const RELEASE='6.4.0', STORE='bearingsearch.workspace.v1';
 document.title='BearingSearch V'+RELEASE;
 if($('releaseVersion'))$('releaseVersion').textContent='V'+RELEASE;
 document.querySelector('meta[name="bearingsearch-version"]')?.setAttribute('content',RELEASE);
@@ -5809,12 +5833,181 @@ equipmentRegisterLauncher.innerHTML='<b>Installed equipment</b><small>Find recor
 $('homeGroup-workspace').querySelector('.module-menu').prepend(equipmentRegisterLauncher);
 equipmentRegisterLauncher.onclick=()=>openEquipmentRegister();
 
+const rebuildLauncher=document.createElement('button');rebuildLauncher.type='button';rebuildLauncher.id='rebuildOpen';rebuildLauncher.innerHTML='<b>Offline rebuilds</b><small>Private step-by-step components, photos and technician handoff</small>';
+$('homeGroup-workspace').querySelector('.module-menu').prepend(rebuildLauncher);
+/* V6.4 — portable private rebuild component. No network or catalog writes. */
+const REBUILD_KEY='rebuildComponents.v1', REBUILD_MAX=25_000_000, REBUILD_TOTAL=75_000_000;
+const rebuildPhases=['Preparation','Teardown','Inspection','Reassembly','Verification'];
+let rebuildActive=null,rebuildDraft=null,rebuildImport=null,rebuildBusy=false,rebuildEpoch=0,rebuildStep=0;
+const rebuildText=(v,max,required=false)=>noteText(v,max,required);
+const rebuildId=v=>{if(typeof v!=='string'||!/^[-a-f0-9]{20,64}$/.test(v))throw Error('Invalid component or revision identifier.');return v;};
+const rebuildDate=v=>{if(typeof v!=='string'||!Number.isFinite(Date.parse(v))||new Date(v).toISOString()!==v)throw Error('Invalid revision date.');return v;};
+const rebuildSize=r=>r.files.reduce((n,f)=>n+f.size,0);
+function rebuildShape(r){
+ if(!r||typeof r!=='object'||!Array.isArray(r.steps)||r.steps.length>100||!Array.isArray(r.files)||r.files.length>40)throw Error('Invalid rebuild component.');
+ const ids=new Set(),fileIds=new Set();
+ const steps=r.steps.map(s=>{
+  const id=rebuildId(s?.id);if(ids.has(id)||!rebuildPhases.includes(s.phase))throw Error('Invalid or duplicate step.');
+  ids.add(id);return {id,phase:s.phase,title:rebuildText(s.title,160,true),instruction:rebuildText(s.instruction,4000,true),check:rebuildText(s.check,2000)};
+ });
+ const files=r.files.map(f=>{
+  const id=rebuildId(f?.id);if(fileIds.has(id)||!(f.stepId===''||ids.has(f.stepId)))throw Error('Invalid or duplicate attachment link.');
+  if(!['application/pdf','image/jpeg','image/png','image/webp'].includes(f.type)||!Number.isInteger(f.size)||f.size<1||f.size>REBUILD_MAX||typeof f.data!=='string'||f.data.length!==Math.ceil(f.size/3)*4||! /^[a-f0-9]{64}$/.test(f.sha256))throw Error('Invalid attachment metadata.');
+  fileIds.add(id);return {id,stepId:f.stepId,name:rebuildText(f.name,240,true),type:f.type,size:f.size,sha256:f.sha256,data:f.data};
+ });
+ const result={id:rebuildId(r.id),revisionId:rebuildId(r.revisionId),previousRevisionId:r.previousRevisionId===''?'':rebuildId(r.previousRevisionId),updatedAt:rebuildDate(r.updatedAt),copyOf:r.copyOf===undefined?'':r.copyOf,title:rebuildText(r.title,160,true),asset:rebuildText(r.asset,180),serial:rebuildText(r.serial,180),source:rebuildText(r.source,1000),notes:rebuildText(r.notes,8000),steps,files};
+ if((result.copyOf!==''&&!/^[a-f0-9]{64}$/.test(result.copyOf))||result.revisionId===result.previousRevisionId||rebuildSize(result)>REBUILD_MAX)throw Error('Invalid revision or component exceeds 25 MB attachment limit.');
+ return result;
+}
+async function rebuildFileBlob(f){
+ const raw=atob(f.data);if(raw.length!==f.size)throw Error('Attachment size mismatch: '+f.name);
+ const blob=await checkedDocument(new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))]),f.name);
+ if(blob.type!==f.type||await knowledgeHash(blob)!==f.sha256)throw Error('Attachment integrity check failed: '+f.name);
+ return blob;
+}
+async function rebuildVerify(r){const record=rebuildShape(r);for(const f of record.files)await rebuildFileBlob(f);return record;}
+async function rebuildTransaction(change){
+ const db=await openDocumentDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('knowledgeMeta',change?'readwrite':'readonly'),store=tx.objectStore('knowledgeMeta'),req=store.get(REBUILD_KEY);
+  let result,problem;
+  req.onsuccess=()=>{try{
+   const rows=req.result?.value??[];if(!Array.isArray(rows)||rows.length>40)throw Error('Invalid local rebuild collection.');
+   const current=rows.map(rebuildShape);
+   result=change?change(current):current;
+   if(change){
+    result=result.map(rebuildShape);
+    if(result.length>40||new Set(result.map(r=>r.id)).size!==result.length||result.reduce((n,r)=>n+rebuildSize(r),0)>REBUILD_TOTAL)throw Error('Private rebuild storage limit: 40 components / 75 MB attachments. Export before removing unused records.');
+    store.put({key:REBUILD_KEY,value:result});
+   }
+  }catch(e){problem=e;tx.abort();}};
+  tx.oncomplete=()=>{db.close();resolve(result);};tx.onabort=()=>{db.close();reject(problem||tx.error||Error('Private rebuild transaction aborted.'));};
+ });
+}
+function rebuildBlank(){return {id:documentID(),revisionId:documentID(),previousRevisionId:'',updatedAt:new Date().toISOString(),copyOf:'',title:'',asset:'',serial:'',source:'',notes:'',steps:[],files:[]};}
+function rebuildSetStatus(s){$('rebuildStatus').textContent=s;}
+function rebuildPanel(panel){
+ for(const id of ['rebuildList','rebuildEditor','rebuildGuide','rebuildReview'])$(id).hidden=id!==panel;
+ rebuildSetStatus('');
+}
+async function rebuildList(){
+ rebuildEpoch++;rebuildDraft=null;rebuildImport=null;rebuildActive=null;rebuildPanel('rebuildList');const root=$('rebuildRows');root.replaceChildren();
+ try{const rows=await rebuildTransaction();for(const r of rows.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt))){
+  const row=addText(root,'article','');row.className='document-row';action(row,r.title,()=>rebuildOpenGuide(r)).className='summary-launch';
+  addText(row,'small',[r.asset,r.serial,r.steps.length+' steps',r.files.length+' files'].filter(Boolean).join(' · '));
+ }if(!rows.length)addText(root,'p','No private rebuild components. Create one or import a component file.');}catch(e){rebuildSetStatus(e.message);}
+}
+function rebuildCapture(){if(!rebuildDraft)return;for(const key of ['title','asset','serial','source','notes'])rebuildDraft[key]=$('rebuild-'+key).value;}
+function rebuildEdit(r){
+ rebuildDraft=r?structuredClone(r):rebuildBlank();
+ rebuildPanel('rebuildEditor');
+ for(const key of ['title','asset','serial','source','notes'])$('rebuild-'+key).value=rebuildDraft[key];
+ rebuildRenderSteps();
+}
+function rebuildRenderSteps(){
+ const root=$('rebuildSteps');root.replaceChildren();
+ rebuildDraft.steps.forEach((s,i)=>{
+  const row=addText(root,'article','');row.className='document-row';
+  addText(row,'strong','Step '+(i+1));
+  const phaseLabel=addText(row,'label','Phase'),phase=addText(phaseLabel,'select','');for(const p of rebuildPhases){const o=addText(phase,'option',p);o.value=p;}phase.value=s.phase;phase.onchange=()=>s.phase=phase.value;
+  for(const [key,label,max,multi] of [['title','Step title',160,false],['instruction','Verified procedure / observation',4000,true],['check','Inspection / completion evidence',2000,true]]){
+   const l=addText(row,'label',label),input=addText(l,multi?'textarea':'input','');input.maxLength=max;input.value=s[key];input.oninput=()=>s[key]=input.value;
+  }
+  const controls=addText(row,'div','');controls.className='row';
+  const move=(delta)=>{const list=rebuildDraft.steps;[list[i],list[i+delta]]=[list[i+delta],list[i]];rebuildRenderSteps();};
+  action(controls,'Move up',()=>move(-1)).disabled=i===0;action(controls,'Move down',()=>move(1)).disabled=i===rebuildDraft.steps.length-1;
+  action(controls,'Remove step',()=>{if(rebuildDraft.files.some(f=>f.stepId===s.id)){rebuildSetStatus('Remove or reassign its files first.');return;}rebuildDraft.steps.splice(i,1);rebuildRenderSteps();});
+ });
+ const files=$('rebuildFiles');files.replaceChildren();for(const f of rebuildDraft.files){
+  const row=addText(files,'article','');row.className='document-row';addText(row,'strong',f.name);addText(row,'small',(f.size/1_000_000).toFixed(2)+' MB');
+  const l=addText(row,'label','Attach to'),select=addText(l,'select','');
+  for(const [val,name] of [['','Component overview'],...rebuildDraft.steps.map((s,i)=>[s.id,'Step '+(i+1)+': '+(s.title||'Untitled')])]){const o=addText(select,'option',name);o.value=val;}
+  select.value=f.stepId;select.onchange=()=>f.stepId=select.value;
+  action(row,'Remove file',()=>{rebuildDraft.files=rebuildDraft.files.filter(x=>x.id!==f.id);rebuildRenderSteps();});
+ }
+}
+async function rebuildAddFile(file){
+ if(!file||!rebuildDraft||rebuildBusy)return;rebuildBusy=true;
+ try{if(rebuildDraft.files.length>=40||rebuildSize(rebuildDraft)+file.size>REBUILD_MAX)throw Error('Component attachment limit reached (40 files / 25 MB).');
+  const blob=await checkedDocument(file,file.name);if(blob.type==='text/html')throw Error('Use PDF, JPG, PNG or WebP for rebuild attachments.');
+  rebuildDraft.files.push({id:documentID(),stepId:'',name:rebuildText(file.name,240,true),type:blob.type,size:blob.size,data:await blobBase64(blob),sha256:await knowledgeHash(blob)});rebuildRenderSteps();rebuildSetStatus('File staged locally. Save component to retain it.');
+ }catch(e){rebuildSetStatus(e.message);}finally{rebuildBusy=false;$('rebuildAttach').value='';}
+}
+async function rebuildSave(){
+ if(!rebuildDraft||rebuildBusy)return;rebuildBusy=true;
+ try{rebuildCapture();const previous=rebuildActive?.revisionId||'',record=await rebuildVerify({...rebuildDraft,previousRevisionId:previous,revisionId:documentID(),updatedAt:new Date().toISOString()});
+  await rebuildTransaction(rows=>{const existing=rows.find(x=>x.id===record.id);if((existing?.revisionId||'')!==previous)throw Error('Component changed in another tab. Reopen before editing.');return [...rows.filter(x=>x.id!==record.id),record];});
+  rebuildDraft=null;rebuildOpenGuide(record);rebuildSetStatus('Saved locally. Export this component for a private backup.');
+ }catch(e){rebuildSetStatus(e.message);}finally{rebuildBusy=false;}
+}
+function rebuildOpenGuide(r){rebuildActive=r;rebuildDraft=null;rebuildStep=0;rebuildPanel('rebuildGuide');rebuildRenderGuide();}
+function rebuildRenderGuide(){
+ const r=rebuildActive,root=$('rebuildGuideBody');root.replaceChildren();
+ addText(root,'h3',r.title);addText(root,'p',[r.asset,r.serial].filter(Boolean).join(' · '));addText(root,'small','Revision '+r.revisionId+' · '+new Date(r.updatedAt).toLocaleString());
+ addText(root,'p','Procedure source: '+(r.source||'Not recorded — draft only; consult verified OEM/site procedure.'));if(r.notes)addText(root,'p',r.notes).className='note-body';
+ const showFile=(parent,f)=>{
+  const row=addText(parent,'article','');row.className='document-row';
+  if(f.type.startsWith('image/')){const img=addText(row,'img','');img.src='data:'+f.type+';base64,'+f.data;img.alt=f.name;img.style.cssText='max-width:100%;max-height:240px;object-fit:contain;display:block';}
+  addText(row,'strong',f.name);action(row,'View offline',async()=>{try{const blob=await rebuildFileBlob(f);if($('rebuildDialog').open&&rebuildActive===r&&!$('rebuildGuide').hidden)viewAttachment({id:f.id,name:f.name,blob});}catch(e){rebuildSetStatus(e.message);}});action(row,'Download original',async()=>{try{const blob=await rebuildFileBlob(f);downloadText(blob,f.name,blob.type);}catch(e){rebuildSetStatus(e.message);}});
+ };
+ for(const f of r.files.filter(f=>!f.stepId))showFile(root,f);
+ const s=r.steps[rebuildStep];
+ if(s){
+  const current=addText(root,'article','');current.className='document-row';addText(current,'small','Current · '+(rebuildStep+1)+' / '+r.steps.length+' · '+s.phase);addText(current,'h3',s.title);addText(current,'p',s.instruction).className='note-body';if(s.check)addText(current,'p','Review evidence: '+s.check).className='note-body';for(const f of r.files.filter(f=>f.stepId===s.id))showFile(current,f);
+  const controls=addText(root,'div','');controls.className='row';action(controls,'Previous step',()=>{rebuildStep--;rebuildRenderGuide();}).disabled=rebuildStep===0;action(controls,'Next step',()=>{rebuildStep++;rebuildRenderGuide();}).disabled=rebuildStep>=r.steps.length-1;
+  if(r.steps[rebuildStep+1])addText(root,'p','Next: '+r.steps[rebuildStep+1].title);
+ }else addText(root,'p','No steps recorded. Edit to author a verified procedure.');
+ const overview=addText(root,'details','');addText(overview,'summary','Step overview');r.steps.forEach((s,i)=>action(overview,(i+1)+'. '+s.phase+' · '+s.title,()=>{rebuildStep=i;rebuildRenderGuide();}));
+}
+async function rebuildExport(){
+ if(!rebuildActive||rebuildBusy)return;const r=rebuildActive;
+ if(!confirm('Export only this rebuild component, including its private notes, identity and attachments? The JSON file is not encrypted. Save in approved storage.'))return;
+ rebuildBusy=true;try{const record=await rebuildVerify(r),payload={format:'BearingSearch.rebuildComponent',schema:1,record,sha256:await knowledgeHash(record)};downloadText(JSON.stringify(payload),'BearingSearch-rebuild-'+record.id+'.json','application/json');rebuildSetStatus('Component exported. No other local records included.');}catch(e){rebuildSetStatus(e.message);}finally{rebuildBusy=false;}
+}
+async function rebuildPrepareImport(file){
+ if(!file||rebuildBusy)return;rebuildBusy=true;const epoch=++rebuildEpoch;rebuildImport=null;rebuildPanel('rebuildReview');$('rebuildApply').disabled=true;$('rebuildReviewBody').replaceChildren();
+ try{if(file.size>36_000_000)throw Error('Component file exceeds import size limit.');
+  const p=JSON.parse(await file.text());if(p?.format!=='BearingSearch.rebuildComponent'||p.schema!==1||! /^[a-f0-9]{64}$/.test(p.sha256||''))throw Error('Not a supported private rebuild component.');
+  const r=await rebuildVerify(p.record);if(await knowledgeHash(r)!==p.sha256)throw Error('Component integrity check failed.');
+  const rows=await rebuildTransaction(),local=rows.find(x=>x.id===r.id),same=(local&&JSON.stringify(local)===JSON.stringify(r))||rows.some(x=>x.copyOf===p.sha256),advance=local&&r.previousRevisionId===local.revisionId&&r.revisionId!==local.revisionId;
+  if(epoch!==rebuildEpoch)return;
+  const root=$('rebuildReviewBody');addText(root,'h3',r.title);addText(root,'p',[r.asset,r.serial,r.steps.length+' steps',r.files.length+' verified attachments'].filter(Boolean).join(' · '));addText(root,'p','Source: '+(r.source||'Not recorded'));addText(root,'p','Incoming revision: '+r.revisionId);
+  if(local)addText(root,'p','Local revision: '+local.revisionId);
+  const review=addText(root,'details','');addText(review,'summary','Inspect incoming steps, notes and files');if(r.notes)addText(review,'p',r.notes).className='note-body';
+  r.steps.forEach((s,i)=>{addText(review,'strong',(i+1)+'. '+s.phase+' · '+s.title);addText(review,'p',s.instruction);if(s.check)addText(review,'p','Evidence: '+s.check);});for(const f of r.files)addText(review,'p',f.name+' · '+f.size+' bytes · '+(f.stepId?'Step '+(r.steps.findIndex(s=>s.id===f.stepId)+1):'Overview'));
+  addText(root,'strong',same?'Identical component — nothing to add.':local?(advance?'Direct successor. Review before replacing this component.':'Revision conflict. Import as a separate copy; local component stays unchanged.'):'New component. No other private records will change.');
+  rebuildImport={r,digest:p.sha256,localRevision:local?.revisionId||'',mode:same?'same':local?(advance?'advance':'copy'):'new'};$('rebuildApply').disabled=!!same;$('rebuildApply').textContent=advance?'Apply reviewed revision':local?'Import separate copy':'Import reviewed component';
+ }catch(e){if(epoch===rebuildEpoch)rebuildSetStatus('Import rejected: '+e.message);}finally{rebuildBusy=false;$('rebuildImportFile').value='';}
+}
+async function rebuildApply(){
+ const p=rebuildImport;if(!p||p.mode==='same'||rebuildBusy)return;rebuildBusy=true;$('rebuildApply').disabled=true;
+ try{const r=p.mode==='copy'?{...p.r,id:documentID(),revisionId:documentID(),previousRevisionId:'',updatedAt:new Date().toISOString(),copyOf:p.digest}:p.r;
+  await rebuildTransaction(rows=>{const current=rows.find(x=>x.id===p.r.id);if((current?.revisionId||'')!==p.localRevision||rows.some(x=>x.copyOf===p.digest))throw Error('Local component changed after review. Reimport and review again.');return [...rows.filter(x=>x.id!==r.id),r];});
+  rebuildImport=null;rebuildOpenGuide(r);rebuildSetStatus('Reviewed component imported locally. Other records unchanged.');
+ }catch(e){rebuildSetStatus('Import not applied: '+e.message);$('rebuildApply').disabled=false;}finally{rebuildBusy=false;}
+}
+function rebuildCanLeave(){return !rebuildBusy&&(!$('rebuildDialog').open||!rebuildDraft||confirm('Discard unsaved rebuild edits?'));}
+$('rebuildOpen').onclick=()=>{$('rebuildDialog').showModal();rebuildList();};
+$('rebuildBack').onclick=()=>{if(rebuildCanLeave())$('rebuildDialog').close();};
+$('rebuildDialog').addEventListener('cancel',e=>{if(!rebuildCanLeave())e.preventDefault();});
+$('rebuildDialog').addEventListener('close',()=>{rebuildEpoch++;rebuildDraft=null;rebuildImport=null;rebuildActive=null;});
+$('rebuildNew').onclick=()=>{rebuildActive=null;rebuildEdit(null);};
+$('rebuildEdit').onclick=()=>rebuildEdit(rebuildActive);
+$('rebuildAddStep').onclick=()=>{if(rebuildDraft.steps.length>=100){rebuildSetStatus('100 step limit reached.');return;}rebuildDraft.steps.push({id:documentID(),phase:'Preparation',title:'',instruction:'',check:''});rebuildRenderSteps();};
+$('rebuildAttach').onchange=e=>rebuildAddFile(e.target.files[0]);
+$('rebuildSave').onclick=rebuildSave;
+$('rebuildExport').onclick=rebuildExport;
+$('rebuildImportFile').onchange=e=>rebuildPrepareImport(e.target.files[0]);
+$('rebuildApply').onclick=rebuildApply;
+for(const id of ['rebuildEditorBack','rebuildGuideBack','rebuildReviewBack'])$(id).onclick=()=>{if(rebuildCanLeave())rebuildList();};
+$('rebuildDelete').onclick=async()=>{const r=rebuildActive;if(!r||rebuildBusy||!confirm('Delete this private component and its attachments? Export a backup first.'))return;rebuildBusy=true;try{await rebuildTransaction(rows=>{if(rows.find(x=>x.id===r.id)?.revisionId!==r.revisionId)throw Error('Component changed. Reopen it.');return rows.filter(x=>x.id!==r.id);});await rebuildList();}catch(e){rebuildSetStatus(e.message);}finally{rebuildBusy=false;}};
+
 const modalOrigins=new WeakMap(),modalStack=[];let clickedModalOrigin=null,modalHomeGeneration=0;
 function goHomeFromModal(){
   if(backupBusy||centerBusy||knowledgeImportBusy)return;
   if($('importDialog').open&&(reviewedImport||pdfParsing||($('importText').value.trim()&&!$('importResult').textContent.includes('references imported locally')))&&!confirm('Leave the import review? Unaccepted references will not be imported.'))return;
   if($('componentReportSaveDialog').open&&!confirm('Leave the unsaved comparison report?'))return;
-  if(!noteCanLeave())return;
+  if(!noteCanLeave()||!rebuildCanLeave())return;
   modalHomeGeneration++;returnFromXref=null;
   for(const dialog of [...modalStack].reverse())if(dialog.open)dialog.close();
   for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
