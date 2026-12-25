@@ -126,6 +126,60 @@ try:
         page.click("#backupApply")
         expect(page.locator("#backupStatus")).to_contain_text("Reviewed backup restored")
         assert page.evaluate("async()=> (await documentTransaction()).find(d=>d.name==='shared.pdf').links.length") == 2
+        # Large offline catalog: original bytes > 29 MB on an actual O-ring record.
+        import hashlib
+        page.click("#backupClose")
+        oring=page.evaluate("oringReferences().find(r=>r.id==='oring:jis-p16')")
+        show(oring)
+        # Valid one-page PDF with an unreferenced large stream; no proprietary data.
+        content=b"q Q"
+        objects=[b"<< /Type /Catalog /Pages 2 0 R >>",b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R >>",b"<< /Length 3 >>\nstream\n"+content+b"\nendstream",b"<< /Length 31000000 >>\nstream\n"+b" "*31000000+b"\nendstream"]
+        large=bytearray(b"%PDF-1.4\n"); offsets=[0]
+        for i,obj in enumerate(objects,1):
+            offsets.append(len(large));large.extend(str(i).encode()+b" 0 obj\n"+obj+b"\nendobj\n")
+        start=len(large);large.extend(b"xref\n0 6\n0000000000 65535 f \n"+b"".join(f"{o:010d} 00000 n \n".encode() for o in offsets[1:])+b"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+str(start).encode()+b"\n%%EOF\n")
+        large_path=Path(profile)/"synthetic-large-oring.pdf";large_path.write_bytes(large)
+        page.locator(".spec-files input[type=file]").set_input_files(large_path)
+        expect(page.get_by_text("synthetic-large-oring.pdf",exact=True)).to_be_visible(timeout=60000)
+        count(4)
+        digest=hashlib.sha256(large).hexdigest()
+        assert page.evaluate("async()=>{const d=(await documentTransaction()).find(d=>d.name==='synthetic-large-oring.pdf');return [d.blob.size,await knowledgeHash(d.blob)]}")==[len(large),digest]
+        close()
+        page.reload()
+        show(oring)
+        expect(page.get_by_text("synthetic-large-oring.pdf",exact=True)).to_be_visible()
+        close()
+        page.evaluate("document.querySelector('#backupOpen').click()")
+        with page.expect_download(timeout=60000) as dl:
+            page.click("#backupBinaryExport")
+        binary=Path(dl.value.path())
+        binary_bytes=binary.read_bytes()
+        assert binary_bytes.startswith(b"BSLIB01\n")
+        corrupt=Path(profile)/"corrupt.bsbackup"
+        corrupt.write_bytes(binary_bytes[:-1]+bytes([binary_bytes[-1]^1]))
+        page.locator("#backupFile").set_input_files(corrupt)
+        expect(page.locator("#backupReview")).to_contain_text("Document integrity check failed",timeout=60000)
+        expect(page.locator("#backupApply")).to_be_disabled()
+        page.locator("#backupFile").set_input_files(binary)
+        expect(page.locator("#backupConfirm")).to_be_enabled(timeout=60000)
+        expect(page.locator("#backupReview")).to_contain_text("Offline documents: 4 → 4")
+        page.check("#backupConfirm")
+        page.click("#backupApply")
+        expect(page.locator("#backupStatus")).to_contain_text("Reviewed backup restored",timeout=90000)
+        assert page.evaluate("async()=>{const d=(await documentTransaction()).find(d=>d.name==='synthetic-large-oring.pdf');return [d.blob.size,await knowledgeHash(d.blob)]}")==[len(large),digest]
+        # A multi-file library over the old 75 MB boundary automatically uses binary backup.
+        page.click("#backupClose")
+        show(oring)
+        extra=Path(profile)/"synthetic-large-catalog-2.pdf";extra.write_bytes(large)
+        extra2=Path(profile)/"synthetic-large-catalog-3.pdf";extra2.write_bytes(large)
+        page.locator(".spec-files input[type=file]").set_input_files([extra,extra2])
+        count(6)
+        close()
+        page.evaluate("document.querySelector('#backupOpen').click()")
+        with page.expect_download(timeout=90000) as auto_dl:
+            page.click("#backupExport")
+        assert auto_dl.value.suggested_filename.endswith(".bsbackup")
+        assert Path(auto_dl.value.path()).stat().st_size>93_000_000
         assert not errors, errors
         print("PASS:",engine,"legacy migration, multi-upload, safe HTML, image viewer, shared catalog, offline reload, unlink, validated backup restore")
         ctx.close()
