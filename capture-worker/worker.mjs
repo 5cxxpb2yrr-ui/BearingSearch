@@ -29,7 +29,7 @@ async function body(req,max){
 export function validateCapture(data){
  if(Object.keys(data).some(k=>!['sourceUrl','imageBase64','mimeType'].includes(k)))throw Error('Unexpected capture fields');
  const sourceUrl=sourceURL(data.sourceUrl);
- if(!data.imageBase64){if(!sourceUrl||data.mimeType)throw Error('Share one image or HTTPS source URL');return {sourceUrl,mimeType:'',imageBase64:'',size:0};}
+ if(data.imageBase64===undefined||data.imageBase64===''){if(!sourceUrl||data.mimeType)throw Error('Share one image or HTTPS source URL');return {sourceUrl,mimeType:'',imageBase64:'',size:0};}
  const base64=data.imageBase64;
  if(typeof base64!=='string'||base64.length>Math.ceil(CAPTURE_BYTES/3)*4||base64.length%4!==0||!/^[A-Za-z0-9+/]+={0,2}$/.test(base64))throw Error('Invalid or oversized image encoding');
  const raw=atob(base64);if(!raw.length||raw.length>CAPTURE_BYTES)throw Error('Image exceeds 2 MB');

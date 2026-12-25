@@ -6366,7 +6366,7 @@ async function captureReview(config,id,gen){
   if(row.mimeType){const blob=captureBlob(row);localPreview(blob);}
   else{
    addText(root,'p','A link is not an image. Preview a direct image link only if you recognize its source, or download an image from the source page and choose the local file. No source is automatically fetched.');
-   action(root,'Preview shared direct image URL',async()=>{if(busy)return;const request=++previewGen;image=null;sync();result.textContent='Loading selected source image…';try{const candidate=await reviewedOnlineImage(captureSourceURL(source.value),undefined);if(captureActive(gen)&&previewGen===request)showImage(candidate);}catch(e){if(captureActive(gen)&&previewGen===request)result.textContent='Direct image unavailable: '+e.message+' Download the image yourself and choose a local file.';}});
+   action(root,'Preview shared direct image URL',async()=>{if(busy)return;const request=++previewGen;image=null;sync();result.textContent='Loading selected source image…';const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),30000);try{const candidate=await reviewedOnlineImage(captureSourceURL(source.value),controller.signal);if(captureActive(gen)&&previewGen===request)showImage(candidate);}catch(e){if(captureActive(gen)&&previewGen===request)result.textContent='Direct image unavailable: '+e.message+' Download the image yourself and choose a local file.';}finally{clearTimeout(timeout);}});
    const picker=addText(root,'input','');picker.type='file';picker.accept='image/jpeg,image/png,image/webp';picker.hidden=true;picker.onchange=()=>localPreview(picker.files[0]);action(root,'Choose downloaded image',()=>picker.click());
   }
   sync();captureStatus('Review required. Nothing attached.');

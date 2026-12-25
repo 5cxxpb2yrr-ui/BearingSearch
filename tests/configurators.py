@@ -7,6 +7,7 @@ from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 import re
+import base64
 import subprocess
 from urllib.parse import urlparse, parse_qs
 
@@ -893,6 +894,21 @@ try:
         save.click()
         expect(page.locator("#captureStatus")).to_contain_text("Pending capture removed")
         assert page.evaluate("async()=> (await documentTransaction()).filter(d=>d.id.startsWith('capture:')).length===1")
+        # URL-only capture: manually chosen image, original source link and a
+        # distinct exact reference, with no automatic URL retrieval.
+        page.locator("#captureItems article").filter(has_text="reference-page").get_by_role("button",name="Review capture").click()
+        expect(root).to_contain_text("No source is automatically fetched")
+        image_data=page.evaluate("""()=>{const c=document.createElement('canvas');c.width=2;c.height=2;c.getContext('2d').fillRect(0,0,2,2);return c.toDataURL('image/png').split(',')[1]}""")
+        with page.expect_file_chooser() as chooser:
+            root.get_by_role("button",name="Choose downloaded image").click()
+        chooser.value.set_files({"name":"downloaded.png","mimeType":"image/png","buffer":base64.b64decode(image_data)})
+        expect(root).to_contain_text("2 × 2 px")
+        root.get_by_label("Find exact reference by manufacturer or part number").fill("AN-114")
+        root.get_by_role("button",name="Select Wonyoung AN-114 · Seals & O-rings",exact=True).click()
+        root.get_by_role("button",name="Save reviewed capture to reference").click()
+        expect(page.locator("#captureStatus")).to_contain_text("Pending capture removed")
+        assert page.evaluate("""async()=>{const d=(await documentTransaction()).find(d=>d.id==='capture:12345678-1234-1234-1234-123456789abd');
+          return d&&d.links.length===1&&d.links[0]===componentFileKey(oringReferences().find(r=>r.title==='Wonyoung AN-114'))&&d.source.url==='https://example.org/reference-page'}""")
         page.click('[data-close-modal="captureInboxDialog"]')
         expect(page.locator("#captureInboxDialog")).to_be_hidden()
         expect(page.locator("#captureToken")).to_have_value("")
