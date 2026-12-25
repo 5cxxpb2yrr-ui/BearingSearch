@@ -34,7 +34,7 @@ try:
             headers={"access-control-allow-origin":"*"}
             if "/shared.pdf" in path:r.fulfill(status=200,content_type="application/pdf",headers=headers,body=pdf)
             elif "/guide" in path:r.fulfill(status=200,content_type="text/html",headers=headers,body=html)
-            elif "/large.pdf" in path:r.fulfill(status=200,headers={**headers,"content-length":"25000001"},body=pdf)
+            elif "/large.pdf" in path:r.fulfill(status=200,headers={**headers,"content-length":"100000001"},body=pdf)
             else:r.fulfill(status=403,headers=headers,body="blocked")
         ctx.route("https://example.org/**",route)
         page.goto(url)
@@ -51,7 +51,7 @@ try:
                 window.qaFetches.push(u);
                 if(u.includes("/shared.pdf"))return new Response(pdf,{headers:{"Content-Type":"application/pdf"}});
                 if(u.includes("/guide"))return new Response(html,{headers:{"Content-Type":"text/html"}});
-                if(u.includes("/large.pdf"))return new Response(pdf,{headers:{"Content-Length":"25000001"}});
+                if(u.includes("/large.pdf"))return new Response(pdf,{headers:{"Content-Length":"100000001"}});
                 return new Response("blocked",{status:403});
               };
             }""",{"pdf":pdf.decode(),"html":html.decode()})
@@ -92,6 +92,7 @@ try:
         expect(page.locator("#offlineBatchResults")).to_contain_text("Saved:")
         expect(page.locator("#offlineBatchResults")).to_contain_text("QA blocked guide")
         expect(page.locator("#offlineBatchResults")).to_contain_text("QA oversized guide")
+        expect(page.locator("#offlineBatchResults")).to_contain_text("100 MB file limit")
         assert len(docs())==2,docs()
         # Manual fallback, explicitly attributed.
         blocked=page.locator("#offlineCenterResults article").filter(has_text="QA blocked guide")
