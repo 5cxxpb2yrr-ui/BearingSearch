@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V6.6.0</title><meta name="bearingsearch-version" content="6.6.0">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V6.6.1</title><meta name="bearingsearch-version" content="6.6.1">
 <style>
 .report-source-link{display:block;margin-top:8px;overflow-wrap:anywhere}
 .report-notes{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -713,7 +713,7 @@ for(const o of $('type').options){const v=o.value,r=data.find(r=>r.type===v);if(
 for(const v of mfgChoices){const label=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=v;label.append(i,document.createTextNode(v==='generic'?'Generic / unspecified':v));$('candidateMfg').append(label)}
 const clearCandidateFilters=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;$('documentedMatch').checked=false};const previousReset=$('reset').onclick;$('reset').onclick=()=>{clearCandidateFilters();previousReset()};$('modalReset').onclick=()=>$('reset').click();$('openFilters').onclick=()=>$('filterDialog').showModal();$('closeFilters').onclick=$('applyFilters').onclick=()=>$('filterDialog').close();$('allTypes').onclick=()=>{$('type').value='';render()};$('candidateMfg').onchange=$('documentedMatch').onchange=()=>{matchGroup=-1;render()};$('clearCandidates').onclick=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;matchGroup=-1;render()};$('homeCount').textContent=data.length+' records · '+data.filter(r=>r.verified).length+' manufacturer-sourced · Offline ready';$('homeForm').onsubmit=e=>{e.preventDefault();$('reset').click();$('query').value=$('homeQuery').value;show('search');render()};document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{$('reset').click();show('search');const action=b.dataset.home;if(action==='types')$('filterDialog').showModal();else if(action==='dimensions')$('bore').focus();else if(action==='catalog'){$('verifiedOnly').checked=true;render()}else $('query').focus()});render();show('home');
 /* V4.7 local workspace and photo identification */
-const RELEASE='6.6.0', STORE='bearingsearch.workspace.v1';
+const RELEASE='6.6.1', STORE='bearingsearch.workspace.v1';
 document.title='BearingSearch V'+RELEASE;
 if($('releaseVersion'))$('releaseVersion').textContent='V'+RELEASE;
 document.querySelector('meta[name="bearingsearch-version"]')?.setAttribute('content',RELEASE);
@@ -834,10 +834,29 @@ async function reviewedOnlineImage(url,signal){
   throw Error('Image could not be optimized to 2 MB.');
  }finally{URL.revokeObjectURL(object);}
 }
+function onlineImageSearchQuery(item){
+ // Only identity fields and a fixed component category leave the app on an explicit search.
+ const identity=[item.manufacturer,item.designation].filter(Boolean).join(' ').trim();
+ if(!identity)return '';
+ const terms={bearings:'industrial bearing',motors:'electric motor',sensors:'industrial sensor',drives:'industrial motor drive',gearboxes:'industrial gearbox',seals:'industrial seal',pumps:'industrial pump',valves:'industrial valve',solenoids:'solenoid coil',pneumatics:'pneumatic component'};
+ let type=terms[item.module]||'industrial component';
+ if(item.module==='seals'){
+  const sealType=String(item.specs?.find(s=>s.key==='seal_type')?.value||'');
+  const description=[sealType,item.title,item.summary].filter(Boolean).join(' ');
+  if(/radial shaft|oil seal|rotary shaft/i.test(sealType))type='radial shaft oil seal';
+  else if(/\bo[-\s]?rings?\b/i.test(description)||item.specs?.some(s=>s.key==='cross_section'&&s.value!=null))type='industrial O-rings';
+  else if(/radial shaft|oil seal|rotary shaft/i.test(description))type='radial shaft oil seal';
+ }
+ if(item.module==='pneumatics'){
+  if(ucCylinderReference(item))type='pneumatic cylinder';
+  else if(/fitting|connector/i.test(item.title+' '+item.summary)||item.specs?.some(s=>s.key==='tube'))type='pneumatic fitting';
+ }
+ return identity+' '+type;
+}
 function addOnlineImageReview(root,item,marker,dialog,info){
  const section=addText(root,'details','');addText(section,'summary','Find online image');
- addText(section,'p','Search sends only the manufacturer and designation shown below to your browser search engine. Pick an image you may save; the source must permit direct image retrieval. Images are not exact-model verification.').className='muted';
- const query=[item.manufacturer,item.designation].filter(Boolean).join(' ').trim();
+ addText(section,'p','Search sends only the manufacturer, designation and component type shown below to your browser search engine. Pick an image you may save; the source must permit direct image retrieval. Images are not exact-model verification.').className='muted';
+ const query=onlineImageSearchQuery(item);
  addText(section,'p',query||'No manufacturer or designation recorded.');
  if(query){const search=addText(section,'a','Search images in browser ↗');search.href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(query);search.target='_blank';search.rel='noopener noreferrer';}
  const urlLabel=addText(section,'label','Direct HTTPS image URL'),url=addText(urlLabel,'input','');url.type='url';url.placeholder='https://…/photo.jpg';url.maxLength=1500;
