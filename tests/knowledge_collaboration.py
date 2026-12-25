@@ -139,7 +139,7 @@ try:
         page.unroute(URL)
         page.goto(URL+"?fixture=application")
         expect(page.locator("#homeQuery")).to_be_visible()
-        expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content", "6.3.0")
+        expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content", "6.4.0")
         page.wait_for_function("notesReady")
         assert page.evaluate("openDocumentDB().then(db=>{const version=db.version;db.close();return version})") == 4
         assert page.evaluate("async()=> (await privateNotesTransaction()).some(n=>n.id==='fixture-existing-note')")
@@ -496,6 +496,120 @@ try:
         expect(page.locator("#oemSavedResults")).to_contain_text("Synthetic factory result")
         assert page.evaluate("async()=> (await privateNotesTransaction()).some(n=>n.id==='fixture-existing-note')")
         assert not page.evaluate("(s)=>workspace.history.some(q=>q.includes(s))",serial)
+        # V6.4: create and move one synthetic rebuild component without sharing the workspace.
+        page.evaluate("goHomeFromModal()")
+        page.click("#home-workspace")
+        page.click("#rebuildOpen")
+        page.click("#rebuildNew")
+        page.fill("#rebuild-title","QA selected component")
+        page.fill("#rebuild-asset","QA fixture only")
+        page.fill("#rebuild-serial","QA-REB-001")
+        page.fill("#rebuild-source","Synthetic QA evidence, not a real procedure")
+        page.fill("#rebuild-notes","Selected private observation")
+        page.click("#rebuildAddStep")
+        row=page.locator("#rebuildSteps article").first
+        row.locator("input").fill("Synthetic inspection")
+        row.locator("textarea").nth(0).fill("Fixture only: observe sample")
+        row.locator("textarea").nth(1).fill("Record sample evidence")
+        page.click("#rebuildAddStep")
+        page.locator("#rebuildSteps article").nth(1).locator("input").fill("Synthetic reassembly")
+        page.locator("#rebuildSteps article").nth(1).locator("textarea").first.fill("Fixture only: record result")
+        png=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/ZukAAAAASUVORK5CYII=")
+        pdf=b"%PDF-1.4\n% synthetic fixture\n%%EOF\n"
+        for name,content,mime in [("fixture.png",png,"image/png"),("fixture.pdf",pdf,"application/pdf")]:
+            page.locator("#rebuildAttach").set_input_files({"name":name,"mimeType":mime,"buffer":content})
+            expect(page.locator("#rebuildStatus")).to_contain_text("File staged locally")
+        page.locator("#rebuildFiles article").first.locator("select").select_option(index=1)
+        page.click("#rebuildSave")
+        expect(page.locator("#rebuildStatus")).to_contain_text("Saved locally")
+        expect(page.locator("#rebuildGuideBody")).to_contain_text("Current · 1 / 2")
+        expect(page.locator("#rebuildGuideBody img")).to_be_visible()
+        page.get_by_role("button",name="Next step",exact=True).click()
+        expect(page.locator("#rebuildGuideBody")).to_contain_text("Current · 2 / 2")
+        page.once("dialog",lambda d:d.accept())
+        with page.expect_download() as dl:
+            page.click("#rebuildExport")
+        component=json.loads(Path(dl.value.path()).read_text())
+        assert component["record"]["notes"]=="Selected private observation"
+        assert base64.b64decode(component["record"]["files"][0]["data"])==png
+        assert base64.b64decode(component["record"]["files"][1]["data"])==pdf
+        assert "fixture-existing-note" not in json.dumps(component)
+        assert "workspace" not in component
+        # A separately saved component must not be exported with the selected one.
+        page.click("#rebuildGuideBack")
+        page.click("#rebuildNew")
+        page.fill("#rebuild-title","QA unrelated component")
+        page.fill("#rebuild-notes","Unrelated confidential fixture")
+        page.click("#rebuildSave")
+        expect(page.locator("#rebuildStatus")).to_contain_text("Saved locally")
+        page.click("#rebuildGuideBack")
+        expect(page.locator("#rebuildRows")).to_contain_text("QA unrelated component")
+        page.get_by_role("button",name="QA selected component",exact=True).click()
+        page.once("dialog",lambda d:d.accept())
+        with page.expect_download() as selected:
+            page.click("#rebuildExport")
+        assert "Unrelated confidential fixture" not in Path(selected.value.path()).read_text()
+        # Offline restart preserves records and exact bytes.
+        page.reload()
+        page.click("#home-workspace")
+        page.click("#rebuildOpen")
+        page.get_by_role("button",name="QA selected component",exact=True).click()
+        expect(page.locator("#rebuildGuideBody img")).to_be_visible()
+        assert page.evaluate("async()=> (await rebuildTransaction()).length")==2
+        # Independent receiver profile, provision app shell then disconnect before importing.
+        # Persistent contexts require a separate browser profile.
+        with TemporaryDirectory() as receiver_profile:
+            receiver=getattr(playwright,engine).launch_persistent_context(receiver_profile,viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+            rp=receiver.pages[0] if receiver.pages else receiver.new_page()
+            rp.on("pageerror",lambda error:errors.append(str(error)))
+            rp.goto(URL)
+            rp.wait_for_function("navigator.serviceWorker.controller",timeout=60000)
+            receiver.set_offline(True)
+            rp.reload()
+            rp.click("#home-workspace")
+            rp.click("#rebuildOpen")
+            def receive(payload):
+                rp.locator("#rebuildImportFile").set_input_files({"name":"rebuild.json","mimeType":"application/json","buffer":json.dumps(payload).encode()})
+            receive(component)
+            expect(rp.locator("#rebuildReviewBody")).to_contain_text("New component")
+            assert rp.evaluate("async()=> (await rebuildTransaction()).length")==0
+            rp.click("#rebuildApply")
+            expect(rp.locator("#rebuildStatus")).to_contain_text("Reviewed component imported locally")
+            expect(rp.locator("#rebuildGuideBody img")).to_be_visible()
+            assert rp.evaluate("async()=> (await rebuildTransaction())[0].files.map(f=>f.sha256)")==[f["sha256"] for f in component["record"]["files"]]
+            rp.click("#rebuildGuideBack")
+            receive(component)
+            expect(rp.locator("#rebuildReviewBody")).to_contain_text("Identical component")
+            expect(rp.locator("#rebuildApply")).to_be_disabled()
+            rp.click("#rebuildReviewBack")
+            bad=json.loads(json.dumps(component))
+            bad["record"]["files"][0]["data"]="A"+bad["record"]["files"][0]["data"][1:]
+            receive(bad)
+            expect(rp.locator("#rebuildStatus")).to_contain_text("Import rejected")
+            expect(rp.locator("#rebuildApply")).to_be_disabled()
+            assert rp.evaluate("async()=> (await rebuildTransaction()).length")==1
+            # Revision review: direct successor updates only the selected component.
+            rp.click("#rebuildReviewBack")
+            successor=json.loads(json.dumps(component))
+            successor["record"]["previousRevisionId"]=component["record"]["revisionId"]
+            successor["record"]["revisionId"]="b"*32
+            successor["record"]["notes"]="Updated synthetic evidence"
+            successor["sha256"]=rp.evaluate("(r)=>knowledgeHash(r)",successor["record"])
+            receive(successor)
+            expect(rp.locator("#rebuildReviewBody")).to_contain_text("Direct successor")
+            rp.click("#rebuildApply")
+            expect(rp.locator("#rebuildGuideBody")).to_contain_text("Updated synthetic evidence")
+            rp.click("#rebuildGuideBack")
+            # Conflicting earlier revision is a separate copy and reimport is idempotent.
+            receive(component)
+            expect(rp.locator("#rebuildReviewBody")).to_contain_text("Revision conflict")
+            rp.click("#rebuildApply")
+            expect(rp.locator("#rebuildStatus")).to_contain_text("Reviewed component imported locally")
+            rp.click("#rebuildGuideBack")
+            receive(component)
+            expect(rp.locator("#rebuildReviewBody")).to_contain_text("Identical component")
+            assert rp.evaluate("async()=> (await rebuildTransaction()).length")==2
+            receiver.close()
         context.set_offline(False)
         assert not errors, errors
         context.close()
