@@ -123,9 +123,15 @@ try:
         page.click('[data-close-modal="attachmentViewer"]')
         page.fill("#offlineCenterQuery","CAT-B")
         expect(page.locator("#offlineCenterCount")).to_have_text("1 saved documents")
-        page.get_by_text("Manage document & links",exact=True).click()
+        # The previous HTML-C filter also had one result; count alone is not a readiness guard.
+        shared=page.locator("#offlineCenterResults article").filter(has_text="QA-shared-catalog.pdf")
+        expect(shared).to_have_count(1)
+        expect(shared).to_be_visible()
+        shared.get_by_text("Manage document & links",exact=True).click()
+        unlink=shared.get_by_role("button",name="Unlink Alpha CAT-B",exact=True)
+        expect(unlink).to_be_visible()
         page.once("dialog",lambda d:d.accept())
-        page.get_by_role("button",name="Unlink Alpha CAT-B").click()
+        unlink.click()
         expect(page.locator("#offlineCenterCount")).to_have_text("0 saved documents")
         assert len(docs())==3
         # Offline linking of existing catalog bytes through source grouping.
