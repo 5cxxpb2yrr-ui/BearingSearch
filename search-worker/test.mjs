@@ -120,3 +120,22 @@ test('optional same-credit source-linked exact image candidates are disabled by 
   assert.equal(results[1].imageCandidates,undefined);assert.equal(results[2].imageCandidates,undefined);assert.equal(calls,1);assert.equal(reservations,1);
  }finally{globalThis.fetch=original;}
 });
+
+test('source-linked image identity preserves slash/decimal variant and rejects ambiguous models',async()=>{
+ const original=globalThis.fetch,cfg={...env,ALLOW_IMAGE_CANDIDATES:'true'};
+ const base='6205LLU',variant='6205LLU/25.4C3/EM';
+ const img=(url,description)=>({url:'https://example.org/'+url+'.png',description});
+ const row=(title,images)=>({title,url:'https://example.org/product/'+encodeURIComponent(title),images});
+ const run=async designation=>{const r=await worker.fetch(request({imageIdentity:{manufacturer:'NTN',designation,category:'industrial bearing'}}),cfg);assert.equal(r.status,200);return (await r.json()).results;};
+ try{
+  globalThis.fetch=async()=>Response.json({results:[
+   row('NTN (6205LLU).',[img('base','(6205LLU).'),img('slash',variant),img('ambiguous',base+' and '+variant),img('multiple-models',base+' and 6305LLU'),img('decimal',base+'.25'),img('spaced-suffix',base+' C3')]),
+   row('NTN '+variant,[img('variant','('+variant+').'),img('base',base),img('ambiguous',variant+' or '+base)]),
+   row('NTN '+base+' and '+variant,[img('ambiguous-title',base)]),
+   row('NTN '+base+' C3',[img('spaced-title',base)]),
+   row('Other '+base,[img('other',base)])
+  ]});
+  const b=await run(base);assert.deepEqual(b[0].imageCandidates?.map(x=>x.url),['https://example.org/base.png']);assert.ok(b.slice(1).every(x=>!x.imageCandidates));
+  const v=await run(variant);assert.deepEqual(v[1].imageCandidates?.map(x=>x.url),['https://example.org/variant.png']);assert.ok(v.filter((_,i)=>i!==1).every(x=>!x.imageCandidates));
+ }finally{globalThis.fetch=original;}
+});

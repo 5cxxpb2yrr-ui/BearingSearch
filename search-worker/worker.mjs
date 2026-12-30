@@ -21,14 +21,48 @@ function imageIdentity(body){
  return manufacturer&&designation&&IMAGE_CATEGORIES.has(category)?{manufacturer,designation,category}:null;
 }
 function exactText(text,term){const a=String(text).normalize('NFKC').toUpperCase(),b=term.normalize('NFKC').toUpperCase();const at=a.indexOf(b);return at>=0&&!/[A-Z0-9_-]/.test(a[at-1]||'')&&!/[A-Z0-9_-]/.test(a[at+b.length]||'');}
+// Treat punctuation inside a designation as identity, not interchangeable formatting.
+// A terminal sentence period is ordinary punctuation, but a period followed by a
+// letter/digit can extend a designation (e.g. decimal bore).
+function exactDesignationText(text,identity){
+ const a=String(text).normalize('NFKC').toUpperCase(),part=identity.designation.normalize('NFKC').toUpperCase();
+ const maker=identity.manufacturer.normalize('NFKC').trim().toUpperCase();
+ const bearing=identity.category==='industrial bearing'&&['NTN','SKF','FAG','SCHAEFFLER','NSK','KOYO','TIMKEN','SNR','NTN-SNR'].includes(maker);
+ let pos=-1,found=false;
+ while((pos=a.indexOf(part,pos+1))>=0){
+  const end=pos+part.length,before=a[pos-1]||'',after=a[end]||'';
+  if(/[A-Z0-9_+/-]/.test(before)||/[A-Z0-9_+/-]/.test(after)||
+     (before==='.'&&/[A-Z0-9]/.test(a[pos-2]||''))||(after==='.'&&/[A-Z0-9]/.test(a[end+1]||'')))continue;
+  // Known bearing suffix tokens may also be separated by a space. Do not
+  // silently accept a base designation when that token adds a variant.
+  if(bearing&&/^\s+(?:C[1-5]|CM|EM|GJN|2RS(?:H|1)?|LLU|LLB|ZZ|Z)(?=$|[\s.,;:!)\]/-])/i.test(a.slice(end)))continue;
+  found=true;break;
+ }
+ if(!found)return false;
+ if(bearing){
+  // Reject image/title text listing a second plausible bearing model. Do not
+  // apply bearing-specific model/suffix heuristics to other component families.
+  const model=part.match(/^[A-Z]{0,4}\d{3,6}/)?.[0];
+  if(model){
+   const terms=a.match(/[A-Z0-9][A-Z0-9_+./-]*/g)||[];
+   for(let token of terms){
+    // Only remove a sentence-ending period, never internal punctuation.
+    token=token.replace(/\.$/,'');
+    if(token===part)continue;
+    if(token.startsWith(model)||/^[A-Z]{0,4}\d{4,6}(?:[A-Z][A-Z0-9_+./-]*)?$/.test(token))return false;
+   }
+  }
+ }
+ return true;
+}
 function safeImageResult(r,identity){
  const result=safeResult(r);if(!result)return null;
  // Per-result metadata only, not query-level image suggestions. Exact title tokens
  // are evidence of a candidate, not proof the depicted variant is correct.
- if(!identity||!exactText(result.title,identity.manufacturer)||!exactText(result.title,identity.designation))return result;
+ if(!identity||!exactText(result.title,identity.manufacturer)||!exactDesignationText(result.title,identity))return result;
  const images=[];for(const entry of Array.isArray(r.images)?r.images.slice(0,6):[]){
   const raw=entry?.url,description=entry?.description;
-  if(typeof raw!=='string'||raw.length>1500||typeof description!=='string'||description.length>500||!exactText(description,identity.designation)||/logo|placeholder|fallback|no[-_ ]?image/i.test(description))continue;
+  if(typeof raw!=='string'||raw.length>1500||typeof description!=='string'||description.length>500||!exactDesignationText(description,identity)||/logo|placeholder|fallback|no[-_ ]?image/i.test(description))continue;
   try{const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||u.port||!DOMAIN.test(u.hostname)||/\.(?:local|internal|test|invalid)$/.test(u.hostname)||/logo|placeholder|fallback|no[-_ ]?image/i.test(u.pathname))continue;images.push({url:u.href,sourceUrl:result.url,label:'Source-linked image candidate · verify exact model'});}catch{}
   if(images.length===2)break;
  }
