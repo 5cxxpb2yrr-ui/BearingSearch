@@ -128,7 +128,15 @@ try:
             expect(page.locator("#referenceDetailBody")).to_contain_text("Compound / material")
             expect(page.locator("#referenceDetailBody")).to_contain_text("do not establish interchangeability")
             page.click('[data-close-modal="referenceDetailDialog"]')
-        page.fill("#universalQuery","15.8 × 2.4 mm")
+        expect(page.locator("#referenceDetailDialog")).to_be_hidden()
+        query=page.locator("#universalQuery")
+        query.click()
+        expect(query).to_be_focused()
+        query.press("ControlOrMeta+A")
+        query.press("Backspace")
+        expect(query).to_have_value("")
+        query.press_sequentially("15.8 × 2.4 mm")
+        expect(query).to_have_value("15.8 × 2.4 mm")
         expect(page.locator("#universalResults").get_by_role("button",name="View details: JIS B2401 P-16",exact=True)).to_be_visible()
         expect(page.locator("#universalResults").get_by_role("button",name="View details: JIS B2401 P-15",exact=True)).to_have_count(0)
         page.wait_for_function("async()=> (await knowledgeMeta(SEARCH_LIBRARY_KEY)||[]).some(s=>s.query==='15.8 × 2.4 mm'&&s.candidates.some(r=>r.title==='JIS B2401 P-16')&&s.candidates.every(r=>r.sources.length>0))")
@@ -173,7 +181,7 @@ try:
         expect(detail).to_contain_text("Same listed valve function")
         expect(detail).to_contain_text("G1/8")
         expect(detail.locator('img').first).to_be_visible()
-        page.wait_for_function("document.querySelector('#referenceDetailBody img').naturalWidth > 0")
+        page.wait_for_function("document.querySelector('#referenceDetailBody img')?.naturalWidth > 0")
         detail.get_by_role("button",name="Compare 6013 / 466291",exact=True).click()
         expect(page.locator("#industrialCompareResult")).to_contain_text("NPT1/4")
         expect(page.locator("#industrialCompareResult")).to_contain_text("Unknown / review")
@@ -671,7 +679,7 @@ try:
         nst.click()
         for value in ("80 mm","30 mm","Double acting with spring","Rolled steel","135 × 63 mm"):
             expect(page.locator("#referenceDetailBody")).to_contain_text(value)
-        page.wait_for_function("document.querySelector('#referenceDetailBody img').naturalWidth>0")
+        page.wait_for_function("document.querySelector('#referenceDetailBody img')?.naturalWidth>0")
         page.click('[data-close-modal="referenceDetailDialog"]')
         page.fill("#universalQuery","TPC NSTLA80-30ZM-UNKNOWN")
         expect(page.locator("#universalResults")).to_contain_text("Family recognized")
@@ -685,7 +693,8 @@ try:
         expect(result).to_be_visible()
         thumb=page.locator("#universalResults button[data-visual-for='tpc-aq2:AQ2B140-50DC']")
         expect(thumb).to_be_visible()
-        page.wait_for_function("""document.querySelector("#universalResults button[data-visual-for='tpc-aq2:AQ2B140-50DC'] img").naturalWidth>0""")
+        thumb.scroll_into_view_if_needed()
+        page.wait_for_function("""document.querySelector("#universalResults button[data-visual-for='tpc-aq2:AQ2B140-50DC'] img")?.naturalWidth>0""")
         thumb.click()
         expect(page.locator("#productVisualDialog")).to_be_visible()
         expect(page.locator("#productVisualBody")).to_contain_text("manufacturer series photo")
@@ -706,7 +715,8 @@ try:
         expect(candidate).to_contain_text("Core match")
         image=page.locator("#ucResultCards button[data-visual-for='smc-cq2-large:CQ2B140-50DCZ']")
         expect(image).to_be_visible()
-        page.wait_for_function("""document.querySelector("#ucResultCards button[data-visual-for='smc-cq2-large:CQ2B140-50DCZ'] img").naturalWidth>0""")
+        image.scroll_into_view_if_needed()
+        page.wait_for_function("""document.querySelector("#ucResultCards button[data-visual-for='smc-cq2-large:CQ2B140-50DCZ'] img")?.naturalWidth>0""")
         image.click()
         expect(page.locator("#productVisualBody")).to_contain_text("not an exact-model photograph")
         page.locator("#productVisualDialog").get_by_role("button",name="Back",exact=True).click()
@@ -757,6 +767,51 @@ try:
         expect(page.locator("#componentDecodeResult")).to_contain_text("Recognized model pattern")
         expect(page.locator("#componentDecodeResult")).to_contain_text("32 mm")
         page.click("#componentDecodeDialog-home")
+        # Real card entry point: only public exact source Product metadata can fill
+        # a card automatically. Private records and mismatched suffixes are not fetched.
+        ctx.set_offline(False)
+        page.evaluate("""async()=>{
+          const ref=builtinReferences().find(r=>r.title==='Freudenberg 7992928');
+          const source=publicVisualSource(ref),image=new URL('/synthetic-7992928.png',source).href;
+          if(!source)throw Error('Expected exact public product source');
+          const canvas=document.createElement('canvas');canvas.width=4;canvas.height=4;canvas.getContext('2d').fillRect(0,0,4,4);
+          const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+          const product={'@type':'Product',brand:{name:'Freudenberg'},mpn:'7992928',image};
+          const html=p=>'<script type="application/ld+json">'+JSON.stringify(p)+'</'+'script>';
+          if(!exactProductImage(html(product),ref,source)||exactProductImage(html({...product,mpn:'7992928A'}),ref,source)||exactProductImage(html({...product,brand:{name:'Other'}}),ref,source)||exactProductImage(html({...product,image:'https://other.example/x.png'}),ref,source)||exactProductImage(html({...product,image:'/no-image-placeholder.png'}),ref,source))throw Error('Unsafe image match');
+          if(publicVisualSource({...ref,id:'private:1'}))throw Error('Private source disclosed');
+          window.qaAutoVisualCalls=[];const native=window.fetch.bind(window);
+          window.fetch=async(input,opts)=>{
+            const u=String(input);
+            if(u!==source&&u!==image)return native(input,opts);
+            if(opts.credentials!=='omit'||opts.redirect!=='error'||opts.referrerPolicy!=='no-referrer')throw Error('Unexpected metadata request');
+            qaAutoVisualCalls.push(u);
+            if(u===source)return new Response(html(product),{headers:{'Content-Type':'text/html'}});
+            return new Response(png,{headers:{'Content-Type':'image/png'}});
+          };
+          autoVisualRequests=0;autoVisualDownloads=0;autoVisualCache.clear();
+          const rows=builtinReferences().filter(r=>r.kind==='component');
+          window.qaVisualCoverage={components:rows.length,known:rows.filter(productVisualInfo).length,eligible:rows.filter(publicVisualSource).length,oring:rows.filter(r=>r.specs.some(f=>f.key==='seal_type'&&f.value==='O-ring')).length};
+        }""")
+        print("Visual coverage:",page.evaluate("qaVisualCoverage"))
+        page.fill("#homeQuery","7992928")
+        page.locator("#homeForm").evaluate("(form)=>form.requestSubmit()")
+        card=page.locator("#universalResults .visual-reference-card").filter(has_text="Freudenberg 7992928")
+        expect(card).to_contain_text("Exact product metadata candidate")
+        expect(card.locator("img")).to_be_visible()
+        assert page.evaluate("qaAutoVisualCalls.length") == 2
+        assert page.evaluate("async()=>!(await documentTransaction()).some(d=>d.source?.url?.includes('synthetic-7992928'))")
+        page.locator("#universalDialog-home").click()
+        ctx.set_offline(True)
+        page.fill("#homeQuery","P-16")
+        page.locator("#homeForm").evaluate("(form)=>form.requestSubmit()")
+        ring=page.locator("#universalResults .visual-reference-card").filter(has_text="JIS B2401 P-16")
+        expect(ring).to_contain_text("Nominal diagram · 15.8 × 2.4 mm · not photo")
+        expect(ring.locator("svg[aria-label='Nominal O-ring dimension diagram, not a product photo']")).to_be_visible()
+        page.fill("#universalQuery","P-15")
+        ring=page.locator("#universalResults .visual-reference-card").filter(has_text="JIS B2401 P-15")
+        expect(ring).to_contain_text("Nominal diagram · 14.8 × 2.4 mm · not photo")
+        page.locator("#universalDialog-home").click()
         # Online image selection: synthetic fetch only, exact component linking and hard cap.
         ctx.set_offline(False)
         page.evaluate("""async()=>{
