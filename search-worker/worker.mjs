@@ -27,8 +27,8 @@ function safeImageResult(r,identity){
  // are evidence of a candidate, not proof the depicted variant is correct.
  if(!identity||!exactText(result.title,identity.manufacturer)||!exactText(result.title,identity.designation))return result;
  const images=[];for(const entry of Array.isArray(r.images)?r.images.slice(0,6):[]){
-  const raw=typeof entry==='string'?entry:entry?.url;
-  if(typeof raw!=='string'||raw.length>1500)continue;
+  const raw=entry?.url,description=entry?.description;
+  if(typeof raw!=='string'||raw.length>1500||typeof description!=='string'||description.length>500||!exactText(description,identity.designation)||/logo|placeholder|fallback|no[-_ ]?image/i.test(description))continue;
   try{const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||u.port||!DOMAIN.test(u.hostname)||/\.(?:local|internal|test|invalid)$/.test(u.hostname)||/logo|placeholder|fallback|no[-_ ]?image/i.test(u.pathname))continue;images.push({url:u.href,sourceUrl:result.url,label:'Source-linked image candidate · verify exact model'});}catch{}
   if(images.length===2)break;
  }

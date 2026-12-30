@@ -111,7 +111,7 @@ test('optional same-credit source-linked exact image candidates are disabled by 
   assert.equal((await worker.fetch(request({imageIdentity:{manufacturer:'SKF',designation:'6205-2RS',category:'industrial bearing'}}),env)).status,400);
   globalThis.fetch=async(u,opts)=>{calls++;const b=JSON.parse(opts.body);assert.equal(b.query,'SKF 6205-2RS industrial bearing');assert.equal(b.include_images,true);assert.equal(b.include_image_descriptions,true);
    return Response.json({images:[{url:'https://example.org/unrelated.png'}],results:[
-    {title:'SKF 6205-2RS bearing',url:'https://example.org/product',images:['https://example.org/p.png','https://127.0.0.1/x.png','https://example.org/logo.png']},
+    {title:'SKF 6205-2RS bearing',url:'https://example.org/product',images:[{url:'https://example.org/p.png',description:'6205-2RS bearing'},{url:'https://127.0.0.1/x.png',description:'6205-2RS'},{url:'https://example.org/opaque.png',description:'SKF logo 6205-2RS'},{url:'https://example.org/wrong-suffix.png',description:'6205-2RSH'},{url:'https://example.org/unclear.png',description:'Bearing'}]},
     {title:'SKF 6205-2RSH bearing',url:'https://example.org/variant',images:['https://example.org/wrong.png']},
     {title:'Other 6205-2RS bearing',url:'https://example.org/other',images:['https://example.org/wrong.png']}
    ]});};
