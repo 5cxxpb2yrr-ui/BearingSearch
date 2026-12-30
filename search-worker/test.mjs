@@ -102,3 +102,21 @@ test('email portal requires signed, scoped Access JWT and same-origin requests',
  
  }finally{globalThis.fetch=original;}
 });
+
+test('optional same-credit source-linked exact image candidates are disabled by default',async()=>{
+ const original=globalThis.fetch;let reservations=0,calls=0;
+ const cfg={...env,ALLOW_IMAGE_CANDIDATES:'true',MONTHLY_QUOTA:{getByName:()=>({reserve:async()=>{reservations++;return true;}})}};
+ const req=request({imageIdentity:{manufacturer:'SKF',designation:'6205-2RS',category:'industrial bearing'}});
+ try{
+  assert.equal((await worker.fetch(request({imageIdentity:{manufacturer:'SKF',designation:'6205-2RS',category:'industrial bearing'}}),env)).status,400);
+  globalThis.fetch=async(u,opts)=>{calls++;const b=JSON.parse(opts.body);assert.equal(b.query,'SKF 6205-2RS industrial bearing');assert.equal(b.include_images,true);assert.equal(b.include_image_descriptions,true);
+   return Response.json({images:[{url:'https://example.org/unrelated.png'}],results:[
+    {title:'SKF 6205-2RS bearing',url:'https://example.org/product',images:[{url:'https://example.org/p.png',description:'6205-2RS bearing'},{url:'https://127.0.0.1/x.png',description:'6205-2RS'},{url:'https://example.org/opaque.png',description:'SKF logo 6205-2RS'},{url:'https://example.org/wrong-suffix.png',description:'6205-2RSH'},{url:'https://example.org/unclear.png',description:'Bearing'}]},
+    {title:'SKF 6205-2RSH bearing',url:'https://example.org/variant',images:['https://example.org/wrong.png']},
+    {title:'Other 6205-2RS bearing',url:'https://example.org/other',images:['https://example.org/wrong.png']}
+   ]});};
+  const out=await worker.fetch(req,cfg);assert.equal(out.status,200);const {results}=await out.json();
+  assert.deepEqual(results[0].imageCandidates,[{url:'https://example.org/p.png',sourceUrl:'https://example.org/product',label:'Source-linked image candidate · verify exact model'}]);
+  assert.equal(results[1].imageCandidates,undefined);assert.equal(results[2].imageCandidates,undefined);assert.equal(calls,1);assert.equal(reservations,1);
+ }finally{globalThis.fetch=original;}
+});
