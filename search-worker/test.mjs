@@ -102,3 +102,40 @@ test('email portal requires signed, scoped Access JWT and same-origin requests',
  
  }finally{globalThis.fetch=original;}
 });
+
+test('optional same-credit source-linked exact image candidates are disabled by default',async()=>{
+ const original=globalThis.fetch;let reservations=0,calls=0;
+ const cfg={...env,ALLOW_IMAGE_CANDIDATES:'true',MONTHLY_QUOTA:{getByName:()=>({reserve:async()=>{reservations++;return true;}})}};
+ const req=request({imageIdentity:{manufacturer:'SKF',designation:'6205-2RS',category:'industrial bearing'}});
+ try{
+  assert.equal((await worker.fetch(request({imageIdentity:{manufacturer:'SKF',designation:'6205-2RS',category:'industrial bearing'}}),env)).status,400);
+  globalThis.fetch=async(u,opts)=>{calls++;const b=JSON.parse(opts.body);assert.equal(b.query,'SKF 6205-2RS industrial bearing');assert.equal(b.include_images,true);assert.equal(b.include_image_descriptions,true);
+   return Response.json({images:[{url:'https://example.org/unrelated.png'}],results:[
+    {title:'SKF 6205-2RS bearing',url:'https://example.org/product',images:[{url:'https://example.org/p.png',description:'6205-2RS bearing'},{url:'https://127.0.0.1/x.png',description:'6205-2RS'},{url:'https://example.org/opaque.png',description:'SKF logo 6205-2RS'},{url:'https://example.org/wrong-suffix.png',description:'6205-2RSH'},{url:'https://example.org/unclear.png',description:'Bearing'}]},
+    {title:'SKF 6205-2RSH bearing',url:'https://example.org/variant',images:['https://example.org/wrong.png']},
+    {title:'Other 6205-2RS bearing',url:'https://example.org/other',images:['https://example.org/wrong.png']}
+   ]});};
+  const out=await worker.fetch(req,cfg);assert.equal(out.status,200);const {results}=await out.json();
+  assert.deepEqual(results[0].imageCandidates,[{url:'https://example.org/p.png',sourceUrl:'https://example.org/product',label:'Source-linked image candidate · verify exact model'}]);
+  assert.equal(results[1].imageCandidates,undefined);assert.equal(results[2].imageCandidates,undefined);assert.equal(calls,1);assert.equal(reservations,1);
+ }finally{globalThis.fetch=original;}
+});
+
+test('source-linked image identity preserves slash/decimal variant and rejects ambiguous models',async()=>{
+ const original=globalThis.fetch,cfg={...env,ALLOW_IMAGE_CANDIDATES:'true'};
+ const base='6205LLU',variant='6205LLU/25.4C3/EM';
+ const img=(url,description)=>({url:'https://example.org/'+url+'.png',description});
+ const row=(title,images)=>({title,url:'https://example.org/product/'+encodeURIComponent(title),images});
+ const run=async designation=>{const r=await worker.fetch(request({imageIdentity:{manufacturer:'NTN',designation,category:'industrial bearing'}}),cfg);assert.equal(r.status,200);return (await r.json()).results;};
+ try{
+  globalThis.fetch=async()=>Response.json({results:[
+   row('NTN (6205LLU).',[img('base','(6205LLU).'),img('slash',variant),img('ambiguous',base+' and '+variant),img('multiple-models',base+' and 6305LLU'),img('decimal',base+'.25'),img('spaced-suffix',base+' C3')]),
+   row('NTN '+variant,[img('variant','('+variant+').'),img('base',base),img('ambiguous',variant+' or '+base)]),
+   row('NTN '+base+' and '+variant,[img('ambiguous-title',base)]),
+   row('NTN '+base+' C3',[img('spaced-title',base)]),
+   row('Other '+base,[img('other',base)])
+  ]});
+  const b=await run(base);assert.deepEqual(b[0].imageCandidates?.map(x=>x.url),['https://example.org/base.png']);assert.ok(b.slice(1).every(x=>!x.imageCandidates));
+  const v=await run(variant);assert.deepEqual(v[1].imageCandidates?.map(x=>x.url),['https://example.org/variant.png']);assert.ok(v.filter((_,i)=>i!==1).every(x=>!x.imageCandidates));
+ }finally{globalThis.fetch=original;}
+});
