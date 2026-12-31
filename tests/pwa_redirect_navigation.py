@@ -79,10 +79,13 @@ with sync_playwright() as p:
                 else:
                     # Recovery path for a client already unable to navigate:
                     # let the waiting worker activate when all old clients close.
+                    # Keep an uncontrolled blank tab alive; WebKit closes the
+                    # persistent browser when its last tab is closed.
+                    recovery_page=ctx.new_page()
                     page.close()
-                    # Allow the waiting worker to become active with no clients.
+                    # Allow the waiting worker to become active with no old controlled clients.
                     time.sleep(2)
-                    page=ctx.new_page()
+                    page=recovery_page
                     page.goto(url,timeout=60000)
                     expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content",release,timeout=60000)
                     expect(page.locator("#updateWhatsNew")).to_be_hidden()
