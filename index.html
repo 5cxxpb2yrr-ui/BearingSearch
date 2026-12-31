@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V6.6.9</title><meta name="bearingsearch-version" content="6.6.9">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V6.6.10</title><meta name="bearingsearch-version" content="6.6.10">
 <style>
 .report-source-link{display:block;margin-top:8px;overflow-wrap:anywhere}
 .report-notes{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -716,7 +716,7 @@ for(const o of $('type').options){const v=o.value,r=data.find(r=>r.type===v);if(
 for(const v of mfgChoices){const label=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=v;label.append(i,document.createTextNode(v==='generic'?'Generic / unspecified':v));$('candidateMfg').append(label)}
 const clearCandidateFilters=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;$('documentedMatch').checked=false};const previousReset=$('reset').onclick;$('reset').onclick=()=>{clearCandidateFilters();previousReset()};$('modalReset').onclick=()=>$('reset').click();$('openFilters').onclick=()=>$('filterDialog').showModal();$('closeFilters').onclick=$('applyFilters').onclick=()=>$('filterDialog').close();$('allTypes').onclick=()=>{$('type').value='';render()};$('candidateMfg').onchange=$('documentedMatch').onchange=()=>{matchGroup=-1;render()};$('clearCandidates').onclick=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;matchGroup=-1;render()};$('homeCount').textContent=data.length+' records · '+data.filter(r=>r.verified).length+' manufacturer-sourced · Offline ready';$('homeForm').onsubmit=e=>{e.preventDefault();$('reset').click();$('query').value=$('homeQuery').value;show('search');render()};document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{$('reset').click();show('search');const action=b.dataset.home;if(action==='types')$('filterDialog').showModal();else if(action==='dimensions')$('bore').focus();else if(action==='catalog'){$('verifiedOnly').checked=true;render()}else $('query').focus()});render();show('home');
 /* V4.7 local workspace and photo identification */
-const RELEASE='6.6.9', STORE='bearingsearch.workspace.v1';
+const RELEASE='6.6.10', STORE='bearingsearch.workspace.v1';
 document.title='BearingSearch V'+RELEASE;
 if($('releaseVersion'))$('releaseVersion').textContent='V'+RELEASE;
 document.querySelector('meta[name="bearingsearch-version"]')?.setAttribute('content',RELEASE);
@@ -1586,7 +1586,7 @@ window.addEventListener('appinstalled',()=>{installPrompt=null;installButton();p
 $('installApp').onclick=async()=>{if(!installPrompt||isStandalone()){showInstallHelp();return;}const prompt=installPrompt;installPrompt=null;try{await prompt.prompt();const result=await prompt.userChoice;pwaMessage(result?.outcome==='accepted'?'Installation accepted by your browser.':'Installation not completed. Use Install app for guidance.');}catch{showInstallHelp();}};
 installButton();
 const UPDATE_NOTICE_KEY='bearingsearch.update-notice.v1',UPDATE_VIEW_KEY='bearingsearch.update-view.v1';
-const RELEASE_NOTES=['Hardened Safari app opening and offline update reload against cached navigation redirects without changing your saved records.','Built-in, searchable SEW lubricant approval rows with source pages and separate ambient/oil-sump limits.','SEW gearbox family references and the Gearboxes menu now expose shaft seal identification directly.','Added a source-guided lubrication reference for gear oil, bearing grease and seal fluid compatibility.','O-ring cards add a labeled cross-section inset, with an enlarged offline dimension view.','ORingSpec is the preferred online O-ring lookup, with Conquest supplier guidance for hydraulic rod seal repair.','Fixed an offline update reload issue on alternate hosting paths.','Updates appear at the top of the app, with a verified What’s New card after applying.','O-ring cards include labeled nominal dimension diagrams and safe public-source photo candidates.','Exact component image matching preserves manufacturer and variant suffixes; unverified images remain candidates.'];
+const RELEASE_NOTES=['SEW lubricant filtering separates exact oil class, viscosity and PSS qualification; a mineral CLP search no longer mixes in synthetic HC or PG rows.','Hardened Safari app opening and offline update reload against cached navigation redirects without changing your saved records.','Built-in, searchable SEW lubricant approval rows with source pages and separate ambient/oil-sump limits.','SEW gearbox family references and the Gearboxes menu now expose shaft seal identification directly.','Added a source-guided lubrication reference for gear oil, bearing grease and seal fluid compatibility.','O-ring cards add a labeled cross-section inset, with an enlarged offline dimension view.','ORingSpec is the preferred online O-ring lookup, with Conquest supplier guidance for hydraulic rod seal repair.','Fixed an offline update reload issue on alternate hosting paths.','Updates appear at the top of the app, with a verified What’s New card after applying.','O-ring cards include labeled nominal dimension diagrams and safe public-source photo candidates.','Exact component image matching preserves manufacturer and variant suffixes; unverified images remain candidates.'];
 let waitingInfo=null,updateCheckGeneration=0,receiptInFlight=false;
 function parseRelease(v){return typeof v==='string'&&/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(v)?v.split('.').map(Number):null;}
 function newerRelease(candidate,current){const a=parseRelease(candidate),b=parseRelease(current);if(!a||!b)return false;for(let i=0;i<3;i++){if(a[i]!==b[i])return a[i]>b[i];}return false;}
@@ -3475,6 +3475,19 @@ function lubeReference(scope,family=''){
  if(scope==='seal')return {fields:['Exact seal designation, profile, compound and hardness','Service fluid, lubricant chemistry, concentration and contamination','Temperature, pressure, speed and shaft/gland conditions','Material and fluid compatibility verified with seal and equipment OEM'],sources:[['SKF hydraulic seals · technical guidance',SKF_HYDRAULIC_PDF+'#page=3'],['SKF industrial shaft seals · selection and materials',SKF_SHAFT_PDF+'#page=20'],['Apple Rubber chemical compatibility reference','https://www.applerubber.com/chemical-compatibility-guide/']],notice:'Check the selected seal profile and compound against actual fluid and duty. Generic material tables are screening information, not fit or service approval.'};
  throw Error('Unknown lubrication reference type');
 }
+// Treat the OEM oil-type column as a classification, not free text from a
+// trade name. PSS is a sealing-system qualifier, not base oil chemistry.
+function lubeOilClass(row){return row.type.replace(/\s*\(PSS\)$/,'');}
+function lubeNameplateQuery(value){
+ const q=value.trim().toUpperCase().replace(/[-‐‑–]/g,' ').replace(/[()]/g,' ').replace(/\s+/g,' ').trim();
+ const pss=/\bPSS\b/.test(q),plain=q.replace(/\bPSS\b/g,'').replace(/\s+/g,' ').trim();
+ const exact=plain.match(/^(CLP PG NSF H1|CLP PG|CLP HC|CLP|API GL5)(?: (?:ISO )?(?:VG )?(\d+))?$/);
+ if(exact)return {oilClass:exact[1],grade:exact[2]?'ISO VG '+exact[2]:'',pss};
+ const vg=plain.match(/^(?:ISO )?VG (\d+)$/);
+ if(vg)return {oilClass:'',grade:'ISO VG '+vg[1],pss};
+ if(plain===''&&pss)return {oilClass:'',grade:'',pss:true};
+ return null; // product or subfamily browsing stays free-text
+}
 function renderOfflineLubrication(scope,family){
  const panel=$('lubricationOfflineTables');panel.replaceChildren();panel.hidden=scope!=='gear';if(panel.hidden)return;
  addText(panel,'h3','Built-in SEW lubricant tables');
@@ -3483,14 +3496,25 @@ function renderOfflineLubrication(scope,family){
  const rows=lubeTableRows(family);addText(panel,'small','SEW 01 751 32 04 / 63085461.32 EN · 19 May 2026');
  addText(panel,'p','Base oil key: CLP = mineral; CLP PG = polyglycol; CLP HC = PAO or related hydrocarbons. API GL5 is a performance class, not a base oil identification.');
  ucLink(panel,'Original SEW abbreviation key · page 4',LUBE_APPROVAL_PDF+'#page=4');
- const label=addText(panel,'label','Filter products, oil type, grade or exact subfamily');const query=addText(label,'input','');query.id='lubeTableQuery';query.type='search';query.placeholder='e.g. Mobil SHC 630, VG 220, W02';
+ const choose=(id,labelText,options)=>{const label=addText(panel,'label',labelText),select=addText(label,'select','');select.id=id;for(const [value,text] of options){const option=addText(select,'option',text);option.value=value;}return select;};
+ const oil=choose('lubeOilClass','Exact OEM oil class',[['','All classes (unknown / browse only)'],['CLP','CLP · mineral'],['CLP HC','CLP HC · PAO / related hydrocarbons'],['CLP PG','CLP PG · polyglycol'],['CLP PG NSF H1','CLP PG NSF H1 · food-grade classification'],['API GL5','API GL5 · performance class only']]);
+ const grade=choose('lubeViscosity','Viscosity (exact table grade)',[['','All grades (unknown / browse only)'],...[...new Set(rows.map(r=>r.grade))].map(v=>[v,v])]);
+ const seal=choose('lubePss','Seal-system qualification',[['','All rows · installed seal unknown'],['standard','Rows without PSS designation'],['pss','Rows with PSS designation']]);
+ const label=addText(panel,'label','Search by nameplate specification, product or subfamily');const query=addText(label,'input','');query.id='lubeTableQuery';query.type='search';query.placeholder='e.g. CLP 220, Mobil SHC 630, VG 220, W02';
+ const state=addText(panel,'p','');state.id='lubeTableFilterStatus';state.className='muted';
  const count=addText(panel,'p','');count.id='lubeTableCount';count.setAttribute('role','status');
  const results=addText(panel,'div','');results.id='lubeTableRows';
- const draw=()=>{results.replaceChildren();const tokens=query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);const filtered=rows.filter(r=>tokens.every(t=>[r.series,r.type,r.grade,r.product].join(' ').toLowerCase().includes(t)));count.textContent=filtered.length+' of '+rows.length+' listed product rows';
-  for(const row of filtered){const card=addText(results,'article','');card.className='document-row';addText(card,'h4',row.product);addText(card,'p',row.series+' · '+row.type+' · '+row.grade);addText(card,'p','Ambient preselection: '+row.ambientMin+' to '+row.ambientMax+' °C');addText(card,'p','Product oil-sump limit: '+row.sumpMin+' to '+row.sumpMax+' °C');if(row.type.includes('PSS'))addText(card,'small','PSS row — verify installed seal system');if(row.type.includes('H1'))addText(card,'small','H1 row — check SPC and storage restrictions in original');if(row.family==='s'&&row.type.includes('PG'))addText(card,'small','S/HS polyglycol: consult SEW; verify exact subfamily and original notes');ucLink(card,'Original SEW approval · page '+row.page,row.source);}
+ const draw=()=>{
+  results.replaceChildren();const spec=lubeNameplateQuery(query.value),tokens=spec?[]:query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const filtered=rows.filter(r=>(!oil.value||lubeOilClass(r)===oil.value)&&(!grade.value||r.grade===grade.value)&&(!seal.value||(seal.value==='pss')===r.type.includes('(PSS)'))&&(!spec?.oilClass||lubeOilClass(r)===spec.oilClass)&&(!spec?.grade||r.grade===spec.grade)&&(!spec?.pss||r.type.includes('(PSS)'))&&tokens.every(t=>[r.series,r.type,r.grade,r.product].join(' ').toLowerCase().includes(t)));
+  const classes=[...new Set([oil.value,spec?.oilClass].filter(Boolean))],grades=[...new Set([grade.value,spec?.grade].filter(Boolean))];
+  const sealText=seal.value==='standard'?'Without PSS designation':seal.value==='pss'||spec?.pss?'PSS-designated rows only':'Installed seal unknown; PSS rows shown separately and must be verified';
+  state.textContent=(spec?'Exact typed specification recognized. ':'')+'Oil class: '+(classes.join(' + ')||'Unknown / broad browsing')+' · Grade: '+(grades.join(' + ')||'Unknown / broad browsing')+' · '+sealText+'. Filters do not establish fill or service approval.';
+  count.textContent=filtered.length+' of '+rows.length+' listed product rows';
+  for(const row of filtered){const card=addText(results,'article','');card.className='document-row';addText(card,'h4',row.product);addText(card,'p',row.series+' · '+row.type+' · '+row.grade);addText(card,'p','Ambient preselection: '+row.ambientMin+' to '+row.ambientMax+' °C');addText(card,'p','Product oil-sump limit: '+row.sumpMin+' to '+row.sumpMax+' °C');if(row.type.includes('PSS'))addText(card,'small','PSS row — verify installed seal system');else addText(card,'small','No PSS designation in this row — installed seal still unverified');if(row.type.includes('H1'))addText(card,'small','H1 row — check SPC and storage restrictions in original');if(row.family==='s'&&row.type.includes('PG'))addText(card,'small','S/HS polyglycol: consult SEW; verify exact subfamily and original notes');ucLink(card,'Original SEW approval · page '+row.page,row.source);}
   if(!filtered.length)addText(results,'p','No matching curated row. Use the original table; no substitution inferred.');
  };
- query.addEventListener('input',draw);draw();
+ query.addEventListener('input',draw);for(const filter of [oil,grade,seal])filter.addEventListener('change',draw);draw();
  addText(panel,'h4','Oil seals and fill quantity');
  addText(panel,'p','OEM seal material oil-sump ranges: NBR −40 to +80 °C; FKM and FKM-PSS −25 to +115 °C. Actual installed seal and product limits both apply.');
  ucLink(panel,'SEW seal compatibility · page 6',LUBE_APPROVAL_PDF+'#page=6');
