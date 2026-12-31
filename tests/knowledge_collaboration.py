@@ -2,6 +2,7 @@
 import base64
 import json
 import os
+import re
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -12,6 +13,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
+RELEASE = re.search(r"const RELEASE='([^']+)'", (ROOT / "sw.js").read_text()).group(1)
 SERVER = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
 Thread(target=SERVER.serve_forever, daemon=True).start()
 URL = f"http://127.0.0.1:{SERVER.server_port}/"
@@ -139,7 +141,7 @@ try:
         page.unroute(URL)
         page.goto(URL+"?fixture=application")
         expect(page.locator("#homeQuery")).to_be_visible()
-        expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content", "6.6.1")
+        expect(page.locator("meta[name='bearingsearch-version']")).to_have_attribute("content", RELEASE)
         page.wait_for_function("notesReady")
         assert page.evaluate("openDocumentDB().then(db=>{const version=db.version;db.close();return version})") == 4
         assert page.evaluate("async()=> (await privateNotesTransaction()).some(n=>n.id==='fixture-existing-note')")

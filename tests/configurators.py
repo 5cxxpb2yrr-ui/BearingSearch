@@ -22,6 +22,8 @@ try:
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
+        oring_requests=[]
+        page.on("request",lambda req: oring_requests.append(req.url) if "://oringspec.com/" in req.url else None)
         page.goto(url)
         page.evaluate("navigator.serviceWorker.ready")
         page.reload()
@@ -117,23 +119,41 @@ try:
         # O-ring size records are catalog dimensions, not fit approvals.
         page.click("#universalClose")
         expect(page.locator("#homeGroup-seals")).to_contain_text("Seals & O-rings")
+        expect(page.locator("#homeGroup-seals a.oring-spec-link")).to_have_attribute("href","https://oringspec.com/")
         page.click("#browse-orings")
+        expect(page.locator("#oringSpecLookup > a")).to_have_attribute("href","https://oringspec.com/")
         expect(page.locator("#universalTitle")).to_have_text("O-ring lookup")
         assert "saved candidates" in page.locator("#oringHomeCount").inner_text()
         expect(page.locator("#universalResults button[aria-label^='View details:']")).to_have_count(0)
         for query, name, size in [("P-15","JIS B2401 P-15","14.8 mm ID × 2.4 mm"),("P-16","JIS B2401 P-16","15.8 mm ID × 2.4 mm"),("AS568-114","AS568 -114","15.54 mm ID × 2.62 mm")]:
             page.fill("#universalQuery",query)
+            preferred={"P-15":"jis/P15","P-16":"jis/P16","AS568-114":"as568/114"}[query]
+            card=page.locator("#universalResults .visual-reference-card").filter(has_text=name)
+            link=card.locator("a.oring-spec-link")
+            expect(link).to_have_attribute("href","https://oringspec.com/"+preferred)
+            expect(link).to_have_attribute("rel","noopener noreferrer")
             page.locator("#universalResults").get_by_role("button",name="View details: "+name,exact=True).click()
+            expect(page.locator("#referenceDetailBody a.oring-spec-link")).to_have_attribute("href","https://oringspec.com/"+preferred)
             expect(page.locator("#referenceDetailBody")).to_contain_text(size)
             expect(page.locator("#referenceDetailBody")).to_contain_text("Compound / material")
             expect(page.locator("#referenceDetailBody")).to_contain_text("do not establish interchangeability")
             page.click('[data-close-modal="referenceDetailDialog"]')
-        page.fill("#universalQuery","15.8 × 2.4 mm")
+        expect(page.locator("#referenceDetailDialog")).to_be_hidden()
+        query=page.locator("#universalQuery")
+        query.click()
+        expect(query).to_be_focused()
+        query.press("ControlOrMeta+A")
+        query.press("Backspace")
+        expect(query).to_have_value("")
+        query.press_sequentially("15.8 × 2.4 mm")
+        expect(query).to_have_value("15.8 × 2.4 mm")
         expect(page.locator("#universalResults").get_by_role("button",name="View details: JIS B2401 P-16",exact=True)).to_be_visible()
         expect(page.locator("#universalResults").get_by_role("button",name="View details: JIS B2401 P-15",exact=True)).to_have_count(0)
         page.wait_for_function("async()=> (await knowledgeMeta(SEARCH_LIBRARY_KEY)||[]).some(s=>s.query==='15.8 × 2.4 mm'&&s.candidates.some(r=>r.title==='JIS B2401 P-16')&&s.candidates.every(r=>r.sources.length>0))")
         page.fill("#universalQuery","AN114")
         page.get_by_role("button",name="View details: Wonyoung AN-114",exact=True).click()
+        expect(page.locator("#referenceDetailBody a.oring-spec-link")).to_have_attribute("href","https://oringspec.com/")
+        expect(page.locator("#referenceDetailBody a.oring-spec-link")).to_contain_text("general")
         expect(page.locator("#referenceDetailBody")).to_contain_text("15.54 mm ID × 2.62 mm")
         expect(page.locator("#referenceDetailBody")).to_contain_text("Same listed dimensions")
         expect(page.locator("#referenceDetailBody")).to_contain_text("do not establish interchangeability")
@@ -143,6 +163,29 @@ try:
         page.click('[data-close-modal="referenceDetailDialog"]')
         page.fill("#universalQuery","AN999")
         expect(page.locator("#universalResults")).not_to_contain_text("Wonyoung AN-999")
+        assert not oring_requests,oring_requests
+        assert page.evaluate("""()=>{const rows=builtinReferences(),rod=rows.find(r=>r.id==='seals:doc:conquest-rod'),cyl=rows.find(r=>r.module==='pneumatics'&&r.specs.some(s=>s.key==='technology'&&s.value==='Hydraulic')),oring=rows.find(r=>r.id==='oring:jis-p16');return rodSealGuideRelevant(rod)&&rodSealGuideRelevant(cyl)&&!rodSealGuideRelevant(oring)&&!rodSealGuideRelevant(rows.find(r=>r.module==='seals'&&r.specs.some(s=>s.value==='Radial shaft seal')))}""")
+        expect(page.locator("#homeGroup-seals a.seal-guide-link[href*='conquestseal']")).to_have_attribute("href","https://conquestseal.com/guides/hydraulic-rod-seal-installation")
+        page.fill("#universalQuery","hydraulic rod seal installation")
+        page.get_by_role("button",name="View details: Conquest Seal · Hydraulic rod seal installation",exact=True).click()
+        expect(page.locator("#referenceDetailBody a.seal-guide-link[href*='conquestseal']")).to_have_attribute("href","https://conquestseal.com/guides/hydraulic-rod-seal-installation")
+        expect(page.locator("#referenceDetailBody")).to_contain_text("depressurize and lock out")
+        page.click('[data-close-modal="referenceDetailDialog"]')
+        page.fill("#universalQuery","SKF Hydraulic seals and guides")
+        page.get_by_role("button",name="View details: SKF · Hydraulic seals and guides",exact=True).click()
+        links=page.locator("#referenceDetailBody a.seal-guide-link")
+        expect(links).to_have_count(7)
+        for anchor in [3,15,18,36,52,60,67]:
+            expect(page.locator(f"#referenceDetailBody a.seal-guide-link[href$='#page={anchor}']")).to_have_count(1)
+        page.click('[data-close-modal="referenceDetailDialog"]')
+        page.fill("#universalQuery","SKF Industrial shaft seals")
+        page.get_by_role("button",name="View details: SKF · Industrial shaft seals",exact=True).click()
+        expect(page.locator("#referenceDetailBody a.seal-guide-link")).to_have_count(11)
+        for anchor in [17,20,48,58,87,89,234,242,274,294,305]:
+            expect(page.locator(f"#referenceDetailBody a.seal-guide-link[href$='#page={anchor}']")).to_have_count(1)
+        page.click('[data-close-modal="referenceDetailDialog"]')
+        assert page.evaluate("""()=>{const rows=builtinReferences(),radial=rows.find(r=>r.module==='seals'&&r.specs.some(s=>s.value==='Radial shaft seal')),oring=rows.find(r=>r.id==='oring:jis-p16');return skfShaftSealPages(radial).join(',')==='58,20,48,87'&&!skfShaftSealPages(oring).length&&!skfHydraulicSealPage(radial)}""")
+        assert page.evaluate("""()=>{const container=document.createElement('div');gearboxShaftSealHelp(container,{kind:'component',module:'gearboxes',manufacturer:'SEW-EURODRIVE',summary:'gear unit'});const linked=container.querySelectorAll('a').length===4&&Array.from(container.querySelectorAll('a')).some(a=>a.href.endsWith('up-to-date-oil-seal-guideline-en.pdf'))&&container.textContent.includes('shaft diameter');const other=document.createElement('div');gearboxShaftSealHelp(other,{kind:'component',module:'motors',manufacturer:'SEW-EURODRIVE',summary:'AC induction motor'});return linked&&!other.children.length}""")
         assert page.evaluate("oringCatalogDocuments().length") == 5
         assert page.evaluate("oringReferences().every(r=>r.sources.length===1 && r.specs.find(f=>f.key==='compound').value===null)")
         page.click("#universalClose")
@@ -162,7 +205,7 @@ try:
         assert page.evaluate("npParseText('SKF\\n30X47X7 HMSA10 RG').kind") == "seals"
         assert page.evaluate("npParseText('Yamada\\nNDP-25BAN').kind") == "pumps"
         assert page.evaluate("npParseText('Hydraulic pump').kind") == "pumps"
-        assert page.evaluate("sealPumpReferences().length") == 20
+        assert page.evaluate("sealPumpReferences().length") == 23
         assert page.evaluate("sealPumpReferences().every(r=>r.sources.length && r.sources.every(s=>safeURL(s.url)))")
         # Valve and coil lookup, sources, photos and comparison with the network disabled.
         page.click("#home-valves")
@@ -173,7 +216,7 @@ try:
         expect(detail).to_contain_text("Same listed valve function")
         expect(detail).to_contain_text("G1/8")
         expect(detail.locator('img').first).to_be_visible()
-        page.wait_for_function("document.querySelector('#referenceDetailBody img').naturalWidth > 0")
+        page.wait_for_function("document.querySelector('#referenceDetailBody img')?.naturalWidth > 0")
         detail.get_by_role("button",name="Compare 6013 / 466291",exact=True).click()
         expect(page.locator("#industrialCompareResult")).to_contain_text("NPT1/4")
         expect(page.locator("#industrialCompareResult")).to_contain_text("Unknown / review")
@@ -671,7 +714,7 @@ try:
         nst.click()
         for value in ("80 mm","30 mm","Double acting with spring","Rolled steel","135 × 63 mm"):
             expect(page.locator("#referenceDetailBody")).to_contain_text(value)
-        page.wait_for_function("document.querySelector('#referenceDetailBody img').naturalWidth>0")
+        page.wait_for_function("document.querySelector('#referenceDetailBody img')?.naturalWidth>0")
         page.click('[data-close-modal="referenceDetailDialog"]')
         page.fill("#universalQuery","TPC NSTLA80-30ZM-UNKNOWN")
         expect(page.locator("#universalResults")).to_contain_text("Family recognized")
@@ -685,7 +728,8 @@ try:
         expect(result).to_be_visible()
         thumb=page.locator("#universalResults button[data-visual-for='tpc-aq2:AQ2B140-50DC']")
         expect(thumb).to_be_visible()
-        page.wait_for_function("""document.querySelector("#universalResults button[data-visual-for='tpc-aq2:AQ2B140-50DC'] img").naturalWidth>0""")
+        thumb.scroll_into_view_if_needed()
+        page.wait_for_function("""document.querySelector("#universalResults button[data-visual-for='tpc-aq2:AQ2B140-50DC'] img")?.naturalWidth>0""")
         thumb.click()
         expect(page.locator("#productVisualDialog")).to_be_visible()
         expect(page.locator("#productVisualBody")).to_contain_text("manufacturer series photo")
@@ -706,7 +750,8 @@ try:
         expect(candidate).to_contain_text("Core match")
         image=page.locator("#ucResultCards button[data-visual-for='smc-cq2-large:CQ2B140-50DCZ']")
         expect(image).to_be_visible()
-        page.wait_for_function("""document.querySelector("#ucResultCards button[data-visual-for='smc-cq2-large:CQ2B140-50DCZ'] img").naturalWidth>0""")
+        image.scroll_into_view_if_needed()
+        page.wait_for_function("""document.querySelector("#ucResultCards button[data-visual-for='smc-cq2-large:CQ2B140-50DCZ'] img")?.naturalWidth>0""")
         image.click()
         expect(page.locator("#productVisualBody")).to_contain_text("not an exact-model photograph")
         page.locator("#productVisualDialog").get_by_role("button",name="Back",exact=True).click()
@@ -757,6 +802,64 @@ try:
         expect(page.locator("#componentDecodeResult")).to_contain_text("Recognized model pattern")
         expect(page.locator("#componentDecodeResult")).to_contain_text("32 mm")
         page.click("#componentDecodeDialog-home")
+        # Real card entry point: only public exact source Product metadata can fill
+        # a card automatically. Private records and mismatched suffixes are not fetched.
+        ctx.set_offline(False)
+        page.evaluate("""async()=>{
+          const ref=builtinReferences().find(r=>r.title==='Freudenberg 7992928');
+          const source=publicVisualSource(ref),image=new URL('/synthetic-7992928.png',source).href;
+          if(!source)throw Error('Expected exact public product source');
+          const canvas=document.createElement('canvas');canvas.width=4;canvas.height=4;canvas.getContext('2d').fillRect(0,0,4,4);
+          const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+          const product={'@type':'Product',brand:{name:'Freudenberg'},mpn:'7992928',image};
+          const html=p=>'<script type="application/ld+json">'+JSON.stringify(p)+'</'+'script>';
+          if(!exactProductImage(html(product),ref,source)||exactProductImage(html({...product,mpn:'7992928A'}),ref,source)||exactProductImage(html({...product,brand:{name:'Other'}}),ref,source)||exactProductImage(html({...product,image:'https://other.example/x.png'}),ref,source)||exactProductImage(html({...product,image:'/no-image-placeholder.png'}),ref,source))throw Error('Unsafe image match');
+          if(publicVisualSource({...ref,id:'private:1'}))throw Error('Private source disclosed');
+          window.qaAutoVisualCalls=[];const native=window.fetch.bind(window);
+          window.fetch=async(input,opts)=>{
+            const u=String(input);
+            if(u!==source&&u!==image)return native(input,opts);
+            if(opts.credentials!=='omit'||opts.redirect!=='error'||opts.referrerPolicy!=='no-referrer')throw Error('Unexpected metadata request');
+            qaAutoVisualCalls.push(u);
+            if(u===source)return new Response(html(product),{headers:{'Content-Type':'text/html'}});
+            return new Response(png,{headers:{'Content-Type':'image/png'}});
+          };
+          autoVisualRequests=0;autoVisualDownloads=0;autoVisualCache.clear();
+          const rows=builtinReferences().filter(r=>r.kind==='component');
+          window.qaVisualCoverage={components:rows.length,known:rows.filter(productVisualInfo).length,eligible:rows.filter(publicVisualSource).length,oring:rows.filter(r=>r.specs.some(f=>f.key==='seal_type'&&f.value==='O-ring')).length};
+        }""")
+        print("Visual coverage:",page.evaluate("qaVisualCoverage"))
+        page.fill("#homeQuery","7992928")
+        page.locator("#homeForm").evaluate("(form)=>form.requestSubmit()")
+        card=page.locator("#universalResults .visual-reference-card").filter(has_text="Freudenberg 7992928")
+        expect(card).to_contain_text("Exact product metadata candidate")
+        expect(card.locator("img")).to_be_visible()
+        assert page.evaluate("qaAutoVisualCalls.length") == 2
+        assert page.evaluate("async()=>!(await documentTransaction()).some(d=>d.source?.url?.includes('synthetic-7992928'))")
+        page.locator("#universalDialog-home").click()
+        ctx.set_offline(True)
+        page.fill("#homeQuery","P-16")
+        page.locator("#homeForm").evaluate("(form)=>form.requestSubmit()")
+        ring=page.locator("#universalResults .visual-reference-card").filter(has_text="JIS B2401 P-16")
+        expect(ring.locator("a.oring-spec-link")).to_have_attribute("href","https://oringspec.com/jis/P16")
+        diagram=ring.locator("svg.oring-dimension-svg")
+        expect(diagram).to_have_attribute("data-id-mm","15.8")
+        expect(diagram).to_have_attribute("data-cs-mm","2.4")
+        expect(diagram).to_contain_text("Cross-section")
+        expect(ring).to_contain_text("Nominal diagram · 15.8 × 2.4 mm · not photo")
+        expect(ring.locator("svg[aria-label='Nominal O-ring dimension diagram, not a product photo']")).to_be_visible()
+        page.fill("#universalQuery","P-15")
+        ring=page.locator("#universalResults .visual-reference-card").filter(has_text="JIS B2401 P-15")
+        expect(ring).to_contain_text("Nominal diagram · 14.8 × 2.4 mm · not photo")
+        expect(ring.locator("svg.oring-dimension-svg")).to_have_attribute("data-id-mm","14.8")
+        page.fill("#universalQuery","AS568-025")
+        exact=page.locator("#universalResults .visual-reference-card").filter(has_text="AS568 -025")
+        expect(exact.locator("a.jsb-seal-link")).to_have_attribute("href","https://jsbgreatbearings.com/product/o-ring-seals-025-29-87x1-78-nbr-for-cylinders-shaft-nozzles-engines-pipe-joints-as568-025/")
+        expect(exact.locator("svg.oring-dimension-svg")).to_have_attribute("data-id-mm","29.87")
+        expect(exact.locator("svg.oring-dimension-svg")).to_have_attribute("data-cs-mm","1.78")
+        page.fill("#universalQuery","AN025")
+        expect(page.locator("#universalResults .visual-reference-card").filter(has_text="Wonyoung AN-025").locator("a.jsb-seal-link")).to_have_count(0)
+        page.locator("#universalDialog-home").click()
         # Online image selection: synthetic fetch only, exact component linking and hard cap.
         ctx.set_offline(False)
         page.evaluate("""async()=>{
