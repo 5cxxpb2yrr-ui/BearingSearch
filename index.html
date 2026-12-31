@@ -3481,6 +3481,8 @@ function renderOfflineLubrication(scope,family){
  addText(panel,'p',LUBE_TABLE_NOTICE).className='muted';
  if(!family||!LUBE_FAMILY_ORIGINAL[family]){addText(panel,'p','Choose the confirmed family above to browse selected offline approval rows. Unknown / other manufacturer: no SEW rows applied.');return;}
  const rows=lubeTableRows(family);addText(panel,'small','SEW 01 751 32 04 / 63085461.32 EN · 19 May 2026');
+ addText(panel,'p','Base oil key: CLP = mineral; CLP PG = polyglycol; CLP HC = PAO or related hydrocarbons. API GL5 is a performance class, not a base oil identification.');
+ ucLink(panel,'Original SEW abbreviation key · page 4',LUBE_APPROVAL_PDF+'#page=4');
  const label=addText(panel,'label','Filter products, oil type, grade or exact subfamily');const query=addText(label,'input','');query.id='lubeTableQuery';query.type='search';query.placeholder='e.g. Mobil SHC 630, VG 220, W02';
  const count=addText(panel,'p','');count.id='lubeTableCount';count.setAttribute('role','status');
  const results=addText(panel,'div','');results.id='lubeTableRows';
