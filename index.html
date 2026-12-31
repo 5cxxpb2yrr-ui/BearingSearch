@@ -1629,6 +1629,7 @@ function watchUpdateWorker(worker){
 $('checkUpdate').onclick=async()=>{
  if(updateInFlight||reloadApproved)return;
  if(!registration){pwaMessage('Offline app registration is unavailable. Open in Safari or your regular browser over HTTPS and reload.');return;}
+ if(!navigator.onLine){const info=await updateAvailable(false);pwaMessage(info?'Offline · downloaded update ready. Tap Apply update at the top.':'Could not check for an update. Connect to the internet and try again.');return;}
  $('checkUpdate').disabled=true;pwaMessage('Checking for an update…');
  try{
   await registration.update();
