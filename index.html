@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V6.6.3</title><meta name="bearingsearch-version" content="6.6.3">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BearingSearch V6.6.4</title><meta name="bearingsearch-version" content="6.6.4">
 <style>
 .report-source-link{display:block;margin-top:8px;overflow-wrap:anywhere}
 .report-notes{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -716,7 +716,7 @@ for(const o of $('type').options){const v=o.value,r=data.find(r=>r.type===v);if(
 for(const v of mfgChoices){const label=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=v;label.append(i,document.createTextNode(v==='generic'?'Generic / unspecified':v));$('candidateMfg').append(label)}
 const clearCandidateFilters=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;$('documentedMatch').checked=false};const previousReset=$('reset').onclick;$('reset').onclick=()=>{clearCandidateFilters();previousReset()};$('modalReset').onclick=()=>$('reset').click();$('openFilters').onclick=()=>$('filterDialog').showModal();$('closeFilters').onclick=$('applyFilters').onclick=()=>$('filterDialog').close();$('allTypes').onclick=()=>{$('type').value='';render()};$('candidateMfg').onchange=$('documentedMatch').onchange=()=>{matchGroup=-1;render()};$('clearCandidates').onclick=()=>{for(const i of $('candidateMfg').querySelectorAll('input'))i.checked=false;matchGroup=-1;render()};$('homeCount').textContent=data.length+' records · '+data.filter(r=>r.verified).length+' manufacturer-sourced · Offline ready';$('homeForm').onsubmit=e=>{e.preventDefault();$('reset').click();$('query').value=$('homeQuery').value;show('search');render()};document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{$('reset').click();show('search');const action=b.dataset.home;if(action==='types')$('filterDialog').showModal();else if(action==='dimensions')$('bore').focus();else if(action==='catalog'){$('verifiedOnly').checked=true;render()}else $('query').focus()});render();show('home');
 /* V4.7 local workspace and photo identification */
-const RELEASE='6.6.3', STORE='bearingsearch.workspace.v1';
+const RELEASE='6.6.4', STORE='bearingsearch.workspace.v1';
 document.title='BearingSearch V'+RELEASE;
 if($('releaseVersion'))$('releaseVersion').textContent='V'+RELEASE;
 document.querySelector('meta[name="bearingsearch-version"]')?.setAttribute('content',RELEASE);
@@ -1575,7 +1575,7 @@ window.addEventListener('appinstalled',()=>{installPrompt=null;installButton();p
 $('installApp').onclick=async()=>{if(!installPrompt||isStandalone()){showInstallHelp();return;}const prompt=installPrompt;installPrompt=null;try{await prompt.prompt();const result=await prompt.userChoice;pwaMessage(result?.outcome==='accepted'?'Installation accepted by your browser.':'Installation not completed. Use Install app for guidance.');}catch{showInstallHelp();}};
 installButton();
 const UPDATE_NOTICE_KEY='bearingsearch.update-notice.v1',UPDATE_VIEW_KEY='bearingsearch.update-view.v1';
-const RELEASE_NOTES=['Updates appear at the top of the app, with a verified What’s New card after applying.','O-ring cards include labeled nominal dimension diagrams and safe public-source photo candidates.','Exact component image matching preserves manufacturer and variant suffixes; unverified images remain candidates.'];
+const RELEASE_NOTES=['Fixed an offline update reload issue on alternate hosting paths.','Updates appear at the top of the app, with a verified What’s New card after applying.','O-ring cards include labeled nominal dimension diagrams and safe public-source photo candidates.','Exact component image matching preserves manufacturer and variant suffixes; unverified images remain candidates.'];
 let waitingInfo=null,updateCheckGeneration=0,receiptInFlight=false;
 function parseRelease(v){return typeof v==='string'&&/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(v)?v.split('.').map(Number):null;}
 function newerRelease(candidate,current){const a=parseRelease(candidate),b=parseRelease(current);if(!a||!b)return false;for(let i=0;i<3;i++){if(a[i]!==b[i])return a[i]>b[i];}return false;}
