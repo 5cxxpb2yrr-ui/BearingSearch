@@ -10,7 +10,7 @@ root = Path(__file__).resolve().parents[1]
 engine = os.getenv("DOCUMENT_TEST_BROWSER", "chromium")
 fixed_html = (root / "index.html").read_text()
 fixed_sw = (root / "sw.js").read_text()
-release = "6.6.8"
+release = "6.6.9"
 legacy_release = "6.6.3"
 legacy_html = fixed_html.replace(release, legacy_release)
 # Recreate the original installation and navigation path that cached a
@@ -19,7 +19,7 @@ legacy_sw = fixed_sw.replace(release, legacy_release)
 start = legacy_sw.index("await cache.addAll(files.filter")
 end = legacy_sw.index("  const response=await cache.match(index)", start)
 legacy_sw = legacy_sw[:start] + "await cache.addAll(files.map(url=>new Request(url,{cache:'reload'})));\n" + legacy_sw[end:]
-legacy_sw = legacy_sw.replace("if(cached)return navigationHTML(cached);return fetch(req);", "if(cached)return cached;return fetch(req);")
+legacy_sw = legacy_sw.replace("event.respondWith(serveNavigation());return;", "event.respondWith((async()=>{const cached=await (await caches.open(CACHE)).match(index);if(cached)return cached;return fetch(req);})());return;")
 
 class RedirectHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
@@ -99,6 +99,24 @@ with sync_playwright() as p:
                 page.goto(url+"index.html")
                 expect(page.locator("#homeQuery")).to_be_visible()
                 expect(page.locator("#updateWhatsNew")).to_be_hidden()
+                ctx.set_offline(False)
+                # A new browser tab follows a link into the installed app (the
+                # user-reported entry point), not just a reload of an old tab.
+                source=ctx.new_page()
+                source.set_content(f'<a href="{url}?from=chat">Open BearingSearch</a>')
+                source.get_by_role("link",name="Open BearingSearch").click()
+                expect(source.locator("#homeQuery")).to_be_visible()
+                assert source.evaluate("localStorage.getItem('redirect-repair-fixture')")=="retained"
+                # Force only the synthetic app-shell cache to miss; no local
+                # records or private images are touched. Recover from network.
+                assert source.evaluate("async()=>{const key=(await caches.keys()).find(k=>k.startsWith('bearingsearch-'+document.querySelector('meta[name=bearingsearch-version]').content+'-'));return (await caches.open(key)).delete('index.html')}")
+                source.goto(url+'index.html?from=chat')
+                expect(source.locator("#homeQuery")).to_be_visible()
+                assert source.evaluate("async()=>{const r=await caches.match('index.html');return !!r && !r.redirected}")
+                ctx.set_offline(True)
+                source.goto(url+'?from=chat')
+                expect(source.locator("#homeQuery")).to_be_visible()
+                assert source.evaluate("localStorage.getItem('redirect-repair-fixture')")=="retained"
                 ctx.set_offline(False)
                 ctx.close()
                 print("PASS:",engine,url,"real redirect legacy reproduction, repair, offline root and explicit index, retained private fixtures")
