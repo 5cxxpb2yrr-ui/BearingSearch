@@ -65,6 +65,8 @@ with sync_playwright() as p:
                 if engine=="chromium":
                     assert rejected, "Legacy redirected cached navigation should fail in Chromium"
                 broken.close()
+                # SimpleHTTPRequestHandler validators use whole-second mtime.
+                time.sleep(1.2)
                 (site/"index.html").write_text(fixed_html)
                 (site/"sw.js").write_text(fixed_sw)
                 page.locator("#checkUpdate").click()
