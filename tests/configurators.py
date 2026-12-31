@@ -178,6 +178,14 @@ try:
         for anchor in [3,15,18,36,52,60,67]:
             expect(page.locator(f"#referenceDetailBody a.seal-guide-link[href$='#page={anchor}']")).to_have_count(1)
         page.click('[data-close-modal="referenceDetailDialog"]')
+        page.fill("#universalQuery","SKF Industrial shaft seals")
+        page.get_by_role("button",name="View details: SKF · Industrial shaft seals",exact=True).click()
+        expect(page.locator("#referenceDetailBody a.seal-guide-link")).to_have_count(11)
+        for anchor in [17,20,48,58,87,89,234,242,274,294,305]:
+            expect(page.locator(f"#referenceDetailBody a.seal-guide-link[href$='#page={anchor}']")).to_have_count(1)
+        page.click('[data-close-modal="referenceDetailDialog"]')
+        assert page.evaluate("""()=>{const rows=builtinReferences(),radial=rows.find(r=>r.module==='seals'&&r.specs.some(s=>s.value==='Radial shaft seal')),oring=rows.find(r=>r.id==='oring:jis-p16');return skfShaftSealPages(radial).join(',')==='58,20,48,87'&&!skfShaftSealPages(oring).length&&!skfHydraulicSealPage(radial)}""")
+        assert page.evaluate("""()=>{const container=document.createElement('div');gearboxShaftSealHelp(container,{kind:'component',module:'gearboxes',manufacturer:'SEW-EURODRIVE',summary:'gear unit'});const linked=container.querySelectorAll('a').length===3&&container.textContent.includes('shaft diameter');const other=document.createElement('div');gearboxShaftSealHelp(other,{kind:'component',module:'motors',manufacturer:'SEW-EURODRIVE',summary:'AC induction motor'});return linked&&!other.children.length}""")
         assert page.evaluate("oringCatalogDocuments().length") == 5
         assert page.evaluate("oringReferences().every(r=>r.sources.length===1 && r.specs.find(f=>f.key==='compound').value===null)")
         page.click("#universalClose")
@@ -197,7 +205,7 @@ try:
         assert page.evaluate("npParseText('SKF\\n30X47X7 HMSA10 RG').kind") == "seals"
         assert page.evaluate("npParseText('Yamada\\nNDP-25BAN').kind") == "pumps"
         assert page.evaluate("npParseText('Hydraulic pump').kind") == "pumps"
-        assert page.evaluate("sealPumpReferences().length") == 22
+        assert page.evaluate("sealPumpReferences().length") == 23
         assert page.evaluate("sealPumpReferences().every(r=>r.sources.length && r.sources.every(s=>safeURL(s.url)))")
         # Valve and coil lookup, sources, photos and comparison with the network disabled.
         page.click("#home-valves")
