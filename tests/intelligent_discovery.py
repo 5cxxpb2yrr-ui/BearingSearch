@@ -23,6 +23,23 @@ try:
         page.evaluate("navigator.serviceWorker.ready")
         page.reload()
         page.wait_for_function("navigator.serviceWorker.controller !== null")
+        # Real home control, synthetic protected-portal response: no live auth,
+        # provider call, email address or private query leaves the fixture.
+        expect(page.locator("#homeInternetStatus")).to_contain_text("Sign-in status unknown")
+        expect(page.locator("#homeInternetSteps")).to_contain_text("one-time code")
+        page.evaluate("window.postMessage({type:'bearingsearch-ready'},location.origin)")
+        expect(page.locator("#homeInternetStatus")).to_contain_text("Sign-in status unknown")
+        portal="https://bearingsearch-discovery-preview.phillipstg.workers.dev/email/"
+        def login_fixture(route):
+            route.fulfill(status=200,content_type="text/html",body="<h1>Synthetic authorized portal</h1><script>window.opener.postMessage({type:'bearingsearch-ready'}, "+json.dumps(url.rstrip('/'))+");</script>")
+        ctx.route(portal,login_fixture)
+        with ctx.expect_page() as popup:
+            page.locator("#homeInternetLogin").click()
+        login=popup.value
+        expect(login.get_by_role("heading",name="Synthetic authorized portal")).to_be_visible()
+        expect(page.locator("#homeInternetStatus")).to_contain_text("Sign-in verified in the search window")
+        login.close()
+        ctx.unroute(portal,login_fixture)
         page.click("#discoveryOpenDirectory")
         page.click("#discSettingsTab")
         fixture = {"format":"bearingsearch.discovery.v1","manufacturers":[],"searches":[{"query":"ZX-6205","maker":"Fixture Industrial","domain":"fixture.example","savedAt":int(time.time()*1000),"results":[{"title":"Distributor ZX-6205","url":"https://seller.example/part","content":"Bore 25 mm; Bore 30 mm; Width 15–20 mm."},{"title":"Fixture ZX-6205","url":"https://fixture.example/part","content":"Bore 25 mm; Outside diameter 52 mm; Width 15 mm; Dynamic rating 12 kN."}]}]}
