@@ -165,11 +165,18 @@ try:
         expect(page.locator("#universalResults")).not_to_contain_text("Wonyoung AN-999")
         assert not oring_requests,oring_requests
         assert page.evaluate("""()=>{const rows=builtinReferences(),rod=rows.find(r=>r.id==='seals:doc:conquest-rod'),cyl=rows.find(r=>r.module==='pneumatics'&&r.specs.some(s=>s.key==='technology'&&s.value==='Hydraulic')),oring=rows.find(r=>r.id==='oring:jis-p16');return rodSealGuideRelevant(rod)&&rodSealGuideRelevant(cyl)&&!rodSealGuideRelevant(oring)&&!rodSealGuideRelevant(rows.find(r=>r.module==='seals'&&r.specs.some(s=>s.value==='Radial shaft seal')))}""")
-        expect(page.locator("#homeGroup-seals a.seal-guide-link")).to_have_attribute("href","https://conquestseal.com/guides/hydraulic-rod-seal-installation")
+        expect(page.locator("#homeGroup-seals a.seal-guide-link[href*='conquestseal']")).to_have_attribute("href","https://conquestseal.com/guides/hydraulic-rod-seal-installation")
         page.fill("#universalQuery","hydraulic rod seal installation")
         page.get_by_role("button",name="View details: Conquest Seal · Hydraulic rod seal installation",exact=True).click()
-        expect(page.locator("#referenceDetailBody a.seal-guide-link")).to_have_attribute("href","https://conquestseal.com/guides/hydraulic-rod-seal-installation")
+        expect(page.locator("#referenceDetailBody a.seal-guide-link[href*='conquestseal']")).to_have_attribute("href","https://conquestseal.com/guides/hydraulic-rod-seal-installation")
         expect(page.locator("#referenceDetailBody")).to_contain_text("depressurize and lock out")
+        page.click('[data-close-modal="referenceDetailDialog"]')
+        page.fill("#universalQuery","SKF Hydraulic seals and guides")
+        page.get_by_role("button",name="View details: SKF · Hydraulic seals and guides",exact=True).click()
+        links=page.locator("#referenceDetailBody a.seal-guide-link")
+        expect(links).to_have_count(7)
+        for anchor in [3,15,18,36,52,60,67]:
+            expect(page.locator(f"#referenceDetailBody a.seal-guide-link[href$='#page={anchor}']")).to_have_count(1)
         page.click('[data-close-modal="referenceDetailDialog"]')
         assert page.evaluate("oringCatalogDocuments().length") == 5
         assert page.evaluate("oringReferences().every(r=>r.sources.length===1 && r.specs.find(f=>f.key==='compound').value===null)")
@@ -190,7 +197,7 @@ try:
         assert page.evaluate("npParseText('SKF\\n30X47X7 HMSA10 RG').kind") == "seals"
         assert page.evaluate("npParseText('Yamada\\nNDP-25BAN').kind") == "pumps"
         assert page.evaluate("npParseText('Hydraulic pump').kind") == "pumps"
-        assert page.evaluate("sealPumpReferences().length") == 21
+        assert page.evaluate("sealPumpReferences().length") == 22
         assert page.evaluate("sealPumpReferences().every(r=>r.sources.length && r.sources.every(s=>safeURL(s.url)))")
         # Valve and coil lookup, sources, photos and comparison with the network disabled.
         page.click("#home-valves")
