@@ -2263,6 +2263,8 @@ function gearboxShaftSealHelp(root,r){
  addText(panel,'h3','Gearbox shaft seal identification');
  addText(panel,'p','Start with the exact SEW gear unit model and serial number, then review the OEM parts drawing. Record the seal marking, measured shaft diameter, housing bore, seal width and service fluid. Do not infer a replacement part number, compound or fit from dimensions alone.');
  action(panel,'Open OEM sources',()=>openComponentSources(r));
+ ucLink(panel,'SEW · Official oil seal guideline','https://media.sew-eurodrive.com/sew_de/media/nocms_media/up_to_date/up-to-date-oil-seal-guideline-en.pdf');
+ addText(panel,'small','Distinguish motor/input and gearbox/output positions; OEM tables cover different product families and do not identify the fitted seal for an individual gear unit.');
  for(const [topic,page] of SKF_SHAFT_TOPICS.filter(x=>[17,20,48].includes(x[1])))ucLink(panel,'SKF shaft seals · '+topic,SKF_SHAFT_PDF+'#page='+page);
  addText(panel,'small','SKF is supplementary reference material, not proof of SEW fitment or a substitute for OEM instructions.');
 }
