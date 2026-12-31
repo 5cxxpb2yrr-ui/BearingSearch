@@ -10,7 +10,7 @@ root = Path(__file__).resolve().parents[1]
 engine = os.getenv("DOCUMENT_TEST_BROWSER", "chromium")
 fixed_html = (root / "index.html").read_text()
 fixed_sw = (root / "sw.js").read_text()
-release = "6.6.4"
+release = "6.6.5"
 legacy_release = "6.6.3"
 legacy_html = fixed_html.replace(release, legacy_release)
 # Recreate the original installation and navigation path that cached a

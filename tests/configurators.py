@@ -22,6 +22,8 @@ try:
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
+        oring_requests=[]
+        page.on("request",lambda req: oring_requests.append(req.url) if "://oringspec.com/" in req.url else None)
         page.goto(url)
         page.evaluate("navigator.serviceWorker.ready")
         page.reload()
@@ -117,13 +119,21 @@ try:
         # O-ring size records are catalog dimensions, not fit approvals.
         page.click("#universalClose")
         expect(page.locator("#homeGroup-seals")).to_contain_text("Seals & O-rings")
+        expect(page.locator("#homeGroup-seals a.oring-spec-link")).to_have_attribute("href","https://oringspec.com/")
         page.click("#browse-orings")
+        expect(page.locator("#oringSpecLookup > a")).to_have_attribute("href","https://oringspec.com/")
         expect(page.locator("#universalTitle")).to_have_text("O-ring lookup")
         assert "saved candidates" in page.locator("#oringHomeCount").inner_text()
         expect(page.locator("#universalResults button[aria-label^='View details:']")).to_have_count(0)
         for query, name, size in [("P-15","JIS B2401 P-15","14.8 mm ID × 2.4 mm"),("P-16","JIS B2401 P-16","15.8 mm ID × 2.4 mm"),("AS568-114","AS568 -114","15.54 mm ID × 2.62 mm")]:
             page.fill("#universalQuery",query)
+            preferred={"P-15":"jis/P15","P-16":"jis/P16","AS568-114":"as568/114"}[query]
+            card=page.locator("#universalResults .visual-reference-card").filter(has_text=name)
+            link=card.locator("a.oring-spec-link")
+            expect(link).to_have_attribute("href","https://oringspec.com/"+preferred)
+            expect(link).to_have_attribute("rel","noopener noreferrer")
             page.locator("#universalResults").get_by_role("button",name="View details: "+name,exact=True).click()
+            expect(page.locator("#referenceDetailBody a.oring-spec-link")).to_have_attribute("href","https://oringspec.com/"+preferred)
             expect(page.locator("#referenceDetailBody")).to_contain_text(size)
             expect(page.locator("#referenceDetailBody")).to_contain_text("Compound / material")
             expect(page.locator("#referenceDetailBody")).to_contain_text("do not establish interchangeability")
@@ -142,6 +152,8 @@ try:
         page.wait_for_function("async()=> (await knowledgeMeta(SEARCH_LIBRARY_KEY)||[]).some(s=>s.query==='15.8 × 2.4 mm'&&s.candidates.some(r=>r.title==='JIS B2401 P-16')&&s.candidates.every(r=>r.sources.length>0))")
         page.fill("#universalQuery","AN114")
         page.get_by_role("button",name="View details: Wonyoung AN-114",exact=True).click()
+        expect(page.locator("#referenceDetailBody a.oring-spec-link")).to_have_attribute("href","https://oringspec.com/")
+        expect(page.locator("#referenceDetailBody a.oring-spec-link")).to_contain_text("general")
         expect(page.locator("#referenceDetailBody")).to_contain_text("15.54 mm ID × 2.62 mm")
         expect(page.locator("#referenceDetailBody")).to_contain_text("Same listed dimensions")
         expect(page.locator("#referenceDetailBody")).to_contain_text("do not establish interchangeability")
@@ -151,6 +163,14 @@ try:
         page.click('[data-close-modal="referenceDetailDialog"]')
         page.fill("#universalQuery","AN999")
         expect(page.locator("#universalResults")).not_to_contain_text("Wonyoung AN-999")
+        assert not oring_requests,oring_requests
+        assert page.evaluate("""()=>{const rows=builtinReferences(),rod=rows.find(r=>r.id==='seals:doc:conquest-rod'),cyl=rows.find(r=>r.module==='pneumatics'&&r.specs.some(s=>s.key==='technology'&&s.value==='Hydraulic')),oring=rows.find(r=>r.id==='oring:jis-p16');return rodSealGuideRelevant(rod)&&rodSealGuideRelevant(cyl)&&!rodSealGuideRelevant(oring)&&!rodSealGuideRelevant(rows.find(r=>r.module==='seals'&&r.specs.some(s=>s.value==='Radial shaft seal')))}""")
+        expect(page.locator("#homeGroup-seals a.seal-guide-link")).to_have_attribute("href","https://conquestseal.com/guides/hydraulic-rod-seal-installation")
+        page.fill("#universalQuery","hydraulic rod seal installation")
+        page.get_by_role("button",name="View details: Conquest Seal · Hydraulic rod seal installation",exact=True).click()
+        expect(page.locator("#referenceDetailBody a.seal-guide-link")).to_have_attribute("href","https://conquestseal.com/guides/hydraulic-rod-seal-installation")
+        expect(page.locator("#referenceDetailBody")).to_contain_text("depressurize and lock out")
+        page.click('[data-close-modal="referenceDetailDialog"]')
         assert page.evaluate("oringCatalogDocuments().length") == 5
         assert page.evaluate("oringReferences().every(r=>r.sources.length===1 && r.specs.find(f=>f.key==='compound').value===null)")
         page.click("#universalClose")
@@ -170,7 +190,7 @@ try:
         assert page.evaluate("npParseText('SKF\\n30X47X7 HMSA10 RG').kind") == "seals"
         assert page.evaluate("npParseText('Yamada\\nNDP-25BAN').kind") == "pumps"
         assert page.evaluate("npParseText('Hydraulic pump').kind") == "pumps"
-        assert page.evaluate("sealPumpReferences().length") == 20
+        assert page.evaluate("sealPumpReferences().length") == 21
         assert page.evaluate("sealPumpReferences().every(r=>r.sources.length && r.sources.every(s=>safeURL(s.url)))")
         # Valve and coil lookup, sources, photos and comparison with the network disabled.
         page.click("#home-valves")
@@ -806,6 +826,7 @@ try:
         page.fill("#homeQuery","P-16")
         page.locator("#homeForm").evaluate("(form)=>form.requestSubmit()")
         ring=page.locator("#universalResults .visual-reference-card").filter(has_text="JIS B2401 P-16")
+        expect(ring.locator("a.oring-spec-link")).to_have_attribute("href","https://oringspec.com/jis/P16")
         expect(ring).to_contain_text("Nominal diagram · 15.8 × 2.4 mm · not photo")
         expect(ring.locator("svg[aria-label='Nominal O-ring dimension diagram, not a product photo']")).to_be_visible()
         page.fill("#universalQuery","P-15")

@@ -199,7 +199,7 @@ try:
         assert page.evaluate("new Set(mountedCatalog.map(r=>r.id)).size") == 43
         assert page.evaluate("mountedCatalog.find(r=>r.part==='UCP205-100D1').bore") == 25.4
         assert page.evaluate("Object.keys(MODULES).sort().join(',')") == "bearings,drives,gearboxes,motors,pneumatics,pumps,seals,sensors,solenoids,technical,valves"
-        assert page.evaluate("builtinReferences().length") == 2240
+        assert page.evaluate("builtinReferences().length") == 2241
         assert page.evaluate("sumitomoMotorReferences().length") == 10
         assert page.locator("#equipmentOpen").count() == 0
         assert page.evaluate("'equipment' in workspace") is False
